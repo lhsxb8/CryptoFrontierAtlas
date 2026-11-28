@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b400-r240-c160-d80-3r-preimage-lslw2017-cross-2",
+  "title": "Keccak[b=400, r=240, c=160, d=80], 3 Rounds: Cross-Linear 2-to-7 (LSL+17)",
+  "display": {
+    "name": "Cross-Linear 2-to-7",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b400-r240-c160-d80"
+    ],
+    "rounds": 3,
+    "full_round": false,
+    "round_convention": "keccak-source-three-rounds-index-unconfirmed",
+    "description": "Three Keccak-f[400] rounds per invocation. Section2.2 explicitly says the round constants do not affect the method but omits their values and numeric starting index; no particular observed challenge interval is inferred."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One238-bit message, padded to240bits; the Crunchy challenge specifies the complete80-bit digest.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding."
+    ]
+  },
+  "techniques": [
+    "cross-linear structure",
+    "guess and determine",
+    "linear-system solving"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{45}",
+      "log2": 45,
+      "unit": "linear-system-solves",
+      "qualifier": "estimate",
+      "note": "One source trial solves and verifies a linear system; polynomial solving work is treated as constant, not converted to Keccak evaluations."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separately reported secret-oracle data requirement."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No quantitative peak-memory amount is given for this exact configuration in the checked passages."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; unknown is not zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source supplies expected work, bounded generation costs or an observed example, but does not quantify whole-attack success at a fixed complete budget. Component events are retained separately.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.5–6,10–16; Sections3.1–3.4: 80-bit challenge outputs, cross-linear solve trials and separate SHA3/SHAKE padding."
+    },
+    "components": [
+      {
+        "metric": "linear-system-consistency",
+        "value": 0.25,
+        "expression": "1/4",
+        "description": "Section3.1:82equations in80variables under the source random-system model. This is a component event, not whole-preimage success.",
+        "basis": "author_model"
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=400, r=240, c=160, d=80]",
+      "definition": "Keccak[b=400, r=240, c=160, d=80](M)=SPONGE[Keccak-f[400],pad10*1,240](M,80)",
+      "output_bits": 80
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "One238-bit message, padded to240bits; the Crunchy challenge specifies the complete80-bit digest."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete80-bit target digest",
+        "condition": "Specified before message search; not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 80,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "structure",
+        "value": 2,
+        "meaning": "1:1-to-3 cross-linear structure;2:2-to-7 structure",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": [
+      "The source omits the numeric round-index interval while stating round-constant independence of the cross-linear method."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "lslw2017-cross-linear-preimages",
+      "locator": "PDF pp.5–6,10–16; Sections3.1–3.4: 80-bit challenge outputs, cross-linear solve trials and separate SHA3/SHAKE padding.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "The2-to-7 implementation estimated eight days for complete enumeration on eight GTX1080Ti GPUs and found the displayed target preimage after five days. This is one reported observation, not a success frequency.",
+    "Section4 solution-existence prose is qualified by subsequent failure cases; no unconditional whole-attack success1 is recorded."
+  ],
+  "related_problem_ids": []
+}

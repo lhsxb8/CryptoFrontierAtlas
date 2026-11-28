@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Guo et al., The LED Block Cipher, specification of the round, STEP and key addition.
+\AtlasCipher{Initial 64-bit key-block XOR}
+  {$\AtlasFourRoundGroups$ steps\\Four rounds: AddConstants, SubCells,\\ShiftRows, MixColumnsSerial\\Then XOR a key block}
+  {Output after the final step}
+  {Select key\\blocks}
+  {$\AtlasRounds$ rounds; LED-128 alternates key halves.\\No independently evolving round-key schedule.}

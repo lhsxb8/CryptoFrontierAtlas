@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Babbage and Dodd, MICKEY 2.0 specification, Sections 2–6 and 7.8 (100-stage registers, clocking, initialization and output).
+\AtlasStream{Zero $(R,S)$; clock in IV, then key\\100 further mixing clocks}
+  {100-stage $R$\\Linear register}
+  {100-stage $S$\\Nonlinear register}
+  {Mutual irregular clock control\\$z_t=r_0\oplus s_0$}
+  {One keystream bit per clock}
+  {MICKEY 2.0, not the earlier 80-stage MICKEY design.}

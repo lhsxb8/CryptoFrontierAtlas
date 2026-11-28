@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Falcon v1.2 specification, Sections 3.7–3.11 (hash-to-point, signing, verification and encoding).
+\AtlasFlow{$M, \mathrm{sk}, h$}
+  {Nonce $r$ and hash-to-point\\$c=H(r\parallel M)$ in the polynomial ring}
+  {Secret NTRU basis + Gaussian sampling\\Find short $(s_1,s_2)$ with $s_1+s_2h=c\bmod q$}
+  {Encode $(r,s_2)$\\Verify the equation, norm and exact encoding}
+  {Padded signature: $\AtlasSignatureBytes$ bytes}
+  {Degree $\AtlasPolynomialDegree$; $q=12289$; Falcon v1.2.}

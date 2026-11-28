@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { build } from 'esbuild';
 import { resultFixture } from '../helpers/result-model-fixtures.mjs';
+import { spongeFixture } from '../helpers/sponge-fixtures.mjs';
 
 const require = createRequire(import.meta.url), base = '../../';
 const json = file => JSON.parse(readFileSync(new URL(base + file, import.meta.url), 'utf8'));
@@ -49,11 +50,13 @@ test('taxonomy typos and incompatible contracts are rejected before projections 
 
 for (const [goal, def] of Object.entries(taxonomy.goals).filter(([,g]) => !g.legacy)) {
   test(`new target ${goal} validates without pretending to be key recovery`, () => {
-    const r = resultFixture({ goal, kind: def.kind, theorem: def.kind === 'theorem' });
+    const sponge = def.construction_type === 'sponge_function';
+    const r = sponge ? spongeFixture().record : resultFixture({ goal, kind: def.kind, theorem: def.kind === 'theorem' });
     r.goal = goal;
+    r.result_kind = def.kind;
     if (def.metric) r.theorem.metric = def.metric;
     valid(r);
-    assert.equal(r.schema_version, '0.11.0');
+    assert.equal(r.schema_version, sponge ? '0.12.0' : '0.11.0');
     assert.notEqual(r.goal, 'key_recovery');
   });
 }

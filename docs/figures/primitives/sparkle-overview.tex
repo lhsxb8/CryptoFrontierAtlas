@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% SPARKLE finalist specification, Section 2.1 (Alzette, linear layer and SPARKLE algorithms).
+\AtlasFlow{$\AtlasStateBits$-bit state}
+  {Split into 64-bit branches $(x_j,y_j)$}
+  {Add step constants\\Parallel Alzette ARX boxes}
+  {Linear mixing and branch permutation\\Repeat for $\AtlasPermutationSteps$ steps}
+  {$\AtlasStateBits$-bit output state}
+  {Step count belongs to the permutation profile; no key schedule.}
+

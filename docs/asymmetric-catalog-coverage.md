@@ -64,7 +64,8 @@ recommendation. FrodoKEM and Classic McEliece's 2026 ISO amendment is cited, but
 mapping the registered profiles to its complete final parameter tables remains
 pending. NIST selection alone does not grant a standard badge.
 
-All concrete instances have explicit drawing-registry bindings. Existing
-parameterized FFDHE and SLH-DSA templates cover their added standard profiles;
-new families await reviewed drawings and display parameters in the meantime.
-No generic picture is presented as a checked structure diagram.
+As of November 28, 2026, all concrete instances have source-checked construction
+overviews and parameter-bound SVG/TeX assets, including the expanded signature
+and KEM families. FFDHE and SLH-DSA retain their existing templates. Source
+editions, encoding and rejection rules remain scheme-specific; definition-only
+families have no invented profiles. See [Structure diagrams](structure-diagrams.md).

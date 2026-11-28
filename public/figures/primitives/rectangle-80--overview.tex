@@ -1,0 +1,175 @@
+% Generated from the public primitive catalog. Original Atlas drawing; Apache-2.0.
+% Target: rectangle-80; view: overview
+\documentclass[border=9pt]{standalone}
+% Original Atlas figure theme. Apache-2.0; see the repository LICENSE.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,matrix}
+\definecolor{atlasInk}{HTML}{172235}
+\definecolor{atlasTeal}{HTML}{0D7B7D}
+\definecolor{atlasMuted}{HTML}{637278}
+\definecolor{atlasFill}{HTML}{EAF4F2}
+\definecolor{atlasLine}{HTML}{B6C8C7}
+\tikzset{
+  every picture/.style={line width=.65pt,draw=atlasInk,>=Latex},
+  every node/.style={text=atlasInk,font=\sffamily\small},
+  box/.style={draw,rounded corners=1.5pt,minimum height=.9cm,minimum width=1.6cm,align=center,inner sep=6pt,fill=white},
+  accent/.style={box,draw=atlasTeal,fill=atlasFill},
+  wire/.style={->,line width=.7pt},
+  keywire/.style={wire,draw=atlasTeal,dashed},
+  xor/.style={draw,circle,fill=white,inner sep=0pt,minimum size=.38cm},
+  add/.style={draw,rectangle,fill=white,inner sep=0pt,minimum size=.38cm},
+  note/.style={font=\sffamily\scriptsize,text=atlasMuted,align=center},
+  phase/.style={font=\sffamily\small\bfseries,text=atlasTeal},
+  group/.style={draw=atlasLine,dashed,rounded corners=2pt,inner sep=8pt}
+}
+\newcommand{\rotl}{\mathbin{\lll}}
+\newcommand{\rotr}{\mathbin{\ggg}}
+\newcommand{\kx}{\operatorname{Keccak}\!\text{-}\!f[1600]}
+% Reusable layouts, not generic algorithm definitions. Each checked template
+% supplies its own operations, boundaries and source-specific qualifications.
+\newcommand{\AtlasFlow}[6]{%
+\begin{tikzpicture}[node distance=.38cm]
+  \node (input) {#1};
+  \node[box,below=of input,text width=5.7cm] (first) {#2};
+  \node[accent,below=of first,text width=5.7cm] (core) {#3};
+  \node[box,below=of core,text width=5.7cm] (last) {#4};
+  \node[below=of last] (output) {#5};
+  \draw[wire] (input) -- (first); \draw[wire] (first) -- (core);
+  \draw[wire] (core) -- (last); \draw[wire] (last) -- (output);
+  \node[note,below=.18cm of output,text width=6.2cm] {#6};
+\end{tikzpicture}}
+\newcommand{\AtlasCipher}[5]{%
+\begin{tikzpicture}[node distance=.4cm]
+  \node (input) {$P$};
+  \node[box,below=of input,text width=4.8cm] (first) {#1};
+  \node[accent,below=of first,text width=4.8cm] (core) {#2};
+  \node[box,below=of core,text width=4.8cm] (last) {#3};
+  \node[below=of last] (output) {$C$};
+  \node[box,left=1cm of core,text width=1.4cm] (key) {$K$\\#4};
+  \draw[keywire] (key.east) -- node[above,note] {$K_i$} (core.west);
+  \draw[wire] (input) -- (first); \draw[wire] (first) -- (core);
+  \draw[wire] (core) -- (last); \draw[wire] (last) -- (output);
+  \node[note,below=.18cm of output,text width=6.6cm,xshift=-.6cm] {#5};
+\end{tikzpicture}}
+\newcommand{\AtlasStream}[6]{%
+\begin{tikzpicture}[node distance=.42cm]
+  \node[box,text width=5.7cm] (init) {#1};
+  \node[accent,below=of init,text width=2.35cm,xshift=-1.55cm] (left) {#2};
+  \node[accent,right=.45cm of left,text width=2.35cm] (right) {#3};
+  \coordinate (mid) at ($(left.south)!.5!(right.south)$);
+  \node[box,below=.55cm of mid,text width=5.7cm] (filter) {#4};
+  \draw[wire] (init.south) -- ++(0,-.18) -| (left.north);
+  \draw[wire] (init.south) -- ++(0,-.18) -| (right.north);
+  \draw[wire] (left.south) -- ++(0,-.2) -| (filter.north);
+  \draw[wire] (right.south) -- ++(0,-.2) -| (filter.north);
+  \node[below=of filter] (out) {#5}; \draw[wire] (filter) -- (out);
+  \node[note,below=.15cm of out,text width=6.3cm] {#6};
+\end{tikzpicture}}
+\newcommand{\AtlasCompression}[4]{%
+\begin{tikzpicture}[node distance=.6cm]
+  \node[box,text width=4.8cm] (m) {#2};
+  \node[accent,below=of m,text width=4.4cm] (f) {#1};
+  \node[left=.55cm of f] (h) {$h_i$};
+  \node[right=.55cm of f] (out) {$h_{i+1}$};
+  \draw[wire] (h) -- (f); \draw[wire] (m) -- (f); \draw[wire] (f) -- (out);
+  \node[box,below=.7cm of f,text width=5.7cm] (final) {#3};
+  \draw[wire] (out.south) -- node[right,note,text width=.8cm] {last\\block}
+    (out.south |- final.east) -- (final.east);
+  \node[note,below=.3cm of final,text width=6.5cm] {#4};
+\end{tikzpicture}}
+\newcommand{\AtlasSponge}[5]{%
+\begin{tikzpicture}[node distance=.42cm]
+  \node[box,text width=5.7cm] (init) {#1};
+  \node[accent,below=of init,text width=5.7cm] (absorb) {#2};
+  \node[box,below=of absorb,text width=2.25cm,xshift=-1.6cm] (rate) {Rate\\$\AtlasRate$ bits};
+  \node[box,right=.55cm of rate,text width=2.25cm] (cap) {Capacity\\$\AtlasCapacity$ bits};
+  \node[accent,below=.55cm of rate,xshift=1.6cm,text width=5.7cm] (squeeze) {#3};
+  \draw[wire] (init) -- (absorb);
+  \draw[wire] (absorb.south) -- ++(0,-.18) -| (rate.north);
+  \draw[wire] (absorb.south) -- ++(0,-.18) -| (cap.north);
+  \draw[wire] (rate.south) -- ++(0,-.2) -| (squeeze.north);
+  \draw[wire] (cap.south) -- ++(0,-.2) -| (squeeze.north);
+  \node[below=of squeeze] (out) {#4}; \draw[wire] (squeeze) -- (out);
+  \node[note,below=.15cm of out,text width=6.3cm] {#5};
+\end{tikzpicture}}
+\newcommand{\AtlasFeistel}[4]{%
+\begin{tikzpicture}
+  \node[note,text width=6cm] at (1.6,1.6) {#1};
+  \node (l) at (0,.6) {$L_i$}; \node (r) at (3.2,.6) {$R_i$};
+  \node[xor] (x) at (0,-1.1) {$+$};
+  \node[accent,text width=1.5cm] (f) at (1.65,-1.1) {#2};
+  \draw[wire] (l)--(x); \draw[wire] (r)--(3.2,-1.1)--(f);
+  \draw[wire] (f)--(x);
+  \node (k) at (1.65,.25) {$K_i$}; \draw[keywire] (k)--(f);
+  \coordinate (low) at ($(f.south)+(0,-.4cm)$);
+  \coordinate (leftturn) at (l |- low);
+  \coordinate (rightturn) at (r |- low);
+  \coordinate (leftend) at ($(leftturn)+(0,-.75cm)$);
+  \coordinate (rightend) at ($(rightturn)+(0,-.75cm)$);
+  \draw[wire] (x)--(leftturn)--(rightend);
+  \draw[wire] (3.2,-1.1)--(rightturn)--(leftend);
+  \node[below=.12cm of leftend] (lo) {$L_{i+1}=R_i$};
+  \node[below=.12cm of rightend,align=center] (ro) {$R_{i+1}=L_i$\\$\oplus F(R_i,K_i)$};
+  \coordinate (outputs) at ($(lo.south)!.5!(ro.south)$);
+  \node[box,below=.45cm of outputs,text width=5.7cm] (last) {#3};
+  \node[note,below=.3cm of last,text width=6.5cm] {#4};
+\end{tikzpicture}}
+
+\newcommand{\AtlasKeyBits}{80}
+\newcommand{\AtlasKeyWords}{2.5}
+\newcommand{\AtlasRounds}{25}
+\newcommand{\AtlasPriorRounds}{24}
+\newcommand{\AtlasRoundKeys}{26}
+\newcommand{\AtlasDoubleRounds}{12.5}
+\newcommand{\AtlasFourRoundGroups}{6.25}
+\newcommand{\AtlasQarmaRounds}{11.5}
+\newcommand{\AtlasSpeckAlpha}{8}
+\newcommand{\AtlasSpeckBeta}{3}
+\newcommand{\AtlasSixRoundGroups}{4.166666666666667}
+\newcommand{\AtlasFLGroups}{3.166666666666667}
+\newcommand{\AtlasRoundStart}{-1}
+\newcommand{\AtlasBlockBits}{64}
+\newcommand{\AtlasOutputBits}{d}
+\newcommand{\AtlasHalfBlock}{32}
+\newcommand{\AtlasTagBits}{t}
+\newcommand{\AtlasTweakBits}{t}
+\newcommand{\AtlasCompressionRounds}{R}
+\newcommand{\AtlasChainingBits}{n}
+\newcommand{\AtlasFinalizationRounds}{d}
+\newcommand{\AtlasPermutationSteps}{s}
+\newcommand{\AtlasOutputPerStep}{z}
+\newcommand{\AtlasInitSteps}{I}
+\newcommand{\AtlasSqueezeBits}{r_{out}}
+\newcommand{\AtlasChunkBytes}{B}
+\newcommand{\AtlasStreamStateBits}{s}
+\newcommand{\AtlasMacStateBits}{e}
+\newcommand{\AtlasSboxes}{m}
+\newcommand{\AtlasStateBits}{b}
+\newcommand{\AtlasNonceBits}{v}
+\newcommand{\AtlasCounterBits}{q}
+\newcommand{\AtlasStreamBlockBits}{b}
+\newcommand{\AtlasRate}{r}
+\newcommand{\AtlasCapacity}{c}
+\newcommand{\AtlasSteps}{N}
+\newcommand{\AtlasLastStep}{N-1}
+\newcommand{\AtlasWordBits}{w}
+\newcommand{\AtlasHashWords}{h}
+\newcommand{\AtlasFeedForward}{\boxplus}
+\newcommand{\AtlasByteOrder}{big-endian}
+\newcommand{\AtlasDomain}{01}
+\newif\ifAtlasXof
+\AtlasXoffalse
+\begin{document}
+% Original Atlas structure overview. Apache-2.0.
+% Zhang et al., RECTANGLE, Sections 2.1–2.3 and Figures 3–4.
+\AtlasCipher{Four rows of sixteen bits}
+  {25 rounds\\AddRoundKey $\to$ SubColumn\\$\to$ ShiftRow}
+  {Final key XOR}
+  {80/128-bit\\schedule}
+  {Column S-boxes; row rotations $(0,1,12,13)$.}
+
+
+\end{document}

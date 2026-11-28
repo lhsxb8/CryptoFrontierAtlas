@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Grøstl specification, Sections 2–3 (compression, output transformation and permutations).
+\AtlasCompression{$P(h_i\oplus m_i)\oplus Q(m_i)\oplus h_i$}
+  {Padded $\AtlasBlockBits$-bit message block $m_i$}
+  {Output transform\\$\operatorname{trunc}_{\AtlasOutputBits}(P(h_\ell)\oplus h_\ell)$}
+  {Two different AES-like permutations $P,Q$;\\$\AtlasCompressionRounds$ rounds per permutation.}
+

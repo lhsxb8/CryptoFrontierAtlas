@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Berbain et al., SOSEMANUK, Sections 2–3 (LFSR, FSM, Serpent1 and initialization).
+\AtlasStream{Serpent24 key/IV setup}
+  {10-word LFSR\\over a binary field}
+  {2-word FSM\\MUX + arithmetic}
+  {Collect four FSM outputs\\Serpent1 bitslice transform; XOR LFSR words}
+  {Four 32-bit output words per batch}
+  {Internal generator clocks and four-word output batches are distinct.}
+

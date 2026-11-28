@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Bernstein, The Poly1305-AES message-authentication code, Section 2 (Specification).
+\AtlasFlow{$(k,r),\ N,\ M$}
+  {Clamp $r$; derive the pad $s=\operatorname{AES}_k(N)$}
+  {$a_0=0$\\$a_i=(a_{i-1}+n_i)\,r\bmod(2^{130}-5)$}
+  {$T=(a_\ell+s)\bmod 2^{128}$}
+  {$128$-bit tag}
+  {Little-endian message encoding; unique nonce for a fixed key.}
+

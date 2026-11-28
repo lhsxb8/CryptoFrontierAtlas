@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% IDEA/IPES construction; round operations and output transform cross-checked against Crypto++ 8.9.0, idea.cpp, IDEA::Base::ProcessAndXorBlock and EnKey.
+\AtlasCipher{Split into four 16-bit words}
+  {8 rounds\\Keyed modular operations + MA mixing}
+  {Output transform with four subkeys}
+  {52 subkeys}
+  {XOR; addition mod $2^{16}$; multiplication mod $2^{16}+1$.}

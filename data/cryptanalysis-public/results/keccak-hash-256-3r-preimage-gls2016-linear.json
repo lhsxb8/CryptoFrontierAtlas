@@ -1,0 +1,145 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-256-3r-preimage-gls2016-linear",
+  "title": "Keccak-256, 3 Rounds: Linear Structures (GLS16)",
+  "display": {
+    "name": "Linear Structures",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-256"
+    ],
+    "rounds": 3,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 3 rounds of Keccak-f[1600] in each permutation invocation, with the registered Keccak-256 padding and 256-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One padded message block; original pad10*1, no SHA3 suffix.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "linear-structures",
+    "sbox-linearization"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{192}",
+      "log2": 192,
+      "unit": "linear-system-solves",
+      "qualifier": "estimate",
+      "note": "Section6 defines time in linear-system solves, not bit operations or hash calls. Basic and improved constructions remain separate."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.21–22, Section6.2 and Table2 p.4."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-256",
+      "definition": "Keccak-256(M)=SPONGE[Keccak-f[1600],pad10*1,1088](M,256)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Padded messages for the registered sponge",
+        "condition": "One padded message block; original pad10*1, no SHA3 suffix."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "256-bit target digest",
+        "condition": "The complete digest is specified before the message search."
+      }
+    ],
+    "relation": "H(M)=y for the specified complete digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [],
+    "distinctness": "One message for the predetermined target; no freely chosen IV or output.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "gls2016-linear-structures-keccak",
+      "locator": "PDF pp.21–22, Section6.2 and Table2 p.4.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit."
+  ],
+  "related_problem_ids": []
+}

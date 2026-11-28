@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% The Block Cipher uBlock (2019), algorithm specification, pp. 692–698.
+\AtlasCipher{Split the $\AtlasBlockBits$-bit state into two halves}
+  {$\AtlasRounds$ keyed SPN rounds\\Key XOR; parallel 4-bit substitutions\\$P_X$ mixing; $P_L,P_R$ byte permutations}
+  {Final round-key addition}
+  {$\AtlasKeyBits$-bit\\key schedule}
+  {uBlock-128/128, 128/256 and 256/256 use their own\\round counts and linear/key-schedule parameters.}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.12.0",
+  "id": "sha3-384-4r-collision-hbdm2022-sat-connector",
+  "title": "SHA3-384, 4 Rounds: SAT Connector and Differential Trail (HBD+22)",
+  "display": {
+    "name": "SAT Connector and Differential Trail",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "sha3-384"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 4 rounds of Keccak-f[1600] per permutation invocation, under the registered original or standardized padding and complete 384-bit output. Not a last-round Keccak-p profile."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two messages each1660bits:832free first-block bits and828free second-block bits, followed by fixed0111padding. No free IV or padding bits in the intended full attack.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding."
+    ]
+  },
+  "techniques": [
+    "differential",
+    "SAT connector",
+    "deduce and sieve"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{59.1}+2^{57.96} approximately 2^{59.64}",
+      "log2": 59.64,
+      "unit": "4-round-keccak-permutation-equivalents",
+      "qualifier": "estimate",
+      "note": "Section7 sums sieve2^59.1 and SAT2^57.96; the source also treats prefix generation and the final2^42trail search as subdominant. Calibration combines Xeon sieve/SAT timings with a Sandy Bridge full-permutation benchmark scaled by4/24. Not a measured complete two-block hash runtime."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{45.92}",
+      "log2": 45.92,
+      "unit": "generated-832-bit-prefix-messages",
+      "qualifier": "estimate",
+      "note": "Single-table schedule, producing about2^51.83candidate prefix pairs. Offline public inputs, not secret-oracle data."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{45.92}",
+      "log2": 45.92,
+      "unit": "stored-prefix-entries",
+      "qualifier": "estimate",
+      "note": "Body and Algorithm14 single-table estimate. Abstract gives45.94 instead; literal Algorithm2 materialization of all prefix pairs also needs clarification. Not a byte count."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; unknown is not zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked source supplies expected work, bounded generation costs or an observed example, but does not quantify whole-attack success at a fixed complete budget. Component events are retained separately.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.1,5–6,8–13,21–25,30–32; intended SHA3 padding, Section7 cost sum and semi-free experiment; Algorithms13–14,17."
+    },
+    "components": [
+      {
+        "metric": "conditional-three-round-trail",
+        "value": null,
+        "expression": "2^{-42}",
+        "description": "Conditional trail after the connector, not primary collision probability.",
+        "basis": "author_model"
+      },
+      {
+        "metric": "prefix-pair-sieve-survival",
+        "value": null,
+        "expression": "2^{-19.42}",
+        "description": "Reported empirical survival among pairs already satisfying39chaining conditions; not complete collision success.",
+        "basis": "reported_experiment"
+      },
+      {
+        "metric": "one-extra-fixed-bit-pair-retains-satisfiability",
+        "value": null,
+        "expression": "approximately1/2 per level; source extrapolates2^{-14}",
+        "description": "Relaxed witness-generated populations at n=1,...,14, not real complete-hash attacks. Algorithm13 denominator conflicts with its loop and Table5.",
+        "basis": "reported_experiment"
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHA3-384",
+      "definition": "SHA3-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M||01,384)",
+      "output_bits": 384
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct valid messages for the registered sponge",
+        "condition": "Two messages each1660bits:832free first-block bits and828free second-block bits, followed by fixed0111padding. No free IV or padding bits in the intended full attack."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the full requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 384,
+      "mask": null
+    },
+    "parameters": [],
+    "distinctness": "Two distinct messages, with fixed zero IV and valid padding.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "hbdm2022-practical-sha3-384-collisions",
+      "locator": "PDF pp.1,5–6,8–13,21–25,30–32; intended SHA3 padding, Section7 cost sum and semi-free experiment; Algorithms13–14,17.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "The displayed practical artifact is a semi-free4-bit internal collision after106iterations; it relaxes fixed input constraints and is not a correctly padded standard full-hash collision.",
+    "The1480-iteration,7.3-year projection on256cores is a separate batched schedule with unquantified exact peak memory; do not combine its data totals with the single-table tuple.",
+    "Literal SAT CNF clauses and prefix-pair storage pseudocode also need source clarification before reproduction."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/resources/memory",
+      "label": "Memory exponent differs within the source",
+      "description": "The body value45.92 follows the coupled prefix-count derivation; the abstract prints45.94. Both remain visible.",
+      "observations": [
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF p.1, abstract.",
+          "reported": "Memory2^45.94."
+        },
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF pp.24–25, Section7 and Algorithm14.",
+          "reported": "Memory2^45.92; GPP(45.92)."
+        }
+      ]
+    },
+    {
+      "field": "/success/components/2",
+      "label": "Experimental denominator discrepancy",
+      "description": "Algorithm13 loops25600times over four assignments but divides by4*256000; its literal probability cannot exceed0.1, whereas Table5 is around0.5. No silent denominator repair.",
+      "observations": [
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF p.24, Algorithm13.",
+          "reported": "25600iterations; printed denominator4*256000."
+        },
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF p.23, Table5 and surrounding prose.",
+          "reported": "25600samples; displayed retention estimates around0.5."
+        }
+      ]
+    },
+    {
+      "field": "/experiment",
+      "label": "Padding positions in pseudocode",
+      "description": "The intended standard suffix is fixed0111. AppendixD toggles positions828,829,830, leaving831unchanged; the inspected text does not reconcile this with the stated indexing. The intended target remains SHA3, with reproduction pending.",
+      "observations": [
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF p.6, Section4.",
+          "reported": "Second block has828chosen bits and fixed0111padding."
+        },
+        {
+          "source_id": "hbdm2022-practical-sha3-384-collisions",
+          "locator": "PDF p.32, Algorithm17.",
+          "reported": "Toggle positions828,829,830."
+        }
+      ]
+    }
+  ]
+}

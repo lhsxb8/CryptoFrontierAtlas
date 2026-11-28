@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.12.0",
+  "id": "shake128-6r-collision-glst2022-d256-constraints43",
+  "title": "SHAKE128, 6 Rounds: SAT-Assisted Collision Search · d=256 (GLS+22)",
+  "display": {
+    "name": "SAT-Assisted Collision Search · d=256",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "shake128"
+    ],
+    "rounds": 6,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 6 rounds of Keccak-f[1600] in each permutation invocation, with the registered SHAKE128 padding and 256-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Padded messages from generated connectors; the256-bit digest is checked. Message generation is offline, not a secret-key oracle.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "sat-trail-search",
+    "partial-linearization",
+    "early-abort"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{134.2} + 2^{116.2} (approximately 2^{134.2})",
+      "log2": 134.2,
+      "unit": "6-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Total includes repeated connector construction and early-abort search; Table3 source-rounded total retained. Table4 hardware measurements are distinct from this theoretical estimate."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{125}",
+      "log2": 125,
+      "unit": "message-pairs",
+      "qualifier": "estimate",
+      "note": "Table3 Data Complexity counts offline candidate pairs, not chosen-plaintext oracle data."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "2^{134.2}",
+      "log2": 134.2,
+      "unit": "6-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Total connector-generation work included in time; not a separately reusable setup phase."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.21–24, Section4.2 and Table3."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHAKE128",
+      "definition": "SHAKE128(M,d)=SPONGE[Keccak-f[1600],pad10*1,1344](M||1111,d)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "Padded messages from generated connectors; the256-bit digest is checked. Message generation is offline, not a secret-key oracle."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "d",
+        "value": 256,
+        "meaning": "Requested digest length in bits",
+        "domain": "This configuration fixes d=256; no implicit XOF output length."
+      },
+      {
+        "name": "k",
+        "value": 43,
+        "meaning": "Solved third-round connector constraints",
+        "domain": "integer k in {35,36,37,38,39,40,41,42,43,44,45}"
+      },
+      {
+        "name": "df",
+        "value": 7,
+        "meaning": "Log2 connector solution-space size",
+        "domain": "Paired with k exactly as Table3; not an independent tuning variable"
+      }
+    ],
+    "distinctness": "Two distinct input messages; hash IV and padding are fixed by the construction.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "glst2022-sat-keccak",
+      "locator": "PDF pp.21–24, Section4.2 and Table3.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit."
+  ],
+  "related_problem_ids": []
+}

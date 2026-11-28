@@ -1,0 +1,149 @@
+{
+  "schema_version": "0.12.0",
+  "id": "shake256-5r-collision-zhl2023-d256-conditional",
+  "title": "SHAKE256, 5 Rounds: Conditional Internal Differentials · d=256 (ZHL23)",
+  "display": {
+    "name": "Conditional Internal Differentials · d=256",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "shake256"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 5 rounds of Keccak-f[1600] in each permutation invocation, with the registered SHAKE256 padding and 256-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Padded message construction with conditional internal differentials; first-block freedom is used where required by Section6.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "conditional-internal-differentials",
+    "target-internal-difference-algorithm",
+    "collision-subsets"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{105}",
+      "log2": 105,
+      "unit": "5-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Author expected cost includes canonical-symmetric-state packing. SHAKE2565r costs depend on d:256–320=>105,384=>138,448=>169,d>=512=>185. This record binds one exact output width, not an unspecified SHAKE digest."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.8–9,19–24 (printed pp.227–228,238–243); Sections6.1–6.4 and Tables5–6."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHAKE256",
+      "definition": "SHAKE256(M,d)=SPONGE[Keccak-f[1600],pad10*1,1088](M||1111,d)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "Padded message construction with conditional internal differentials; first-block freedom is used where required by Section6."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "d",
+        "value": 256,
+        "meaning": "Requested digest length in bits",
+        "domain": "This configuration fixes d=256; no implicit XOF output length."
+      }
+    ],
+    "distinctness": "Two distinct input messages; hash IV and padding are fixed by the construction.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "zhl2023-conditional-internal-collisions",
+      "locator": "PDF pp.8–9,19–24 (printed pp.227–228,238–243); Sections6.1–6.4 and Tables5–6.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit.",
+    "Collision-subset birthday model checked separately from the differential trail probabilities. Exact fixed-budget whole-attack success is not inferred from the term high probability.",
+    "PDF p.9 calls1-P the collision probability although Eq2 defines it as no-collision probability. Do not transfer this ambiguous birthday-model statement uniformly across output lengths and budgets."
+  ],
+  "related_problem_ids": []
+}

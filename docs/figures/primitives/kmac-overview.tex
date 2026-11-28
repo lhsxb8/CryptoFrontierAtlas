@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% NIST SP 800-185, Section 4.3 (KMAC128 and KMAC256).
+\AtlasFlow{$K,\ M,\ S,\ L=\AtlasTagBits$}
+  {$X=\operatorname{bytepad}(\operatorname{encode\_string}(K),r/8)$\\$\parallel M\parallel\operatorname{right\_encode}(L)$}
+  {$\operatorname{cSHAKE}(X,L,\texttt{KMAC},S)$\\Keccak-$f[1600]$ sponge}
+  {Squeeze $L$ bits}
+  {$T$}
+  {Rate: $\AtlasRate$ bits; capacity: $\AtlasCapacity$ bits.\\Fixed-output KMAC.}

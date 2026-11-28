@@ -5479,5 +5479,571 @@
       "PDF pp.17–24 Sections5.1–5.4/Figures6–9 classical AES constructions.",
       "PDF pp.24–29 Sections6.1–6.3/Figures10–12 quantum AES constructions."
     ]
+  },
+  {
+    "id": "gls2016-linear-structures-keccak",
+    "title": "Linear Structures: Applications to Cryptanalysis of Round-Reduced Keccak",
+    "authors": [
+      "Jian Guo",
+      "Meicheng Liu",
+      "Ling Song"
+    ],
+    "year": 2016,
+    "citation_label": "GLS16",
+    "publication": {
+      "venue": "ASIACRYPT",
+      "year": 2016,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-662-53887-6_9"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2016/878",
+    "doi": "10.1007/978-3-662-53887-6_9",
+    "eprint": "2016/878",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "52a91997fa677eb803a9ea9f2ae024009e3b12c1f1f9e72b327fafd02f113ff8",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.4,16–24; Table2 and Sections6.1–6.4."
+    ]
+  },
+  {
+    "id": "qslg2017-collisions-keccak",
+    "title": "New Collision Attacks on Round-Reduced Keccak",
+    "authors": [
+      "Kexin Qiao",
+      "Ling Song",
+      "Meicheng Liu",
+      "Jian Guo"
+    ],
+    "year": 2017,
+    "citation_label": "QSL+17",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2017,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-319-56617-7_8"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2017/128",
+    "doi": "10.1007/978-3-319-56617-7_8",
+    "eprint": "2017/128",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "3162f12cb9887bde695cf24eb1fe6b57aea0fa3fe1669f8ef999ba95cb58b51a",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.3–5,19–22,29; Table1, Sections6.2,6.4,6.5 and Table13."
+    ]
+  },
+  {
+    "id": "slg2017-nonfull-linearization-keccak",
+    "title": "Non-Full Sbox Linearization: Applications to Collision Attacks on Round-Reduced Keccak",
+    "authors": [
+      "Ling Song",
+      "Guohong Liao",
+      "Jian Guo"
+    ],
+    "year": 2017,
+    "citation_label": "SLG17",
+    "publication": {
+      "venue": "CRYPTO",
+      "year": 2017,
+      "kind": "conference",
+      "url": "https://eprint.iacr.org/2017/529"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2017/529",
+    "eprint": "2017/529",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "6840380cabd088cae434d639df0358a72e159cdbd9b4eea95f4c04eb27031191",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.3–4,13–15; Sections6.1–6.3."
+    ]
+  },
+  {
+    "id": "ls2019-allocating-preimages-keccak",
+    "title": "Preimage Attacks on Round-reduced Keccak-224/256 via an Allocating Approach",
+    "authors": [
+      "Ting Li",
+      "Yao Sun"
+    ],
+    "year": 2019,
+    "citation_label": "LS19",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2019,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-030-17659-4_19"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2019/248",
+    "doi": "10.1007/978-3-030-17659-4_19",
+    "eprint": "2019/248",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "dc416183e4a00ab75a87efbdcf5b6ea8638eeaeaa91f39ebd18a20a8aceee6c7",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.4–6,13–27; Tables1,2,5 and Sections4.1–4.3,5."
+    ]
+  },
+  {
+    "id": "dinur2021-polynomial-method",
+    "title": "Cryptanalytic Applications of the Polynomial Method for Solving Multivariate Equation Systems over GF(2)",
+    "authors": [
+      "Itai Dinur"
+    ],
+    "year": 2021,
+    "citation_label": "Din21",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2021,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-030-77870-5_14"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2021/578",
+    "doi": "10.1007/978-3-030-77870-5_14",
+    "eprint": "2021/578",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "7006dfa72febcbf0fe70967035cd42d8e0fcb45f80ca3324f572abe344330349",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.29–30; Section5.3, original Keccak padding and bit-operation accounting."
+    ]
+  },
+  {
+    "id": "glst2022-sat-keccak",
+    "title": "Exploring SAT for Cryptanalysis: (Quantum) Collision Attacks against 6-Round SHA-3",
+    "authors": [
+      "Jian Guo",
+      "Guozhen Liu",
+      "Ling Song",
+      "Yi Tu"
+    ],
+    "year": 2022,
+    "citation_label": "GLS+22",
+    "publication": {
+      "venue": "ASIACRYPT",
+      "year": 2022,
+      "kind": "conference",
+      "url": "https://eprint.iacr.org/2022/184"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2022/184",
+    "eprint": "2022/184",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "a6804510183800e378e68a890036775641429ae972a25629e3190c466879bedd",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.4–5,21–27; Table3 and Sections4.2–4.4."
+    ]
+  },
+  {
+    "id": "qhd2023-sponge-mitm-preimages",
+    "title": "Meet-in-the-Middle Preimage Attacks on Sponge-based Hashing",
+    "authors": [
+      "Lingyue Qin",
+      "Jialiang Hua",
+      "Xiaoyang Dong",
+      "Hailun Yan",
+      "Xiaoyun Wang"
+    ],
+    "year": 2023,
+    "citation_label": "QHD+23",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2023,
+      "kind": "conference",
+      "url": "https://eprint.iacr.org/2022/1714"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2022/1714",
+    "eprint": "2022/1714",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "c2a1916376fbc5dbf4503491e82aef845931a0c0dc08cca9b127df0d83bc7002",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.4,7,21–23; Section4.3 and Algorithm1."
+    ]
+  },
+  {
+    "id": "zhl2023-conditional-internal-collisions",
+    "title": "Collision Attacks on Round-Reduced SHA-3 Using Conditional Internal Differentials",
+    "authors": [
+      "Zhongyi Zhang",
+      "Chengan Hou",
+      "Meicheng Liu"
+    ],
+    "year": 2023,
+    "citation_label": "ZHL23",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2023,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-031-30634-1_8"
+    },
+    "inspected_version": "Publisher proceedings chapter, pp.220–251.",
+    "url": "https://doi.org/10.1007/978-3-031-30634-1_8",
+    "doi": "10.1007/978-3-031-30634-1_8",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "734b9668d5a1d4314017120ce2fe78efc4904778f00cf277cc1ccb336b8df94a",
+    "hash_note": "SHA-256 of the full PDF downloaded directly from the publisher.",
+    "locators": [
+      "PDF pp.6,8–9,19–24 (printed pp.225,227–228,238–243); Sections6.1–6.4 and Tables5–6."
+    ]
+  },
+  {
+    "id": "zhl2024-probabilistic-linearization",
+    "title": "Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3",
+    "authors": [
+      "Zhongyi Zhang",
+      "Chengan Hou",
+      "Meicheng Liu"
+    ],
+    "year": 2024,
+    "citation_label": "ZHL24",
+    "publication": {
+      "venue": "CRYPTO",
+      "year": 2024,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-031-68385-5_8"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2024/1136",
+    "doi": "10.1007/978-3-031-68385-5_8",
+    "eprint": "2024/1136",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "484e8da46d2e1c24505a9940deac93c6578439d956bb91a0c8e9fd241ec8f8cd",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.5,23–29; Section5.3 Eqs6–8, Sections6.1–6.4 and Table5."
+    ]
+  },
+  {
+    "id": "zhl2025-internal-preimages",
+    "title": "Preimage Attacks on up to 5 Rounds of SHA-3 Using Internal Differentials",
+    "authors": [
+      "Zhongyi Zhang",
+      "Chengan Hou",
+      "Meicheng Liu"
+    ],
+    "year": 2025,
+    "citation_label": "ZHL25",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2025,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-031-91107-1_12"
+    },
+    "inspected_version": "Full author manuscript associated with the conference publication; exact inspected bytes pinned below.",
+    "url": "https://eprint.iacr.org/2025/439",
+    "doi": "10.1007/978-3-031-91107-1_12",
+    "eprint": "2025/439",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "a02a13d321f34444fe1b12c88ae1a49c639718658bc0e2dd644f647754c49088",
+    "hash_note": "SHA-256 of the complete author PDF retrieved from the OpenCryptology ePrint mirror; title/authors and target passages checked. This is the inspected manuscript, not an assertion of byte identity with the proceedings.",
+    "locators": [
+      "PDF pp.3–8,19–27,31–33; Tables1,3, Sections3.2,5.4,6 and AppendicesA–B."
+    ]
+  },
+  {
+    "id": "nist-fips202-2015",
+    "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+    "authors": [
+      "National Institute of Standards and Technology"
+    ],
+    "year": 2015,
+    "citation_label": "NIST15",
+    "publication": {
+      "venue": "FIPS 202",
+      "year": 2015,
+      "kind": "standard",
+      "url": "https://doi.org/10.6028/NIST.FIPS.202"
+    },
+    "inspected_version": "August 2015 FIPS 202 PDF.",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+    "doi": "10.6028/NIST.FIPS.202",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+    "hash_note": "SHA-256 of the complete NIST PDF; function identities and parameter definitions checked.",
+    "locators": [
+      "Sections3.1,5–6: Keccak-f[1600], pad10*1, SHA3 suffix01 and SHAKE suffix1111."
+    ]
+  },
+  {
+    "id": "dds2012-keccak-attacks",
+    "title": "New attacks on Keccak-224 and Keccak-256",
+    "authors": [
+      "Itai Dinur",
+      "Orr Dunkelman",
+      "Adi Shamir"
+    ],
+    "year": 2012,
+    "citation_label": "DDS12",
+    "publication": {
+      "venue": "FSE",
+      "year": 2012,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-642-34047-5_25"
+    },
+    "inspected_version": "Full author ePrint manuscript 2011/624, retrieved through the OpenCryptology mirror; associated with FSE 2012, not asserted byte-identical to the proceedings.",
+    "url": "https://eprint.iacr.org/2011/624",
+    "doi": "10.1007/978-3-642-34047-5_25",
+    "eprint": "2011/624",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "c820eeec921313b494facb94281fbb08e2f3129e9983be0a1c2cdd578b21c24e",
+    "hash_note": "SHA-256 of the complete mirrored original author PDF; title/authors and target passages checked against the inspected version.",
+    "locators": [
+      "PDF pp.4–5,12–15; original padding, Sections4.4–4.5 collision generation and measured whole-attack time."
+    ]
+  },
+  {
+    "id": "dds2013-generalized-internal-differentials",
+    "title": "Collision Attacks on Up to 5 Rounds of SHA-3 Using Generalized Internal Differentials",
+    "authors": [
+      "Itai Dinur",
+      "Orr Dunkelman",
+      "Adi Shamir"
+    ],
+    "year": 2014,
+    "citation_label": "DDS13",
+    "publication": {
+      "venue": "FSE",
+      "year": 2014,
+      "event_year": 2013,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-662-43933-3_12"
+    },
+    "inspected_version": "Full author ePrint manuscript 2012/672, retrieved through the OpenCryptology mirror; associated with FSE 2013, not asserted byte-identical to the proceedings.",
+    "url": "https://eprint.iacr.org/2012/672",
+    "doi": "10.1007/978-3-662-43933-3_12",
+    "eprint": "2012/672",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "5e2a66f6dc408e2a151732a87ff09f17c24863dd89519526c14fbfd2ad8c2e2e",
+    "hash_note": "SHA-256 of the complete mirrored original author PDF; title/authors and target passages checked against the inspected version.",
+    "locators": [
+      "PDF pp.5–7,11–16,19–20,23–26; Sections5–6 and AppendicesA–B: original padding, full collisions, output subsets and heuristic message modification."
+    ]
+  },
+  {
+    "id": "lslw2017-cross-linear-preimages",
+    "title": "Preimage Attacks on the Round-reduced Keccak with Cross-linear Structures",
+    "authors": [
+      "Ting Li",
+      "Yao Sun",
+      "Maodong Liao",
+      "Dingkang Wang"
+    ],
+    "year": 2017,
+    "citation_label": "LSL+17",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2017,
+      "kind": "journal",
+      "url": "https://doi.org/10.13154/tosc.v2017.i4.39-57"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.13154/tosc.v2017.i4.39-57; publisher publication date 2017-12-15.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/802",
+    "doi": "10.13154/tosc.v2017.i4.39-57",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "8c4c471c18fb163e37d4e95f7c0fcec97a4bfe4ff5cc68c4b72304efad044926",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.5–6,10–16; Sections3.1–3.4: 80-bit challenge outputs, cross-linear solve trials and separate SHA3/SHAKE padding."
+    ]
+  },
+  {
+    "id": "hly2021-four-round-preimages",
+    "title": "Improved Preimage Attacks on 4-Round Keccak-224/256",
+    "authors": [
+      "Le He",
+      "Xiaoen Lin",
+      "Hongbo Yu"
+    ],
+    "year": 2021,
+    "citation_label": "HLY21",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2021,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2021.i1.217-238"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2021.i1.217-238; publisher publication date 2021-03-19.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/8838",
+    "doi": "10.46586/tosc.v2021.i1.217-238",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "e15306d4123446fdb5bf639077f650514cc2629f22e71d04b8ec302afe9d9735",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.2–6,10–20; Table1 footnotes, Sections3.1,4.4,5.2,6: padding costs, digest-gain populations and partial experiment."
+    ]
+  },
+  {
+    "id": "lhy2021-three-round-preimages",
+    "title": "Improved Preimage Attacks on 3-Round Keccak-224/256",
+    "authors": [
+      "Xiaoen Lin",
+      "Le He",
+      "Hongbo Yu"
+    ],
+    "year": 2021,
+    "citation_label": "LHY21",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2021,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2021.i3.84-101"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2021.i3.84-101; publisher publication date 2021-09-17.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/9175",
+    "doi": "10.46586/tosc.v2021.i3.84-101",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "9f9b85d246544c71cd4bd26a34e0eebb87fac36dbf0857e6bfd77ad552b52125",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.2–5,8–13; Tables3–5, Sections3–5: iterative setup and final-stage costs in linear-system solves."
+    ]
+  },
+  {
+    "id": "bnr2021-algebraic-collisions",
+    "title": "Algebraic Collision Attacks on Keccak",
+    "authors": [
+      "Rachelle Heim Boissier",
+      "Camille Noûs",
+      "Yann Rotella"
+    ],
+    "year": 2021,
+    "citation_label": "BNR21",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2021,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2021.i1.239-268"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2021.i1.239-268; publisher publication date 2021-03-19.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/8839",
+    "doi": "10.46586/tosc.v2021.i1.239-268",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "0ad627981eb5f4a14aef57b1077a50aeca39520449b1df465946dc5f41796b20",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.3–11,19–27; inner-to-full padded collision reduction, Examples5–12, Sections7–9, native two-round calls and birthday model."
+    ]
+  },
+  {
+    "id": "hbdm2022-practical-sha3-384-collisions",
+    "title": "Finding Collisions against 4-Round SHA-3-384 in Practical Time",
+    "authors": [
+      "Senyang Huang",
+      "Orna Agmon Ben-Yehuda",
+      "Orr Dunkelman",
+      "Alexander Maximov"
+    ],
+    "year": 2022,
+    "citation_label": "HBD+22",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2022,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2022.i3.239-270"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2022.i3.239-270; publisher publication date 2022-09-09.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/9857",
+    "doi": "10.46586/tosc.v2022.i3.239-270",
+    "eprint": "2022/194",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "bee40626bf660324fe07d2751209aef91a781bc48b9c5a47bc065d899897b1d1",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.1,5–6,8–13,21–25,30–32; intended SHA3 padding, Section7 cost sum and semi-free experiment; Algorithms13–14,17."
+    ]
+  },
+  {
+    "id": "lhy2025-practical-keccak-preimages",
+    "title": "Practical Preimage Attacks on 3-Round Keccak-256 and 4-Round Keccak[r=640, c=160]",
+    "authors": [
+      "Xiaoen Lin",
+      "Le He",
+      "Hongbo Yu"
+    ],
+    "year": 2025,
+    "citation_label": "LHY25",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2025,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2025.i1.328-356"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2025.i1.328-356; publisher publication date 2025-03-07.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/12079",
+    "doi": "10.46586/tosc.v2025.i1.328-356",
+    "eprint": "2023/101",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "7032734a3dac028b724801cb21f4fc7c961f79785e938822b07e58da9fe266a6",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.4,11–15,19–20,26–27; original padding, three-stage model, Tables5,7–8 and first-round challenge convention."
+    ]
+  },
+  {
+    "id": "qzh2025-linear-cancellation-mitm",
+    "title": "Linear Cancellations in the MitM Attacks on Sponge Functions",
+    "authors": [
+      "Lingyue Qin",
+      "Boxin Zhao",
+      "Qingliang Hou",
+      "Keting Jia",
+      "Gaoli Wang",
+      "Xiaoyang Dong"
+    ],
+    "year": 2025,
+    "citation_label": "QZH+25",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2025,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2025.i3.633-692"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2025.i3.633-692; publisher publication date 2025-09-25.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/12481",
+    "doi": "10.46586/tosc.v2025.i3.633-692",
+    "eprint": "2025/1997",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "35a57737c80ddbfaf39dfd117ec9e16b964e73c7e5a85eca0c3e7b39dd9e4d61",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3."
+    ]
+  },
+  {
+    "id": "lls2026-five-round-keccak-preimage",
+    "title": "Practical Preimage Attack on 5-Round Keccak[r=640, c=160]",
+    "authors": [
+      "Xiaoen Lin",
+      "Zhengrong Lu",
+      "Yantian Shen",
+      "Chongxu Ren",
+      "Hongbo Yu",
+      "Enming Dong",
+      "Wenhao Wu"
+    ],
+    "year": 2026,
+    "citation_label": "LLS+26",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2026,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2026.i1.189-211"
+    },
+    "inspected_version": "Publisher ToSC PDF, DOI 10.46586/tosc.v2026.i1.189-211; publisher publication date 2026-03-16.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/view/12783",
+    "doi": "10.46586/tosc.v2026.i1.189-211",
+    "accessed_on": "2026-11-28",
+    "content_sha256": "47e02b4b1057ac7d4117c9a4ab24f977c1efd2e0cd18a4f8c88bce51bc80171c",
+    "hash_note": "SHA-256 of the complete publisher PDF; target, resource and success passages checked.",
+    "locators": [
+      "PDF pp.2–5,10–14,18–23; starting round index5, 80-bit digest, Section4.3 random-graph model, Section4.5 experiment and AppendixB."
+    ]
   }
 ]

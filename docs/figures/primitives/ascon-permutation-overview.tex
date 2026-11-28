@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% NIST SP 800-232, Section 3, Algorithm 1 and round transformations.
+\AtlasFlow{$x_0,x_1,x_2,x_3,x_4\in\{0,1\}^{64}$}
+  {Add round constant to $x_2$}
+  {64 parallel 5-bit S-boxes\\across the five words}
+  {Word-wise XOR of rotations\\Repeat for $\AtlasRounds$ rounds}
+  {320-bit output state}
+  {SP 800-232: use the last $\AtlasRounds$ constants of the 12-round schedule.}
+

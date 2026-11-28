@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 7253, Section 4.2 (HASH) and Section 4.3 (OCB-ENCRYPT).
+\AtlasFlow{$K,\ N,\ A,\ P$}
+  {Nonce-derived initial offset\\Derive $L_*,L_\$,L_i$ from AES}
+  {Full blocks: $C_i=E_K(P_i\oplus\Delta_i)\oplus\Delta_i$\\Separate pad for a partial final block}
+  {Encrypt the plaintext checksum with its final offset\\XOR the independent HASH$(A)$}
+  {$(C,T)$}
+  {$E=\text{AES-}\AtlasKeyBits$; offset and final-block rules follow OCB3.}
+

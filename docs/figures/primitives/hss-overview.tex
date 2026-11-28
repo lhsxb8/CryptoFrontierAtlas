@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 8554, Section 6 (HSS key generation, signing and verification).
+\AtlasFlow{$M, \text{stateful LMS hierarchy}$}
+  {Each parent LMS key signs a child LMS public key}
+  {The lowest LMS tree signs the message}
+  {Verify the signed-public-key chain\\Then verify the message's LMS signature}
+  {$\AtlasTreeLayers$ levels; tree height $\AtlasTreeHeight$ per level}
+  {Independent subordinate keys; maintain state at every level.}

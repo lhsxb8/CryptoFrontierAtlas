@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-224-5r-collision-slg2017-multiple-trails",
+  "title": "Keccak-224, 5 Rounds: Non-Full Sbox Linearization · multiple trails (SLG17)",
+  "display": {
+    "name": "Non-Full Sbox Linearization · multiple trails",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-224"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 5 rounds of Keccak-f[1600] in each permutation invocation, with the registered Keccak-224 padding and 224-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One padded original-Keccak message block; no SHA3 suffix.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "non-full-sbox-linearization",
+    "two-round-connectors",
+    "differential-trails"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{45.62}",
+      "log2": 45.62,
+      "unit": "message-pair-evaluations",
+      "qualifier": "estimate",
+      "note": "Expected search work after a successful connector. The observed 2^39.90 pair evaluations are one run, not the theoretical bound."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "15 CPU core-hours",
+      "log2": null,
+      "unit": "cpu-core-hours",
+      "qualifier": "estimate",
+      "note": "Author-reported connector setup, separate from expected search."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.13–15, Sections6.1–6.3."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-224",
+      "definition": "Keccak-224(M)=SPONGE[Keccak-f[1600],pad10*1,1152](M,224)",
+      "output_bits": 224
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "One padded original-Keccak message block; no SHA3 suffix."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 224,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "mode",
+        "value": 2,
+        "meaning": "Search mode: one selected trail or multiple final-round trails",
+        "domain": "mode in {1,2}; 1=single trail, 2=multiple trails"
+      }
+    ],
+    "distinctness": "Two distinct input messages; hash IV and padding are fixed by the construction.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "slg2017-nonfull-linearization-keccak",
+      "locator": "PDF pp.13–15, Sections6.1–6.3.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit.",
+    "The paper reports one collision in21minutes onGTX1070 after2^39.90 pair evaluations; it explicitly considers missing trails or luck. This does not replace the expected2^45.62 search cost."
+  ],
+  "related_problem_ids": []
+}

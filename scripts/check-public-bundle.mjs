@@ -20,7 +20,7 @@ export {privateWorkspacePath};
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const primitiveTypes = new Set(['block_cipher', 'stream_cipher', 'permutation', 'hash_function', 'aead', 'other']);
+const primitiveTypes = new Set(readJson(join(repositoryRoot, 'schemas/cryptanalysis/catalog.schema.json')).properties.ciphers.items.properties.primitive_type.enum);
 const receiptName = 'atlas-build-profile.json';
 export function publicationPatterns(projectRoot = repositoryRoot) {
   return safety.publicationPatterns(projectRoot);

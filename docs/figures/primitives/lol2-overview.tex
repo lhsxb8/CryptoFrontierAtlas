@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% SCMAC and LOL2.0, Sections IV.B and V.B–V.C; Algorithms 5–6 (Load, scInit and scOut).
+\AtlasStream{Load $(K,N)$ into FSM registers\\$\AtlasInitSteps$ feedback rounds; final key injection}
+  {LFSR2\\+ nonlinear driver}
+  {AES-round\\FSM}
+  {Nonlinear driver/FSM output combination\\Update both components each step}
+  {$\AtlasOutputPerStep$-bit keystream block}
+  {Mini / Double: $\AtlasStateBits$-bit stream state.\\No SCMAC authentication state in this stream-only view.}
+

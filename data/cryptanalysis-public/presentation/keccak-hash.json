@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "keccak-hash",
+  "families": {
+    "slg2017-keccak224-5r-search-modes": {
+      "display_name": "Non-Full Sbox Linearization",
+      "parameters": {
+        "mode": {
+          "short_meaning": "trail-search choice",
+          "short_domain": "1: one trail; 2: multiple trails"
+        }
+      }
+    },
+    "ls2019-keccak224-3r-allocating-tradeoff": {
+      "display_name": "Allocating Approach",
+      "parameters": {
+        "n": {
+          "short_meaning": "satisfied Set 2 equations",
+          "short_domain": "n in {56,57,58,59,60}"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": "\\frac{2^{65}}{\\binom{65}{n}}+2^{96-n}",
+            "note": "One setup plus one online search; Table 5 points retain the rounded stage estimates."
+          },
+          "preprocessing": {
+            "display_expression": "\\frac{2^{65}}{\\binom{65}{n}}",
+            "note": "Reusable first-block setup, already included once in the total."
+          }
+        }
+      }
+    },
+    "lhy2021-keccak256-3r-iterative": {
+      "display_name": "Iterative Allocation",
+      "parameters": {
+        "L": {
+          "short_meaning": "Total message blocks including the final digest-matching block",
+          "short_domain": "Source discrete configurations"
+        },
+        "strategy": {
+          "short_meaning": "4:4-for-2 allocation;5:5-for-3 allocation",
+          "short_domain": "Source discrete configurations"
+        }
+      }
+    },
+    "bnr2021-b200-r40-c160-allocation": {
+      "display_name": "Algebraic Inner-Collision Tradeoffs",
+      "parameters": {
+        "example": {
+          "short_meaning": "Source allocation/filter example",
+          "short_domain": "Source discrete configurations"
+        },
+        "n2": {
+          "short_meaning": "Slices with2allocated bits",
+          "short_domain": "Source discrete configurations"
+        },
+        "n3": {
+          "short_meaning": "Slices with3allocated bits",
+          "short_domain": "Source discrete configurations"
+        },
+        "n4": {
+          "short_meaning": "Slices with4allocated bits",
+          "short_domain": "Source discrete configurations"
+        },
+        "n5": {
+          "short_meaning": "Slices with5allocated bits",
+          "short_domain": "Source discrete configurations"
+        },
+        "e": {
+          "short_meaning": "Linear equations in the generated-state system",
+          "short_domain": "Source discrete configurations"
+        },
+        "n_before": {
+          "short_meaning": "Guaranteed output equations before filtering",
+          "short_domain": "Source discrete configurations"
+        },
+        "n_after": {
+          "short_meaning": "Guaranteed output equations after filtering",
+          "short_domain": "Source discrete configurations"
+        }
+      }
+    },
+    "qzh2025-keccak512-4r-linear-cancellations": {
+      "display_name": "Linear-Cancellation MITM",
+      "parameters": {
+        "h": {
+          "short_meaning": "Complete target digest width",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_R": {
+          "short_meaning": "Red neutral variables",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_B": {
+          "short_meaning": "Blue neutral variables",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_m": {
+          "short_meaning": "Matching equations",
+          "short_domain": "Source discrete configurations"
+        },
+        "sigma": {
+          "short_meaning": "All cancellations",
+          "short_domain": "Source discrete configurations"
+        },
+        "s": {
+          "short_meaning": "Linear cancellations",
+          "short_domain": "Source discrete configurations"
+        }
+      }
+    },
+    "qzh2025-keccak384-4r-linear-cancellations": {
+      "display_name": "Linear-Cancellation MITM",
+      "parameters": {
+        "h": {
+          "short_meaning": "Complete target digest width",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_R": {
+          "short_meaning": "Red neutral variables",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_B": {
+          "short_meaning": "Blue neutral variables",
+          "short_domain": "Source discrete configurations"
+        },
+        "lambda_m": {
+          "short_meaning": "Matching equations",
+          "short_domain": "Source discrete configurations"
+        },
+        "sigma": {
+          "short_meaning": "All cancellations",
+          "short_domain": "Source discrete configurations"
+        },
+        "s": {
+          "short_meaning": "Linear cancellations",
+          "short_domain": "Source discrete configurations"
+        }
+      }
+    }
+  }
+}

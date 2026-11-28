@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Beaulieu et al., The SIMON and SPECK Families, Section 2, SPECK round function and parameter table.
+\AtlasCipher{Two $\AtlasHalfBlock$-bit words $(x,y)$}
+  {$x\leftarrow((x\rotr\AtlasSpeckAlpha)+y)\oplus k_i$\\$y\leftarrow(y\rotl\AtlasSpeckBeta)\oplus x$}
+  {Repeat $\AtlasRounds$ rounds; output both words}
+  {ARX key\\schedule}
+  {Word-modular addition; $(\alpha,\beta)=(7,2)$ for 16-bit words,\\$(8,3)$ for the other catalog variants.}
+

@@ -38,11 +38,11 @@ test('only LOL2.0 is registered and its stream and AEAD profiles stay distinct',
   await page.goto('/#/cryptanalysis?q=LOL');
   await expect(page.locator('.atlas-family-card')).toHaveCount(2);
   await page.goto('/#/cryptanalysis/ciphers/lol2/lol2-double-lfsr2');
-  const stream=page.locator('.atlas-parameter-fallback');
+  const stream=page.locator('.atlas-structure-parameters');
   await expect(stream).toContainText('1280 bits');await expect(stream).toContainText('256 bits');
   await expect(stream).not.toContainText('Counter');
   await page.goto('/#/cryptanalysis/ciphers/lol2-scmac/lol2-double-scmac-128');
-  const aead=page.locator('.atlas-parameter-fallback');
+  const aead=page.locator('.atlas-structure-parameters');
   for(const text of ['2048 bits','1280 bits','768 bits','128 bits','Authentication State'])await expect(aead).toContainText(text);
   await page.locator('.atlas-primitive-relations').getByRole('link',{name:'LOL2.0-Double (LFSR2)',exact:true}).click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('LOL2.0-Double (LFSR2)');
@@ -65,7 +65,7 @@ test('new profiles retain encoding distinctions and fit a narrow screen',async({
     ['hss','hss-l2-sha256-h10-w8',['Stateful','Winternitz Digit Width']],
   ]){
     await page.goto(`/#/asymmetric-cryptanalysis/algorithms/${family}/${id}`);
-    for(const value of values)await expect(page.locator('.atlas-parameter-fallback')).toContainText(value);
+    for(const value of values)await expect(page.locator('.atlas-structure-parameters')).toContainText(value);
     await expect(page.locator('.a-attack-table,.a-selection-bar')).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
   }

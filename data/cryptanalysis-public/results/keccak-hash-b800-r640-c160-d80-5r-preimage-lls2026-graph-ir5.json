@@ -1,0 +1,201 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b800-r640-c160-d80-5r-preimage-lls2026-graph-ir5",
+  "title": "Keccak[b=800, r=640, c=160, d=80], 5 Rounds: Internal Differentials and State Graph (LLS+26)",
+  "display": {
+    "name": "Internal Differentials and State Graph",
+    "method": "differential"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b800-r640-c160-d80"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "keccak-round-indices-5-through-9",
+    "description": "Five consecutive Keccak-f[800] rounds with zero-based indices5,6,7,8,9 in every invocation, as specified by the Crunchy challenge. Not the initial five rounds or the final Keccak-p five rounds."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Original-padding multi-block path from the zero IV, through symmetric capacity states, to the fixed80-bit digest. The source exhibited a27-block solution; path length is not fixed to27 by the general attack.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding.",
+      "Source extrapolates its random-directed-graph observations from N<=1,000,000 to N=2^40, with M≈2N and20digest-attainable target states."
+    ]
+  },
+  "techniques": [
+    "internal differential",
+    "backward TIDA",
+    "state graph"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "20*2^{52}*0.4 + 2^{41}*2^{20}*0.4",
+      "log2": 59.73335434061383,
+      "unit": "5-round-keccak-equivalents",
+      "qualifier": "estimate",
+      "note": "Source coarse first-stage estimate plus graph generation. The headline2^59.7 keeps the dominant stage; each trial is calibrated at0.4five-round calls on a3.7GHz personal computer."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separately reported secret-oracle data requirement."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "40 (reported graph storage)",
+      "log2": null,
+      "unit": "TB",
+      "qualifier": "estimate",
+      "note": "Source experiment reports40TB of stored graph data across the deployment. This is observed storage, not a proven peak bound for every implementation."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "20*2^{52}*0.4 approximately 2^{55}",
+      "log2": 55,
+      "unit": "5-round-keccak-equivalents",
+      "qualifier": "estimate",
+      "note": "Twenty digest-attainable states, target-dependent and already included in the total; not target-independent reusable preprocessing."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "find-complete-digest-preimage",
+    "value": 0.8,
+    "expression": "approximately0.8 under the source random-directed-graph extrapolation",
+    "basis": "author_model",
+    "description": "Author-model probability of completing a message path from zero IV to the fixed80-bit target at about2^61trials. Small-graph tests with N<=1,000,000 support an approximately80% giant-component connection rate at M≈2N; the source extrapolates to N=2^40 and assumes the collected target states and padding do not materially change it. This is not a proved bound or a full-size repeated-attack frequency.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.2–5,10–14,18–23; starting round index5, 80-bit digest, Section4.3 random-graph model, Section4.5 experiment and AppendixB."
+    },
+    "components": [
+      {
+        "metric": "backward-internal-characteristic",
+        "value": null,
+        "expression": "2^{-20}",
+        "description": "Characteristic propagation per trial, not primary path-finding success.",
+        "basis": "author_model"
+      },
+      {
+        "metric": "digest-value-matching-after-symmetry",
+        "value": null,
+        "expression": "2^{-32}",
+        "description": "Additional first-stage matching factor for the80-bit target under the source construction.",
+        "basis": "author_model"
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=800, r=640, c=160, d=80]",
+      "definition": "Keccak[b=800, r=640, c=160, d=80](M)=SPONGE[Keccak-f[800],pad10*1,640](M,80)",
+      "output_bits": 80
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Original-padding multi-block path from the zero IV, through symmetric capacity states, to the fixed80-bit digest. The source exhibited a27-block solution; path length is not fixed to27 by the general attack."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete80-bit target digest",
+        "condition": "Specified before message search; not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 80,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "ir",
+        "value": 5,
+        "meaning": "Initial zero-based permutation round index",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "i",
+        "value": 8,
+        "meaning": "Internal-difference period, one quarter of the32-bit lane",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "N",
+        "value": 1099511627776,
+        "meaning": "Symmetric capacity graph nodes",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "M",
+        "value": 2199023255552,
+        "meaning": "Modeled generated directed edges",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "targets",
+        "value": 20,
+        "meaning": "Digest-attainable states collected, allowing for padding",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "lls2026-five-round-keccak-preimage",
+      "locator": "PDF pp.2–5,10–14,18–23; starting round index5, 80-bit digest, Section4.3 random-graph model, Section4.5 experiment and AppendixB.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "The source reports a complete27-block challenge preimage after seven days on3000core-groups; this is one reported execution, not an independently reproduced80% success estimate.",
+    "The target has only80output bits and starts at round index5. It must not appear as a5-round standard SHA3 preimage or be compared directly to the four-round index0 challenge as an identical round interval.",
+    "Table1 is a rounded secondary literature overview with cross-paper normalization and combined stages. This batch extracts the paper's own attack, not new records made by recombining earlier papers' minima."
+  ],
+  "related_problem_ids": []
+}

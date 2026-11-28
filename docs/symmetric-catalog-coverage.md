@@ -80,11 +80,12 @@ SPARKLE steps are not relabeled as generic cipher rounds. PHOTON hashes and
 their permutations are separate entries. HMAC keys, Poly1305 one-time keys and
 deterministic SIV nonce handling keep their native semantics.
 
-New concrete instances have explicit pending diagram bindings. No generic image
-is presented as a source-checked structure. The 219 existing reviewed figure
-assets remain available; new instance pages show parameter tables while their
-drawings await authoring and review. No attack results, SOTA claims or analysis
-comparisons are created by directory registration.
+As of November 28, 2026, all concrete symmetric instances have source-checked
+structure bindings and parameter-bound SVG/TeX assets. New overviews retain
+algorithm-specific operations and boundaries; shared drawing layouts do not
+substitute for source review. Definition-only families remain parameterized.
+No attack results, SOTA claims or analysis comparisons are created by directory
+registration or drawing coverage. See [Structure diagrams](structure-diagrams.md).
 
 ## Updating this inventory
 

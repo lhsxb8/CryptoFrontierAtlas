@@ -2,7 +2,8 @@
 export const resultTaxonomy = {
   "schema_versions": [
     "0.10.0",
-    "0.11.0"
+    "0.11.0",
+    "0.12.0"
   ],
   "legacy_version": "0.10.0",
   "kinds": {
@@ -124,6 +125,24 @@ export const resultTaxonomy = {
       "construction_type": "compression_function",
       "known_key": true
     },
+    "hash_preimage": {
+      "label": "Hash / XOF preimage",
+      "kind": "preimage_attack",
+      "required": [
+        "experiment"
+      ],
+      "construction_type": "sponge_function",
+      "key_model": "unkeyed"
+    },
+    "hash_collision": {
+      "label": "Hash / XOF collision",
+      "kind": "collision_construction",
+      "required": [
+        "experiment"
+      ],
+      "construction_type": "sponge_function",
+      "key_model": "unkeyed"
+    },
     "differential_q_multicollision": {
       "label": "Differential q-multicollision",
       "kind": "multicollision_construction",
@@ -174,7 +193,8 @@ export const resultTaxonomy = {
     "related_secret_keys": "Related-key",
     "chosen_key_pair": "Chosen-key",
     "fixed_round_keys": "Fixed round keys",
-    "known_key": "Known-key"
+    "known_key": "Known-key",
+    "unkeyed": "Unkeyed"
   },
   "attack_surfaces": {
     "algorithmic": "Algorithmic",

@@ -1,0 +1,215 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-384-4r-preimage-qzh2025-low-memory",
+  "title": "Keccak-384, 4 Rounds: Linear-Cancellation MITM · Low Memory (QZH+25)",
+  "display": {
+    "name": "Linear-Cancellation MITM · Low Memory",
+    "method": "mitm"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-384"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 4 rounds of Keccak-f[1600] per permutation invocation, under the registered original or standardized padding and complete 384-bit output. Not a last-round Keccak-p profile."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two message blocks with fixed zero IV. First-block search supplies compatible capacity conditions; the second block performs MITM under the registered padding.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding."
+    ]
+  },
+  "techniques": [
+    "meet in the middle",
+    "linear cancellations",
+    "MILP"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{257}*O(122^3)+2^{371} approximately 2^{371}",
+      "log2": 371,
+      "unit": "4-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Source leading cost of Eq11. The first summand is polynomial linear-solve work without an exact conversion to the second summand's permutation-call unit; retain the source leading estimate, not an exact normalized sum."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separately reported secret-oracle data requirement."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{114}+2^{13}",
+      "log2": 114,
+      "unit": "stored-mitm-entries",
+      "qualifier": "estimate",
+      "note": "Eq10:2^(236-122)+2^min(236-223,13); source headline retains the leading table. Stored variables and match bits are not normalized bytes."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; unknown is not zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source supplies expected work, bounded generation costs or an observed example, but does not quantify whole-attack success at a fixed complete budget. Component events are retained separately.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3."
+    },
+    "components": [
+      {
+        "metric": "first-block-linear-system-consistency",
+        "value": null,
+        "expression": "2^{-25}",
+        "description": "Conditional consistency for the first-block capacity equations, not the complete preimage probability. The SHA3-384 new-characteristic mapping retains the explicitly unchanged rank; no unverified padded512-bit count is inherited.",
+        "basis": "author_model"
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-384",
+      "definition": "Keccak-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M,384)",
+      "output_bits": 384
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Two message blocks with fixed zero IV. First-block search supplies compatible capacity conditions; the second block performs MITM under the registered padding."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete384-bit target digest",
+        "condition": "Specified before message search; not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 384,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "h",
+        "value": 384,
+        "meaning": "Complete target digest width",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "lambda_R",
+        "value": 236,
+        "meaning": "Red neutral variables",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "lambda_B",
+        "value": 13,
+        "meaning": "Blue neutral variables",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "lambda_m",
+        "value": 13,
+        "meaning": "Matching equations",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "sigma",
+        "value": 223,
+        "meaning": "All cancellations",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "s",
+        "value": 122,
+        "meaning": "Linear cancellations",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "qzh2025-linear-cancellation-mitm",
+      "locator": "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "The source capacity notation Keccak[1024]/Keccak[768] means512-/384-bit digests, not1024-/768-bit output."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/resources/time",
+      "label": "Appendix exponent conflicts with its formula",
+      "description": "Table1 and Section7.2 give2^371. AppendixB.3 labels the same formula approximately2^361, although384-min(13,236-223,13)=371. Retain371 with both source passages; do not create a2^361 frontier point.",
+      "observations": [
+        {
+          "source_id": "qzh2025-linear-cancellation-mitm",
+          "locator": "PDF pp.5,22, Table1 and Section7.2.",
+          "reported": "Time2^371; memory2^114."
+        },
+        {
+          "source_id": "qzh2025-linear-cancellation-mitm",
+          "locator": "PDF p.41, AppendixB.3 and Algorithm3.",
+          "reported": "Formula2^257*122^3+2^(384-min(13,13,13)) is followed by approximately2^361; Algorithm3 loops yield exponent135+122+114=371."
+        }
+      ]
+    }
+  ]
+}

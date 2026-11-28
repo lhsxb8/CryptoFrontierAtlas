@@ -1,15 +1,18 @@
 {
-  "reviewed_on": "2026-11-10",
+  "reviewed_on": "2026-11-28",
   "family_ids": [
     "aes",
     "aes-dm",
     "aes-mmo",
-    "aes-mp"
+    "aes-mp",
+    "sha3",
+    "shake",
+    "keccak-hash"
   ],
   "coverage_kind": "version-locked-primary-source-atlas-in-progress",
   "exhaustive": false,
   "latest_or_best_known_claim": false,
-  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result.",
+  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date.",
   "included_counts": {
     "known_key_distinguisher": 30,
     "structural_property": 83,
@@ -30,6 +33,8 @@
     "fault_key_recovery": 38,
     "fault_partial_recovery": 69,
     "related_key_distinguisher": 1,
+    "hash_preimage": 75,
+    "hash_collision": 60,
     "structural_bound": 1
   },
   "not_yet_covered": [
@@ -38,7 +43,13 @@
     "Comprehensive later single-key MITM and boomerang results, including the pending 2024 boomerang source",
     "Quantum cryptanalytic algorithms/Q1/Q2 attacks, further fault-model inventories and physical side-channel results remain incomplete. Quantum implementation and implementation-resource estimation are outside new collection scope; historical GLRS2016 records are retained.",
     "Systematic forward-citation and erratum searches for every included result",
-    "Complete master-key budgets derived from partial-subkey algorithms, including FFT variants, require separate evidence"
+    "Complete master-key budgets derived from partial-subkey algorithms, including FFT variants, require separate evidence",
+    "SHA3 extraction is a twenty-paper bounded sample spanning five venue families, not exhaustive literature or a latest-best survey.",
+    "Permutation zero-sum distinguishers, keyed sponge/side-channel targets, unrelated primitives, generic solver theorems and implementation-only quantum resources remain outside the selected full-hash inventory. The continuation adds selected small-width/challenge variants, not all such results.",
+    "SHAKE broader source-defined output-length ranges remain in evidence; only explicitly registered numeric digest lengths are active points.",
+    "ZHL2025 time accounting and ZHL2023 birthday-probability notation need author clarification or a later corrected primary edition.",
+    "DDS12 five-round near-collisions, BNR21 partial-state implementation, HLY21 partial pseudo-preimage and HBDM22 relaxed internal-collision experiments are not promoted to complete-digest attack records. Qualitative extensions and continuous parameter domains remain outside the discrete extracted inventory.",
+    "Further evidence tasks: low-memory SHA3-384 padding in QZH25; source round-index endpoints in BNR21/LSL17; author clarification of retained cost/probability/pseudocode conflicts. Full attack reproduction and forward-literature audits are not complete."
   ],
   "review_process": {
     "independence_limit": "These are assistant-assisted source/transcription checks, not independent human peer review or proofs of attack correctness.",
@@ -6955,6 +6966,130 @@
       ],
       "category": "evidence_task",
       "source_id": "lp2025-key-schedule-journal"
+    },
+    {
+      "id": "sha3-zhl2025-source-costs",
+      "status": "source_conflict",
+      "affected_records": [
+        "sha3-224-4r-preimage-zhl2025-squeeze-mitm",
+        "sha3-256-4r-preimage-zhl2025-squeeze-mitm",
+        "shake256-4r-preimage-zhl2025-d512-squeeze-mitm",
+        "sha3-384-4r-preimage-zhl2025-squeeze-mitm",
+        "sha3-224-5r-preimage-zhl2025-squeeze-mitm",
+        "sha3-256-5r-preimage-zhl2025-squeeze-mitm",
+        "shake256-5r-preimage-zhl2025-d512-squeeze-mitm",
+        "sha3-512-3r-preimage-zhl2025-squeeze-mitm"
+      ],
+      "action": "Keep author-reported costs and exact field conflicts. Seek corrected derivations or explicit unit normalization; do not silently repair headlines.",
+      "evidence": [
+        "320-201=119, and the dimension difference is unresolved. Setup terms are subdominant at the selected point; this does not establish a corrected headline. PDF pp.25–27,32; retain author estimate without a fully reconciled parametric formula.",
+        "320-201=119, and the dimension difference is unresolved. Setup terms are subdominant at the selected point; this does not establish a corrected headline. PDF pp.25–27,32; retain author estimate without a fully reconciled parametric formula.",
+        "320-201=119, and the dimension difference is unresolved. Setup terms are subdominant at the selected point; this does not establish a corrected headline. PDF pp.25–27,32; retain author estimate without a fully reconciled parametric formula.",
+        "The literal product is2^100.28; reciprocal factors would give151.72. Forward k2+k3+k4=48, while displayedTC1 uses49 andTA1 differs by one bit. PDF pp.24–25, visually checked in independent review. No silent correction.",
+        "These different terms are both below the reported dominant bit-operation terms at the stated point; the headline is not replaced, but the complete formula is unresolved. PDF pp.22–23; total visually checked.",
+        "At(n1,n2)=(90.68,165.32),2^252.32 Keccak evaluations are present. The evaluation-to-bit-operation conversion is not reconciled; footnote3 assumes thousands of bit operations per evaluation. PDF pp.3,23–24; preserve author headline without a corrected exponent or cost certificate.",
+        "At(n1,n2)=(90.68,165.32),2^252.32 Keccak evaluations are present. The evaluation-to-bit-operation conversion is not reconciled; footnote3 assumes thousands of bit operations per evaluation. PDF pp.3,23–24; preserve author headline without a corrected exponent or cost certificate.",
+        "The literal product is2^409.84; reciprocal factors would give422.16. TC1 usesn1+11 although k2+k3=10. PDF pp.32–33. Author headline retained with unresolved supporting arithmetic."
+      ]
+    },
+    {
+      "id": "sha3-zhl2023-birthday-success",
+      "status": "source_conflict",
+      "affected_records": [
+        "sha3-512-4r-collision-zhl2023-conditional"
+      ],
+      "action": "Preserve the conditional source model and complement-notation conflict; do not certify numeric whole-attack success across targets.",
+      "evidence": [
+        "Eqs1–3 describe no-collision probabilities; p.9 calls1-P approximately0.4 the collision probability, contradicting the definition. Retain the model-derived primary claim as pending and exclude it from dominance certification."
+      ]
+    },
+    {
+      "id": "keccak-hly2021-ls2019-padding-correction",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-224-4r-preimage-ls2019-allocating",
+        "keccak-hash-256-4r-preimage-ls2019-allocating",
+        "keccak-hash-224-4r-preimage-hly2021-zero-coefficient",
+        "sha3-224-4r-preimage-hly2021-zero-coefficient",
+        "keccak-hash-256-4r-preimage-hly2021-zero-coefficient",
+        "sha3-256-4r-preimage-hly2021-zero-coefficient"
+      ],
+      "action": "Keep the historical LS19 source-reported setup values and IDs. Read HLY21 as a later published padding correction, not an independent reproduction. Resolve exact padding conventions before certifying the older setup coordinate.",
+      "evidence": [
+        "LS19 Table2 and Section4.3 report original first-stage2^129/2^193. HLY21 Table1 footnote a and Section3.1 explicitly add two Keccak padding constraints, giving2^131/2^195.",
+        "The exact LS19/HLY21 message-length and padding accounting has not been reconciled; no new+1 or multiplicative correction to the dominant second stage is inferred."
+      ]
+    },
+    {
+      "id": "keccak-hly2021-target-gain-population",
+      "status": "needs_details",
+      "affected_records": [
+        "keccak-hash-224-4r-preimage-hly2021-zero-coefficient",
+        "sha3-224-4r-preimage-hly2021-zero-coefficient",
+        "keccak-hash-256-4r-preimage-hly2021-zero-coefficient",
+        "sha3-256-4r-preimage-hly2021-zero-coefficient"
+      ],
+      "action": "Retain the target-dependent author cost model and component frequencies. A worst-case or all-digest mean budget needs additional source evidence; do not divide time by the observed frequency.",
+      "evidence": [
+        "Section4.4 reports74.5% of1,000,000 random256-bit digests admitting gain2^38; Section5.2 reports61.3% for224-bit gain2^32. These are gain populations, not full-preimage success frequencies."
+      ]
+    },
+    {
+      "id": "keccak-bnr2021-birthday-and-round-scope",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-5",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-6",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-7",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-8",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-9",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-10",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-optimized-table",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-memoryless",
+        "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-optimized-table",
+        "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-memoryless",
+        "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-optimized-table",
+        "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-memoryless"
+      ],
+      "action": "Keep component success and whole-attack success separate, retain numeric-round scope as unresolved, and preserve native table/solve/cycle accounting. The d=c projections for r72/c128 and r144/c256 are stated as projections of the general reduction.",
+      "evidence": [
+        "Section9.2 assigns birthday success1/2 at sqrt(subset size) samples, while the exact independent-uniform asymptotic is1-exp(-1/2). Final costs also contain a separately unexplained leading factor2.",
+        "Sections2–4 do not state numeric initial round indices; both iota constants cancel in the derived collision constraints. Two-round source convention remains explicit."
+      ]
+    },
+    {
+      "id": "sha3-hbdm2022-evidence-and-pseudocode",
+      "status": "source_conflict",
+      "affected_records": [
+        "sha3-384-4r-collision-hbdm2022-sat-connector"
+      ],
+      "action": "Preserve the modeled full-hash configuration with explicit conflicts and unknown primary success. Seek a corrected source or implementation clarification before reproduction; do not label the practical artifact a standard full-hash collision.",
+      "evidence": [
+        "Abstract memory2^45.94 differs from Section7/Algorithm14 memory2^45.92. Algorithm13 sample denominator differs by a factor10 from its loop/prose.",
+        "The intended SHA3 suffix and AppendixD toggled positions require indexing clarification; literal SAT/storage pseudocode also has unresolved details. The observed example is semi-free4-bit internal collision, not complete padded hash collision."
+      ]
+    },
+    {
+      "id": "keccak-qzh2025-low-memory-exponent",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-384-4r-preimage-qzh2025-low-memory"
+      ],
+      "action": "Retain source-reported371 with both locators. Do not create a separate361-cost point or erase the time/memory tradeoff.",
+      "evidence": [
+        "Table1 and Section7.2 give2^371. AppendixB.3 labels the same positive-sum formula approximately2^361, although its dominant exponent and Algorithm3 loop counts give371."
+      ]
+    },
+    {
+      "id": "sha3-qzh2025-low-memory-384-padding",
+      "status": "needs_details",
+      "affected_records": [
+        "keccak-hash-384-4r-preimage-qzh2025-low-memory"
+      ],
+      "action": "Retain the original Keccak point. Before adding the low-memory SHA3-384 adaptation, verify its fixed-suffix ranks and available assignments; this is not an exclusion of the possible adaptation.",
+      "evidence": [
+        "The padding remark names the new characteristic, not the low-memory436-condition characteristic. Its SHA3 padded rank/cancellation accounting is not established by the inspected passages."
+      ]
     }
   ],
   "pending_sources": [

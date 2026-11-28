@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 2612, Sections 2.1–2.4.
+\AtlasCipher{Four 32-bit words $(A,B,C,D)$}
+  {Six forward quad-rounds $Q$\\then six reverse quad-rounds $\overline Q$}
+  {Concatenate the four output words}
+  {Mask and\\rotation\\subkeys}
+  {12 quad-rounds = 48 component $F$ calls; not CAST-128.}

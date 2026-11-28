@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 4418, Sections 3–6 (KDF, PDF, UHASH and UMAC).
+\AtlasFlow{$K,\ N,\ M$}
+  {AES-based KDF\\Separate universal-hash and pad keys}
+  {UHASH$(M)$\\NH $\to$ polynomial hash $\to$ inner-product hash}
+  {XOR with the nonce-dependent pseudorandom pad}
+  {$T\in\{0,1\}^{\AtlasTagBits}$}
+  {UMAC-32 / 64 / 96 / 128 select the output length.}
+

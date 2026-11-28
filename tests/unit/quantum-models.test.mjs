@@ -60,6 +60,7 @@ test('badges use only structured query and memory fields, never IDs, prose or un
   assert.deepEqual(tags(q1), ['Q1', 'qRAM']);
   assert.deepEqual(tags(q2), ['Q2', 'QRAQM']);
   assert.deepEqual(tags(offline), ['Public function', 'qRAM']);
+  assert.deepEqual(tags(quantumResult({queryModel: 'offline_public_function_evaluation'})), ['Public function']);
   assert.deepEqual(tags(quantumResult({memoryModel: 'no_qram'})), ['Q1', 'No qRAM']);
   const unspecified = quantumResult(); unspecified.title = 'Q2 qRAM QRAQM'; unspecified.id = 'synthetic-q2-qram';
   unspecified.setting.assumptions = ['No qRAM. This text must not grant any model badge.'];

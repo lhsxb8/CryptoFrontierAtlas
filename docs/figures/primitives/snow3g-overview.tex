@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% ETSI TS 135 216 V17.0.0, Sections 3.2–3.4.
+\AtlasStream{Load 128-bit key/IV\\$\AtlasInitSteps$ initialization clocks}
+  {16-word LFSR\\over $\mathrm{GF}(2^{32})$}
+  {3-word FSM\\$S_1$ and $S_2$}
+  {Discard the prescribed first FSM output\\Then XOR FSM output with an LFSR word}
+  {32-bit keystream word}
+  {SNOW 3G; three FSM registers, unlike SNOW 2.0.}
+

@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Knudsen et al., PRINTcipher, Section 3 and Figure 1 (cipher structure, key-dependent permutation and final-round boundary).
+\AtlasCipher{$\AtlasBlockBits$-bit state}
+  {$\AtlasRounds$ keyed SPN rounds\\XOR key; bit routing and round constant\\Key-controlled 3-bit permutations and S-boxes}
+  {Output the final state}
+  {XOR key\\+ routing\\controls}
+  {The secret includes permutation-control bits,\\not only the XOR key bits.}

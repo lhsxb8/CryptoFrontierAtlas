@@ -40,6 +40,11 @@ Block-cipher-based compression functions are separate Hash targets, bound to
 exact cipher instances through explicit dependency descriptors. Shared semantic
 checks reject compression experiments attached to the underlying block cipher.
 Dependencies supply navigation, not duplicated results or combined rankings.
+Sponge scientific targets bind state, rate, capacity, domain separation and the
+underlying permutation through a shared adapter. SHA3 and SHAKE reuse their
+directory definitions; original-padding Keccak hashing has a distinct scientific
+family. XOF output length belongs to each experiment, and hash results never
+populate the underlying permutation's analysis table.
 The version-4 directory assigns symmetric/asymmetric domains at the category
 level. One shared directory/detail UI uses domain-scoped routes and counts.
 Asymmetric parameter contracts are purpose- and scheme-specific; no asymmetric

@@ -1,0 +1,162 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-256-3r-preimage-lhy2021-iterative-5",
+  "title": "Keccak-256, 3 Rounds: Iterative Allocation · 5-for-3 (LHY21)",
+  "display": {
+    "name": "Iterative Allocation · 5-for-3",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-256"
+    ],
+    "rounds": 3,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 3 rounds of Keccak-f[1600] per permutation invocation, under the registered original or standardized padding and complete 256-bit output. Not a last-round Keccak-p profile."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Several original-padding blocks reach the required starting state, followed by one complete-digest matching block; total block count is the bound parameter L.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding."
+    ]
+  },
+  "techniques": [
+    "iterative linear structure",
+    "bit allocation",
+    "linear-system solving"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{65} + T_setup, T_setup < 2^{64}",
+      "log2": null,
+      "unit": "linear-system-solves",
+      "qualifier": "estimate",
+      "note": "Source leading exponent65; setup is included once. Table1 suppresses O(n^3) per-system solving cost."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separately reported secret-oracle data requirement."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No quantitative peak-memory amount is given for this exact configuration in the checked passages."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "< 2^{64}",
+      "log2": 64,
+      "unit": "linear-system-solves",
+      "qualifier": "upper_bound",
+      "note": "16setup blocks; this setup bound is already included once in the total work."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source supplies expected work, bounded generation costs or an observed example, but does not quantify whole-attack success at a fixed complete budget. Component events are retained separately.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.2–5,8–13; Tables3–5, Sections3–5: iterative setup and final-stage costs in linear-system solves."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-256",
+      "definition": "Keccak-256(M)=SPONGE[Keccak-f[1600],pad10*1,1088](M,256)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Several original-padding blocks reach the required starting state, followed by one complete-digest matching block; total block count is the bound parameter L."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete256-bit target digest",
+        "condition": "Specified before message search; not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "L",
+        "value": 17,
+        "meaning": "Total message blocks including the final digest-matching block",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      },
+      {
+        "name": "strategy",
+        "value": 5,
+        "meaning": "4:4-for-2 allocation;5:5-for-3 allocation",
+        "domain": "Source-reported discrete assignment; not a continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "lhy2021-three-round-preimages",
+      "locator": "PDF pp.2–5,8–13; Tables3–5, Sections3–5: iterative setup and final-stage costs in linear-system solves.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "The implementation reaches only12of16setup blocks for the improved configuration; it is not a full256-bit preimage experiment.",
+    "The source does not give numeric SHA3 or SHAKE adaptations for these iterative budgets."
+  ],
+  "related_problem_ids": []
+}

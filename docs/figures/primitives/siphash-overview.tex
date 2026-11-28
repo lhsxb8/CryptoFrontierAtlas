@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Aumasson and Bernstein, SipHash, Section 2 and Figures 2.1–2.2.
+\AtlasFlow{$K,\ M$}
+  {Initialize four 64-bit words\\$v_0,v_1,v_2,v_3\leftarrow K,\ \text{constants}$}
+  {For each encoded $m_i$:\\$v_3\mathrel{\oplus}=m_i$; $\AtlasCompressionRounds$ SipRounds; $v_0\mathrel{\oplus}=m_i$}
+  {$v_2\mathrel{\oplus}=\mathtt{ff}$; $\AtlasFinalizationRounds$ SipRounds}
+  {$T=v_0\oplus v_1\oplus v_2\oplus v_3$}
+  {Final block encodes the message length;\\SipRound uses addition, rotation and XOR.}
+

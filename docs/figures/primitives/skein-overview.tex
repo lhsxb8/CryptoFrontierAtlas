@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Skein v1.3 specification, Sections 3.3–3.5 (UBI, output and Skein).
+\AtlasCompression{UBI chaining\\$h_{i+1}=\operatorname{Threefish}_{h_i,t_i}(m_i)\oplus m_i$}
+  {Message block $m_i$\\Tweak: position, type, first/last flags}
+  {Output UBI with output-block counters\\Serialize $\AtlasOutputBits$ bits}
+  {Configuration UBI precedes message UBI.\\Threefish block size: $\AtlasBlockBits$ bits.}
+

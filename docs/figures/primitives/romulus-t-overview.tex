@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Romulus finalist specification, Section 2.4.5 and Figures 2.9–2.10.
+\AtlasFlow{$K,N,A,M$}
+  {Nonce-derived evolving encryption keys\\Tweakable-cipher keystream $\oplus M\to C$}
+  {Romulus-H of encoded $A,C,N$ and counter\\Split the digest into $(L,R)$}
+  {$T=\widetilde{E}_{K}^{(R,68,0)}(L)$}
+  {$(C,T)$}
+  {SKINNY-128-384+; authentication follows encryption.}
+

@@ -10,7 +10,7 @@ export interface AnalysisModelParameter {
   name: string; meaning: string; domain: string | null; value: string | number | null;
 }
 export interface AnalysisExperiment {
-  construction: { type: 'block_cipher' | 'compression_function'; name: string; definition: string; output_bits: number };
+  construction: { type: 'block_cipher' | 'compression_function' | 'sponge_function'; name: string; definition: string; output_bits: number };
   variables: { name: string; control: 'fixed' | 'chosen' | 'random' | 'related' | 'derived' | 'not_reported'; domain: string | null; condition: string | null }[];
   relation: string;
   output: { scope: 'full' | 'partial' | 'unspecified'; bits: number | null; mask: string | null };
@@ -97,7 +97,7 @@ export interface AnalysisResult {
     computation: 'classical' | 'quantum';
     attack_surface: AttackSurface;
     quantum_model?: {
-      query_model: 'classically_known_pairs' | 'coherent_secret_oracle' | 'offline_public_cipher_evaluation';
+      query_model: 'classically_known_pairs' | 'coherent_secret_oracle' | 'offline_public_cipher_evaluation' | 'offline_public_function_evaluation';
       memory_model?: 'qram' | 'qraqm' | 'no_qram';
       cost_level: 'logical_circuit' | 'quantum_algorithm';
       gate_set: string; routing: string; error_correction: string;
@@ -223,7 +223,7 @@ export interface AnalysisSource {
   locators: string[];
 }
 
-export type PrimitiveType = 'block_cipher' | 'stream_cipher' | 'permutation' | 'hash_function' | 'aead' | 'other';
+export type PrimitiveType = 'block_cipher' | 'stream_cipher' | 'permutation' | 'hash_function' | 'xof' | 'aead' | 'other';
 
 export interface CipherFamily {
   id: string;
@@ -239,8 +239,13 @@ export interface CipherVariant {
   name?: string;
   key_bits?: number;
   block_bits?: number;
+  state_bits?: number;
   full_rounds: number;
   specification_source: string;
+  sponge?: {
+    permutation_variant_id: string; state_bits: number; rate_bits: number; capacity_bits: number;
+    output_bits: number | null; domain_suffix: string; padding: 'pad10*1'; name: string; definition: string;
+  };
   compression?: {
     mode: 'dm' | 'mmo' | 'mp'; cipher_variant_id: string; name: string; definition: string; output_bits: number;
   };

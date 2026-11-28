@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% NTRU Prime specification 2020-10-07, Sections 2.3.3–2.3.8.
+\AtlasFlow{$\mathrm{pk},\ r\text{ of fixed weight}$}
+  {Streamlined core: $c=\operatorname{Round}(hr)$\\Ring $\mathbb Z_q[x]/(x^p-x-1)$}
+  {Add HashConfirm$(r,\mathrm{pk})$\\Derive HashSession$(1,r,C)$}
+  {Decapsulate: recover $r'$ and recompute $C'$\\Equality selects the normal or secret fallback key}
+  {Ring degree $\AtlasPolynomialDegree$; modulus $\AtlasModulus$}
+  {sntrup profiles only; not NTRU LPRime.}

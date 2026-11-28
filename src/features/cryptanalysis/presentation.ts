@@ -37,6 +37,8 @@ export const oracleLabels: Record<string, string> = {
   coherent_secret_key_permutation_queries: 'Coherent secret-key queries',
   classical_chosen_plaintexts: 'Classical CPA',
   offline_public_cipher_evaluation: 'Offline public evaluation',
+  offline_public_function_evaluation: 'Offline public evaluation',
+  offline_public_hash_evaluation: 'Public hash evaluation',
   'offline-coherent-public-cipher-evaluation': 'Offline coherent evaluation',
   'offline-public-cipher-evaluation': 'Offline public evaluation', 'offline-public-aes-evaluation': 'Offline public evaluation',
   'coherent-ddt-table-lookup': 'Coherent DDT lookup', 'local-reversible-aes-computation': 'Local reversible evaluation',

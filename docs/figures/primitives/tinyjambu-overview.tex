@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% TinyJAMBU finalist specification, Sections 3.2–3.5.
+\AtlasFlow{$K,N,A,M$}
+  {Keyed 128-bit state update\\Initialize and inject nonce words}
+  {Frame bits separate AD and message\\Absorb words; squeeze and XOR plaintext}
+  {Finalization frames\\Extract two 32-bit tag words}
+  {$(C,T),\quad |T|=64$}
+  {Key size $\AtlasKeyBits$; profile-specific update lengths.}
+

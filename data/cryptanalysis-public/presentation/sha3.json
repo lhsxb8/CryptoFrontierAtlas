@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "sha3",
+  "families": {
+    "glst2022-sha3-224-6r-quantum": {
+      "display_name": "Quantum SAT-Assisted Collision Search",
+      "parameters": {
+        "S": {
+          "short_meaning": "normalized hardware size",
+          "short_domain": "Source advantage criterion: S <= 2^28.5"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": "\\frac{2^{97.75}}{\\sqrt{S}}"
+          }
+        }
+      }
+    },
+    "glst2022-sha3-256-6r-quantum": {
+      "display_name": "Quantum SAT-Assisted Collision Search",
+      "parameters": {
+        "S": {
+          "short_meaning": "normalized hardware size",
+          "short_domain": "Source advantage criterion: S <= 2^47.5"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": "\\frac{2^{104.25}}{\\sqrt{S}}"
+          }
+        }
+      }
+    }
+  }
+}

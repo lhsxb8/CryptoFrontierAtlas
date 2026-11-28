@@ -1,0 +1,6 @@
+% Original Atlas structure overview. Apache-2.0.
+% Bosselaers, RIPEMD-160 and RIPEMD-128/256/320 specifications and pseudocode.
+\AtlasCompression{Two parallel compression lines\\Variant-specific line recombination\\and feed-forward}
+  {512-bit blocks\\Little-endian message/length encoding}
+  {Little-endian serialization\\$\AtlasOutputBits$-bit digest}
+  {128/160 merge the lines; 256/320 also exchange registers\\between rounds and use a wider chaining value.}

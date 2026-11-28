@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 8017, Sections 8.2 and 9.2.
+\AtlasFlow{$M, (n,d), (n,e)$}
+  {$\AtlasHash(M)\to\text{DER DigestInfo}$}
+  {EMSA-PKCS1-v1\_5 encoding\\$\mathtt{00\ 01\ FF\cdots FF\ 00}\parallel\text{DigestInfo}$}
+  {Sign: $s=\operatorname{OS2IP}(EM)^d\bmod n$\\Verify: recover $EM'$ with exponent $e$}
+  {Compare $EM'$ with the complete expected encoding}
+  {$\AtlasModulusBits$-bit modulus; no PSS salt or OAEP masking.}
+

@@ -164,5 +164,307 @@
       "definition": "CF(h,m)=AES_h(m) xor m xor h",
       "output_bits": 128
     }
+  },
+  {
+    "id": "keccak-f-1600",
+    "family": "keccak",
+    "name": "Keccak-f[1600]",
+    "state_bits": 1600,
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015"
+  },
+  {
+    "id": "sha3-224",
+    "family": "sha3",
+    "name": "SHA3-224",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1152,
+      "capacity_bits": 448,
+      "output_bits": 224,
+      "domain_suffix": "01",
+      "padding": "pad10*1",
+      "name": "SHA3-224",
+      "definition": "SHA3-224(M)=SPONGE[Keccak-f[1600],pad10*1,1152](M||01,224)"
+    }
+  },
+  {
+    "id": "keccak-hash-224",
+    "family": "keccak-hash",
+    "name": "Keccak-224",
+    "full_rounds": 24,
+    "specification_source": "gls2016-linear-structures-keccak",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1152,
+      "capacity_bits": 448,
+      "output_bits": 224,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak-224",
+      "definition": "Keccak-224(M)=SPONGE[Keccak-f[1600],pad10*1,1152](M,224)"
+    }
+  },
+  {
+    "id": "sha3-256",
+    "family": "sha3",
+    "name": "SHA3-256",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1088,
+      "capacity_bits": 512,
+      "output_bits": 256,
+      "domain_suffix": "01",
+      "padding": "pad10*1",
+      "name": "SHA3-256",
+      "definition": "SHA3-256(M)=SPONGE[Keccak-f[1600],pad10*1,1088](M||01,256)"
+    }
+  },
+  {
+    "id": "keccak-hash-256",
+    "family": "keccak-hash",
+    "name": "Keccak-256",
+    "full_rounds": 24,
+    "specification_source": "gls2016-linear-structures-keccak",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1088,
+      "capacity_bits": 512,
+      "output_bits": 256,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak-256",
+      "definition": "Keccak-256(M)=SPONGE[Keccak-f[1600],pad10*1,1088](M,256)"
+    }
+  },
+  {
+    "id": "sha3-384",
+    "family": "sha3",
+    "name": "SHA3-384",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 832,
+      "capacity_bits": 768,
+      "output_bits": 384,
+      "domain_suffix": "01",
+      "padding": "pad10*1",
+      "name": "SHA3-384",
+      "definition": "SHA3-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M||01,384)"
+    }
+  },
+  {
+    "id": "keccak-hash-384",
+    "family": "keccak-hash",
+    "name": "Keccak-384",
+    "full_rounds": 24,
+    "specification_source": "gls2016-linear-structures-keccak",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 832,
+      "capacity_bits": 768,
+      "output_bits": 384,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak-384",
+      "definition": "Keccak-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M,384)"
+    }
+  },
+  {
+    "id": "sha3-512",
+    "family": "sha3",
+    "name": "SHA3-512",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 576,
+      "capacity_bits": 1024,
+      "output_bits": 512,
+      "domain_suffix": "01",
+      "padding": "pad10*1",
+      "name": "SHA3-512",
+      "definition": "SHA3-512(M)=SPONGE[Keccak-f[1600],pad10*1,576](M||01,512)"
+    }
+  },
+  {
+    "id": "keccak-hash-512",
+    "family": "keccak-hash",
+    "name": "Keccak-512",
+    "full_rounds": 24,
+    "specification_source": "gls2016-linear-structures-keccak",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 576,
+      "capacity_bits": 1024,
+      "output_bits": 512,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak-512",
+      "definition": "Keccak-512(M)=SPONGE[Keccak-f[1600],pad10*1,576](M,512)"
+    }
+  },
+  {
+    "id": "shake128",
+    "family": "shake",
+    "name": "SHAKE128",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1344,
+      "capacity_bits": 256,
+      "output_bits": null,
+      "domain_suffix": "1111",
+      "padding": "pad10*1",
+      "name": "SHAKE128",
+      "definition": "SHAKE128(M,d)=SPONGE[Keccak-f[1600],pad10*1,1344](M||1111,d)"
+    }
+  },
+  {
+    "id": "shake256",
+    "family": "shake",
+    "name": "SHAKE256",
+    "full_rounds": 24,
+    "specification_source": "nist-fips202-2015",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1088,
+      "capacity_bits": 512,
+      "output_bits": null,
+      "domain_suffix": "1111",
+      "padding": "pad10*1",
+      "name": "SHAKE256",
+      "definition": "SHAKE256(M,d)=SPONGE[Keccak-f[1600],pad10*1,1088](M||1111,d)"
+    }
+  },
+  {
+    "id": "keccak-f-200",
+    "family": "keccak",
+    "name": "Keccak-f[200]",
+    "state_bits": 200,
+    "full_rounds": 18,
+    "specification_source": "lls2026-five-round-keccak-preimage"
+  },
+  {
+    "id": "keccak-f-400",
+    "family": "keccak",
+    "name": "Keccak-f[400]",
+    "state_bits": 400,
+    "full_rounds": 20,
+    "specification_source": "lls2026-five-round-keccak-preimage"
+  },
+  {
+    "id": "keccak-f-800",
+    "family": "keccak",
+    "name": "Keccak-f[800]",
+    "state_bits": 800,
+    "full_rounds": 22,
+    "specification_source": "lls2026-five-round-keccak-preimage"
+  },
+  {
+    "id": "keccak-hash-b400-r240-c160-d80",
+    "family": "keccak-hash",
+    "name": "Keccak[b=400, r=240, c=160, d=80]",
+    "full_rounds": 20,
+    "specification_source": "lslw2017-cross-linear-preimages",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-400",
+      "state_bits": 400,
+      "rate_bits": 240,
+      "capacity_bits": 160,
+      "output_bits": 80,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=400, r=240, c=160, d=80]",
+      "definition": "Keccak[b=400, r=240, c=160, d=80](M)=SPONGE[Keccak-f[400],pad10*1,240](M,80)"
+    }
+  },
+  {
+    "id": "keccak-hash-b800-r640-c160-d80",
+    "family": "keccak-hash",
+    "name": "Keccak[b=800, r=640, c=160, d=80]",
+    "full_rounds": 22,
+    "specification_source": "lslw2017-cross-linear-preimages",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-800",
+      "state_bits": 800,
+      "rate_bits": 640,
+      "capacity_bits": 160,
+      "output_bits": 80,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=800, r=640, c=160, d=80]",
+      "definition": "Keccak[b=800, r=640, c=160, d=80](M)=SPONGE[Keccak-f[800],pad10*1,640](M,80)"
+    }
+  },
+  {
+    "id": "keccak-hash-b200-r40-c160-d160",
+    "family": "keccak-hash",
+    "name": "Keccak[b=200, r=40, c=160, d=160]",
+    "full_rounds": 18,
+    "specification_source": "bnr2021-algebraic-collisions",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-200",
+      "state_bits": 200,
+      "rate_bits": 40,
+      "capacity_bits": 160,
+      "output_bits": 160,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=200, r=40, c=160, d=160]",
+      "definition": "Keccak[b=200, r=40, c=160, d=160](M)=SPONGE[Keccak-f[200],pad10*1,40](M,160)"
+    }
+  },
+  {
+    "id": "keccak-hash-b200-r72-c128-d128",
+    "family": "keccak-hash",
+    "name": "Keccak[b=200, r=72, c=128, d=128]",
+    "full_rounds": 18,
+    "specification_source": "bnr2021-algebraic-collisions",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-200",
+      "state_bits": 200,
+      "rate_bits": 72,
+      "capacity_bits": 128,
+      "output_bits": 128,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=200, r=72, c=128, d=128]",
+      "definition": "Keccak[b=200, r=72, c=128, d=128](M)=SPONGE[Keccak-f[200],pad10*1,72](M,128)"
+    }
+  },
+  {
+    "id": "keccak-hash-b400-r144-c256-d256",
+    "family": "keccak-hash",
+    "name": "Keccak[b=400, r=144, c=256, d=256]",
+    "full_rounds": 20,
+    "specification_source": "bnr2021-algebraic-collisions",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-400",
+      "state_bits": 400,
+      "rate_bits": 144,
+      "capacity_bits": 256,
+      "output_bits": 256,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=400, r=144, c=256, d=256]",
+      "definition": "Keccak[b=400, r=144, c=256, d=256](M)=SPONGE[Keccak-f[400],pad10*1,144](M,256)"
+    }
   }
 ]

@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Romulus finalist specification, Section 2.4.3 (Romulus-N) and its encryption algorithm.
+\AtlasFlow{$K,N,A,M$}
+  {Absorb AD using tweakable block-cipher calls}
+  {Nonce-based encryption\\$\rho$ feedback mixes state and plaintext}
+  {Final domain/counter handling\\Derive the tag from the final state}
+  {$(C,T)$}
+  {SKINNY-128-384+; counters/domains enter the tweakey.\\Romulus-N, not the two-pass Romulus-M.}
+

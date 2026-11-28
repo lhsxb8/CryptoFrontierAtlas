@@ -1,0 +1,17 @@
+% Original Atlas structure overview. Apache-2.0.
+% BLAKE3 specification, Sections 2–4 (compression, tree hashing and root output).
+\begin{tikzpicture}
+\foreach \x/\i in {0/0,2.3/1,4.6/2,6.9/3}{
+\node[box,text width=1.6cm] (c\i) at (\x,0) {Chunk $\i$\\1024 bytes};
+\node[accent,below=.4cm of c\i,text width=1.6cm,font=\sffamily\scriptsize] (h\i) {Blockwise\\7-round\\compression};
+\draw[wire] (c\i)--(h\i);}
+\coordinate (leftpair) at ($(h0.south)!.5!(h1.south)$);
+\coordinate (rightpair) at ($(h2.south)!.5!(h3.south)$);
+\node[box,below=.55cm of leftpair] (p0) {Parent CV};
+\node[box,below=.55cm of rightpair] (p1) {Parent CV};
+\draw[wire] (h0)--(p0); \draw[wire] (h1)--(p0); \draw[wire] (h2)--(p1); \draw[wire] (h3)--(p1);
+\coordinate (parents) at ($(p0.south)!.5!(p1.south)$);
+\node[accent,below=.55cm of parents,text width=5.4cm] (root) {Root compression + ROOT flag\\Output-block counter $\to$ digest / XOF};
+\draw[wire] (p0)--(root); \draw[wire] (p1)--(root);
+\node[note,below=.3cm of root,text width=7cm] {Illustrative four-chunk tree; arbitrary input uses the specified tree shape.\\Chaining values are not the final digest; catalog output: 256 bits.};
+\end{tikzpicture}

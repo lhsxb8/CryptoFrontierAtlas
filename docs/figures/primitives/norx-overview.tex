@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% NORX v3 specification, Section 2 (The NORX Family), initialization, absorption and finalization algorithms.
+\AtlasFlow{$K,N,A,M$}
+  {Initialize a 16-word state\\Inject parameters and key}
+  {Domain-separated duplex\\Header $\to$ payload $\to$ trailer}
+  {Final permutation and key injections\\Extract tag}
+  {$(C,T),\quad |T|=\AtlasTagBits$}
+  {NORX v3; parallelism $p=1$ in this catalog.\\Round core: XOR, AND, shifts and rotations.}
+

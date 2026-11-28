@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% GIFT-COFB finalist specification, Section 2, COFB encryption algorithm and construction figure.
+\AtlasFlow{$K,N,A,M$}
+  {GIFT-128 of the nonce\\Initialize state and a 64-bit offset}
+  {COFB combined feedback\\Absorb AD, then encrypt and absorb plaintext}
+  {Final-block offset/domain handling\\Extract the state as the tag}
+  {$(C,T),\quad |T|=128$}
+  {128-bit GIFT calls; 64-bit auxiliary offset.}
+

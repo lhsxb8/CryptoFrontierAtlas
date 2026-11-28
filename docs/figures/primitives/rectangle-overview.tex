@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Zhang et al., RECTANGLE, Sections 2.1–2.3 and Figures 3–4.
+\AtlasCipher{Four rows of sixteen bits}
+  {25 rounds\\AddRoundKey $\to$ SubColumn\\$\to$ ShiftRow}
+  {Final key XOR}
+  {80/128-bit\\schedule}
+  {Column S-boxes; row rotations $(0,1,12,13)$.}
+

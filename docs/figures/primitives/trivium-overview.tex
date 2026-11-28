@@ -1,0 +1,11 @@
+% Original Atlas structure overview. Apache-2.0.
+% De Cannière and Preneel, Trivium specifications, Sections 2.1–2.2 and Figure 1.
+\begin{tikzpicture}[node distance=.4cm]
+\node[box,text width=5.5cm] (init) {$K,N$ loading; $\AtlasInitSteps$ blank clocks};
+\node[accent,below=.55cm of init,text width=5.5cm] (regs) {Three coupled shift registers\\93 bits $\mid$ 84 bits $\mid$ 111 bits\\Linear taps + nonlinear AND feedback};
+\node[box,below=of regs,text width=5.5cm] (out) {XOR the three linear tap pairs\\One keystream bit per clock};
+\draw[wire] (init)--(regs); \draw[wire] (regs)--(out);
+\draw[wire] (regs.east)--++(.5,0)|- ($(regs.north)+(0,.2)$)--(regs.north);
+\node[note,below=.3cm of out,text width=5.7cm] {288-bit state; $C=M\oplus Z$.\\Feedback includes nonlinear terms; output uses linear taps.};
+\end{tikzpicture}
+

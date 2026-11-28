@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 5297, Sections 2.4–2.7.
+\AtlasFlow{$K=K_1\parallel K_2,\ A_1,\ldots,A_s,\ P$}
+  {$V=\operatorname{S2V}_{K_1}(A_1,\ldots,A_s,P)$\\S2V uses AES-CMAC}
+  {Clear the prescribed bits of $V$ to obtain $Q$}
+  {$C=\operatorname{CTR}_{K_2}(Q,P)$}
+  {$(V,C)$}
+  {Authenticate plaintext first; $V$ is the synthetic IV and tag.\\$\AtlasKeyBits$ bits denotes the combined key.}
+

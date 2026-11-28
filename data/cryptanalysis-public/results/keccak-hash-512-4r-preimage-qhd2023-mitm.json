@@ -1,0 +1,163 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-512-4r-preimage-qhd2023-mitm",
+  "title": "Keccak-512, 4 Rounds: Sponge MITM (QHD+23)",
+  "display": {
+    "name": "Sponge MITM",
+    "method": "mitm"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-512"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 4 rounds of Keccak-f[1600] in each permutation invocation, with the registered Keccak-512 padding and 512-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two message blocks; original or standard padding is handled by the final paragraph of Section4.3.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "sponge-mitm",
+    "milp-search",
+    "neutral-bits"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{504.58}",
+      "log2": 504.58,
+      "unit": "4-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Source total:2^400 + 2^400*464^3 + 2^394 + 2^503 + 2^495 + 2^493.36 + 2^503 + 2^503 + 2^384, approximately2^504.58 reduced evaluations. The linear solve term is natively bit operations and lower-order; no exact mixed-unit identity is certified. Padding changes its trial exponent to402 (Keccak) or404 (SHA3), without changing the source headline."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{108}",
+      "log2": 108,
+      "unit": "mitm-table-entries",
+      "qualifier": "estimate",
+      "note": "TableU stores2^108 entries, each containing108 variable bits and8 matching bits; no bytes conversion inferred."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.21–23, Section4.3, Algorithm1 and padding remark."
+    },
+    "components": [
+      {
+        "metric": "first-block-linear-system-consistency",
+        "value": null,
+        "expression": "2^{-214}",
+        "basis": "author_model",
+        "description": "Algorithm1 Line5 filter, not complete preimage success."
+      },
+      {
+        "metric": "remaining-boolean-equation-filter",
+        "value": null,
+        "expression": "2^{-120}",
+        "basis": "author_model",
+        "description": "Algorithm1 Line22 filter, not complete preimage success."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-512",
+      "definition": "Keccak-512(M)=SPONGE[Keccak-f[1600],pad10*1,576](M,512)",
+      "output_bits": 512
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Padded messages for the registered sponge",
+        "condition": "Two message blocks; original or standard padding is handled by the final paragraph of Section4.3."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "512-bit target digest",
+        "condition": "The complete digest is specified before the message search."
+      }
+    ],
+    "relation": "H(M)=y for the specified complete digest",
+    "output": {
+      "scope": "full",
+      "bits": 512,
+      "mask": null
+    },
+    "parameters": [],
+    "distinctness": "One message for the predetermined target; no freely chosen IV or output.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "qhd2023-sponge-mitm-preimages",
+      "locator": "PDF pp.21–23, Section4.3, Algorithm1 and padding remark.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/success/components"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit."
+  ],
+  "related_problem_ids": []
+}

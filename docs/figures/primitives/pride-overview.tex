@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Albrecht et al., Block Ciphers — Focus on the Linear Layer (PRIDE), Section 5.
+\AtlasCipher{Bitslice permutation; whitening with $k_0$}
+  {19 rounds\\Round-key XOR $\to$ S-boxes\\$\to$ bitsliced linear layer}
+  {Last round: key XOR and S-boxes only\\Whitening; inverse bitslice permutation}
+  {Byte-local\\subkey update}
+  {64-bit block; 128-bit key; 20 substitution layers.}
+

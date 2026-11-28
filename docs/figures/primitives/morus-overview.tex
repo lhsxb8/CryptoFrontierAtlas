@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% MORUS v2 specification, Sections 2–4 (state update and authenticated encryption).
+\AtlasFlow{$K,N,A,M$}
+  {Initialize five state registers\\XOR, AND and word/bit rotations}
+  {Absorb padded AD\\Generate ciphertext and inject plaintext}
+  {Inject AD/message lengths\\Final state updates and output function}
+  {$(C,T),\quad |T|=128$}
+  {Total state $\AtlasStateBits$ bits; MORUS v2 profiles.}
+

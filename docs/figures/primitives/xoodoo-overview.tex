@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Xoodoo design, permutation definition; Xoodyak finalist specification, Section 2 (Xoodoo[12]).
+\AtlasFlow{$3\times4$ lanes of 32 bits}
+  {$\theta$: column-parity mixing\\$\rho_{\mathrm{west}}$: plane shifts}
+  {$\iota$: round constant\\$\chi$: nonlinear column operation}
+  {$\rho_{\mathrm{east}}$: plane shifts\\Repeat 12 rounds}
+  {384-bit output state}
+  {Unkeyed Xoodoo permutation; Xoodyak adds the Cyclist mode.}
+
