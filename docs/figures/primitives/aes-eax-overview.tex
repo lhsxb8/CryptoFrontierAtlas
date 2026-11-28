@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Bellare, Rogaway and Wagner, The EAX Mode of Operation, Section 3 and Figure 3.
+\AtlasFlow{$K,\ N,\ A,\ P$}
+  {$n=\operatorname{OMAC}_K^{0}(N)$\\$a=\operatorname{OMAC}_K^{1}(A)$}
+  {$C=\operatorname{CTR}_K(n,P)$\\$c=\operatorname{OMAC}_K^{2}(C)$}
+  {$T=\operatorname{MSB}_{\AtlasTagBits}(n\oplus a\oplus c)$}
+  {$(C,T)$}
+  {Three domain-separated OMAC calls; one AES key.}
+

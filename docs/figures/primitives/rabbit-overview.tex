@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 4503, Sections 2.2–2.7.
+\AtlasStream{Key setup; optional IV setup\\Catalog uses the 64-bit IV interface}
+  {Eight 32-bit\\state words $x_j$}
+  {Eight counters\\+ carry bit}
+  {Counter update $\to$ nonlinear $g$ functions\\Mix neighboring words; extract the output}
+  {128-bit keystream block}
+  {513-bit total state, including the carry.}
+

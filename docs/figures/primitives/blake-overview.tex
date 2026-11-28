@@ -1,0 +1,6 @@
+% Original Atlas structure overview. Apache-2.0.
+% BLAKE SHA-3 submission, Sections 2.1–2.4 (compression, padding and parameter variants).
+\AtlasCompression{BLAKE compression\\$\AtlasCompressionRounds$ rounds of $G$ mixing\\XOR feed-forward}
+  {Padded message block $m_i$\\Salt and bit counter}
+  {Final serialization / truncation\\to $\AtlasOutputBits$ bits}
+  {ChaCha-derived ARX core; final-padding counter rules apply.}

@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Anderson, Biham and Knudsen, Serpent, cipher specification and round function.
+\AtlasCipher{Initial bit permutation / bitslice representation}
+  {31 rounds\\Key XOR $\to$ S-box layer $\to$ linear transform}
+  {Round 32: key XOR $\to$ S-box\\Final key XOR; inverse bit permutation}
+  {33 round\\keys}
+  {Eight 4-bit S-boxes cycle across 32 rounds.\\The final round omits the linear transform.}
+

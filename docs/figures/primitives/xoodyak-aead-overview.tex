@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Xoodyak finalist specification, Sections 2–3 (Cyclist, Xoodyak and AEAD mapping).
+\AtlasFlow{$K,N,A,M$}
+  {Cyclist initialization with the key\\Absorb nonce and associated data}
+  {Crypt: alternating Up / Down operations\\Xoodoo[12] produces output; plaintext enters state}
+  {Squeeze the authentication tag}
+  {$(C,T),\quad |T|=128$}
+  {384-bit Xoodoo state; keyed Cyclist domains.}
+

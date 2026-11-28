@@ -1,4 +1,6 @@
 import {test, expect} from '@playwright/test';
+import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
+import analysisVariants from '../../data/cryptanalysis-public/variants.json' with {type: 'json'};
 
 test.use({locale: 'en-US'});
 
@@ -97,11 +99,20 @@ test('directory and definitions retain standards and parameters without repeated
   await expect(page.locator('.atlas-page-heading p, .atlas-structure-heading p, .atlas-structure-edition')).toHaveCount(0);
   await expect(page.locator('.atlas-structure-parameters')).toContainText('1088 bits');
   await expect(page.locator('.atlas-structure-parameters')).toContainText('512 bits');
+  await expect(page.getByRole('searchbox', {name: 'Search analysis results', exact: true})).toBeVisible();
+  await page.locator('.atlas-structure-sources > summary').click();
+  await expect(page.locator('.atlas-structure-sources a').first()).toBeVisible();
+
+  // Definition-only pages retain their disclosure after SHA3 gains analyses.
+  const instance = catalog.instances.find(i => i.parameters.type === 'hash_function'
+    && !analysisVariants.some(v => v.id === i.id && v.family === i.family_id))!;
+  expect(instance).toBeTruthy();
+  await page.goto(`/#/cryptanalysis/ciphers/${instance.family_id}/${instance.id}`);
   const definition = page.locator('.atlas-instance-details');
   await expect(definition).not.toHaveAttribute('open', '');
   await expect(definition.locator('summary')).toHaveText('Definition');
   await definition.locator('summary').click();
-  await expect(definition).toContainText('domain separation');
+  await expect(definition).toContainText(catalog.primitives.find(p => p.id === instance.family_id)!.description);
   await expect(definition.locator('.atlas-metadata')).toBeVisible();
   await page.locator('.atlas-structure-sources > summary').click();
   await expect(page.locator('.atlas-structure-sources a').first()).toBeVisible();

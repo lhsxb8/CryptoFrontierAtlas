@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Banik et al., GIFT, Section 2 (Specifications).
+\AtlasCipher{$\AtlasBlockBits$-bit state}
+  {$\AtlasRounds$ rounds\\SubCells $\to$ PermBits\\$\to$ AddRoundKey and round constant}
+  {Output after the final round addition}
+  {128-bit\\key update}
+  {Round-key bits occupy selected state positions;\\GIFT-64 and GIFT-128 have different bit permutations.}
+

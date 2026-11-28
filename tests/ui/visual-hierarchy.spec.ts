@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
+import analysisFamilies from '../../data/cryptanalysis-public/ciphers.json' with {type: 'json'};
 
 test.use({locale: 'en-US'});
 
@@ -10,7 +11,12 @@ test('chapter headings and primitive names have distinct type roles in a respons
   ];
   for (const directory of directories) {
     const categories = catalog.categories.filter(category => category.domain === directory.domain);
-    const families = catalog.primitives.filter(family => categories.some(category => category.id === family.category));
+    const families = [
+      ...catalog.primitives.filter(family => categories.some(category => category.id === family.category)),
+      ...(directory.domain === 'symmetric' ? analysisFamilies : [])
+        .filter(family => !catalog.primitives.some(p => p.id === family.id))
+        .map(family => ({id: family.id, category: family.primitive_type})),
+    ];
     const entryCount = families.length + (directory.domain === 'asymmetric' ? catalog.hard_problems.length : 0);
     for (const width of [1440, 768, 375, 320]) {
       await page.setViewportSize({width, height: 900});

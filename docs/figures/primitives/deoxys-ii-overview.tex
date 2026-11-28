@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Deoxys specification, Section 2.3.2 (Deoxys-II) and Section 2.4 (Deoxys-BC).
+\AtlasFlow{$K,N,A,M$}
+  {Domain-separated tweakable-cipher authentication\\of associated data and plaintext}
+  {Bind nonce and compute tag $T$}
+  {Tag-dependent tweaks + nonce/counters\\Generate keystream and XOR with $M$}
+  {$(C,T),\quad |T|=128$}
+  {Deoxys-BC-256 / 384; authenticate before encryption.}
+

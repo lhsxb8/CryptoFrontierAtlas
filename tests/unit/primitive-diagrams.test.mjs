@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createRequire} from 'node:module';
+import {readFileSync, readdirSync} from 'node:fs';
 import {diagramFixture} from '../helpers/diagram-fixtures.mjs';
 const {validateDiagramSvg, validateDiagramAssets, loadDiagramRegistry, diagramJobs, parameterMacros, digest} = createRequire(import.meta.url)('../../lib/node/primitive-diagrams.cjs');
+
+test('drawing sources do not contain damaged TeX commands or string-escape control characters', () => {
+  const directory = new URL('../../docs/figures/primitives/', import.meta.url);
+  for (const file of readdirSync(directory).filter(file => file.endsWith('.tex'))) {
+    const source = readFileSync(new URL(file, directory), 'utf8');
+    assert.doesNotMatch(source, /[\x00-\x09\x0B\x0C\x0E-\x1F]/, file);
+    assert.doesNotMatch(source, /(?<!\\)\b(?:text|mathrm|operatorname)\{/, file);
+  }
+});
 
 test('synthetic structure registry and assets validate without a TeX toolchain', t => {
   const {root, catalog, manifest} = diagramFixture(t);
@@ -79,6 +89,44 @@ test('numeric macro derivation distinguishes exact AES and Keccak Round conventi
   assert.match(permutation, /\\AtlasRoundStart\}\{12\}/);
   const family = parameterMacros({...job, family_id: 'keccak', instances: [{parameters: {rounds: 24}}, {parameters: {rounds: 12}}]});
   assert.match(family, /\\AtlasRoundStart\}\{24-n\}/);
+});
+
+test('expanded diagrams bind differing rotation, round and rate conventions explicitly', () => {
+  const macros = (family_id, ...parameters) => parameterMacros({family_id, instances: parameters.map(parameters => ({parameters}))});
+  const has = (source, name, value) => assert(source.includes(`\\newcommand{\\Atlas${name}}{${value}}`));
+  const speck16 = macros('speck', {block_bits: 32, rounds: 22});
+  has(speck16, 'HalfBlock', 16); has(speck16, 'SpeckAlpha', 7); has(speck16, 'SpeckBeta', 2);
+  const speck64 = macros('speck', {block_bits: 128, rounds: 34});
+  has(speck64, 'HalfBlock', 64); has(speck64, 'SpeckAlpha', 8); has(speck64, 'SpeckBeta', 3);
+  const speckFamily = macros('speck', {block_bits: 32}, {block_bits: 128});
+  has(speckFamily, 'SpeckAlpha', '\\alpha'); has(speckFamily, 'SpeckBeta', '\\beta');
+  for (const rounds of [10, 12, 14]) has(macros('mantis', {rounds}), 'DoubleRounds', rounds / 2);
+  for (const rounds of [16, 24]) has(macros('qarma', {rounds}), 'QarmaRounds', (rounds - 2) / 2);
+  has(macros('qarma', {rounds: 16}, {rounds: 24}), 'QarmaRounds', 'r');
+  has(macros('led', {rounds: 48}), 'FourRoundGroups', 12);
+  for (const [compression_rounds, finalization_rounds] of [[2, 4], [4, 8]]) {
+    const sip = macros('siphash', {compression_rounds, finalization_rounds});
+    has(sip, 'CompressionRounds', compression_rounds); has(sip, 'FinalizationRounds', finalization_rounds);
+  }
+  const photon = macros('photon', {state_bits: 100, rate_bits: 20, capacity_bits: 80, squeeze_bits: 16});
+  has(photon, 'Rate', 20); has(photon, 'Capacity', 80); has(photon, 'SqueezeBits', 16);
+  has(macros('photon-permutation', {state_bits: 100}, {state_bits: 144}), 'StateBits', 'b');
+  has(macros('sha2', {state_bits: 256}, {state_bits: 512}), 'StateBits', '8w');
+  has(macros('photon', {squeeze_bits: 16}, {squeeze_bits: 36}), 'SqueezeBits', 'r_{out}');
+  const lol = macros('lol2-scmac', {stream_state_bits: 1280, mac_state_bits: 768, tag_bits: 128});
+  has(lol, 'StreamStateBits', 1280); has(lol, 'MacStateBits', 768); has(lol, 'TagBits', 128);
+});
+
+test('expanded asymmetric diagrams keep tree, lattice and code dimensions separate', () => {
+  for (const [field, macro, value] of [
+    ['tree_height', 'TreeHeight', 20], ['tree_layers', 'TreeLayers', 4],
+    ['polynomial_degree', 'PolynomialDegree', 512], ['modulus', 'Modulus', 12289],
+    ['lattice_dimension', 'LatticeDimension', 640], ['code_length', 'CodeLength', 3488],
+    ['ring_degree', 'RingDegree', 761], ['error_capacity', 'ErrorCapacity', 64],
+  ]) {
+    const source = parameterMacros({family_id: 'fixture-scheme', instances: [{parameters: {scheme: 'fixture', [field]: value}}]});
+    assert(source.includes(`\\newcommand{\\Atlas${macro}}{${value}}`));
+  }
 });
 
 test('hash diagrams distinguish XOR feed-forward, word count and byte order', () => {

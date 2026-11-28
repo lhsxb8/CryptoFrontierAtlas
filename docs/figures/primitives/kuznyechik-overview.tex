@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 7801, Sections 4.2, 4.4 and 4.5.
+\AtlasCipher{128-bit state}
+  {9 LSX rounds\\Key XOR $\to$ S-box layer $\to$ linear $L$}
+  {Final XOR with the tenth subkey}
+  {Ten\\128-bit keys}
+  {$L$ consists of 16 applications of the byte-shift map $R$.}
+

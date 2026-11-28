@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% SPARKLE finalist specification, Section 2.4 (Schwaemm), Algorithms 2.13–2.20.
+\AtlasFlow{$N\parallel K$}
+  {Big SPARKLE permutation\\State size $\AtlasStateBits$, rate $\AtlasRate$}
+  {Absorb AD; encrypt plaintext with $\rho$ feedback\\Rate whitening from the capacity part}
+  {Big SPARKLE at phase ends\\$T=S_{\mathrm{capacity}}\oplus K$}
+  {$(C,T),\quad |T|=\AtlasTagBits$}
+  {Slim permutations between blocks; separate final-block domains.}
+

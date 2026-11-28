@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
 import pkg from '../../package.json' with {type: 'json'};
+import analysisVariants from '../../data/cryptanalysis-public/variants.json' with {type: 'json'};
 
 test.use({locale: 'en-US'});
 const symmetricCategories = catalog.categories.filter(c => c.domain === 'symmetric');
@@ -62,9 +63,10 @@ test('every public instance deep link resolves, including hash, XOF and permutat
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const instance of catalog.instances) {
+    const analysisVariant = analysisVariants.find(v => v.id === instance.id && v.family === instance.family_id);
     await page.goto('/#' + instancePath(instance));
-    await expect(page.getByRole('heading', {level: 1})).toHaveText(instance.name);
-    if (['aes', 'aes-dm', 'aes-mmo', 'aes-mp'].includes(instance.family_id)) {
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(analysisVariant?.name ?? instance.name);
+    if (analysisVariant) {
       await expect(page.getByRole('searchbox', {name: 'Search analysis results', exact:true})).toBeVisible();
       await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target',instance.id);
     } else {

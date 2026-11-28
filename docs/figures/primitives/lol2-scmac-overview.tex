@@ -1,0 +1,14 @@
+% Original Atlas structure overview. Apache-2.0.
+% SCMAC and LOL2.0, Section III.A, Algorithms 2–3; Sections V.B–V.C, Algorithms 5–6.
+\begin{tikzpicture}[node distance=.45cm]
+\node[box,text width=5.7cm] (init) {LOL2.0 initialization with $(K,N)$\\Copy selected stream registers into MacState};
+\node[accent,below=.6cm of init,xshift=-1.6cm,text width=2.25cm] (sc) {ScState\\$\AtlasStreamStateBits$ bits\\$M\oplus Z\to C$};
+\node[accent,right=.5cm of sc,text width=2.25cm] (mac) {MacState\\$\AtlasMacStateBits$ bits\\Absorb $A,M$};
+\node[box,below=.6cm of sc,xshift=1.6cm,text width=5.7cm] (final) {Absorb encoded lengths into MacState\\Feedback into ScState; diffuse; output tag};
+\draw[wire] (init.south)--++(0,-.2)-|(sc.north);
+\draw[wire] (init.south)--++(0,-.2)-|(mac.north);
+\draw[wire] (sc.south)--++(0,-.2)-|(final.north);
+\draw[wire] (mac.south)--++(0,-.2)-|(final.north);
+\node[note,below=.3cm of final,text width=6cm] {Mini / Double LFSR2 profiles; tag $\AtlasTagBits$ bits.\\Stream and authentication states are distinct.};
+\end{tikzpicture}
+

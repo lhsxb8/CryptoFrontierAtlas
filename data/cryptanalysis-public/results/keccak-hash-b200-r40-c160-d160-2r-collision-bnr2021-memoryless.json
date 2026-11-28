@@ -1,0 +1,191 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-memoryless",
+  "title": "Keccak[b=200, r=40, c=160, d=160], 2 Rounds: Algebraic Inner Collision · Cycle Finding (BNR21)",
+  "display": {
+    "name": "Algebraic Inner Collision · Cycle Finding",
+    "method": "algebraic"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b200-r40-c160-d160"
+    ],
+    "rounds": 2,
+    "full_round": false,
+    "round_convention": "keccak-source-defined-two-rounds-index-unconfirmed",
+    "description": "Two source-defined Keccak-p rounds per invocation. Numeric endpoints are not stated. The source cancels both fixed iota constants in the relevant difference equations; arbitrary-constant applicability is a source-derived observation, not a separately specified interval."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Distinct reachable multi-block paths from zero IV. Equalize their rate portions with one corrective block each, then append a common continuation and identical original padding.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the exact source-defined sponge, requested digest and round interval; preserve the fixed zero IV and padding.",
+      "The deterministic inner-state/path map is assumed to behave as the source random functional graph."
+    ]
+  },
+  "techniques": [
+    "algebraic inner collision",
+    "linear constraints",
+    "cycle finding"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{66}*(640/41)*(32/17)^3 approximately 2^{73}",
+      "log2": 73,
+      "unit": "2-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Section9.2 native conversion uses205logic operations per round and matrix-vector work r*c/410 per two-round call; allocation n3=5,n2=1,e=39,n=22. Section9.2 memoryless extension claims the same leading time under a random-map assumption."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separately reported secret-oracle data requirement."
+    },
+    "memory": {
+      "status": "qualitative",
+      "reported": "negligible",
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Author qualitative cycle-finding storage claim; no exact bound including the precomputed linear map. Not zero storage."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; unknown is not zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked source supplies expected work, bounded generation costs or an observed example, but does not quantify whole-attack success at a fixed complete budget. Component events are retained separately.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.3–11,19–27; inner-to-full padded collision reduction, Examples5–12, Sections7–9, native two-round calls and birthday model."
+    },
+    "components": [
+      {
+        "metric": "birthday-collection-under-source-sample-budget",
+        "value": 0.5,
+        "expression": "source states1/2 at N=2^{s/2}",
+        "description": "Section9.2 describes the collision event after collecting sqrt(2^s) states, not an explicitly bound probability at the final headline cost. Exact independent-uniform asymptotics give1-exp(-1/2); source constants are unresolved.",
+        "basis": "author_model"
+      },
+      {
+        "metric": "full-digest-conversion-given-valid-distinct-inner-pair",
+        "value": 1,
+        "expression": "1",
+        "description": "Conditional deterministic equalization of rate portions, followed by common padding and squeeze; not success of finding the inner pair.",
+        "basis": "author_model"
+      },
+      {
+        "metric": "two-generated-states-have-equal-capacity",
+        "value": null,
+        "expression": "2^{-132}*(17/32)^6",
+        "description": "Section9.2 biased pair-collision probability, conditional on the source generation model; not whole-search probability.",
+        "basis": "author_model"
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=200, r=40, c=160, d=160]",
+      "definition": "Keccak[b=200, r=40, c=160, d=160](M)=SPONGE[Keccak-f[200],pad10*1,40](M,160)",
+      "output_bits": 160
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct valid messages for the registered sponge",
+        "condition": "Distinct reachable multi-block paths from zero IV. Equalize their rate portions with one corrective block each, then append a common continuation and identical original padding."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the full requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 160,
+      "mask": null
+    },
+    "parameters": [],
+    "distinctness": "Two distinct messages, with fixed zero IV and valid padding.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": [
+      "The inspected source does not state numeric round-index endpoints; retain its two-round convention without assuming initial Keccak-f rounds."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "bnr2021-algebraic-collisions",
+      "locator": "PDF pp.3–11,19–27; inner-to-full padded collision reduction, Examples5–12, Sections7–9, native two-round calls and birthday model.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Targeted primary-text extraction with native resource accounting and separate complete/component success events. Not independent attack reproduction or a completed full-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of a full-round standardized function. Primary-text extraction is not independent attack reproduction.",
+    "These are small-width original-padding hash constructions, not standard SHA3. The source full-output reduction works for any chosen finite d; this record fixes one explicit digest width.",
+    "The source implementation checks a60-bit partial-state collision on b100,r30,c70, not a full inner collision or complete digest collision for these targets.",
+    "Final corrective blocks, padding and optional digest verification are not separately charged in the source leading inner-search cost. Gaussian precomputation is not a quantified reusable setup budget."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/success/components",
+      "label": "Birthday-budget normalization",
+      "description": "The source assigns1/2 to sqrt(2^s) collected states. An exact independent-uniform interpretation tends to1-exp(-1/2), not1/2; the headline time also includes an unexplained leading factor2. Preserve the author component without promoting it to whole-attack success.",
+      "observations": [
+        {
+          "source_id": "bnr2021-algebraic-collisions",
+          "locator": "PDF p.26, Section9.2 opening and cost formulas.",
+          "reported": "Collision probability1/2 after2^(s/2) states; printed optimized time formulas have a leading factor2."
+        },
+        {
+          "source_id": "bnr2021-algebraic-collisions",
+          "locator": "Independent arithmetic check of the Section9.2 stated uniform birthday model.",
+          "reported": "At N=sqrt(2^s),1-exp(-N(N-1)/(2*2^s)) tends to1-exp(-1/2); probability1/2 requires approximately sqrt(2*ln2)*sqrt(2^s)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 9861, Section 3 (KangarooTwelve / KT128 / KT256).
+\AtlasFlow{$M,\ S,\ L$}
+  {Append encoded customization\\Split into $\AtlasChunkBytes$-byte chunks}
+  {Short input: direct root hashing\\Long input: TurboSHAKE leaves $\to$ chaining values}
+  {Root absorbs first chunk, framed chaining values\\and final node-count encoding}
+  {Requested $L$ output bits}
+  {KT128 / KT256 use distinct chaining-value lengths.\\Leaf and root domains are different.}
+

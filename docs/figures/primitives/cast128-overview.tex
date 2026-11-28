@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 2144, Sections 2.1–2.4.
+\AtlasFeistel{64-bit block split into 32-bit halves}
+  {$F_1,F_2,F_3$\\rotate\\S-boxes\\mix}
+  {$\AtlasRounds$ Feistel rounds\\Output the specified final half order}
+  {Key $\AtlasKeyBits$ bits; masking and rotation subkeys.\\12 rounds for keys up to 80 bits; otherwise 16.}
+

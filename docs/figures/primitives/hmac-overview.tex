@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 2104, Sections 2 and 5.
+\AtlasFlow{$K,\ M$}
+  {Normalize $K$ to a $\AtlasBlockBits$-bit block $K'$}
+  {Inner hash\\$u=H((K'\oplus\mathrm{ipad})\parallel M)$}
+  {Outer hash\\$T=H((K'\oplus\mathrm{opad})\parallel u)$}
+  {$T\in\{0,1\}^{\AtlasTagBits}$}
+  {$H$: the selected SHA-2 instance; distinct inner/outer pads.}
+

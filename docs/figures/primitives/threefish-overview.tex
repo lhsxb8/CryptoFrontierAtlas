@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Skein v1.3 specification, Section 3.3 (Threefish, MIX, permutation and subkeys).
+\AtlasCipher{Split into 64-bit words\\Initial additive subkey injection}
+  {MIX pairs: add, rotate, XOR; permute words\\Intermediate subkeys at four-round boundaries}
+  {Final additive subkey injection}
+  {Key + tweak\\+ parity}
+  {$\AtlasRounds$ rounds; $\AtlasBlockBits$-bit block; 128-bit tweak.}

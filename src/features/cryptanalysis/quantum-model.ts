@@ -7,6 +7,7 @@ export const quantumQueryTags: Record<QuantumModel['query_model'], ModelTag> = {
   classically_known_pairs: { id: 'q1', label: 'Q1', tone: 'query', description: 'Quantum computation with classical target-oracle queries.' },
   coherent_secret_oracle: { id: 'q2', label: 'Q2', tone: 'coherent', description: 'Quantum computation with superposition access to the secret-key target oracle.' },
   offline_public_cipher_evaluation: { id: 'offline', label: 'Public function', tone: 'neutral', description: 'Offline quantum evaluation of a public function; no secret-key target oracle. Q1/Q2 does not describe this target.' },
+  offline_public_function_evaluation: { id: 'offline', label: 'Public function', tone: 'neutral', description: 'Offline quantum evaluation of a public function; no secret-key target oracle. Q1/Q2 does not describe this target.' },
 };
 export const quantumMemoryTags: Record<NonNullable<QuantumModel['memory_model']>, ModelTag> = {
   qram: { id: 'qram', label: 'qRAM', tone: 'memory', description: 'Coherent random access to the source-defined memory table. See the recorded assumptions for its contents and scope.' },

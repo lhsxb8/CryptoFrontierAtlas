@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% De Cannière, Dunkelman and Knežević, KATAN and KTANTAN, Sections 4–5 (shared core and fixed-key selection).
+\AtlasCipher{Split block into two unequal shift registers}
+  {254 numbered rounds\\KATAN-family nonlinear feedback\\Irregular round bit and selected key bits}
+  {Concatenate the registers}
+  {Select from\\fixed key}
+  {Block size $\AtlasBlockBits$ bits; KTANTAN keeps key bits fixed,\\unlike KATAN's evolving key LFSR.}

@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% JH specification, Sections 2–3 (F8 compression, E8 and hash construction).
+\AtlasCompression{$E_8(h_i\oplus(m_i\parallel0^{512}))$\\$\oplus(0^{512}\parallel m_i)$}
+  {Padded 512-bit message block $m_i$}
+  {Truncate the final 1024-bit chaining state\\to $\AtlasOutputBits$ output bits}
+  {42-round $E_8$; message enters opposite halves before/after it.}
+

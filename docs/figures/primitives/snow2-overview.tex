@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Ekdahl and Johansson, A New Version of the Stream Cipher SNOW, Section 4 and Figure 2 (SNOW 2.0, not the earlier Section 2 construction).
+\AtlasStream{Load key/IV; $\AtlasInitSteps$ initialization clocks}
+  {16-word LFSR\\over $\mathrm{GF}(2^{32})$}
+  {2-word FSM\\Addition + S-box}
+  {FSM output XOR the selected LFSR word}
+  {32-bit keystream word}
+  {SNOW 2.0; no third FSM register.}

@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 6229, Sections 1–2 (profile); OpenSSL 3.0.0, crypto/rc4/rc4_skey.c RC4_set_key and crypto/rc4/rc4_enc.c RC4 (KSA/PRGA).
+\AtlasFlow{$K$}
+  {KSA: initialize and key-permute $S[0..255]$}
+  {PRGA: increment $i$; update $j$\\Swap $S[i]$ and $S[j]$}
+  {$z=S[(S[i]+S[j])\bmod256]$}
+  {Byte stream $Z$; $C=M\oplus Z$}
+  {Historical RC4 profile; no nonce or authentication layer.}

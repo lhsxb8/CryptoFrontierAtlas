@@ -3,14 +3,15 @@
 The directory and analysis views use the same `StructurePanel`. It appears after
 instance navigation, before detailed definitions or result controls. Family pages
 show a shared structure and compact instance comparison. Concrete instances use
-parameter-bound drawings. The overview is initially selected; a second view
+parameter-bound drawings. The overview is initially selected; where provided, a second view
 explains the round or internal construction. Keyboard-accessible enlargement,
 collapse, scientific captions and SVG/LaTeX downloads are included. Headings have
 no explanatory subtitle. Family views omit the parameter sidebar; instance views
 show their parameters once, alongside the figure. Full definitions remain
 available on demand. Sources and drawing attribution share one disclosure.
-Narrow screens receive separately authored vertical overview SVGs through
-`picture`; complex detail views remain scrollable at a readable size. A scroll
+Where a separate compact layout is registered, narrow screens receive a vertical
+overview SVG through `picture`; other overviews scale directly. Complex detail
+views remain scrollable at a readable size. A scroll
 hint appears only when the active detail image actually overflows its container.
 
 ## Sources and scope
@@ -30,8 +31,10 @@ but do not generate or expose downloadable figures. `source_checked` bindings
 require an overview and usable templates. Every concrete catalog instance still
 needs a binding; omission is a validation error. Definition-only families do not
 need a figure. Parameter tables remain visible for instances awaiting drawings.
-The expanded symmetric collection has pending drawings rather than copies of
-unrelated cipher structures. Changing the registry requires regenerating the
+All 409 concrete catalog instances across 166 families now have source-checked
+drawings. The remaining definition-only families have no invented parameter sets
+or instance drawings. Pending bindings remain supported for future additions.
+Changing the registry requires regenerating the
 manifest even when the existing SVG and TeX bytes are unchanged.
 
 The library covers AES, TDEA, IETF ChaCha20, SHA-2, SHA-3, SHAKE, Keccak,
@@ -59,6 +62,23 @@ widths without a second layout asset. A single-view binding puts enlargement in
 the heading, without a redundant tab strip or toolbar row. Detailed validity
 checks remain in the cited specifications and captions;
 the drawings are explanatory, not executable protocol implementations.
+
+The expanded library adds reviewed single-view overviews for block and stream
+ciphers, hashes, permutations, AEAD, MACs, signatures and KEMs. Each template
+specifies its own operations and boundaries. Shared layout commands in the theme
+provide typography, boxes and connections, not inherited algorithm definitions.
+The registry identifies inspected specifications and supplementary implementation
+cross-checks separately; external text and code are not copied into the figures.
+
+Parameter bindings preserve different conventions: SPECK's 16-bit-word rotation
+exception; TEA/XTEA cycles versus half-rounds; MANTIS outer rounds versus QARMA
+nonlinear layers; SipHash compression versus finalization rounds; and PHOTON
+absorption versus squeezing rates. Stream drawings distinguish LFSRs, nonlinear
+registers and finite-state machines. LOL2.0-SCMAC keeps its authentication state
+separate from the underlying generator. CRAFT's final linear round, uBlock's byte
+permutations and per-block hash feed-forward are explicit. KEM diagrams follow
+the registered editions, including salt binding and scheme-specific rejection;
+stateful signatures distinguish a hierarchy of keys from a hypertree.
 
 AES-DM/MMO/MP use a dedicated parameter-bound
 overview with the source-defined AES input/key roles, feed-forward XORs and
@@ -122,6 +142,11 @@ source. Manifest hashes participate in the public data revision.
   desktop, 320/375-pixel screens, keyboard navigation and grayscale readability.
 - Run `npm run check`, `npm run build`, `npm run check:release`, affected browser
   tests and local-profile routing checks when available.
+
+The browser suite visits every checked family, instance and view on desktop and
+mobile in bounded per-family tests, checking image loads, captions, exact-target
+TeX downloads and horizontal overflow. Macro regressions cover the parameter
+conventions above. Definition-only and future pending bindings remain distinct.
 
 Original drawing code and generated figures follow the repository's Apache-2.0
 license. Registry/editorial metadata follows the dataset license. External papers,

@@ -462,6 +462,7 @@
         "/name",
         "/key_bits",
         "/block_bits",
+        "/state_bits",
         "/full_rounds",
         "/specification_source",
         "/compression",
@@ -469,7 +470,17 @@
         "/compression/cipher_variant_id",
         "/compression/name",
         "/compression/definition",
-        "/compression/output_bits"
+        "/compression/output_bits",
+        "/sponge",
+        "/sponge/permutation_variant_id",
+        "/sponge/state_bits",
+        "/sponge/rate_bits",
+        "/sponge/capacity_bits",
+        "/sponge/output_bits",
+        "/sponge/domain_suffix",
+        "/sponge/padding",
+        "/sponge/name",
+        "/sponge/definition"
       ],
       "internal": [],
       "transforms": {}

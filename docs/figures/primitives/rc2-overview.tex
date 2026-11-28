@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 2268, Sections 2–3.
+\AtlasCipher{Four 16-bit words}
+  {5 MIX rounds $\to$ MASH\\6 MIX rounds $\to$ MASH\\5 MIX rounds}
+  {Serialize four 16-bit words}
+  {Expand to\\64 words}
+  {MIX uses addition, Boolean terms and rotations.\\MASH uses data-indexed subkeys; 16 MIX rounds in total.}
+

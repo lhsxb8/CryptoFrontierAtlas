@@ -1,0 +1,11 @@
+% Original Atlas structure overview. Apache-2.0.
+% NIST SP 800-38C, Sections 6.1–6.2 and Appendix A.
+\begin{tikzpicture}[node distance=.5cm]
+\node (in) {$K,\ N,\ A,\ P$};
+\node[accent,below=of in,text width=5.4cm] (mac) {Format $B_0$, $A$ and $P$\\CBC-MAC with AES};
+\node[box,below=of mac,text width=5.4cm] (ctr) {Counter blocks $A_0,A_1,\ldots$\\$S_i=E_K(A_i)$};
+\node[accent,below=of ctr,text width=5.4cm] (out) {$C=P\oplus(S_1\parallel S_2\parallel\cdots)$\\Mask the CBC-MAC tag with $S_0$};
+\draw[wire] (in)--(mac); \draw[wire] (mac)--(ctr); \draw[wire] (ctr)--(out);
+\node[note,below=.3cm of out,text width=6cm] {Authenticate plaintext; tag $=\AtlasTagBits$ bits.\\The first counter block masks the tag, not the message.};
+\end{tikzpicture}
+

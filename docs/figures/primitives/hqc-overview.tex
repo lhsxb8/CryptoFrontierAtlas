@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% HQC v5.1 specification, HQC-PKE.Encrypt/Decrypt and HQC-KEM.Encaps/Decaps.
+\AtlasFlow{$\mathrm{pk},\ m,\ \mathrm{salt}$}
+  {Derive shared key and encryption coins\\from $H(\mathrm{pk}),m,\mathrm{salt}$}
+  {QC-code PKE\\Sparse polynomial products + encoded message\\Ciphertext includes the salt}
+  {Decapsulate: decode, derive coins, re-encrypt\\Select derived key or secret rejection key}
+  {Shared secret; code length $\AtlasCodeLength$}
+  {HQC v5.1: public decoding code, not a hidden Goppa code.}

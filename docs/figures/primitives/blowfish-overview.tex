@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Schneier, Description of a New Variable-Length Key, 64-Bit Block Cipher (Blowfish), algorithm description.
+\AtlasCipher{Split into two 32-bit halves}
+  {16 Feistel rounds\\XOR $P_i$, keyed S-box $F$, XOR and exchange}
+  {Undo final exchange\\Apply the last two P-array keys}
+  {P-array\\+ S-boxes}
+  {Key expansion initializes both subkeys and four S-boxes.}
+

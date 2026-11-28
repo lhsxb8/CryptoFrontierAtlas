@@ -95,6 +95,8 @@ const termLabels: Record<string, string> = {
   classically_known_pairs: 'Classical known plaintext–ciphertext pairs',
   coherent_secret_oracle: 'Coherent access to a secret-key oracle',
   offline_public_cipher_evaluation: 'Offline quantum evaluation of the public cipher',
+  offline_public_function_evaluation: 'Offline quantum evaluation of the public function',
+  offline_public_hash_evaluation: 'Offline public hash evaluation',
   logical_circuit: 'Logical-circuit resources',
   quantum_algorithm: 'Quantum-algorithm resources',
   related_key_chosen_plaintext_encryption: 'Related-key chosen-plaintext encryption',

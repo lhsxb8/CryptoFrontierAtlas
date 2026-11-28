@@ -147,6 +147,7 @@ export function instanceGroups(variants: readonly CipherVariant[]) {
 
 export function variantParameters(variant: CipherVariant): string {
   if (variant.compression) return `${variant.compression.output_bits}-bit compression output · ${variant.full_rounds} underlying cipher rounds`;
+  if (variant.sponge) return `${variant.sponge.output_bits === null ? 'Variable output' : `${variant.sponge.output_bits}-bit output`} · ${variant.sponge.rate_bits}-bit rate · ${variant.sponge.capacity_bits}-bit capacity · ${variant.full_rounds} permutation rounds`;
   const parameters = [];
   if (variant.key_bits !== undefined) parameters.push(`${variant.key_bits}-bit key`);
   if (variant.block_bits !== undefined) parameters.push(`${variant.block_bits}-bit block`);

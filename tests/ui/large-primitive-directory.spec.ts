@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type:'json'};
 import registry from '../../data/primitives/diagrams.json' with {type:'json'};
+import analysisFamilies from '../../data/cryptanalysis-public/ciphers.json' with {type:'json'};
 
 test.use({locale:'en-US'});
 
@@ -12,7 +13,10 @@ test('large directory previews categories, paginates completely and searches hid
   await expect(page.getByRole('tab')).toHaveCount(0);
   for(const category of categories){
     const group=page.locator(`[data-category="${category.id}"]`);
-    const count=catalog.primitives.filter(p=>p.category===category.id).length;
+    const count=new Set([
+      ...catalog.primitives.filter(p=>p.category===category.id).map(p=>p.id),
+      ...analysisFamilies.filter(p=>p.primitive_type===category.id).map(p=>p.id),
+    ]).size;
     await expect(group.locator('.atlas-family-card')).toHaveCount(Math.min(count,6));
     await expect(group.locator('.atlas-group-count')).toHaveText(`${Math.min(count,6)} / ${count}`);
   }
@@ -36,7 +40,7 @@ test('large directory previews categories, paginates completely and searches hid
   await page.locator('.atlas-family-card').click();
   await page.getByRole('combobox',{name:'All Instances'}).selectOption('simon-128-256');
   await expect(page.getByRole('heading',{level:1})).toHaveText('SIMON-128-256');
-  await expect(page.locator('.atlas-parameter-fallback')).toContainText('72');
+  await expect(page.locator('.atlas-structure-parameters')).toContainText('72');
   expect(errors).toEqual([]);
 });
 
@@ -75,19 +79,24 @@ test('extended parameter displays preserve units and primary references at 320 p
   ]as const;
   for(const [family,id,values]of profiles){
     await page.goto(`/#/cryptanalysis/ciphers/${family}/${id}`);
-    const params=page.locator('.atlas-parameter-fallback');
+    const params=page.locator('.atlas-structure-parameters');
     await expect(params).toBeVisible();for(const value of values)await expect(params).toContainText(value);
-    await expect(page.locator('.atlas-structure')).toHaveCount(0);
-    await expect(page.locator('.atlas-structure-pending')).toContainText('Diagram pending');
+    await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target',id);
+    await expect(page.locator('.atlas-structure-pending,.atlas-parameter-fallback')).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
   }
 });
 
-test('pending diagrams are explicitly registered without fake downloadable figures',async({request})=>{
+test('reviewed bindings expose their views while future pending bindings cannot expose figures',async({request})=>{
   const data=await(await request.get('/atlas-diagrams.json')).json();
-  for(const entry of registry.diagrams.filter(d=>d.review.status==='pending')){
-    expect(entry.views).toHaveLength(0);
-    expect(data.manifest.assets.some((a:{family_id:string})=>a.family_id===entry.family_id)).toBe(false);
+  for(const entry of registry.diagrams){
+    const assets=data.manifest.assets.filter((a:{family_id:string})=>a.family_id===entry.family_id);
+    if(entry.review.status==='pending'){
+      expect(entry.views).toHaveLength(0);expect(assets).toHaveLength(0);
+    }else{
+      expect(entry.views.some(v=>v.id==='overview')).toBe(true);
+      expect(assets).toHaveLength((entry.instance_ids.length+1)*(entry.views.length+('compact_template'in entry?1:0)));
+    }
     for(const id of entry.instance_ids)expect(catalog.instances.some(i=>i.id===id&&i.family_id===entry.family_id)).toBe(true);
   }
 });

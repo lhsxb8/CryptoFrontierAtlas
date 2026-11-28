@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Schneier et al., Twofish: A 128-Bit Block Cipher, Section 3 and encryption structure.
+\AtlasCipher{Input whitening of four 32-bit words}
+  {16 Feistel-style rounds\\Keyed $g$ functions, MDS, PHT and rotations}
+  {Final word ordering\\Output whitening}
+  {Subkeys\\+ keyed $g$}
+  {Key $\AtlasKeyBits$ bits; $g$ uses key-dependent S-boxes.}
+

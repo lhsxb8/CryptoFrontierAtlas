@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 8439, Section 2.5 and Section 2.5.1.
+\AtlasFlow{$(r,s),\ M$}
+  {Clamp $r$; split $M$ into at most 16-byte blocks}
+  {$a_0=0$\\$a_i=(a_{i-1}+n_i)\,r\bmod(2^{130}-5)$}
+  {$T=(a_\ell+s)\bmod 2^{128}$}
+  {$128$-bit tag}
+  {$n_i$: little-endian block with an appended $1$ bit.\\One-time key $(r,s)$; no nonce-to-pad derivation here.}
+

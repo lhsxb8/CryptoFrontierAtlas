@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% BIKE round-4 v5.1 specification, Section 2.2, Table 3 and Section 2.3.
+\AtlasFlow{$h,\ m$}
+  {Derive fixed-weight pair $(e_0,e_1)=H(m)$}
+  {$c_0=e_0+e_1h$\\$c_1=m\oplus L(e_0,e_1)$\\$K=\operatorname{KDF}(m,c)$}
+  {Decapsulate with secret QC-MDPC decoder\\Recover $m'$; check $e'=H(m')$; select key/fallback}
+  {Shared secret; ring degree $\AtlasRingDegree$}
+  {BIKE round-4 v5.1; Black-Gray-Flip decoder.}
+

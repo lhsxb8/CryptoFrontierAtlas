@@ -9,11 +9,23 @@ import {renderToStaticMarkup} from 'react-dom/server';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const bundled = await build({
   absWorkingDir: root, bundle: true, write: false, platform: 'node', format: 'cjs', packages: 'external', jsx: 'automatic',
-  stdin: {contents: "export {structureBinding} from './src/features/primitives/model'; export {default as Modal} from './src/components/Modal';", resolveDir: root, loader: 'ts'},
+  stdin: {contents: "export {structureBinding} from './src/features/primitives/model'; export {default as Modal} from './src/components/Modal'; export {ResultTitle} from './src/features/cryptanalysis/ComplexityModels';", resolveDir: root, loader: 'ts'},
 });
 const compiled = {exports: {}};
 new Function('require', 'module', 'exports', bundled.outputFiles[0].text)(createRequire(import.meta.url), compiled, compiled.exports);
-const {structureBinding, Modal} = compiled.exports;
+const {structureBinding, Modal, ResultTitle} = compiled.exports;
+
+test('result titles retain native parameters with safe mathematical line breaks', () => {
+  const title = 'Synthetic[n=320, r=192, c=128, d=64], 3 Rounds: Fixture Attack';
+  const html = renderToStaticMarkup(createElement(ResultTitle, {title, recordId: 'synthetic-result'}));
+  assert.ok(html.includes(`data-native-expression="${title}"`));
+  assert.match(html, /\\bigl\[/);
+  assert.match(html, /\\allowbreak/);
+  assert.match(html, /\\bigr\]/);
+  assert.doesNotMatch(html, /katex-error|\\left\[/);
+  const recordId = 'synthetic-result-n3';
+  assert.equal(renderToStaticMarkup(createElement(ResultTitle, {title: recordId, recordId})), recordId);
+});
 
 function structures() {
   return {

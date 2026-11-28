@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% FrodoKEM standard proposal 2025-09-29, Sections 7–8.
+\AtlasFlow{$\mathrm{pk},\ \mu,\ \mathrm{salt}$}
+  {Generate unstructured matrix $A$\\Derive coins; sample small matrices}
+  {$B'=S'A+E'$\\$C=S'B+E''+\operatorname{Encode}(\mu)$\\Serialize $B',C$ and salt}
+  {Decapsulate: recover $\mu'$; recompute ciphertext\\Select key material and apply the KDF}
+  {Shared secret; matrix dimension $\AtlasLatticeDimension$}
+  {2025 salted FrodoKEM; AES/SHAKE generates $A$,\\not a different underlying lattice problem.}
+

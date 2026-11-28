@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "shake",
+  "reviewed_on": "2026-11-28",
+  "families": [
+    {
+      "id": "glst2022-shake128-6r-classical-tradeoff",
+      "title": "SHAKE128, 6 Rounds: SAT-Assisted Collision Search · d=256 (GLS+22)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Requested digest length in bits",
+          "domain": "This configuration fixes d=256; no implicit XOF output length."
+        },
+        {
+          "name": "k",
+          "meaning": "Solved third-round connector constraints",
+          "domain": "integer k in {35,36,37,38,39,40,41,42,43,44,45}"
+        },
+        {
+          "name": "df",
+          "meaning": "Log2 connector solution-space size",
+          "domain": "Paired with k exactly as Table3; not an independent tuning variable"
+        }
+      ],
+      "points": [
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints35",
+          "values": {
+            "d": 256,
+            "k": 35,
+            "df": 28
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints36",
+          "values": {
+            "d": 256,
+            "k": 36,
+            "df": 27
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints37",
+          "values": {
+            "d": 256,
+            "k": 37,
+            "df": 23
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints38",
+          "values": {
+            "d": 256,
+            "k": 38,
+            "df": 22
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints39",
+          "values": {
+            "d": 256,
+            "k": 39,
+            "df": 20
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints40",
+          "values": {
+            "d": 256,
+            "k": 40,
+            "df": 15
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints41",
+          "values": {
+            "d": 256,
+            "k": 41,
+            "df": 13
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints42",
+          "values": {
+            "d": 256,
+            "k": 42,
+            "df": 10
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints43",
+          "values": {
+            "d": 256,
+            "k": 43,
+            "df": 7
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints44",
+          "values": {
+            "d": 256,
+            "k": 44,
+            "df": 4
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-constraints45",
+          "values": {
+            "d": 256,
+            "k": 45,
+            "df": 1
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "glst2022-sat-keccak",
+          "locator": "PDF pp.21–24, Section4.2 and Table3."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "Tconnector(k)+Tsearch(k), with coupled source-rounded Table3 values",
+            "unit": "6-round-keccak-evaluations"
+          }
+        },
+        "constraints": [
+          "Only the11Table3 configurations; no interpolation.",
+          "k=36 gives the headline2^123.5; other points are retained even when slower than the generic birthday baseline."
+        ],
+        "success": "Expected collision search; no normalized fixed-budget primary probability stated.",
+        "accounting": "No coordinate-wise minima across different constraint choices; connector cost is included once."
+      }
+    },
+    {
+      "id": "glst2022-shake128-6r-quantum",
+      "title": "SHAKE128, 6 Rounds: Quantum SAT-Assisted Collision Search · d=256 (GLS+22)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Requested digest length in bits",
+          "domain": "This configuration fixes d=256; no implicit XOF output length."
+        },
+        {
+          "name": "S",
+          "meaning": "Available normalized quantum/classical hardware size",
+          "domain": "Source hardware-size parameter with sufficient resources for the modeled circuit. The paper applies its normalized parallel Grover model; no separate SHAKE hardware advantage interval is tabulated."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "shake128-6r-collision-glst2022-d256-quantum-hardware-family",
+          "values": {
+            "d": 256,
+            "S": "S"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "glst2022-sat-keccak",
+          "locator": "PDF pp.22–27, Sections4.2–4.4; normalized parallel Grover formula and hardware-size assumptions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "2^67.25/sqrt(S)",
+            "unit": "normalized-quantum-time"
+          }
+        },
+        "constraints": [
+          "Unkeyed public-function evaluation; Q1/Q2 secret-oracle distinction is not applied.",
+          "The paper applies its normalized parallel Grover model; no separate SHAKE hardware advantage interval is tabulated.",
+          "The paper assumes the connector depth negligible and normalized hash depth/width equal1; no physical-resource implementation record is collected."
+        ],
+        "success": "Grover expected search estimate; no separately quantified complete collision success probability at the rounded headline budget.",
+        "accounting": "S remains symbolic; no physically unjustified S=1 point or qRAM tag is fabricated."
+      }
+    }
+  ],
+  "standalone_result_ids": [
+    "shake128-2r-preimage-gls2016-d128-linear",
+    "shake128-3r-preimage-gls2016-d128-guess-determine",
+    "shake128-3r-preimage-gls2016-d128-probabilistic",
+    "shake128-3r-preimage-gls2016-d128-improved",
+    "shake128-4r-preimage-gls2016-d128-improved",
+    "shake128-5r-collision-qslg2017-d256-connector-search",
+    "shake256-3r-preimage-ls2019-d256-basic",
+    "shake256-3r-preimage-ls2019-d256-balanced",
+    "shake256-4r-preimage-ls2019-d256-allocating",
+    "shake256-4r-collision-zhl2023-d512-conditional",
+    "shake128-5r-collision-zhl2023-d256-conditional",
+    "shake256-5r-collision-zhl2023-d256-conditional",
+    "shake256-5r-collision-zhl2023-d320-conditional",
+    "shake256-5r-collision-zhl2023-d384-conditional",
+    "shake256-5r-collision-zhl2023-d448-conditional",
+    "shake256-5r-collision-zhl2023-d512-conditional",
+    "shake256-5r-collision-zhl2023-d1024-conditional",
+    "shake128-5r-collision-zhl2024-d256-geometric",
+    "shake256-5r-collision-zhl2024-d512-geometric",
+    "shake256-6r-collision-zhl2024-d512-geometric",
+    "shake128-4r-preimage-zhl2025-d256-squeeze-mitm",
+    "shake256-4r-preimage-zhl2025-d512-squeeze-mitm",
+    "shake128-5r-preimage-zhl2025-d256-squeeze-mitm",
+    "shake256-5r-preimage-zhl2025-d512-squeeze-mitm",
+    "shake256-3r-preimage-lslw2017-d256-cross-linear"
+  ],
+  "excluded_results": []
+}

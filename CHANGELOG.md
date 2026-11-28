@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add 42 configurations from ten further FSE/ToSC papers, bringing the bounded SHA3/SHAKE/Keccak collection to twenty papers and 135 configurations; keep 80-bit challenge outputs, small-width hash constructions, shifted round intervals, source conflicts and practical component experiments distinct.
+- Allow parameter-rich result titles to wrap at mathematical boundaries on small screens without changing their source expressions.
+- Extend directory and structure regressions to include analysis-only constructions and newly populated SHA3/SHAKE analysis routes while retaining definition-only page coverage.
+- Extract 93 configurations from ten CRYPTO, EUROCRYPT and ASIACRYPT papers on reduced-round SHA3, SHAKE and original-padding Keccak; retain source editions, native units, parameter tradeoffs, unknown success and field-level discrepancies.
+- Add explicit sponge scientific targets and exact XOF output lengths with independent publication permissions; keep hash/permutation and classical/quantum analyses separate without changing historical record versions.
+- Complete structure overviews for 131 previously pending families and 323 instances; all 409 concrete catalog instances now have source-bound figures, while definition-only families remain parameterized.
+- Bind algorithm-specific round, state, rate and encoding conventions to the existing diagram registry; retain bilingual captions, source disclosures and SVG/LaTeX downloads without adding interface hierarchy.
+- Extend macro regressions and exhaustive desktop/mobile structure checks, split by family to keep tests bounded as the catalog grows.
+
 ## 1.0.2
 
 - Add uBlock's three profiles and only LOL2.0's Mini/Double LFSR2 stream and SCMAC AEAD profiles; validate exact stream dependencies and separate authentication state.

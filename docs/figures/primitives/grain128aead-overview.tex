@@ -1,0 +1,12 @@
+% Original Atlas structure overview. Apache-2.0.
+% Grain-128AEADv2 finalist specification, Sections 2.1–2.5, Figures 1–2 and Algorithm 1.
+\begin{tikzpicture}[node distance=.5cm]
+\node[box,text width=5.8cm] (init) {$K,N$ loading and v2 initialization};
+\node[accent,below=of init,text width=5.8cm] (state) {128-bit LFSR + 128-bit NFSR\\Nonlinear pre-output $y_t$};
+\node[box,below=.65cm of state,xshift=-1.6cm,text width=2.2cm] (enc) {Even bits\\$C_i=M_i\oplus z_i$};
+\node[box,right=.5cm of enc,text width=2.2cm] (mac) {Odd bits\\64-bit register\\+ accumulator};
+\draw[wire] (init)--(state); \draw[wire] (state.south)--++(0,-.25)-|(enc.north);
+\draw[wire] (state.south)--++(0,-.25)-|(mac.north);
+\node[note,below=.45cm of enc,text width=6cm,xshift=1.55cm] {Authenticate encoded AD and plaintext; 64-bit tag.\\Encryption and authentication consume different pre-output bits.};
+\end{tikzpicture}
+

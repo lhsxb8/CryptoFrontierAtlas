@@ -1,0 +1,6 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 7693, Sections 2–3, especially compression F and main procedure BLAKE2.
+\AtlasCompression{BLAKE2 compression\\$\AtlasCompressionRounds$ rounds of $G$ mixing\\XOR feed-forward}
+  {Message block $m_i$, counter\\Final-block flag}
+  {Serialize $\AtlasOutputBits$ output bits}
+  {BLAKE2s / BLAKE2b word sizes and rounds remain distinct.\\Parameter block initializes the chaining value.}

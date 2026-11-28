@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Ekdahl et al., A new SNOW stream cipher called SNOW-V, Section 2.
+\AtlasStream{Load 256-bit key and 128-bit IV\\$\AtlasInitSteps$ initialization steps}
+  {Two 256-bit\\coupled LFSRs}
+  {Three 128-bit\\FSM registers}
+  {AES-round FSM update\\Arithmetic/XOR combination with LFSR taps}
+  {128-bit keystream block}
+  {SNOW-V; LFSRs clock eight times per output step.}
+

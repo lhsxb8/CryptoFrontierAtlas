@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% PHOTON design, Section 3.2, Table 1 and Figure 2.
+\AtlasFlow{$\AtlasStateBits$-bit state}
+  {Arrange as a square cell array\\4-bit cells; 8-bit cells for $P_{288}$}
+  {AddConstant $\to$ SubCell\\$\to$ ShiftRows $\to$ MixColumnsSerial}
+  {Repeat for $\AtlasRounds$ rounds}
+  {$\AtlasStateBits$-bit output state}
+  {Unkeyed permutation; no sponge padding or digest truncation.}
+

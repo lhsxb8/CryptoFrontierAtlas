@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Beierle et al., CRAFT, Section 3, Figures 3–4 (31 full rounds and final linear round).
+\AtlasCipher{Sixteen 4-bit cells; key and tweak}
+  {31 full rounds\\MixColumn $\to$ AddConstant\\$\to$ AddTweakey $\to$ PermuteNibbles $\to$ SubBox}
+  {Round 32: MixColumn, AddConstant, AddTweakey}
+  {Four\\tweakeys}
+  {64-bit block and tweak; 128-bit key.}

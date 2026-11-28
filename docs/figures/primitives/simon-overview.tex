@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Beaulieu et al., The SIMON and SPECK Families, Section 2, SIMON round function and parameter table.
+\AtlasCipher{Two $\AtlasHalfBlock$-bit words $(x,y)$}
+  {$f(x)=(x\rotl1)\land(x\rotl8)$\\$x'=y\oplus f(x)\oplus(x\rotl2)\oplus k_i$\\$y'=x$}
+  {Repeat $\AtlasRounds$ rounds; output both words}
+  {XOR\\rotations}
+  {SIMON uses AND, rotations and XOR; no modular addition.}

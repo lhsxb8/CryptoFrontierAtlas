@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 9861, Section 2 (TurboSHAKE).
+\AtlasSponge{Zero state; message and domain byte $D$\\Apply the specified padding}
+  {Absorb rate blocks\\Keccak-$p[1600,12]$}
+  {Read rate bits; repeat Keccak-$p[1600,12]$}
+  {Requested $L$ output bits}
+  {Uses the last 12 Keccak rounds, not 24-round Keccak-$f$.}
+

@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 8554, Sections 4–5 (LM-OTS and LMS).
+\AtlasFlow{$M, \text{persistent leaf index }q$}
+  {LM-OTS signature with randomizer $C$}
+  {Reconstruct LM-OTS public key\\Hash the leaf and its $\AtlasTreeHeight$-level authentication path}
+  {Compare the recovered root with the LMS public key}
+  {Signature: index, LM-OTS, tree type, path}
+  {Stateful; LM-OTS uses width $w=8$ in these profiles.}

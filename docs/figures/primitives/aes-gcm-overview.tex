@@ -1,0 +1,12 @@
+% Original Atlas structure overview. Apache-2.0.
+% NIST SP 800-38D, Sections 6.4–6.5 and Algorithm 4.
+\begin{tikzpicture}[node distance=.5cm]
+\node[box,text width=5.5cm] (init) {$K,N\to H=E_K(0^{128}),\ J_0=N\parallel0^{31}\parallel1$};
+\node[accent,below=of init,text width=5.5cm] (enc) {Counter encryption\\$C=\operatorname{GCTR}_K(\operatorname{inc}_{32}(J_0),P)$};
+\node[box,below=of enc,text width=5.5cm] (mac) {$S=\operatorname{GHASH}_H(A,C,\text{lengths})$};
+\node[accent,below=of mac,text width=5.5cm] (tag) {$T=\operatorname{MSB}_{\AtlasTagBits}(S\oplus E_K(J_0))$};
+\draw[wire] (init)--(enc); \draw[wire] (enc)--(mac); \draw[wire] (mac)--(tag);
+\node[left=.2cm of mac] (ad) {$A$}; \draw[wire] (ad)--(mac);
+\node[note,below=.25cm of tag,text width=6cm] {Authenticate ciphertext; $E=\text{AES-}\AtlasKeyBits$.\\Catalog profiles use 96-bit nonces.};
+\end{tikzpicture}
+

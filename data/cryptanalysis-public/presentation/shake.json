@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "shake",
+  "families": {
+    "glst2022-shake128-6r-classical-tradeoff": {
+      "display_name": "SAT-Assisted Collision Search · d=256",
+      "parameters": {
+        "d": {
+          "short_meaning": "output bits",
+          "short_domain": "d=256"
+        },
+        "k": {
+          "short_meaning": "connector constraints",
+          "short_domain": "k in {35,36,37,38,39,40,41,42,43,44,45}"
+        },
+        "df": {
+          "short_meaning": "log2 solution-space size",
+          "short_domain": "Coupled to k by Table 3"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": null,
+            "note": "Table 3: each total includes its own connector and early-abort search costs."
+          }
+        }
+      }
+    },
+    "glst2022-shake128-6r-quantum": {
+      "display_name": "Quantum SAT-Assisted Collision Search · d=256",
+      "parameters": {
+        "d": {
+          "short_meaning": "output bits",
+          "short_domain": "d=256"
+        },
+        "S": {
+          "short_meaning": "normalized hardware size",
+          "short_domain": "Symbolic; sufficient hardware for the modeled circuit"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": "\\frac{2^{67.25}}{\\sqrt{S}}"
+          }
+        }
+      }
+    }
+  }
+}

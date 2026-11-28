@@ -62,9 +62,12 @@ report commands write generated outputs. All commands except public validation
 require the maintained local corpus configured through `atlas.config.cjs`.
 The CLI and build adapter share scientific validation and comparison logic.
 Hard-problem catalogs have their own review/search dates; adding their sources does
-not advance the AES census cutoff or imply a new AES review. The current report
-and progress commands retain their AES-specific scope. See
+not advance the AES census cutoff or imply a new AES review. Collection reports
+cover each registered analysis family; the literature-progress census remains
+AES-specific. See
 [Integer Factorization](integer-factorization.md) for the bounded example collection.
+The [SHA3 collection](sha3-analysis-coverage.md) records its own ten-paper scope,
+target distinctions and primary-source discrepancies.
 
 ## Contributions
 

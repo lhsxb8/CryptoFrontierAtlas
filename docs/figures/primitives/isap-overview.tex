@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% ISAP v2 finalist specification, Section 2, Algorithms 1–5 and Figure 1.
+\AtlasFlow{$K,N,A,M$}
+  {IsapRk$(K,\mathrm{enc},N)$\\Derive the encryption state}
+  {IsapEnc: squeeze keystream and XOR with $M$\\IsapMac: absorb $N,A,C$}
+  {IsapRk with a separate MAC domain\\Inject the derived key and squeeze the tag}
+  {$(C,T)$}
+  {K variants: Keccak-$p[400]$; A variants: Ascon-$p$.\\Phase-specific round counts follow the selected profile.}
+

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "sha3",
+  "reviewed_on": "2026-11-28",
+  "families": [
+    {
+      "id": "glst2022-sha3-224-6r-quantum",
+      "title": "SHA3-224, 6 Rounds: Quantum SAT-Assisted Collision Search (GLS+22)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "S",
+          "meaning": "Available normalized quantum/classical hardware size",
+          "domain": "Source hardware-size parameter with sufficient resources for the modeled circuit. Source advantage criterion S <= 2^28.5."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sha3-224-6r-collision-glst2022-quantum-hardware-family",
+          "values": {
+            "S": "S"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "glst2022-sat-keccak",
+          "locator": "PDF pp.22–27, Sections4.2–4.4; normalized parallel Grover formula and hardware-size assumptions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "2^97.75/sqrt(S)",
+            "unit": "normalized-quantum-time"
+          }
+        },
+        "constraints": [
+          "Unkeyed public-function evaluation; Q1/Q2 secret-oracle distinction is not applied.",
+          "Source advantage criterion S <= 2^28.5.",
+          "The paper assumes the connector depth negligible and normalized hash depth/width equal1; no physical-resource implementation record is collected."
+        ],
+        "success": "Grover expected search estimate; no separately quantified complete collision success probability at the rounded headline budget.",
+        "accounting": "S remains symbolic; no physically unjustified S=1 point or qRAM tag is fabricated."
+      }
+    },
+    {
+      "id": "glst2022-sha3-256-6r-quantum",
+      "title": "SHA3-256, 6 Rounds: Quantum SAT-Assisted Collision Search (GLS+22)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "S",
+          "meaning": "Available normalized quantum/classical hardware size",
+          "domain": "Source hardware-size parameter with sufficient resources for the modeled circuit. Source advantage criterion S <= 2^47.5."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sha3-256-6r-collision-glst2022-quantum-hardware-family",
+          "values": {
+            "S": "S"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "glst2022-sat-keccak",
+          "locator": "PDF pp.22–27, Sections4.2–4.4; normalized parallel Grover formula and hardware-size assumptions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "2^104.25/sqrt(S)",
+            "unit": "normalized-quantum-time"
+          }
+        },
+        "constraints": [
+          "Unkeyed public-function evaluation; Q1/Q2 secret-oracle distinction is not applied.",
+          "Source advantage criterion S <= 2^47.5.",
+          "The paper assumes the connector depth negligible and normalized hash depth/width equal1; no physical-resource implementation record is collected."
+        ],
+        "success": "Grover expected search estimate; no separately quantified complete collision success probability at the rounded headline budget.",
+        "accounting": "S remains symbolic; no physically unjustified S=1 point or qRAM tag is fabricated."
+      }
+    }
+  ],
+  "standalone_result_ids": [
+    "sha3-224-3r-preimage-ls2019-basic",
+    "sha3-256-3r-preimage-ls2019-basic",
+    "sha3-224-3r-preimage-ls2019-balanced",
+    "sha3-256-3r-preimage-ls2019-balanced",
+    "sha3-224-4r-preimage-ls2019-allocating",
+    "sha3-256-4r-preimage-ls2019-allocating",
+    "sha3-512-4r-preimage-qhd2023-mitm",
+    "sha3-384-4r-collision-zhl2023-conditional",
+    "sha3-512-4r-collision-zhl2023-conditional",
+    "sha3-224-5r-collision-zhl2023-conditional",
+    "sha3-256-5r-collision-zhl2023-conditional",
+    "sha3-224-5r-collision-zhl2024-geometric",
+    "sha3-256-5r-collision-zhl2024-geometric",
+    "sha3-384-5r-collision-zhl2024-initial",
+    "sha3-384-5r-collision-zhl2024-improved",
+    "sha3-512-4r-collision-zhl2024-geometric",
+    "sha3-224-4r-preimage-zhl2025-squeeze-mitm",
+    "sha3-256-4r-preimage-zhl2025-squeeze-mitm",
+    "sha3-384-4r-preimage-zhl2025-squeeze-mitm",
+    "sha3-224-5r-preimage-zhl2025-squeeze-mitm",
+    "sha3-256-5r-preimage-zhl2025-squeeze-mitm",
+    "sha3-512-3r-preimage-zhl2025-squeeze-mitm",
+    "sha3-256-3r-preimage-lslw2017-cross-linear",
+    "sha3-224-4r-preimage-hly2021-zero-coefficient",
+    "sha3-256-4r-preimage-hly2021-zero-coefficient",
+    "sha3-384-4r-collision-hbdm2022-sat-connector",
+    "sha3-512-4r-preimage-qzh2025-new",
+    "sha3-512-4r-preimage-qzh2025-low-memory",
+    "sha3-384-4r-preimage-qzh2025-new"
+  ],
+  "excluded_results": []
+}

@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% RFC 8452, Sections 3–5.
+\AtlasFlow{$K,\ N,\ A,\ P$}
+  {Derive per-nonce encryption and authentication keys}
+  {POLYVAL over padded $A$, $P$ and their lengths\\Mix nonce; clear the top bit; AES $\to T$}
+  {Set the top bit of $T$ for the initial counter\\AES-CTR $\to C$}
+  {$(C,T)$}
+  {Authenticates plaintext using POLYVAL, not GCM's GHASH.}
+

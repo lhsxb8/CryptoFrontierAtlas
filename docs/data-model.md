@@ -50,6 +50,32 @@ classification. Public validation enforces the same scientific identity without
 access to the maintained corpus. Migration changes target IDs only, retains
 stable result IDs and source evidence, and records a scoped internal receipt.
 
+## Sponge hashes and XOFs
+
+Record schema 0.12.0 adds unkeyed `hash_preimage` and `hash_collision` goals
+with an explicit `sponge_function` experiment. A variant's `sponge` descriptor
+binds its permutation dependency, state width, rate, capacity, domain suffix,
+padding, function definition and output width. Fixed hashes have a numeric
+output width; an XOF uses null at variant level and binds a positive integer
+`d` to the exact requested output width in each result.
+
+`lib/cryptanalysis/sponge.cjs` checks these identities in both local and public
+validation. The directory adapter checks overlapping definitions without turning
+directory-only entries into analysis targets. Standard SHA3, SHAKE, original-padding
+Keccak hashing and the underlying permutation remain separate targets. A sponge
+hash has no cipher key/block parameters. Recorded round reductions identify the
+permutation round interval rather than assuming a Keccak-p convention.
+
+Comparisons retain the complete experiment, including output length, input
+constraints, success event and resource accounting. Different SHAKE digest lengths
+are not interchangeable. Linear-system solves, bit operations, hash evaluations,
+connector timings and symbolic quantum hardware tradeoffs retain their native
+units. Older compact entries retain their inferred 0.10.0 or 0.11.0 semantics;
+adding a new schema version does not upgrade historical evidence.
+
+See [SHA3 analysis coverage](sha3-analysis-coverage.md) for the bounded
+collection and unresolved source discrepancies.
+
 ## Quantum models
 
 Keep `setting.computation` independent of `setting.attack_surface`. Algorithmic

@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% NIST SP 800-232, Section 5.3, Figure 8 and Algorithm 7.
+\AtlasSponge{CXOF128-specific IV\\Absorb customization length and padded customization $Z$}
+  {Absorb padded message in 64-bit blocks\\Ascon-$p[12]$ after each block}
+  {Read 64-bit words; permute for more output}
+  {Requested $L$ output bits}
+  {SP 800-232 encoding; customization is a separate initial phase.}
+

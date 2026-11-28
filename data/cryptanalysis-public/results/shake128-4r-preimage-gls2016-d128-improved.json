@@ -1,0 +1,152 @@
+{
+  "schema_version": "0.12.0",
+  "id": "shake128-4r-preimage-gls2016-d128-improved",
+  "title": "SHAKE128, 4 Rounds: Linear Structures · d=128 · improved (GLS16)",
+  "display": {
+    "name": "Linear Structures · d=128 · improved",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "shake128"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 4 rounds of Keccak-f[1600] in each permutation invocation, with the registered SHAKE128 padding and 128-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One padded message block with SHAKE suffix1111; digest length fixed to128 bits.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "linear-structures",
+    "sbox-linearization"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{106}",
+      "log2": 106,
+      "unit": "linear-system-solves",
+      "qualifier": "estimate",
+      "note": "Time counts linear-system solves. Complexity1 means one solve, not one bit operation. The 2^32 guess-and-determine option and 2^26.6 probabilistic option precede the improved one-solve construction."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked passages give expected work or component/experimental information, but do not quantify a fixed-budget primary probability for this complete attack.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.4,24, Table2 and Section6.4."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHAKE128",
+      "definition": "SHAKE128(M,d)=SPONGE[Keccak-f[1600],pad10*1,1344](M||1111,d)",
+      "output_bits": 128
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Padded messages for the registered sponge",
+        "condition": "One padded message block with SHAKE suffix1111; digest length fixed to128 bits."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "128-bit target digest",
+        "condition": "The complete digest is specified before the message search."
+      }
+    ],
+    "relation": "H(M)=y for the specified complete digest",
+    "output": {
+      "scope": "full",
+      "bits": 128,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "d",
+        "value": 128,
+        "meaning": "Requested digest length in bits",
+        "domain": "This configuration fixes d=128; no implicit XOF output length."
+      }
+    ],
+    "distinctness": "One message for the predetermined target; no freely chosen IV or output.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "gls2016-linear-structures-keccak",
+      "locator": "PDF pp.4,24, Table2 and Section6.4.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit."
+  ],
+  "related_problem_ids": []
+}

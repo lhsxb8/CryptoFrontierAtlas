@@ -21,7 +21,7 @@ export function complexityTitle(view: ResultFamilyView): string {
 
 /** A fallback record ID is an identifier, not an algebraic expression. */
 export function ResultTitle({ title, recordId }: { title: string; recordId: string }) {
-  return title === recordId ? <>{title}</> : <Formula expression={title} />;
+  return title === recordId ? <>{title}</> : <Formula expression={title} readable />;
 }
 
 export function parameterChoice(view: ResultFamilyView, record: AnalysisResult): string {

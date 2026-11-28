@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% SABER round-3 specification, Sections 2.4–2.5 and Algorithms 1–6.
+\AtlasFlow{$\mathrm{pk},\ m$}
+  {Derive encryption coins from message/public-key hashes}
+  {Module-LWR encryption\\Polynomial matrix products and power-of-two rounding}
+  {Decapsulate: recover $m'$; derive coins; re-encrypt\\Select candidate or fallback key material; KDF}
+  {Shared secret; module rank $\AtlasModuleRank$}
+  {Degree 256; rounding supplies LWR noise.\\LightSaber / Saber / FireSaber are separate parameter sets.}
+

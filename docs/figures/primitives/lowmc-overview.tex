@@ -1,0 +1,7 @@
+% Original Atlas structure overview. Apache-2.0.
+% Picnic v3.0 specification, Sections 3.1, 4 (partial-S-box parameter table) and 6.1 step 2(c) (LowMC circuit).
+\AtlasCipher{Initial key XOR}
+  {$\AtlasRounds$ rounds\\$\AtlasSboxes$ parallel 3-bit S-boxes\\Full-state binary matrix; constant; round key}
+  {Output the $\AtlasBlockBits$-bit state}
+  {Binary key\\matrices}
+  {Only part of the state passes through S-boxes each round.\\This is the catalog's fixed LowMC profile.}

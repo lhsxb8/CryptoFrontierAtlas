@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "keccak-hash",
+  "reviewed_on": "2026-11-28",
+  "families": [
+    {
+      "id": "slg2017-keccak224-5r-search-modes",
+      "title": "Keccak-224, 5 Rounds: Non-Full Sbox Linearization · single trail (SLG17)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "mode",
+          "meaning": "Search mode: one selected trail or multiple final-round trails",
+          "domain": "mode in {1,2}; 1=single trail, 2=multiple trails"
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-224-5r-collision-slg2017-single-trail",
+          "values": {
+            "mode": 1
+          }
+        },
+        {
+          "result_id": "keccak-hash-224-5r-collision-slg2017-multiple-trails",
+          "values": {
+            "mode": 2
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "slg2017-nonfull-linearization-keccak",
+          "locator": "PDF pp.13–15, Sections6.1–6.3."
+        }
+      ]
+    },
+    {
+      "id": "ls2019-keccak224-3r-allocating-tradeoff",
+      "title": "Keccak-224, 3 Rounds: Allocating Approach (LS19)",
+      "construction": "One source construction with the same target, rounds, goal and setting; tuning choices retain their coupled resource vector.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Satisfied Set2 equations in first-block precomputation",
+          "domain": "integer n in {56,57,58,59,60}; Table5 reported points only"
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-224-3r-preimage-ls2019-n56",
+          "values": {
+            "n": 56
+          }
+        },
+        {
+          "result_id": "keccak-hash-224-3r-preimage-ls2019-n57",
+          "values": {
+            "n": 57
+          }
+        },
+        {
+          "result_id": "keccak-hash-224-3r-preimage-ls2019-n58",
+          "values": {
+            "n": 58
+          }
+        },
+        {
+          "result_id": "keccak-hash-224-3r-preimage-ls2019-n59",
+          "values": {
+            "n": 59
+          }
+        },
+        {
+          "result_id": "keccak-hash-224-3r-preimage-ls2019-n60",
+          "values": {
+            "n": 60
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ls2019-allocating-preimages-keccak",
+          "locator": "PDF pp.13,19–23; Section4.2 and Table5."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "C1(n)+C2(n); C1(n)=2^65/binom(65,n), C2(n)=2^(96-n)",
+            "unit": "linear-system-solves"
+          },
+          "preprocessing": {
+            "expression": "2^65/binom(65,n)",
+            "unit": "linear-system-solves"
+          }
+        },
+        "constraints": [
+          "Only the five Table5 points are registered; C1 terms are rounded source estimates.",
+          "A first message block is reusable; each target still incurs C2."
+        ],
+        "success": "Expected preimage search; no fixed-budget overall probability quantified.",
+        "accounting": "Total includes one setup and one online solve budget. Retain n-dependent costs together."
+      }
+    },
+    {
+      "id": "lhy2021-keccak256-3r-iterative",
+      "title": "Keccak-256, 3 Rounds: Iterative Allocation · 4-for-2 (LHY21)",
+      "construction": "Same iterative preimage framework with source discrete allocation strategies and coupled setup/final-block budgets.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "L",
+          "meaning": "Total message blocks including the final digest-matching block",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "strategy",
+          "meaning": "4:4-for-2 allocation;5:5-for-3 allocation",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-256-3r-preimage-lhy2021-iterative-4",
+          "values": {
+            "L": 6,
+            "strategy": 4
+          }
+        },
+        {
+          "result_id": "keccak-hash-256-3r-preimage-lhy2021-iterative-5",
+          "values": {
+            "L": 17,
+            "strategy": 5
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "lhy2021-three-round-preimages",
+          "locator": "PDF pp.2–5,8–13; Tables3–5, Sections3–5: iterative setup and final-stage costs in linear-system solves."
+        }
+      ]
+    },
+    {
+      "id": "bnr2021-b200-r40-c160-allocation",
+      "title": "Keccak[b=200, r=40, c=160, d=160], 2 Rounds: Algebraic Inner Collision · Example 5 (BNR21)",
+      "construction": "Source allocation/filter variants of the same small-width algebraic inner-collision construction, before the optimized matrix-vector normalization. Preserve each coupled tuple.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "example",
+          "meaning": "Source allocation/filter example",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n2",
+          "meaning": "Slices with2allocated bits",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n3",
+          "meaning": "Slices with3allocated bits",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n4",
+          "meaning": "Slices with4allocated bits",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n5",
+          "meaning": "Slices with5allocated bits",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "e",
+          "meaning": "Linear equations in the generated-state system",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n_before",
+          "meaning": "Guaranteed output equations before filtering",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "n_after",
+          "meaning": "Guaranteed output equations after filtering",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-5",
+          "values": {
+            "example": 5,
+            "n2": 1,
+            "n3": 5,
+            "n4": 0,
+            "n5": 0,
+            "e": 39,
+            "n_before": 22,
+            "n_after": 22
+          }
+        },
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-6",
+          "values": {
+            "example": 6,
+            "n2": 0,
+            "n3": 6,
+            "n4": 0,
+            "n5": 0,
+            "e": 42,
+            "n_before": 24,
+            "n_after": 24
+          }
+        },
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-7",
+          "values": {
+            "example": 7,
+            "n2": 1,
+            "n3": 0,
+            "n4": 4,
+            "n5": 0,
+            "e": 40,
+            "n_before": 22,
+            "n_after": 22
+          }
+        },
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-8",
+          "values": {
+            "example": 8,
+            "n2": 1,
+            "n3": 5,
+            "n4": 0,
+            "n5": 0,
+            "e": 39,
+            "n_before": 22,
+            "n_after": 28
+          }
+        },
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-9",
+          "values": {
+            "example": 9,
+            "n2": 1,
+            "n3": 0,
+            "n4": 4,
+            "n5": 0,
+            "e": 40,
+            "n_before": 22,
+            "n_after": 31
+          }
+        },
+        {
+          "result_id": "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-example-10",
+          "values": {
+            "example": 10,
+            "n2": 0,
+            "n3": 1,
+            "n4": 0,
+            "n5": 3,
+            "e": 40,
+            "n_before": 22,
+            "n_after": 32
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "bnr2021-algebraic-collisions",
+          "locator": "PDF pp.3–11,19–27; inner-to-full padded collision reduction, Examples5–12, Sections7–9, native two-round calls and birthday model."
+        }
+      ]
+    },
+    {
+      "id": "qzh2025-keccak512-4r-linear-cancellations",
+      "title": "Keccak-512, 4 Rounds: Linear-Cancellation MITM · New Characteristic (QZH+25)",
+      "construction": "Same source linear-cancellation MITM framework with source discrete neutral-bit/cancellation assignments; no interpolation between time/memory points.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "h",
+          "meaning": "Complete target digest width",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_R",
+          "meaning": "Red neutral variables",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_B",
+          "meaning": "Blue neutral variables",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_m",
+          "meaning": "Matching equations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "sigma",
+          "meaning": "All cancellations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "s",
+          "meaning": "Linear cancellations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-512-4r-preimage-qzh2025-new",
+          "values": {
+            "h": 512,
+            "lambda_R": 212,
+            "lambda_B": 12,
+            "lambda_m": 12,
+            "sigma": 200,
+            "s": 56
+          }
+        },
+        {
+          "result_id": "keccak-hash-512-4r-preimage-qzh2025-low-memory",
+          "values": {
+            "h": 512,
+            "lambda_R": 108,
+            "lambda_B": 8,
+            "lambda_m": 8,
+            "sigma": 100,
+            "s": 49
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "qzh2025-linear-cancellation-mitm",
+          "locator": "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3."
+        }
+      ]
+    },
+    {
+      "id": "qzh2025-keccak384-4r-linear-cancellations",
+      "title": "Keccak-384, 4 Rounds: Linear-Cancellation MITM · New Characteristic (QZH+25)",
+      "construction": "Same source linear-cancellation MITM framework with source discrete neutral-bit/cancellation assignments; no interpolation between time/memory points.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "h",
+          "meaning": "Complete target digest width",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_R",
+          "meaning": "Red neutral variables",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_B",
+          "meaning": "Blue neutral variables",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "lambda_m",
+          "meaning": "Matching equations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "sigma",
+          "meaning": "All cancellations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        },
+        {
+          "name": "s",
+          "meaning": "Linear cancellations",
+          "domain": "Source-reported discrete assignment; not a continuous interpolation."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-384-4r-preimage-qzh2025-new",
+          "values": {
+            "h": 384,
+            "lambda_R": 391,
+            "lambda_B": 17,
+            "lambda_m": 17,
+            "sigma": 374,
+            "s": 114
+          }
+        },
+        {
+          "result_id": "keccak-hash-384-4r-preimage-qzh2025-low-memory",
+          "values": {
+            "h": 384,
+            "lambda_R": 236,
+            "lambda_B": 13,
+            "lambda_m": 13,
+            "sigma": 223,
+            "s": 122
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "qzh2025-linear-cancellation-mitm",
+          "locator": "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3."
+        }
+      ]
+    }
+  ],
+  "standalone_result_ids": [
+    "keccak-hash-224-2r-preimage-gls2016-linear",
+    "keccak-hash-256-2r-preimage-gls2016-linear",
+    "keccak-hash-384-2r-preimage-gls2016-linear",
+    "keccak-hash-512-2r-preimage-gls2016-linear",
+    "keccak-hash-224-3r-preimage-gls2016-linear",
+    "keccak-hash-256-3r-preimage-gls2016-linear",
+    "keccak-hash-384-3r-preimage-gls2016-basic",
+    "keccak-hash-384-3r-preimage-gls2016-improved",
+    "keccak-hash-512-3r-preimage-gls2016-basic",
+    "keccak-hash-512-3r-preimage-gls2016-improved",
+    "keccak-hash-224-4r-preimage-gls2016-linear",
+    "keccak-hash-256-4r-preimage-gls2016-linear",
+    "keccak-hash-224-4r-collision-qslg2017-connector-search",
+    "keccak-hash-256-4r-collision-qslg2017-connector-search",
+    "keccak-hash-224-5r-collision-qslg2017-connector-search",
+    "keccak-hash-224-3r-preimage-ls2019-basic",
+    "keccak-hash-256-3r-preimage-ls2019-basic",
+    "keccak-hash-256-3r-preimage-ls2019-balanced",
+    "keccak-hash-224-4r-preimage-ls2019-allocating",
+    "keccak-hash-256-4r-preimage-ls2019-allocating",
+    "keccak-hash-224-4r-preimage-dinur2021-polynomial",
+    "keccak-hash-256-4r-preimage-dinur2021-polynomial",
+    "keccak-hash-384-4r-preimage-dinur2021-polynomial",
+    "keccak-hash-512-4r-preimage-dinur2021-polynomial",
+    "keccak-hash-512-4r-collision-dinur2021-polynomial",
+    "keccak-hash-512-4r-preimage-qhd2023-mitm",
+    "keccak-hash-224-4r-collision-dds2012-tda",
+    "keccak-hash-256-4r-collision-dds2012-tda",
+    "keccak-hash-512-3r-collision-dds2013-internal",
+    "keccak-hash-384-3r-collision-dds2013-internal",
+    "keccak-hash-384-4r-collision-dds2013-internal",
+    "keccak-hash-256-5r-collision-dds2013-internal",
+    "keccak-hash-b400-r240-c160-d80-3r-preimage-lslw2017-cross-1",
+    "keccak-hash-b400-r240-c160-d80-3r-preimage-lslw2017-cross-2",
+    "keccak-hash-b800-r640-c160-d80-3r-preimage-lslw2017-observed",
+    "keccak-hash-256-3r-preimage-lslw2017-cross-linear",
+    "keccak-hash-224-4r-preimage-hly2021-zero-coefficient",
+    "keccak-hash-256-4r-preimage-hly2021-zero-coefficient",
+    "keccak-hash-224-3r-preimage-lhy2021-iterative-4",
+    "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-optimized-table",
+    "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-memoryless",
+    "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-optimized-table",
+    "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-memoryless",
+    "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-optimized-table",
+    "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-memoryless",
+    "keccak-hash-256-3r-preimage-lhy2025-three-stage",
+    "keccak-hash-b800-r640-c160-d80-4r-preimage-lhy2025-milp-linearization",
+    "keccak-hash-b800-r640-c160-d80-5r-preimage-lls2026-graph-ir5"
+  ],
+  "excluded_results": []
+}

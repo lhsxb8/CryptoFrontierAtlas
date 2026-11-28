@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.12.0",
+  "id": "sha3-256-4r-preimage-zhl2025-squeeze-mitm",
+  "title": "SHA3-256, 4 Rounds: Internal Differential Preimages (ZHL25)",
+  "display": {
+    "name": "Internal Differential Preimages",
+    "method": "mitm"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "sha3-256"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 4 rounds of Keccak-f[1600] in each permutation invocation, with the registered SHA3-256 padding and 256-bit output; not the last-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Five message blocks M0||M1||M2||M3||M4; M4 handles padding, M2 joins the rate after a capacity-subset match.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Use the source-defined reduced-round hash, domain suffix and requested digest length."
+    ]
+  },
+  "techniques": [
+    "squeeze-mitm",
+    "internal-differentials",
+    "backward-tida",
+    "probabilistic-linearization"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{151.5}",
+      "log2": 151.5,
+      "unit": "4-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Author-reported rounded headline, not an independently corrected cost. Unmarked terms are Keccak evaluations; dagger terms are bit operations. Full mixed sums remain in the defining source and any identified discrepancy is retained below."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No normalized peak-memory amount extracted for this exact full-size configuration."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "find-complete-digest-preimage",
+    "value": 0.63,
+    "expression": "approximately 1-exp(-1), stated as0.63",
+    "basis": "author_model",
+    "description": "Author squeeze-MITM matching model: collected set sizes2^n1 and2^n2 multiply to2^(capacity/2). Finding a capacity match produces a complete five-block preimage of the fixed target.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-11-28",
+      "scope": "PDF pp.3–8,19–27,31–33; Table1, Section3.2, Section6 and AppendicesA–B."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHA3-256",
+      "definition": "SHA3-256(M)=SPONGE[Keccak-f[1600],pad10*1,1088](M||01,256)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Padded messages for the registered sponge",
+        "condition": "Five message blocks M0||M1||M2||M3||M4; M4 handles padding, M2 joins the rate after a capacity-subset match."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "256-bit target digest",
+        "condition": "The complete digest is specified before the message search."
+      }
+    ],
+    "relation": "H(M)=y for the specified complete digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "n1",
+        "value": 128.5,
+        "meaning": "Log2 forward collected subset size",
+        "domain": "Source fixed assignment, coupled with n2 so n1+n2=capacity/2"
+      },
+      {
+        "name": "n2",
+        "value": 127.5,
+        "meaning": "Log2 backward collected subset size",
+        "domain": "Source fixed assignment, coupled with n1 so n1+n2=capacity/2"
+      }
+    ],
+    "distinctness": "One message for the predetermined target; no freely chosen IV or output.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "zhl2025-internal-preimages",
+      "locator": "PDF pp.3–8,19–27,31–33; Table1, Section3.2, Section6 and AppendicesA–B.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/field_conflicts"
+      ],
+      "interpretation": "Target, native cost units and primary-success scope checked together; source estimates are not independent reproductions."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-28",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Round-reduced research target, not a break of the full 24-round standardized function. Primary-text extraction is not independent attack reproduction or a complete literature audit.",
+    "Section5.4 p.19 prints2^c for the size product; Section3.2 and the actual assignments use2^(c/2). Section6.5 also has64/112 where AppendixA uses128/224. The per-instance assignments and the explicit source success model are retained.",
+    "No normalized peak memory is tabulated; collected-set sizes are preserved, not converted into an invented memory count. The1000-second/32MB experiment is for an800-bit toy instance, not this1600-bit target."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/resources/time",
+      "label": "Source cost-accounting discrepancy",
+      "description": "320-201=119, and the dimension difference is unresolved. Setup terms are subdominant at the selected point; this does not establish a corrected headline. PDF pp.25–27,32; retain author estimate without a fully reconciled parametric formula.",
+      "observations": [
+        {
+          "source_id": "zhl2025-internal-preimages",
+          "locator": "PDF Table1 p.4 and the target-specific Section6/AppendixB headline.",
+          "reported": "Author headline: 2^151.5 4-round-keccak-evaluations."
+        },
+        {
+          "source_id": "zhl2025-internal-preimages",
+          "locator": "PDF pp.25–27,32; retain author estimate without a fully reconciled parametric formula.",
+          "reported": "Working backward dimension284 differs from characteristic/Table3 value239;2^(320-201) is printed2^109."
+        }
+      ]
+    }
+  ]
+}

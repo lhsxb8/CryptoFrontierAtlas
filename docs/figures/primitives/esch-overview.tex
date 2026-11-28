@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% SPARKLE finalist specification, Section 2.3 (Esch), hash algorithms.
+\AtlasSponge{Zero initial state; pad the final message block}
+  {Linear message injection into the SPARKLE state\\Slim steps; big permutation for the final block}
+  {Extract 128 bits per squeeze\\Slim SPARKLE between output blocks}
+  {$\AtlasOutputBits$-bit digest}
+  {ESCH-256 / ESCH-384; message injection is not a bare rate XOR.}
+

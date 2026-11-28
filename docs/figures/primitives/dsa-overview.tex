@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% FIPS 186-4, Section 4.6 (DSA signature generation and verification).
+\AtlasFlow{$M, x, (p,q,g)$}
+  {Hash and truncate to $z$\\Choose fresh secret nonce $k$}
+  {$r=(g^k\bmod p)\bmod q$\\$s=k^{-1}(z+xr)\bmod q$}
+  {Verify with $y=g^x\bmod p$\\$v=(g^{z/s}y^{r/s}\bmod p)\bmod q$}
+  {Accept iff $v=r$, with all required checks}
+  {Historical DSA; modulus $\AtlasModulusBits$ bits; $\AtlasHash$.}
+

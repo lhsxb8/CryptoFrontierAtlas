@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Hell, Johansson and Meier, Grain, design description and initialization.
+\AtlasStream{Load 80-bit key and 64-bit IV\\$\AtlasInitSteps$ initialization clocks}
+  {80-bit LFSR\\Linear feedback}
+  {80-bit NFSR\\Nonlinear feedback}
+  {Nonlinear filter $h$ + selected NFSR taps}
+  {One keystream bit per clock}
+  {Grain v1; LFSR output also enters NFSR feedback.}
+

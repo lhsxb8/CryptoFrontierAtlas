@@ -1,0 +1,8 @@
+% Original Atlas structure overview. Apache-2.0.
+% Wu and Zhang, LBlock, Section 2.1 and Figures 1–2.
+\AtlasCipher{Two 32-bit halves}
+  {32 rounds\\Key XOR $\to$ eight S-boxes $\to$ nibble permutation\\XOR with the other half rotated by 8 bits}
+  {Specified final half ordering}
+  {80-bit\\key update}
+  {Variant Feistel structure; distinct data/key S-box roles.}
+

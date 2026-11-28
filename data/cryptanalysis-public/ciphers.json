@@ -34,5 +34,37 @@
       "Miyaguchi–Preneel"
     ],
     "description": "Miyaguchi–Preneel compression function instantiated with AES. The message and chaining value are public inputs; this entry defines one compression call, without a hash padding or iteration rule."
+  },
+  {
+    "id": "sha3",
+    "name": "SHA-3",
+    "primitive_type": "hash_function",
+    "aliases": [
+      "SHA3"
+    ],
+    "description": "FIPS202 fixed-output sponge hashes. Legacy Keccak padding and the underlying permutation are separate targets."
+  },
+  {
+    "id": "shake",
+    "name": "SHAKE",
+    "primitive_type": "xof",
+    "aliases": [],
+    "description": "FIPS202 extendable-output functions; each attack must specify the digest length d."
+  },
+  {
+    "id": "keccak",
+    "name": "Keccak",
+    "primitive_type": "permutation",
+    "aliases": [],
+    "description": "Underlying Keccak permutation; hash attacks are not permutation attacks."
+  },
+  {
+    "id": "keccak-hash",
+    "name": "Keccak (Original Padding)",
+    "primitive_type": "hash_function",
+    "aliases": [
+      "legacy Keccak"
+    ],
+    "description": "Original Keccak hash functions with pad10*1 and no SHA3 domain suffix. These are distinct from standardized SHA3 hashes."
   }
 ]

@@ -1,0 +1,9 @@
+% Original Atlas structure overview. Apache-2.0.
+% Black and Rogaway, PMAC, Section 3 and Figures 1–2.
+\AtlasFlow{$K,\ M_1,\ldots,M_\ell$}
+  {$L=E_K(0^{128})$; derive offsets $\Delta_i$}
+  {Parallel full-block calls, $i<\ell$\\$Y_i=E_K(M_i\oplus\Delta_i)$}
+  {XOR $Y_i$ with the encoded final block\\Apply the full/partial-block correction, then $E_K$}
+  {$T\in\{0,1\}^{\AtlasTagBits}$}
+  {$E=\text{AES-}\AtlasKeyBits$; final block handled separately.}
+
