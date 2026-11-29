@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createRequire} from 'node:module';
-import {catalogFixture, asymmetricCatalogFixture, hardProblemCatalogFixture} from '../helpers/primitive-catalog-fixtures.mjs';
+import {catalogFixture, asymmetricCatalogFixture, hardProblemCatalogFixture, expandedHardProblemCatalogFixture} from '../helpers/primitive-catalog-fixtures.mjs';
 const {validatePrimitiveCatalog, assertAnalysisCatalogCompatibility} = createRequire(import.meta.url)('../../lib/node/primitive-catalog.cjs');
 const {kemSets, slhSets} = createRequire(import.meta.url)('../../lib/node/primitive-parameter-sets.cjs');
 
@@ -96,6 +96,25 @@ test('SCMAC binds an exact stream instance and separate authentication state', (
   c.primitives.at(-1).uses=[];assert.throws(()=>validatePrimitiveCatalog(c));
 });
 
+test('expanded hard problems have closed parameter contracts and distinct search/decision tasks', () => {
+  const catalog = expandedHardProblemCatalogFixture();
+  validatePrimitiveCatalog(catalog);
+  assert.equal(catalog.hard_problems.length, 20);
+  for (let i = 9; i < catalog.hard_problems.length; i++) {
+    const problem = catalog.hard_problems[i];
+    for (const key of Object.keys(problem.parameters).filter(k => k !== 'type')) {
+      const bad = structuredClone(catalog); delete bad.hard_problems[i].parameters[key];
+      assert.throws(() => validatePrimitiveCatalog(bad), undefined, problem.id + '/' + key);
+    }
+    const bad = structuredClone(catalog); bad.hard_problems[i].parameters.undeclared = 'synthetic';
+    assert.throws(() => validatePrimitiveCatalog(bad));
+    const wrongTask = structuredClone(catalog);
+    wrongTask.hard_problems[i].formulations = [{kind: problem.parameters.type === 'ddh' ? 'search' : 'decision', description: 'Wrong task.'}];
+    assert.throws(() => validatePrimitiveCatalog(wrongTask), /formulations/);
+  }
+  assert.equal(catalog.hard_problems.at(-1).related_scheme_ids[0], 'fixture-block');
+});
+
 test('hard problems are first, source-backed definitions separate from algorithm instances', () => {
   const catalog = hardProblemCatalogFixture();
   validatePrimitiveCatalog(catalog);
@@ -120,7 +139,7 @@ test('problem contracts reject missing parameters, implicit publication fields a
     c => {c.hard_problems[0].references[0].source_id = 'absent';},
     c => {c.hard_problems[0].references = [];},
     c => {c.hard_problems[0].references.push({...c.hard_problems[0].references[0]});},
-    c => {c.hard_problems[0].related_scheme_ids = ['fixture-block'];},
+    c => {c.hard_problems[0].related_scheme_ids = ['fixture-block-128'];},
     c => {c.hard_problems[0].related_scheme_ids = ['missing'];},
     c => {c.hard_problems[0].related_problem_ids = [c.hard_problems[0].id];},
     c => {c.hard_problems[0].related_problem_ids = ['missing'];},

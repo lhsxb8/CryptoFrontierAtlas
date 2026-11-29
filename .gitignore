@@ -12,7 +12,7 @@ vite.config.js
 /test-results/
 /playwright-report/
 
-# Local configuration and generated files.
+# Local configuration, literature queues/checkpoints and generated files.
 /.cache/
 /.local/
 # Local research corpus; the generated data/cryptanalysis-public/ snapshot is public.

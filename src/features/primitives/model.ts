@@ -55,6 +55,13 @@ const problemParameterLabels: Record<Exclude<ParameterKey<HardProblemParameters>
   dimension: ['Dimension', '维数'], sample_count: ['Samples', '样本数'], secret_distribution: ['Secret Distribution', '秘密分布'],
   error_distribution: ['Error Distribution', '误差分布'], ring: ['Ring', '环'], representation: ['Representation', '表示方式'],
   module_rank: ['Module Rank', '模秩'], column_count: ['Columns', '列数'], norm: ['Norm', '范数'], bound: ['Shortness Bound', '短向量界'],
+  noise_rate: ['Noise Rate', '噪声率'], rounding_modulus: ['Rounding Modulus', '舍入模数'], rounding_rule: ['Rounding Rule', '舍入规则'],
+  lattice: ['Lattice', '格'], approximation_factor: ['Approximation Factor', '近似因子'], target: ['Target', '目标'],
+  decoding_radius: ['Decoding Radius', '译码半径'], field: ['Field', '域'], code_length: ['Code Length', '码长'],
+  code_dimension: ['Code Dimension', '码维数'], weight: ['Error Weight', '错误重量'],
+  matrix_distribution: ['Matrix Distribution', '矩阵分布'], syndrome_distribution: ['Syndrome Distribution', '伴随式分布'],
+  variable_count: ['Variables', '变量数'], equation_count: ['Equations', '方程数'], row_count: ['Rows', '行数'],
+  matrix_count: ['Matrices', '矩阵数'], rank_bound: ['Rank Bound', '秩界'],
 };
 
 export function hardProblemParameterRows(problem: HardProblemDefinition, locale: 'en' | 'zh' = 'en') {

@@ -466,5 +466,59 @@
       "name": "Keccak[b=400, r=144, c=256, d=256]",
       "definition": "Keccak[b=400, r=144, c=256, d=256](M)=SPONGE[Keccak-f[400],pad10*1,144](M,256)"
     }
+  },
+  {
+    "id": "keccak-hash-b200-r40-c160-d80",
+    "family": "keccak-hash",
+    "name": "Keccak[b=200, r=40, c=160, d=80]",
+    "full_rounds": 18,
+    "specification_source": "lhl2025-internal-differential-preimages",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-200",
+      "state_bits": 200,
+      "rate_bits": 40,
+      "capacity_bits": 160,
+      "output_bits": 80,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=200, r=40, c=160, d=80]",
+      "definition": "Keccak[b=200, r=40, c=160, d=80](M)=SPONGE[Keccak-f[200],pad10*1,40](M,80)"
+    }
+  },
+  {
+    "id": "keccak-hash-b400-r240-c160-d160",
+    "family": "keccak-hash",
+    "name": "Keccak[b=400, r=240, c=160, d=160]",
+    "full_rounds": 20,
+    "specification_source": "zhl2026-extended-collisions",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-400",
+      "state_bits": 400,
+      "rate_bits": 240,
+      "capacity_bits": 160,
+      "output_bits": 160,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=400, r=240, c=160, d=160]",
+      "definition": "Keccak[b=400, r=240, c=160, d=160](M)=SPONGE[Keccak-f[400],pad10*1,240](M,160)"
+    }
+  },
+  {
+    "id": "keccak-hash-b800-r640-c160-d160",
+    "family": "keccak-hash",
+    "name": "Keccak[b=800, r=640, c=160, d=160]",
+    "full_rounds": 22,
+    "specification_source": "zhl2026-extended-collisions",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-800",
+      "state_bits": 800,
+      "rate_bits": 640,
+      "capacity_bits": 160,
+      "output_bits": 160,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=800, r=640, c=160, d=160]",
+      "definition": "Keccak[b=800, r=640, c=160, d=160](M)=SPONGE[Keccak-f[800],pad10*1,640](M,160)"
+    }
   }
 ]

@@ -1563,6 +1563,116 @@
       "year": 2015,
       "edition": "Author-hosted manuscript of the Designs, Codes and Cryptography article (2015).",
       "url": "https://perso.ens-lyon.fr/damien.stehle/downloads/MSIS.pdf"
+    },
+    {
+      "id": "problem-source-lpn-decoded",
+      "title": "LPN Decoded",
+      "authors": [
+        "Andre Esser",
+        "Robert Kübler",
+        "Alexander May"
+      ],
+      "year": 2017,
+      "edition": "Author manuscript, ePrint 2017/078; associated with CRYPTO 2017.",
+      "url": "https://eprint.iacr.org/2017/078"
+    },
+    {
+      "id": "problem-source-jkpt-lpn",
+      "title": "Commitments and Efficient Zero-Knowledge Proofs from Learning Parity with Noise",
+      "authors": [
+        "Abhishek Jain",
+        "Stephan Krenn",
+        "Krzysztof Pietrzak",
+        "Aris Tentes"
+      ],
+      "year": 2012,
+      "edition": "Author manuscript, ePrint 2012/513; associated with ASIACRYPT 2012.",
+      "url": "https://eprint.iacr.org/2012/513"
+    },
+    {
+      "id": "problem-source-boneh-ddh",
+      "title": "The Decision Diffie-Hellman Problem",
+      "authors": [
+        "Dan Boneh"
+      ],
+      "year": 1998,
+      "edition": "ANTS III, LNCS 1423; author-hosted manuscript.",
+      "url": "https://crypto.stanford.edu/~dabo/papers/DDH.pdf"
+    },
+    {
+      "id": "problem-source-bpr-lwr",
+      "title": "Pseudorandom Functions and Lattices",
+      "authors": [
+        "Abhishek Banerjee",
+        "Chris Peikert",
+        "Alon Rosen"
+      ],
+      "year": 2011,
+      "edition": "Author manuscript dated August 10, 2011, ePrint 2011/401; associated with EUROCRYPT 2012.",
+      "url": "https://eprint.iacr.org/2011/401"
+    },
+    {
+      "id": "problem-source-saber-r3",
+      "title": "SABER: Mod-LWR Based KEM — Round-Three Submission",
+      "authors": [
+        "Jan-Pieter D’Anvers",
+        "Angshuman Karmakar",
+        "Suvradip Sinha Roy",
+        "Frederik Vercauteren"
+      ],
+      "year": 2020,
+      "edition": "Round-three specification; design-team copy.",
+      "url": "https://www.esat.kuleuven.be/cosic/pqcrypto/saber/files/saberspecround3.pdf"
+    },
+    {
+      "id": "problem-source-mr-lattices",
+      "title": "Lattice-based Cryptography",
+      "authors": [
+        "Daniele Micciancio",
+        "Oded Regev"
+      ],
+      "year": 2009,
+      "edition": "Post-Quantum Cryptography, Springer; author-hosted chapter.",
+      "url": "https://cims.nyu.edu/~regev/papers/pqc.pdf"
+    },
+    {
+      "id": "problem-source-ellnw-sd",
+      "title": "A Provably Secure Group Signature Scheme from Code-Based Assumptions",
+      "authors": [
+        "Martianus Frederic Ezerman",
+        "Hyung Tae Lee",
+        "San Ling",
+        "Khoa Nguyen",
+        "Huaxiong Wang"
+      ],
+      "year": 2015,
+      "edition": "Author manuscript, ePrint 2015/479; associated with ASIACRYPT 2015.",
+      "url": "https://eprint.iacr.org/2015/479"
+    },
+    {
+      "id": "problem-source-mqdss-v2",
+      "title": "MQDSS Specifications",
+      "authors": [
+        "Ming-Shing Chen",
+        "Andreas Hülsing",
+        "Joost Rijneveld",
+        "Simona Samardjiska",
+        "Peter Schwabe"
+      ],
+      "year": 2019,
+      "edition": "Version 2.0, March 2019.",
+      "url": "https://mqdss.org/files/MQDSS_Ver2.pdf"
+    },
+    {
+      "id": "problem-source-gd-minrank",
+      "title": "A Practical MinRank Attack on VOX",
+      "authors": [
+        "Hao Guo",
+        "Jintai Ding"
+      ],
+      "year": 2024,
+      "edition": "Author PDF, ePrint 2024/166; the landing-page title uses Against VOX. Definitions in Section 2.2.",
+      "url": "https://eprint.iacr.org/2024/166"
     }
   ],
   "hard_problems": [
@@ -1975,6 +2085,476 @@
       "related_problem_ids": [
         "sis",
         "module-lwe"
+      ]
+    },
+    {
+      "id": "lpn",
+      "name": "Learning Parity with Noise",
+      "category": "hard_problem",
+      "aliases": [
+        "LPN",
+        "Learning Parity With Noise",
+        "带噪奇偶学习"
+      ],
+      "description": "Recover or distinguish a hidden binary linear function from noisy random samples.",
+      "statement": "For a fixed secret $s\\in\\mathbb F_2^n$, observe $m$ independent samples $(a_i,b_i)$ with uniform $a_i\\in\\mathbb F_2^n$ and $b_i=\\langle a_i,s\\rangle\\oplus e_i$, where $e_i$ are independent Bernoulli noise bits.",
+      "parameters": {
+        "type": "lpn",
+        "dimension": "Secret dimension $n$.",
+        "sample_count": "Number of samples $m$, or an explicitly stated sample-oracle budget.",
+        "secret_distribution": "Uniform $s\\in\\mathbb F_2^n$ in the standard problem; sparse or biased secrets are separate distributions.",
+        "noise_rate": "Noise probability $0<\\tau<1/2$, possibly depending on $n$.",
+        "error_distribution": "Independent $e_i\\sim\\operatorname{Bernoulli}(\\tau)$, independent of the sample vectors and secret."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Recover $s$ from the noisy samples."
+        },
+        {
+          "kind": "decision",
+          "description": "Distinguish these samples from independent uniform pairs in $\\mathbb F_2^n\\times\\mathbb F_2$."
+        }
+      ],
+      "qualifications": [
+        "Fixed-weight noise, sparse secrets and Ring-LPN require explicit separate assumptions. Sample count, noise rate and classical versus quantum sample access are part of an analysis setting.",
+        "LPN supports both symmetric and public-key constructions; its directory location is organizational."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-lpn-decoded",
+          "locator": "Section 1, pp. 2–3: sample oracle, dimension, noise and sample cost."
+        },
+        {
+          "source_id": "problem-source-jkpt-lpn",
+          "locator": "Section 2.2, Definition 2.2: search/decision forms and Bernoulli versus exact-weight noise."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "lwe",
+        "syndrome-decoding"
+      ]
+    },
+    {
+      "id": "cdh",
+      "name": "Computational Diffie–Hellman",
+      "category": "hard_problem",
+      "aliases": [
+        "CDH",
+        "Computational Diffie-Hellman",
+        "计算型迪菲–赫尔曼"
+      ],
+      "description": "Compute a shared group element from two public powers.",
+      "statement": "In a specified cyclic group $G=\\langle g\\rangle$ of order $q$, given $(g,g^a,g^b)$, compute $g^{ab}$.",
+      "parameters": {
+        "type": "cdh",
+        "group": "Cyclic group $G$ with a specified representation and generator $g$.",
+        "order": "Group order $q$.",
+        "input_distribution": "Independently uniform exponents $a,b\\in\\mathbb Z_q$ in the standard distribution."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output the group element $g^{ab}$; recovering either exponent is sufficient but is a different task."
+        }
+      ],
+      "qualifications": [
+        "The group and representation matter. Elliptic-curve notation replaces the powers by scalar multiples. CDH and discrete-logarithm hardness are not asserted to be equivalent."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-boneh-ddh",
+          "locator": "Section 1: computational and decisional Diffie–Hellman problems."
+        }
+      ],
+      "related_scheme_ids": [
+        "ffdhe",
+        "ecdh",
+        "xdh"
+      ],
+      "related_problem_ids": [
+        "ddh",
+        "discrete-logarithm",
+        "elliptic-curve-discrete-logarithm"
+      ]
+    },
+    {
+      "id": "ddh",
+      "name": "Decisional Diffie–Hellman",
+      "category": "hard_problem",
+      "aliases": [
+        "DDH",
+        "Decision Diffie-Hellman",
+        "判定型迪菲–赫尔曼"
+      ],
+      "description": "Distinguish a Diffie–Hellman tuple from an independently random group element.",
+      "statement": "Distinguish $(g,g^a,g^b,g^{ab})$ from $(g,g^a,g^b,g^c)$ in a specified cyclic group $G=\\langle g\\rangle$ of order $q$.",
+      "parameters": {
+        "type": "ddh",
+        "group": "Cyclic group $G$ with a specified representation and generator $g$.",
+        "order": "Group order $q$.",
+        "input_distribution": "Independently uniform $a,b,c\\in\\mathbb Z_q$; both distributions use the same group generation procedure."
+      },
+      "formulations": [
+        {
+          "kind": "decision",
+          "description": "Distinguish the two tuple distributions with a stated advantage."
+        }
+      ],
+      "qualifications": [
+        "A decision advantage is not a key-recovery probability. DDH may be easy in groups where CDH is conjectured hard."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-boneh-ddh",
+          "locator": "Sections 1–3: DDH formulation and dependence on the group."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "cdh",
+        "discrete-logarithm"
+      ]
+    },
+    {
+      "id": "lwr",
+      "name": "Learning with Rounding",
+      "category": "hard_problem",
+      "aliases": [
+        "LWR",
+        "Learning With Rounding",
+        "带舍入学习"
+      ],
+      "description": "Recover or distinguish a secret through rounded modular inner products.",
+      "statement": "For a fixed secret $s\\in\\mathbb Z_q^n$, sample uniform $a\\in\\mathbb Z_q^n$ and output $(a,R_{q\\to p}(\\langle a,s\\rangle\\bmod q))$, where $R_{q\\to p}(x)=\\lfloor px/q\\rfloor$ on representatives $0,\\ldots,q-1$.",
+      "parameters": {
+        "type": "lwr",
+        "dimension": "Secret dimension $n$.",
+        "modulus": "Input modulus $q$.",
+        "rounding_modulus": "Output modulus $p$ with $2\\le p<q$.",
+        "sample_count": "Number of samples $m$.",
+        "secret_distribution": "Uniform $s\\in\\mathbb Z_q^n$ unless a small-secret variant is specified.",
+        "rounding_rule": "The displayed convention is floor rounding into $\\mathbb Z_p$; nearest rounding and offsets must be specified separately."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Recover the secret from the rounded samples."
+        },
+        {
+          "kind": "decision",
+          "description": "Distinguish the rounded samples from uniform pairs in $\\mathbb Z_q^n\\times\\mathbb Z_p$."
+        }
+      ],
+      "qualifications": [
+        "Rounding is deterministic, unlike independently sampled LWE error. Hardness depends on the modulus ratio, sample bound and secret distribution; arbitrary choices need not be hard."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-bpr-lwr",
+          "locator": "Section 2.2, Eq. (2.1) and following rounding conventions; Section 3, Definition 3.1: decision-LWR. The search task recovers the same distribution's secret."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "lwe",
+        "module-lwr"
+      ]
+    },
+    {
+      "id": "module-lwr",
+      "name": "Module-LWR",
+      "category": "hard_problem",
+      "aliases": [
+        "MLWR",
+        "M-LWR",
+        "Module Learning with Rounding",
+        "模上带舍入学习"
+      ],
+      "description": "Recover or distinguish module secrets through coefficient-wise rounding.",
+      "statement": "Over a specified quotient ring $R_q=R/qR$, sample uniform $a\\in R_q^k$ and return $(a,R_{q\\to p}(\\langle a,s\\rangle))$ for a fixed $s\\in R_q^k$, applying the specified rounding to each coefficient.",
+      "parameters": {
+        "type": "module_lwr",
+        "ring": "A specified ring $R$; Saber uses $\\mathbb Z[X]/(X^{256}+1)$.",
+        "module_rank": "Module rank $k$.",
+        "modulus": "Input coefficient modulus $q$.",
+        "rounding_modulus": "Output coefficient modulus $p<q$.",
+        "sample_count": "Number of module samples or rows.",
+        "secret_distribution": "Uniform or explicitly bounded coefficient distribution; Saber uses centered binomial secrets.",
+        "rounding_rule": "Specify the scale, rounding offsets and tie rule used by the source.",
+        "representation": "Specify the polynomial basis and coefficient representatives before rounding."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Recover the module secret."
+        },
+        {
+          "kind": "decision",
+          "description": "Distinguish the samples from uniform pairs in $R_q^k\\times R_p$."
+        }
+      ],
+      "qualifications": [
+        "The Saber association refers to its particular ring, secret distribution, rounding and sample count. It does not identify all Module-LWR distributions with Saber."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-saber-r3",
+          "locator": "Section 2: notation, module arithmetic and Saber.PKE key generation/rounding; design rationale on Module-LWR."
+        }
+      ],
+      "related_scheme_ids": [
+        "saber"
+      ],
+      "related_problem_ids": [
+        "lwr",
+        "module-lwe"
+      ]
+    },
+    {
+      "id": "svp",
+      "name": "Shortest Vector Problem",
+      "category": "hard_problem",
+      "aliases": [
+        "SVP",
+        "Approximate SVP",
+        "最短向量问题"
+      ],
+      "description": "Find a nonzero lattice vector of minimum or bounded-relative length.",
+      "statement": "Given a basis of a rank-$n$ lattice $L$, find $v\\in L\\setminus\\{0\\}$ with $\\|v\\|\\le\\gamma\\lambda_1(L)$, where $\\lambda_1(L)$ is the shortest nonzero length in the chosen norm.",
+      "parameters": {
+        "type": "svp",
+        "lattice": "A lattice basis and its ambient dimension/encoding.",
+        "dimension": "Lattice rank $n$.",
+        "norm": "A specified norm, typically $\\ell_2$.",
+        "approximation_factor": "$\\gamma\\ge1$; exact SVP has $\\gamma=1$."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output a nonzero vector meeting the required approximation bound."
+        }
+      ],
+      "qualifications": [
+        "Search SVP, GapSVP and unique-SVP have different output requirements or promises. Worst-case hardness does not assign security to a concrete lattice distribution."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-mr-lattices",
+          "locator": "Section 2, p. 5: shortest/closest vector problems and approximation variants."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "cvp",
+        "bdd",
+        "sis"
+      ]
+    },
+    {
+      "id": "cvp",
+      "name": "Closest Vector Problem",
+      "category": "hard_problem",
+      "aliases": [
+        "CVP",
+        "Approximate CVP",
+        "最近向量问题"
+      ],
+      "description": "Find a lattice vector closest to a specified target.",
+      "statement": "Given a lattice $L$ and a target $t$ in its real span, find $v\\in L$ with $\\|v-t\\|\\le\\gamma\\,\\operatorname{dist}(t,L)$.",
+      "parameters": {
+        "type": "cvp",
+        "lattice": "A lattice basis and its ambient representation.",
+        "dimension": "Lattice rank $n$.",
+        "norm": "A specified norm, typically $\\ell_2$.",
+        "target": "A target $t$ with a specified finite encoding.",
+        "approximation_factor": "$\\gamma\\ge1$; exact CVP has $\\gamma=1$."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output a lattice vector within the prescribed relative distance."
+        }
+      ],
+      "qualifications": [
+        "CVP places no small-distance promise on the target. Bounded-distance decoding adds such a promise and is recorded separately."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-mr-lattices",
+          "locator": "Section 2, p. 5: closest vector problem and approximation variants."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "svp",
+        "bdd"
+      ]
+    },
+    {
+      "id": "bdd",
+      "name": "Bounded-Distance Decoding",
+      "category": "hard_problem",
+      "aliases": [
+        "BDD",
+        "Bounded Distance Decoding",
+        "有界距离译码"
+      ],
+      "description": "Recover the unique closest lattice vector under a distance promise.",
+      "statement": "Given a lattice $L$ and target $t$ promised to satisfy $\\operatorname{dist}(t,L)\\le\\rho<\\lambda_1(L)/2$, recover the unique closest lattice vector.",
+      "parameters": {
+        "type": "bdd",
+        "lattice": "A lattice basis and its ambient representation.",
+        "dimension": "Lattice rank $n$.",
+        "norm": "The norm used for both the promise and $\\lambda_1(L)$; typically $\\ell_2$.",
+        "target": "An encoded target satisfying the stated distance promise.",
+        "decoding_radius": "Radius $\\rho$ or relative radius $\\alpha=\\rho/\\lambda_1(L)<1/2$."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output the unique lattice point within the promised radius."
+        }
+      ],
+      "qualifications": [
+        "The strict half-minimum-distance bound ensures uniqueness. Changing the radius, lattice distribution or norm changes the task and must remain visible in analyses."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-regev-lwe",
+          "locator": "Section 2, lattice problems: the promised-distance CVP variant following Definition 2.9."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "cvp",
+        "svp",
+        "lwe"
+      ]
+    },
+    {
+      "id": "syndrome-decoding",
+      "name": "Syndrome Decoding",
+      "category": "hard_problem",
+      "aliases": [
+        "SD",
+        "SDP",
+        "Hamming Syndrome Decoding",
+        "伴随式译码"
+      ],
+      "description": "Find a low-weight error vector with a prescribed syndrome.",
+      "statement": "Given a parity-check matrix $H\\in\\mathbb F_2^{(n-k)\\times n}$, syndrome $s$ and weight bound $w$, find $e\\in\\mathbb F_2^n$ with $He=s$ and $\\operatorname{wt}(e)\\le w$.",
+      "parameters": {
+        "type": "syndrome_decoding",
+        "field": "Binary field $\\mathbb F_2$ for this definition; a $q$-ary variant must state its field separately.",
+        "code_length": "Length $n$.",
+        "code_dimension": "Dimension $k$ for a full-row-rank parity-check matrix.",
+        "weight": "Hamming bound $w$; exact-weight formulations require $\\operatorname{wt}(e)=w$.",
+        "matrix_distribution": "Specify uniform/full-rank random matrices or a structured code ensemble.",
+        "syndrome_distribution": "Specify uniform syndromes or planted syndromes from a sampled error."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output an error vector satisfying the syndrome and weight constraint, if one exists."
+        }
+      ],
+      "qualifications": [
+        "The cited average-case formulation uses exactly the prescribed weight. Exact weight, bounded weight, planted/uniform syndromes and structured code families are distinct settings.",
+        "Classic McEliece uses structured binary Goppa codes. The association does not equate its security with every random-code decoding assumption. Rank-metric decoding uses a different weight."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-ellnw-sd",
+          "locator": "Section 2.1, Definition 1: binary syndrome decoding with exact weight and uniform matrix/syndrome."
+        }
+      ],
+      "related_scheme_ids": [
+        "classic-mceliece"
+      ],
+      "related_problem_ids": [
+        "lpn"
+      ]
+    },
+    {
+      "id": "mq",
+      "name": "Multivariate Quadratic Equations",
+      "category": "hard_problem",
+      "aliases": [
+        "MQ",
+        "MQ Problem",
+        "Multivariate Quadratic",
+        "多变量二次方程"
+      ],
+      "description": "Solve a system of quadratic equations over a finite field.",
+      "statement": "Given quadratic polynomials $f_1,\\ldots,f_m\\in\\mathbb F_q[x_1,\\ldots,x_n]$ and $y\\in\\mathbb F_q^m$, find $x\\in\\mathbb F_q^n$ with $f_i(x)=y_i$ for every $i$, if a solution exists.",
+      "parameters": {
+        "type": "mq",
+        "field": "Finite field $\\mathbb F_q$, including its representation.",
+        "variable_count": "Number of variables $n$.",
+        "equation_count": "Number of equations $m$.",
+        "input_distribution": "Specify random, planted or scheme-structured polynomials and how the target is generated."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output one solution of the specified quadratic system."
+        }
+      ],
+      "qualifications": [
+        "Underdetermined, square and overdetermined systems can have different algorithmic behavior. Generic MQ hardness is not a security proof for a structured multivariate scheme."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-mqdss-v2",
+          "locator": "Section 2.1, Definitions 2.2–2.3: MQ relation and search problem."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "minrank"
+      ]
+    },
+    {
+      "id": "minrank",
+      "name": "MinRank",
+      "category": "hard_problem",
+      "aliases": [
+        "Minimum Rank",
+        "MinRank Problem",
+        "最小秩问题"
+      ],
+      "description": "Find a low-rank affine combination of matrices over a finite field.",
+      "statement": "Given $M_0,M_1,\\ldots,M_k\\in\\mathbb F_q^{m\\times n}$ and bound $r$, find $x\\in\\mathbb F_q^k$ such that $\\operatorname{rank}(M_0+\\sum_{i=1}^k x_iM_i)\\le r$.",
+      "parameters": {
+        "type": "minrank",
+        "field": "Finite field $\\mathbb F_q$.",
+        "row_count": "Matrix row count $m$.",
+        "column_count": "Matrix column count $n$.",
+        "matrix_count": "Number $k$ of variable matrices, plus the affine offset $M_0$.",
+        "rank_bound": "Target rank $r<\\min(m,n)$.",
+        "input_distribution": "Specify random, planted or scheme-structured matrices and whether a solution is promised."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Output coefficients for a combination satisfying the rank bound, if one exists."
+        }
+      ],
+      "qualifications": [
+        "In homogeneous MinRank, $M_0=0$ and the coefficient vector must be nonzero; otherwise the all-zero coefficients give a trivial answer.",
+        "Matrix dimensions, rank bound and planted structure must be retained when comparing algorithms."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-gd-minrank",
+          "locator": "Section 2.2, Definitions 1–2: homogeneous and inhomogeneous MinRank."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "mq"
       ]
     }
   ],

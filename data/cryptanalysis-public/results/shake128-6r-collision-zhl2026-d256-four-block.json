@@ -1,0 +1,199 @@
+{
+  "schema_version": "0.12.0",
+  "id": "shake128-6r-collision-zhl2026-d256-four-block",
+  "title": "SHAKE128, 6 Rounds: Four-Block Internal Collision · d=256 (ZHL26)",
+  "display": {
+    "name": "Four-Block Internal Collision · d=256",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "shake128"
+    ],
+    "rounds": 6,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "PDF p. 9 defines R^j as the first j Keccak-f rounds; this configuration uses the first 6 rounds in every invocation, not final Keccak-p rounds."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two distinct four-block messages from the zero IV. Find a capacity collision after two blocks; cancel the rate difference using the third blocks; append identical fourth blocks satisfying the registered suffix and padding, producing a full-state collision.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred."
+    ]
+  },
+  "techniques": [
+    "internal differentials",
+    "conditional internal differential",
+    "TIDA",
+    "four-block full-state collision",
+    "full Sbox linearization"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{105.32} + (2^{105.63}) dagger",
+      "log2": 105.32,
+      "unit": "6-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Source headline 2^105.32. Section 7.4 keeps 2^32 connector work and 2^[13+4+(154.64+22)/2] collection/search; 2^84.32 * 192^omega is dagger-marked bit-operation work, not permutation calls. No exact homogeneous conversion is supplied."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{87.32}",
+      "log2": 87.32,
+      "unit": "source-truncated-state-storage-units",
+      "qualifier": "estimate",
+      "note": "Sections 7.1/7.4/7.5 retain only the first i bits of stored lanes and use source-normalized truncated-state storage. This is not a byte count."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked source gives expected work or an observed example, but does not quantify primary whole-attack success at the stated fixed total budget. Component events and different-budget experiments remain separate.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "PDF pp. 4–5, 8–9, 30–32, 40–47, 57, 60–61; Tables 1 and 7–8, Sections 7.4–7.5 and Appendix B Characteristics 5, 8 and 9: exact new targets, four-block padding strategy, native costs, periods and success scope."
+    },
+    "components": [
+      {
+        "metric": "conditional-collision-subset-search",
+        "value": null,
+        "expression": "1-exp(-t^2 * sum_j P_delta_j / 2); approximately 0.4 at the source birthday budget",
+        "basis": "author_model",
+        "description": "PDF pp. 30–32: conditional birthday model after the required subsets have been supplied. The 86/128 smaller-lane experiment does not quantify success of these complete full-size pipelines."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHAKE128",
+      "definition": "SHAKE128(M,d)=SPONGE[Keccak-f[1600],pad10*1,1344](M||1111,d)",
+      "output_bits": 256
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "Two distinct four-block messages from the zero IV. Find a capacity collision after two blocks; cancel the rate difference using the third blocks; append identical fourth blocks satisfying the registered suffix and padding, producing a full-state collision."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 256,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "d",
+        "value": 256,
+        "meaning": "Concrete requested XOF output width supported by the full-state collision",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "i",
+        "value": 32,
+        "meaning": "Internal-difference symmetry period",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "message_blocks",
+        "value": 4,
+        "meaning": "Rate blocks per colliding message including the common padded tail",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k2",
+        "value": 171,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k3",
+        "value": 13,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k4",
+        "value": 4,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k5",
+        "value": 22,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "Two distinct input messages; hash IV and padding are fixed by the construction.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "zhl2026-extended-collisions",
+      "locator": "PDF pp. 4–5, 8–9, 30–32, 40–47, 57, 60–61; Tables 1 and 7–8, Sections 7.4–7.5 and Appendix B Characteristics 5, 8 and 9: exact new targets, four-block padding strategy, native costs, periods and success scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "The source constructs a full-state collision supporting any output length; d=256 is one concrete projection, not a separately printed digest-specific source row.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

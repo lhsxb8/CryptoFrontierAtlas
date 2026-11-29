@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {checkPublicSource} from '../../scripts/check-public-source.mjs';
+import {checkPublicSource, publicSourceFiles} from '../../scripts/check-public-source.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'atlas-source-'));
@@ -42,6 +42,24 @@ test('candidate source checks include untracked files and reject force-tracked s
   writeFileSync(join(projectRoot,'.env'), 'SYNTHETIC_SECRET=example');
   assert.equal(spawnSync('git',['add','--force','--','.env'],{cwd:projectRoot}).status, 0);
   assert.throws(() => checkPublicSource({projectRoot,markerRoot:projectRoot}), /\.env: private path/);
+});
+
+test('literature queues and checkpoints stay ignored and force-tracked copies fail publication', t => {
+  const projectRoot = fixture(t);
+  assert.equal(spawnSync('git', ['init', '--quiet'], {cwd: projectRoot}).status, 0);
+  writeFileSync(join(projectRoot, '.gitignore'), readFileSync(new URL('../../.gitignore', import.meta.url)));
+  const paths = ['.local/literature/queue.json', '.cache/cryptanalysis-ingest/synthetic/checkpoint.json'];
+  mkdirSync(join(projectRoot, '.local/literature'), {recursive: true});
+  mkdirSync(join(projectRoot, '.cache/cryptanalysis-ingest/synthetic'), {recursive: true});
+  for (const file of paths) {
+    writeFileSync(join(projectRoot, file), JSON.stringify({synthetic: true}));
+    assert.equal(spawnSync('git', ['check-ignore', '--quiet', '--', file], {cwd: projectRoot}).status, 0);
+    assert(!publicSourceFiles(projectRoot).includes(file));
+  }
+  checkPublicSource({projectRoot, markerRoot: projectRoot});
+  assert.equal(spawnSync('git', ['add', '--force', '--', ...paths], {cwd: projectRoot}).status, 0);
+  assert.throws(() => checkPublicSource({projectRoot, markerRoot: projectRoot}), error =>
+    paths.every(file => error.message.includes(`${file}: private path`)));
 });
 
 test('source checks permit public citations and reject unchecked symlinks', t => {

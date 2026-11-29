@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-11-29",
   "family_ids": [
     "aes",
     "aes-dm",
@@ -12,7 +12,7 @@
   "coverage_kind": "version-locked-primary-source-atlas-in-progress",
   "exhaustive": false,
   "latest_or_best_known_claim": false,
-  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date.",
+  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date. The November 29 chronological continuation adds one 2026 DCC publisher paper and four original-padding Keccak preimage configurations, bringing the bounded collection to 21 papers and 139 points. The subsequent November 29 continuation adds three works and 15 configurations (including one disputed MITM cost), bringing the bounded SHA3-related collection to 24 papers and 154 points. The combined 2026 preprint is counted for its new contributions; predecessor attack points are not duplicated.",
   "included_counts": {
     "known_key_distinguisher": 30,
     "structural_property": 83,
@@ -33,8 +33,8 @@
     "fault_key_recovery": 38,
     "fault_partial_recovery": 69,
     "related_key_distinguisher": 1,
-    "hash_preimage": 75,
-    "hash_collision": 60,
+    "hash_preimage": 90,
+    "hash_collision": 64,
     "structural_bound": 1
   },
   "not_yet_covered": [
@@ -49,7 +49,9 @@
     "SHAKE broader source-defined output-length ranges remain in evidence; only explicitly registered numeric digest lengths are active points.",
     "ZHL2025 time accounting and ZHL2023 birthday-probability notation need author clarification or a later corrected primary edition.",
     "DDS12 five-round near-collisions, BNR21 partial-state implementation, HLY21 partial pseudo-preimage and HBDM22 relaxed internal-collision experiments are not promoted to complete-digest attack records. Qualitative extensions and continuous parameter domains remain outside the discrete extracted inventory.",
-    "Further evidence tasks: low-memory SHA3-384 padding in QZH25; source round-index endpoints in BNR21/LSL17; author clarification of retained cost/probability/pseudocode conflicts. Full attack reproduction and forward-literature audits are not complete."
+    "Further evidence tasks: low-memory SHA3-384 padding in QZH25; source round-index endpoints in BNR21/LSL17; author clarification of retained cost/probability/pseudocode conflicts. Full attack reproduction and forward-literature audits are not complete.",
+    "Generic double-sponge distinguishers require a separate construction track rather than an attribution to the registered single-sponge SHA3/Keccak hash targets.",
+    "The combined 2026 collision extension now has four new extracted configurations. Its shifted-six-round SHAKE256 claim awaits padded-degree clarification; the two predecessor works remain separate and old configurations are not counted again. The 2025 MITM weak-384 cost and all three MITM padded-rank contracts retain explicit evidence gaps."
   ],
   "review_process": {
     "independence_limit": "These are assistant-assisted source/transcription checks, not independent human peer review or proofs of attack correctness.",
@@ -7089,6 +7091,83 @@
       "action": "Retain the original Keccak point. Before adding the low-memory SHA3-384 adaptation, verify its fixed-suffix ranks and available assignments; this is not an exclusion of the possible adaptation.",
       "evidence": [
         "The padding remark names the new characteristic, not the low-memory436-condition characteristic. Its SHA3 padded rank/cancellation accounting is not established by the inspected passages."
+      ]
+    },
+    {
+      "id": "sha3-zhl2026-inherited-five-round-exponent",
+      "status": "source_conflict",
+      "affected_records": [
+        "sha3-224-5r-collision-zhl2024-geometric",
+        "sha3-256-5r-collision-zhl2024-geometric",
+        "shake128-5r-collision-zhl2024-d256-geometric"
+      ],
+      "action": "Keep all earlier scientific payloads unchanged. Seek an author correction reconciling the formula, source prose and summary tables; do not create a new 92.67-cost record.",
+      "evidence": [
+        "ZHL26 ePrint 2026/3041 PDF p. 41 Section 7.2 prints 18+(16+134.34)/2-1 as 92.67; literal arithmetic is 92.17. Tables 1/7/8 retain 96.67.",
+        "The CRYPTO 2024 version PDF p. 28 already prints the same formula with headline 96.67. This later wording is not an established new improvement."
+      ]
+    },
+    {
+      "id": "sha3-zhl2026-contest-period-and-budget",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-b400-r240-c160-d160-5r-collision-zhl2026-four-block",
+        "keccak-hash-b400-r240-c160-d160-6r-collision-zhl2026-four-block",
+        "keccak-hash-b800-r640-c160-d160-6r-collision-zhl2026-four-block"
+      ],
+      "action": "Retain the characteristic-defined periods, original source sums and visible field conflicts; no exact normalized constant-success cost is certified.",
+      "evidence": [
+        "ZHL26 PDF p. 47 Table 7 gives i=32, while Appendix B pp. 60–61 specifies periods 16 and 8 for the 800- and 400-bit characteristics.",
+        "The five-round 400-bit cost paragraph uses 2^62 messages for repetition accounting after the shared paragraph gives 2^63."
+      ]
+    },
+    {
+      "id": "sha3-zhl2026-shifted-shake256-padding",
+      "status": "needs_details",
+      "affected_records": [
+        "shake256-6r-collision-zhl2024-d512-geometric"
+      ],
+      "action": "Resolve the exact shifted target and padded degrees before extracting. Preserve the distinct first-six-round 2^232.29 historical result; do not replace or merge its interval.",
+      "evidence": [
+        "ZHL26 PDF p. 4 Table 1 marks the new six-round SHAKE256 window as starting at index 7; PDF pp. 43–44 uses 544 message degrees rather than the earlier padded 538.",
+        "The explicit four-block padding strategy is in Section 7.4; its use is not established in this shifted Section 7.3 derivation. Source headline 2^194.30 and memory 2^160.29 remain an unextracted claim."
+      ]
+    },
+    {
+      "id": "sha3-zhl2026-summary-target-label",
+      "status": "source_conflict",
+      "affected_records": [
+        "shake256-4r-collision-zhl2023-d512-conditional"
+      ],
+      "action": "Retain the supported earlier target; do not create a four-round SHA3-256 result from the isolated summary label.",
+      "evidence": [
+        "ZHL26 PDF p. 47 Table 8 labels the four-round 2^76 row SHA3-256, whereas Section 7.1 and Table 1 identify SHAKE256 and SHA3-384."
+      ]
+    },
+    {
+      "id": "keccak-wwj2025-padding-and-weak-domains",
+      "status": "needs_details",
+      "affected_records": [
+        "keccak-hash-512-4r-preimage-wwj2025-all-digests",
+        "keccak-hash-512-4r-preimage-wwj2025-weak57",
+        "keccak-hash-384-4r-preimage-wwj2025-weak12"
+      ],
+      "action": "Retain original-Keccak author claims with target gaps; check exact padded rank and fixed-bit masks before normalized comparison or any SHA3 adaptation.",
+      "evidence": [
+        "WWJ+25 publisher Sections 4.1–4.2 and official Supplement Algorithms 1–3 define two-block MITM claims and weak-digest patterns, but do not establish final pad10*1 rank accounting.",
+        "The 57-/12-bit digest restrictions select applicability domains; their fractions are not primary success probabilities."
+      ]
+    },
+    {
+      "id": "keccak-wwj2025-weak384-first-block-budget",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-384-4r-preimage-wwj2025-weak12"
+      ],
+      "action": "Keep the author time 2^376.1/memory 2^73 as a visibly disputed configuration with unquantified success, not a certified improvement. Obtain a realizable schedule and coupled cost/probability; do not invent a corrected exponent.",
+      "evidence": [
+        "Publisher PDF pp. 19–20 declares 284 independent first-block conditions but uses x=104 first-block trials; the official Supplement PDF p. 16 Algorithm 3 preserves this schedule.",
+        "Under that random-capacity model the expected number of eligible first blocks is 2^-180. The conditional 2^426 second-block multiplicity does not establish constant success for the quoted total."
       ]
     }
   ],

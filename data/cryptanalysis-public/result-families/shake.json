@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cipher_family_id": "shake",
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-11-29",
   "families": [
     {
       "id": "glst2022-shake128-6r-classical-tradeoff",
@@ -188,29 +188,30 @@
   "standalone_result_ids": [
     "shake128-2r-preimage-gls2016-d128-linear",
     "shake128-3r-preimage-gls2016-d128-guess-determine",
-    "shake128-3r-preimage-gls2016-d128-probabilistic",
     "shake128-3r-preimage-gls2016-d128-improved",
+    "shake128-3r-preimage-gls2016-d128-probabilistic",
     "shake128-4r-preimage-gls2016-d128-improved",
+    "shake128-4r-preimage-zhl2025-d256-squeeze-mitm",
     "shake128-5r-collision-qslg2017-d256-connector-search",
-    "shake256-3r-preimage-ls2019-d256-basic",
-    "shake256-3r-preimage-ls2019-d256-balanced",
-    "shake256-4r-preimage-ls2019-d256-allocating",
-    "shake256-4r-collision-zhl2023-d512-conditional",
     "shake128-5r-collision-zhl2023-d256-conditional",
+    "shake128-5r-collision-zhl2024-d256-geometric",
+    "shake128-5r-preimage-zhl2025-d256-squeeze-mitm",
+    "shake128-6r-collision-zhl2026-d256-four-block",
+    "shake256-3r-preimage-ls2019-d256-balanced",
+    "shake256-3r-preimage-ls2019-d256-basic",
+    "shake256-3r-preimage-lslw2017-d256-cross-linear",
+    "shake256-4r-collision-zhl2023-d512-conditional",
+    "shake256-4r-preimage-ls2019-d256-allocating",
+    "shake256-4r-preimage-zhl2025-d512-squeeze-mitm",
+    "shake256-5r-collision-zhl2023-d1024-conditional",
     "shake256-5r-collision-zhl2023-d256-conditional",
     "shake256-5r-collision-zhl2023-d320-conditional",
     "shake256-5r-collision-zhl2023-d384-conditional",
     "shake256-5r-collision-zhl2023-d448-conditional",
     "shake256-5r-collision-zhl2023-d512-conditional",
-    "shake256-5r-collision-zhl2023-d1024-conditional",
-    "shake128-5r-collision-zhl2024-d256-geometric",
     "shake256-5r-collision-zhl2024-d512-geometric",
-    "shake256-6r-collision-zhl2024-d512-geometric",
-    "shake128-4r-preimage-zhl2025-d256-squeeze-mitm",
-    "shake256-4r-preimage-zhl2025-d512-squeeze-mitm",
-    "shake128-5r-preimage-zhl2025-d256-squeeze-mitm",
     "shake256-5r-preimage-zhl2025-d512-squeeze-mitm",
-    "shake256-3r-preimage-lslw2017-d256-cross-linear"
+    "shake256-6r-collision-zhl2024-d512-geometric"
   ],
   "excluded_results": []
 }

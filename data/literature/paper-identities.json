@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "container_urls": [
+    "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/aes-development/AES3Proceedings.pdf"
+  ],
+  "same_work": [
+    {
+      "identifiers": ["source:bkr2011-biclique-proceedings", "source:bkr2011-biclique-author-mirror"],
+      "reason": "The registered ASIACRYPT 2011 proceedings and author full version are editions of Biclique Cryptanalysis of the Full AES; their different scientific claims remain separate records."
+    },
+    {
+      "identifiers": ["source:dks2010-single-key-proceedings", "source:dks2015-single-key-journal"],
+      "reason": "The registered source locators explicitly compare the ASIACRYPT 2010 paper with its expanded Journal of Cryptology edition. Count the work once while retaining edition-specific attacks and corrections."
+    },
+    {
+      "identifiers": ["source:aes-paper-6d12e67e699e3ac5-2011", "source:aes-paper-6d12e67e699e3ac5-2012"],
+      "reason": "The public source registry identifies ePrint 2012/069 as the extended version of the CRYPTO 2011 paper."
+    },
+    {
+      "identifiers": ["source:aes-paper-8256ba7259c80e2c-2020", "source:gs2019-mixture-integral-author-extended"],
+      "reason": "Registered author manuscript and INDOCRYPT 2020 editions of Mixture Integral Attacks; scientific version obligations and byte identities remain separate."
+    },
+    {
+      "identifiers": ["source:aes-paper-08826f9ac5081b84-2008", "source:gl2008-related-key-boomerang-author-mirror"],
+      "reason": "Registered full and proceedings versions of the Gorski–Lucks INDOCRYPT 2008 paper."
+    },
+    {
+      "identifiers": ["source:at2025-linear-journal", "source:at2025-linear-author-mirror"],
+      "reason": "The journal source explicitly identifies ePrint 2023/398 as a separate edition of this work; no PDF-byte equivalence is implied."
+    },
+    {
+      "identifiers": ["source:glms2018-revisiting-related-key-hal", "source:glms2018-revisiting-related-key-author-mirror"],
+      "reason": "The HAL cover and registered bibliography associate the IPL article with ePrint 2017/139; inspected editions and source conflicts stay separate."
+    },
+    {
+      "identifiers": ["source:aes-paper-87d0bd7cf0a5d83f-2024", "source:david-naya-plasencia-schrottenloher2022-quantum-id-wcc"],
+      "reason": "The WCC source identifies its ten-page text as the earlier work edition of the DCC article and records the version-specific endpoint comparison."
+    },
+    {
+      "identifiers": ["source:bkn2009-weak-keys-conference", "source:bkn2009-multicollision-supplement-independent-mirror"],
+      "reason": "The four-page differential-multicollision supplement identifies the CRYPTO 2009 primary as its sole reference; supporting witnesses do not create an additional paper count."
+    }
+  ],
+  "non_papers": [
+    {"identifier": "source:lu2008-block-ciphers-thesis-rhul", "reason": "Doctoral thesis; retained as evidence, outside the research-paper counter."},
+    {"identifier": "url:https://informatik.rub.de/wp-content/uploads/2021/11/thesis_andrey.pdf", "reason": "Doctoral thesis supporting a question; counted separately from research papers."},
+    {"identifier": "label:Public work on layer-restricted algebraic immunity", "reason": "Unidentified literature pointer, not a bibliographically identified paper."}
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b400-r240-c160-d80-4r-preimage-lhl2025-ir5",
+  "title": "Keccak[b=400, r=240, c=160, d=80], 4 Rounds: Internal Differential Structure · Initial Round 5 (LHL+25)",
+  "display": {
+    "name": "Internal Differential Structure · Initial Round 5",
+    "method": "differential"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b400-r240-c160-d80"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-round-indices-5-through-8",
+    "description": "Section 5.4 and Appendices D/F/I specify starting index 5: zero-based Keccak-f[400] indices 5,6,7,8, not initial four rounds or final Keccak-p rounds."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Three original-padded message blocks from the fixed zero IV. Two-block TIDA prepares the symmetric capacity set; the final block matches the prescribed 80-bit digest.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred."
+    ]
+  },
+  "techniques": [
+    "internal differential structure",
+    "TIDA",
+    "time-memory tradeoff"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{57.8}+2^{57.6}",
+      "log2": 58.7,
+      "unit": "equivalent-reduced-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Section 5.4: first stage 2^(32+21+4.8); second stage 2^58 trials at 2^-0.4 calls. The headline 2^58.7 is approximate. Table 8 separately reports one observed execution."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{38.8}",
+      "log2": 38.8,
+      "unit": "bits",
+      "qualifier": "estimate",
+      "note": "Theoretical storage in Section 5.4. The reported implementation stored redundant recovery data using about 300 GB (approximately 2^41.2 bits); the bottleneck phase used less than 16 GB on the master and 64 KB per slave. These are not interchangeable peak-memory quantities."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source gives expected work or an observed example, but does not quantify primary whole-attack success at the stated fixed total budget. Component events and different-budget experiments remain separate.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments."
+    },
+    "components": [
+      {
+        "metric": "first-stage-characteristic-propagation",
+        "value": null,
+        "expression": "2^{-21}",
+        "basis": "author_model",
+        "description": "Section 5.4: TIDA-stage characteristic, not complete preimage probability."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=400, r=240, c=160, d=80]",
+      "definition": "Keccak[b=400, r=240, c=160, d=80](M)=SPONGE[Keccak-f[400],pad10*1,240](M,80)",
+      "output_bits": 80
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Three original-padded message blocks from the fixed zero IV. Two-block TIDA prepares the symmetric capacity set; the final block matches the prescribed 80-bit digest."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 80-bit target digest",
+        "condition": "Specified before the message search, not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 80,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "ir",
+        "value": 5,
+        "meaning": "Initial zero-based round index",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "i",
+        "value": 8,
+        "meaning": "Internal-difference period in 16-bit lanes",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_starting_states",
+        "value": 32,
+        "meaning": "Prepared symmetric-capacity set size exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_first_stage_trials",
+        "value": 53,
+        "meaning": "First-stage expected trials",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_second_stage_trials",
+        "value": 58,
+        "meaning": "Second-stage expected trials",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_first_stage_solve_calls",
+        "value": 4.8,
+        "meaning": "First-stage solve equivalent-call exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_second_stage_solve_calls",
+        "value": -0.4,
+        "meaning": "Second-stage solve equivalent-call exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "lhl2025-internal-differential-preimages",
+      "locator": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "This is a complete 80-bit original-padding challenge target with a shifted round interval.",
+    "Section 6.3 reports one full challenge execution and Appendix I gives its message. It is not an empirical success frequency or independent reproduction.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

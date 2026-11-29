@@ -43,6 +43,42 @@ for(const family of ['sha3','shake','keccak-hash'])test(`${family} preserves eve
   expect(errors).toEqual([]);
 });
 
+test('chronological publisher-source additions expose native costs and uncertainty in their own targets',async({page})=>{
+  for (const [bits, rounds] of [[384, 2], [512, 2], [384, 3], [512, 3]]) {
+    const id = `keccak-hash-${bits}-${rounds}r-preimage-hly2026-extra-linear`;
+    await page.goto(`/#/cryptanalysis/results/${id}?variant=keccak-hash-${bits}`);
+    await expect(page.getByRole('heading', {level: 1})).toContainText(`Keccak-${bits}`);
+    await expect(page.locator('main')).toContainText('HLY26');
+    await expect(page.locator('main')).toContainText('negligible');
+    await expect(page.locator('main')).toContainText('guessing trials alone are not the final time');
+    await expect(page.locator('.katex-error')).toHaveCount(0);
+  }
+});
+
+test('chronological continuation separates weak targets, conflicting costs and shifted challenge outputs',async({page})=>{
+  test.setTimeout(60_000);
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  for(const width of [1280,320]){
+    await page.setViewportSize({width,height:800});
+    for(const [id,variant,needle] of [
+      ['shake128-6r-collision-zhl2026-d256-four-block','shake128','identical fourth blocks'],
+      ['keccak-hash-512-4r-preimage-wwj2025-weak57','keccak-hash-512','57 fixed bits'],
+      ['keccak-hash-384-4r-preimage-wwj2025-weak12','keccak-hash-384','First-block budget does not establish complete-attack success'],
+      ['keccak-hash-b200-r40-c160-d80-2r-preimage-lhl2025-ir3','keccak-hash-b200-r40-c160-d80','both squeeze blocks'],
+      ['keccak-hash-b400-r240-c160-d160-5r-collision-zhl2026-four-block','keccak-hash-b400-r240-c160-d160','Characteristic period differs from Table 7'],
+    ]){
+      await page.goto(`/#/cryptanalysis/results/${id}?variant=${variant}`);
+      await expect(page.getByRole('heading',{level:1})).toBeVisible();
+      await expect(page.locator('main')).toContainText(needle);
+      const r=records.find(r=>r.id===id)!;
+      await expect(page.locator('.a-experiment-summary').first()).toContainText(`${r.experiment!.output.bits}-bit full output`);
+      if(r.field_conflicts?.length)await expect(page.locator('.a-field-conflicts')).toBeVisible();
+      await noOverflow(page);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
 test('original-padding hashing is searchable under Hash without inheriting permutation results',async({page})=>{
   await page.goto('/#/cryptanalysis?primitive=hash_function&q=Keccak');
   await expect(page.getByRole('heading',{name:'Keccak (Original Padding)',exact:true})).toBeVisible();

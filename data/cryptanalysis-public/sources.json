@@ -6045,5 +6045,145 @@
     "locators": [
       "PDF pp.2–5,10–14,18–23; starting round index5, 80-bit digest, Section4.3 random-graph model, Section4.5 experiment and AppendixB."
     ]
+  },
+  {
+    "id": "hly2026-extra-linear-preimages",
+    "title": "Improved preimage attacks on round-reduced Keccak-384/512",
+    "authors": [
+      "Le He",
+      "Xiaoen Lin",
+      "Hongbo Yu"
+    ],
+    "year": 2026,
+    "citation_label": "HLY26",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2026,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s10623-025-01780-z"
+    },
+    "inspected_version": "Publisher PDF, Designs, Codes and Cryptography 94, article 55; published online February 18, 2026. The inspected PDF has three authors; the earlier four-author ePrint manuscript is a separate edition.",
+    "url": "https://link.springer.com/article/10.1007/s10623-025-01780-z",
+    "doi": "10.1007/s10623-025-01780-z",
+    "eprint": "2022/788",
+    "accessed_on": "2026-11-29",
+    "content_sha256": "7468d09b1dda36c7402591cf09df774ece1bdec12361238faa24e5d226332c42",
+    "hash_note": "SHA-256 of the complete 27-page publisher PDF. Target, allocation, cost and success passages checked; no attack code executed.",
+    "locators": [
+      "Publisher PDF pp. 3–8, 14–25; Table 1 and footnotes; Sections 2.1–2.4, 3.1–3.2 and 5.1–5.4: target, padding, allocation model, expected trials, equivalent-call costs and success scope."
+    ]
+  },
+  {
+    "id": "zhl2026-extended-collisions",
+    "title": "Internal Differential Collision Attacks against Round-Reduced SHA-3",
+    "authors": [
+      "Zhongyi Zhang",
+      "Chengan Hou",
+      "Meicheng Liu"
+    ],
+    "year": 2026,
+    "citation_label": "ZHL26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/3041"
+    },
+    "inspected_version": "70-page ePrint 2026/3041 manuscript dated November 25, 2026. Page 5 identifies a substantively expanded combined work based on two distinct EUROCRYPT 2023 and CRYPTO 2024 papers. Count this combined work separately because it contributes new configurations; do not assert same-work equivalence to both predecessors or count repeated configurations again. This preprint is not an additional peer-reviewed conference publication.",
+    "url": "https://eprint.iacr.org/2026/3041",
+    "eprint": "2026/3041",
+    "accessed_on": "2026-11-29",
+    "content_sha256": "8d129777098fc32f51215d311a0e6933cd5f1e2638e3c83ed366864da0fbf0c6",
+    "hash_note": "SHA-256 of the complete inspected manuscript. Targeted primary-text extraction and independent edition/conflict review; no attack reproduction or completed full-paper audit.",
+    "locators": [
+      "PDF pp. 4–5, 8–9, 30–32, 40–47, 57, 60–61; Tables 1 and 7–8, Sections 7.4–7.5 and Appendix B Characteristics 5, 8 and 9: exact new targets, four-block padding strategy, native costs, periods and success scope."
+    ]
+  },
+  {
+    "id": "wwj2025-output-bits-mitm",
+    "title": "Exploiting output bits and the χ operation in MitM preimage attacks on Keccak",
+    "authors": [
+      "Tianling Weng",
+      "Gaoli Wang",
+      "Keting Jia",
+      "Xiaoyang Dong",
+      "Siwei Sun",
+      "Tingting Cui"
+    ],
+    "year": 2025,
+    "citation_label": "WWJ+25",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2025,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s10623-025-01703-y"
+    },
+    "inspected_version": "Publisher PDF, Designs, Codes and Cryptography 93(11), pp. 4887–4909 (November 2025); published online August 7, 2025. The title page identifies corrected publication 2025.",
+    "url": "https://link.springer.com/article/10.1007/s10623-025-01703-y",
+    "doi": "10.1007/s10623-025-01703-y",
+    "accessed_on": "2026-11-29",
+    "content_sha256": "bbe49c8f79510037c48a0e33ac9968d9b93c59fce634814d37c345de2472519e",
+    "hash_note": "SHA-256 of the complete 23-page publisher PDF. Source-authored configurations and primary-success accounting checked; code was not executed.",
+    "locators": [
+      "Publisher PDF pp. 1, 3–6, 14–20 (printed pp. 4887, 4889–4892, 4900–4906); Table 1 and footnotes, Sections 2.1–2.2 and 4.1–4.2, Algorithms 1–3: prescribed digest domains, two-block construction, coupled costs and success scope."
+    ]
+  },
+  {
+    "id": "lhl2025-internal-differential-preimages",
+    "title": "Internal differential structure: preimage attacks on up to 5-round Keccak",
+    "authors": [
+      "Xiaoen Lin",
+      "Le He",
+      "Zhengrong Lu",
+      "Yantian Shen",
+      "Chongxu Ren",
+      "Hongbo Yu"
+    ],
+    "year": 2025,
+    "citation_label": "LHL+25",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2025,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s10623-025-01655-3"
+    },
+    "inspected_version": "Publisher PDF, Designs, Codes and Cryptography 93(9), pp. 3761–3808 (September 2025); published online June 6, 2025. This six-author work is distinct from the three-author ToSC 2025(1) practical preimage paper.",
+    "url": "https://link.springer.com/article/10.1007/s10623-025-01655-3",
+    "doi": "10.1007/s10623-025-01655-3",
+    "accessed_on": "2026-11-29",
+    "content_sha256": "e669cfc50db9d86f925aa3ff42ef65fbfaf629a79fa1fcf6688c753ab54ef4df",
+    "hash_note": "SHA-256 of the complete 48-page publisher PDF. Targeted definitions, all eight source-authored attack points, cost/success models and reported experiments checked; no independent reproduction.",
+    "locators": [
+      "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments."
+    ]
+  },
+  {
+    "id": "wwj2025-output-bits-mitm-supplement",
+    "title": "Exploiting output bits and the χ operation in MitM preimage attacks on Keccak — Supplementary Information",
+    "authors": [
+      "Tianling Weng",
+      "Gaoli Wang",
+      "Keting Jia",
+      "Xiaoyang Dong",
+      "Siwei Sun",
+      "Tingting Cui"
+    ],
+    "year": 2025,
+    "citation_label": "WWJ+25",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2025,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s10623-025-01703-y"
+    },
+    "inspected_version": "Official 17-page supplementary PDF (printed pp. 25–41) attached to DOI 10.1007/s10623-025-01703-y. Same research work as the main publisher article, not an additional paper.",
+    "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs10623-025-01703-y/MediaObjects/10623_2025_1703_MOESM1_ESM.pdf",
+    "doi": "10.1007/s10623-025-01703-y",
+    "accessed_on": "2026-11-29",
+    "content_sha256": "d9e1013289cd1aa50290816c48d75d919bfec4f5ad9ec0c9bdf5acfc8c1d4c7d",
+    "hash_note": "SHA-256 of the complete official supplement. Targeted review of the algorithms and Appendix D experiment; no paper code executed.",
+    "locators": [
+      "Supplement PDF pp. 15–17 (printed pp. 39–41), Appendix D, Algorithm 3 and Tables D2–D3; Appendix C source-defined patterns."
+    ]
   }
 ]

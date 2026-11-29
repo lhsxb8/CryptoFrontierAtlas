@@ -3,7 +3,7 @@ import { MathText } from '../../components/MathText';
 import { useLocale } from '../../app/locale';
 import { routeHref } from '../../app/atlas/model';
 import { primitiveCatalog } from './data';
-import { directoryPath, hardProblemParameterRows, hardProblemPath, primitivePath } from './model';
+import { directoryPath, hardProblemParameterRows, hardProblemPath, primitiveDomain, primitivePath } from './model';
 import { problemAnalyses } from '../cryptanalysis/data';
 import { ProblemAnalysisSection } from '../cryptanalysis/ProblemAnalysis';
 
@@ -37,7 +37,7 @@ export function HardProblemPage({id}: {id: string}) {
     </div>
     {analysis && <ProblemAnalysisSection key={id} catalog={analysis} />}
     {problem.related_scheme_ids.length > 0 && <section className="atlas-problem-related"><h2>{text.relatedSchemes}</h2>
-      <div className="atlas-primitive-navigation">{problem.related_scheme_ids.map(schemeId => <a key={schemeId} href={routeHref(primitivePath('asymmetric', schemeId))}>
+      <div className="atlas-primitive-navigation">{problem.related_scheme_ids.map(schemeId => <a key={schemeId} href={routeHref(primitivePath(primitiveDomain(primitiveCatalog, schemeId)!, schemeId))}>
         {primitiveCatalog.primitives.find(p => p.id === schemeId)!.name}
       </a>)}</div>
     </section>}

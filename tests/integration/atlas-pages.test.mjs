@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { resultFixture } from '../helpers/result-model-fixtures.mjs';
-import { catalogFixture, asymmetricCatalogFixture, hardProblemCatalogFixture } from '../helpers/primitive-catalog-fixtures.mjs';
+import { catalogFixture, asymmetricCatalogFixture, hardProblemCatalogFixture, expandedHardProblemCatalogFixture } from '../helpers/primitive-catalog-fixtures.mjs';
 import { surfaceResult } from '../helpers/attack-surface-fixtures.mjs';
 import {standardizationFixture} from '../helpers/standardization-fixtures.mjs';
 
@@ -635,6 +635,18 @@ const asymmetricCatalog = asymmetricCatalogFixture();
 const asymmetricPages = await bundleFixture({...fixture, publicCatalog: asymmetricCatalog});
 const hardCatalog = hardProblemCatalogFixture();
 const problemPages = await bundleFixture({...fixture, publicCatalog: hardCatalog});
+const expandedHardCatalog = expandedHardProblemCatalogFixture();
+const expandedProblemPages = await bundleFixture({...fixture, publicCatalog: expandedHardCatalog});
+
+test('new hard-problem parameters render with labels and domain-correct scheme links', () => {
+  for (const problem of expandedHardCatalog.hard_problems.slice(9)) {
+    const html = render(expandedProblemPages.HardProblemPage, {id: problem.id});
+    assert.match(html, /class="katex"/);
+    assert.match(html, /href="#\/cryptanalysis\/ciphers\/fixture-block"/);
+    assert.doesNotMatch(html, /undefined|katex-error/);
+    assert.equal((html.match(/<dt>/g) ?? []).length, Object.keys(problem.parameters).length - 1 + problem.formulations.length);
+  }
+});
 
 test('hard problems share the directory hierarchy without becoming algorithms or scientific targets', () => {
   const html = render(problemPages.PrimitiveDirectory, {domain: 'asymmetric'});
