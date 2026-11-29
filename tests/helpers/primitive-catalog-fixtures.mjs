@@ -91,3 +91,31 @@ export function hardProblemCatalogFixture() {
   catalog.hard_problems[0].related_problem_ids = [catalog.hard_problems[1].id];
   return catalog;
 }
+
+export function expandedHardProblemCatalogFixture() {
+  const catalog = hardProblemCatalogFixture();
+  const shapes = {
+    lpn: ["dimension","sample_count","secret_distribution","noise_rate","error_distribution"],
+    cdh: ["group","order","input_distribution"],
+    ddh: ["group","order","input_distribution"],
+    lwr: ["dimension","modulus","rounding_modulus","sample_count","secret_distribution","rounding_rule"],
+    module_lwr: ["ring","module_rank","modulus","rounding_modulus","sample_count","secret_distribution","rounding_rule","representation"],
+    svp: ["lattice","dimension","norm","approximation_factor"],
+    cvp: ["lattice","dimension","norm","target","approximation_factor"],
+    bdd: ["lattice","dimension","norm","target","decoding_radius"],
+    syndrome_decoding: ["field","code_length","code_dimension","weight","matrix_distribution","syndrome_distribution"],
+    mq: ["field","variable_count","equation_count","input_distribution"],
+    minrank: ["field","row_count","column_count","matrix_count","rank_bound","input_distribution"],
+  };
+  for (const [type, keys] of Object.entries(shapes)) {
+    const kinds = type === 'ddh' ? ['decision'] : ['lpn', 'lwr', 'module_lwr'].includes(type) ? ['search', 'decision'] : ['search'];
+    catalog.hard_problems.push({
+      ...structuredClone(catalog.hard_problems[0]), id: 'fixture-problem-' + type.replaceAll('_', '-'),
+      name: 'Fixture ' + type, aliases: [type.toUpperCase()],
+      parameters: {type, ...Object.fromEntries(keys.map(key => [key, 'Synthetic $n$ parameter: ' + key]))},
+      formulations: kinds.map(kind => ({kind, description: 'Synthetic ' + kind + ' task.'})),
+      related_scheme_ids: ['fixture-block'], related_problem_ids: [],
+    });
+  }
+  return catalog;
+}

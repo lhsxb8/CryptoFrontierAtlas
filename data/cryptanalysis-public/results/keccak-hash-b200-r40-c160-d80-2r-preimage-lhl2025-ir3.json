@@ -1,0 +1,213 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b200-r40-c160-d80-2r-preimage-lhl2025-ir3",
+  "title": "Keccak[b=200, r=40, c=160, d=80], 2 Rounds: Backward Symmetry · Initial Round 3 (LHL+25)",
+  "display": {
+    "name": "Backward Symmetry · Initial Round 3",
+    "method": "differential"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b200-r40-c160-d80"
+    ],
+    "rounds": 2,
+    "full_round": false,
+    "round_convention": "keccak-round-indices-3-through-4",
+    "description": "Section 5.5 and Appendix J specify zero-based Keccak-f[200] rounds 3 and 4 in every permutation invocation. The zero constant at index 3 is essential."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Original-padded multi-block preimage from the zero IV. Obtain a last block matching the 80-bit digest across two 40-bit squeeze blocks, then connect backward through capacity periods 4,2,1 to zero. The reported witness has 13 message blocks; the construction is not generally restricted to that length.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred."
+    ]
+  },
+  "techniques": [
+    "internal differential structure",
+    "linear structure",
+    "backward symmetry reduction"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{48.5}+2^{47.1}",
+      "log2": 49,
+      "unit": "equivalent-reduced-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Sections 5.5/6.4: two dominant 2^40-guess stages at 2^8.5 and 2^7.1 equivalent calls. Earlier backward stages require 2^20+2^20 guesses and are lower-order. Do not replace the sum with a fabricated 2^41 identical-cost trial budget."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2.8",
+      "log2": null,
+      "unit": "MB",
+      "qualifier": "estimate",
+      "note": "Section 6.4 reports approximately 2.8 MB for the implemented challenge attack; this is observed storage, not a proved general peak-memory bound."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source gives expected work or an observed example, but does not quantify primary whole-attack success at the stated fixed total budget. Component events and different-budget experiments remain separate.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments."
+    },
+    "components": [
+      {
+        "metric": "remaining-squeeze-output-match",
+        "value": null,
+        "expression": "2^{-40}",
+        "basis": "author_model",
+        "description": "Section 5.5: match the second 40-bit output block after constraining the first."
+      },
+      {
+        "metric": "period-four-to-two-transition",
+        "value": null,
+        "expression": "2^{-40}",
+        "basis": "author_model",
+        "description": "Section 5.5: backward capacity-period reduction."
+      },
+      {
+        "metric": "period-two-to-one-transition",
+        "value": null,
+        "expression": "2^{-20}",
+        "basis": "author_model",
+        "description": "Section 5.5: subsequent backward reduction."
+      },
+      {
+        "metric": "period-one-to-zero-iv-transition",
+        "value": null,
+        "expression": "2^{-20}",
+        "basis": "author_model",
+        "description": "Section 5.5: final zero-IV matching step."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=200, r=40, c=160, d=80]",
+      "definition": "Keccak[b=200, r=40, c=160, d=80](M)=SPONGE[Keccak-f[200],pad10*1,40](M,80)",
+      "output_bits": 80
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Original-padded multi-block preimage from the zero IV. Obtain a last block matching the 80-bit digest across two 40-bit squeeze blocks, then connect backward through capacity periods 4,2,1 to zero. The reported witness has 13 message blocks; the construction is not generally restricted to that length."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 80-bit target digest",
+        "condition": "Specified before the message search, not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 80,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "ir",
+        "value": 3,
+        "meaning": "Initial zero-based round index",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "i",
+        "value": 4,
+        "meaning": "Initial backward symmetry period in 8-bit lanes",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "squeeze_blocks",
+        "value": 2,
+        "meaning": "Rate-40 blocks required for the complete 80-bit output",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_digest_stage_trials",
+        "value": 40,
+        "meaning": "Expected guesses for the remaining 40 digest bits",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_connector_stage_trials",
+        "value": 40,
+        "meaning": "Dominant backward period-reduction guesses",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "lhl2025-internal-differential-preimages",
+      "locator": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "The complete digest is 80 bits although the rate is only 40 bits; both squeeze blocks are part of the target.",
+    "Appendix J gives one 13-block solution. It was not independently reproduced and does not provide a repeated-attack success rate.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b400-r240-c160-d160-5r-collision-zhl2026-four-block",
+  "title": "Keccak[b=400, r=240, c=160, d=160], 5 Rounds: Four-Block Internal Collision (ZHL26)",
+  "display": {
+    "name": "Four-Block Internal Collision",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b400-r240-c160-d160"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "PDF p. 9 defines R^j as the first j Keccak-f rounds; this configuration uses the first 5 rounds in every invocation, not final Keccak-p rounds."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two distinct four-block messages from the zero IV. Find a capacity collision after two blocks; cancel the rate difference using the third blocks; append identical fourth blocks satisfying the registered suffix and padding, producing a full-state collision.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred."
+    ]
+  },
+  "techniques": [
+    "internal differentials",
+    "conditional internal differential",
+    "TIDA",
+    "four-block full-state collision"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{49}+2^{53}",
+      "log2": 53.08,
+      "unit": "5-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Source approximate headline 2^53.08. TIDA: 2^(62-57)*2^44=2^49; collection/search 2^53. Section 7.5 also states required messages 2^63, while this repetition calculation uses 2^62; retain the unresolved accounting discrepancy."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{43}",
+      "log2": 43,
+      "unit": "source-truncated-state-storage-units",
+      "qualifier": "estimate",
+      "note": "Sections 7.1/7.4/7.5 retain only the first i bits of stored lanes and use source-normalized truncated-state storage. This is not a byte count."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked source gives expected work or an observed example, but does not quantify primary whole-attack success at the stated fixed total budget. Component events and different-budget experiments remain separate.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "PDF pp. 4–5, 8–9, 30–32, 40–47, 57, 60–61; Tables 1 and 7–8, Sections 7.4–7.5 and Appendix B Characteristics 5, 8 and 9: exact new targets, four-block padding strategy, native costs, periods and success scope."
+    },
+    "components": [
+      {
+        "metric": "conditional-collision-subset-search",
+        "value": null,
+        "expression": "1-exp(-t^2 * sum_j P_delta_j / 2); approximately 0.4 at the source birthday budget",
+        "basis": "author_model",
+        "description": "PDF pp. 30–32: conditional birthday model after the required subsets have been supplied. The 86/128 smaller-lane experiment does not quantify success of these complete full-size pipelines."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=400, r=240, c=160, d=160]",
+      "definition": "Keccak[b=400, r=240, c=160, d=160](M)=SPONGE[Keccak-f[400],pad10*1,240](M,160)",
+      "output_bits": 160
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "Two distinct four-block messages from the zero IV. Find a capacity collision after two blocks; cancel the rate difference using the third blocks; append identical fourth blocks satisfying the registered suffix and padding, producing a full-state collision."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 160,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "i",
+        "value": 8,
+        "meaning": "Internal-difference symmetry period",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "message_blocks",
+        "value": 4,
+        "meaning": "Rate blocks per colliding message including the common padded tail",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k2",
+        "value": 10,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k3",
+        "value": 9,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "k4",
+        "value": 8,
+        "meaning": "Characteristic transition-condition exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "Two distinct input messages; hash IV and padding are fixed by the construction.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": []
+  },
+  "evidence": [
+    {
+      "source_id": "zhl2026-extended-collisions",
+      "locator": "PDF pp. 4–5, 8–9, 30–32, 40–47, 57, 60–61; Tables 1 and 7–8, Sections 7.4–7.5 and Appendix B Characteristics 5, 8 and 9: exact new targets, four-block padding strategy, native costs, periods and success scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "These are theoretical contest-target configurations, not newly reproduced collisions. The 96-bit experiment in Section 8 is repeated predecessor evidence.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/experiment/parameters",
+      "label": "Characteristic period differs from Table 7",
+      "description": "Use the explicit characteristic period, retaining the contradictory summary row. Period 32 is incompatible with the stated small lane widths.",
+      "observations": [
+        {
+          "source_id": "zhl2026-extended-collisions",
+          "locator": "PDF p. 47, Table 7",
+          "reported": "i=32 for all three contest rows"
+        },
+        {
+          "source_id": "zhl2026-extended-collisions",
+          "locator": "PDF p. 61, Characteristic 9",
+          "reported": "Period i=8"
+        }
+      ]
+    },
+    {
+      "field": "/resources/time",
+      "label": "Message-budget accounting differs within Section 7.5",
+      "description": "The accepted field is the qualified source headline and sum, not a corrected constant-success cost.",
+      "observations": [
+        {
+          "source_id": "zhl2026-extended-collisions",
+          "locator": "PDF p. 45, lines 1441–1442",
+          "reported": "Required messages 2^63 for the five-round target"
+        },
+        {
+          "source_id": "zhl2026-extended-collisions",
+          "locator": "PDF p. 45, lines 1451–1454",
+          "reported": "TIDA repetitions use 2^(62-57), giving total 2^49+2^53"
+        }
+      ]
+    }
+  ]
+}

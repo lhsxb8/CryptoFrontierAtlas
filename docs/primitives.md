@@ -114,9 +114,10 @@ Winternitz bases from LM-OTS digit widths. Falcon's padded signature length is n
 an average compressed length.
 
 Hard Problems is the first asymmetric category, at the same level as Public-Key
-Encryption. Its initial nine entries are Integer Factorization, RSA Problem,
-Discrete Logarithm, Elliptic-Curve Discrete Logarithm, LWE, Ring-LWE, Module-LWE,
-SIS and Module-SIS. They live in `hard_problems`, not `primitives` or `instances`.
+Encryption. Its twenty definitions cover factorization and RSA inversion,
+discrete logarithms and Diffie–Hellman, noisy/rounded learning, short integer
+solutions, lattice search/decoding, syndrome decoding, MQ and MinRank.
+They live in `hard_problems`, not `primitives` or `instances`.
 The asymmetric directory counts entries; algorithm instance counts remain separate.
 
 Problem definitions contain a statement, type-specific symbolic parameters,
@@ -128,10 +129,20 @@ their ring, representation, distribution and norm distinctions. A category calle
 Hard Problems does not assert unconditional hardness for every parameter choice.
 
 `related_scheme_ids` and `related_problem_ids` supply navigable associations.
-Related schemes must be asymmetric; problem links must resolve and cannot refer
-to themselves. These links are not construction dependencies, equivalence claims
+Related schemes may belong to either domain; their links use that family's actual
+route. Problem links must resolve and cannot refer to themselves.
+These links are not construction dependencies, equivalence claims
 or executable reductions. For example, RSA inversion and factorization are
 separate entries. `uses` keeps its existing algorithm-dependency meaning.
+
+Each problem has a closed parameter contract and an explicit formulation policy:
+DDH is decision-only, CDH is search-only, and LPN/LWE/LWR expose both tasks.
+LPN records independent Bernoulli noise separately from exact-weight noise;
+lattice problems retain their norm, approximation factor and distance promise.
+Syndrome decoding keeps Hamming weight distinct from rank-metric decoding;
+homogeneous MinRank requires nonzero coefficients. Ring-LPN, GapSVP, SIVP,
+NTRU-specific lattice problems, rank decoding and isogeny problems are subsequent
+definition work, each requiring its own source-backed contract.
 
 Asymmetric parameters have a second discriminator, `scheme`, inside each purpose
 category. Closed contracts and semantic checks validate named curves, groups,

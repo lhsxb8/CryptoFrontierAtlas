@@ -1,0 +1,173 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-384-2r-preimage-hly2026-extra-linear",
+  "title": "Keccak-384, 2 Rounds: Extra Linear Dependence (HLY26)",
+  "display": {
+    "name": "Extra Linear Dependence",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-384"
+    ],
+    "rounds": 2,
+    "full_round": false,
+    "round_convention": "keccak-source-rounds-index-unconfirmed",
+    "description": "2 complete Keccak-f[1600] rounds per sponge invocation, original padding and 384-bit digest. Section 2.2 states round-constant independence without fixing numeric starting indices for the generic method. Table 3 gives one first-two-round witness, not a general interval specification."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One message block with original pad10*1; no allocating first block is required.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and a specified complete target digest.",
+      "Retain the author model for random repetitions and linear/quadratic-system solving; equivalent Keccak costs are estimates, not measured full attack timings."
+    ]
+  },
+  "techniques": [
+    "quadratic structure",
+    "relinearization",
+    "extra linear dependence"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{39}",
+      "log2": 39,
+      "unit": "equivalent-reduced-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Table 1: 2^28 expected equation-system trials, 320 variables after relinearization, and an estimated 2^11 equivalent 2-round Keccak calls per solve. Keep the polynomial solve cost; guessing trials alone are not the final time. No allocating block is required."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public hash search; no separately quantified secret-oracle data resource."
+    },
+    "memory": {
+      "status": "qualitative",
+      "reported": "negligible",
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Page 3 characterizes linear-analysis memory as negligible relative to meet-in-the-middle. No quantitative peak-memory figure is supplied for these configurations; this is not zero storage."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Allocation/first-block work belongs to the stated attack model; no separate reusable preprocessing resource is quantified."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The source gives expected repetition counts and equivalent-call costs, but no whole-preimage success probability at a fixed total budget. The all-zero-digest example is one reported witness, not a success frequency.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "Publisher PDF pp. 3–8, 14–25; Table 1 and footnotes; Sections 2.1–2.4, 3.1–3.2 and 5.1–5.4: target, padding, allocation model, expected trials, equivalent-call costs and success scope."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-384",
+      "definition": "Keccak-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M,384)",
+      "output_bits": 384
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Padded messages for the registered sponge",
+        "condition": "One message block with original pad10*1; no allocating first block is required."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "384-bit target digest",
+        "condition": "The complete digest is specified before the message search."
+      }
+    ],
+    "relation": "H(M)=y for the specified complete digest",
+    "output": {
+      "scope": "full",
+      "bits": 384,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "log2_trials",
+        "value": 28,
+        "meaning": "Base-2 exponent of expected final-system trials d2",
+        "domain": "Source-reported fixed assignment for this construction; not a continuous interpolation."
+      },
+      {
+        "name": "system_variables",
+        "value": 320,
+        "meaning": "Variables after relinearization",
+        "domain": "Source-reported fixed assignment for this construction; not a continuous interpolation."
+      },
+      {
+        "name": "log2_solve_calls",
+        "value": 11,
+        "meaning": "Base-2 exponent of equivalent reduced-round Keccak calls per solve",
+        "domain": "Source-reported fixed assignment for this construction; not a continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for the predetermined target; no freely chosen IV or output.",
+    "reference": "Public sponge with the same rate, capacity, output width and message constraints; generic baselines must use these parameters and the same computation model.",
+    "unresolved": [
+      "The generic method does not specify a numeric round-index interval; do not infer the reduced Keccak-p final-round convention."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "hly2026-extra-linear-preimages",
+      "locator": "Publisher PDF pp. 3–8, 14–25; Table 1 and footnotes; Sections 2.1–2.4, 3.1–3.2 and 5.1–5.4: target, padding, allocation model, expected trials, equivalent-call costs and success scope. Exact point: Section 5.1.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations"
+      ],
+      "interpretation": "Selected publisher passages checked together. Expected work and an observed witness do not establish fixed-budget whole-attack success or a best-known claim."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "These points use original Keccak padding, not standardized SHA3 domain separation.",
+    "The source estimates equivalent-call solve costs; do not compare them with unnormalized guessing trials or measured hardware time.",
+    "Table 1 footnote d corrects padding accounting in the separate Liu et al. reference. This extraction does not rewrite that earlier work or any existing Atlas result.",
+    "Table 3 reports one preimage of the all-zero digest; it was not independently reproduced in this batch.",
+    "Targeted extraction is complete for these four points. Full-paper audit, forward-literature checks and independent reproduction are separate pending work."
+  ],
+  "related_problem_ids": []
+}

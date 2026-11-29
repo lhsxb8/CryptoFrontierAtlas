@@ -1,0 +1,230 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-224-4r-preimage-lhl2025-period32-tmto",
+  "title": "Keccak-224, 4 Rounds: Internal Differential Structure · Period 32 · TMTO (LHL+25)",
+  "display": {
+    "name": "Internal Differential Structure · Period 32 · TMTO",
+    "method": "differential"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-224"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-source-rounds-index-unconfirmed",
+    "description": "The generic Keccak-224/256 attacks use relative round labels and do not explicitly identify numeric Keccak-f initial indices in the checked target/cost passages. Do not infer the final-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Three-block construction from the fixed zero IV: TIDA first prepares symmetric capacity states with two blocks, then a final original-padded block matches the complete digest.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred."
+    ]
+  },
+  "techniques": [
+    "internal differential structure",
+    "backward characteristic",
+    "partial linearization",
+    "TIDA",
+    "time-memory tradeoff"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{143.4}+2^{143.4}",
+      "log2": 144.4,
+      "unit": "equivalent-reduced-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Section 5.3: first-stage 2^141.7 trials at 2^1.7 calls; second-stage 2^140.3 trials at 2^3.1 calls. Sum, not coordinate-wise minima. Table 1 footnote e excludes huge lookup-table query time from solving costs."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{98}",
+      "log2": 98,
+      "unit": "bits",
+      "qualifier": "estimate",
+      "note": "Table 1 and Section 5.3: storage (log2|SS| + i*(2*d/w))*|SS| with log2|SS|=89.7, i=32, w=64. Preserve the source rounded exponent; unit is bits, not table entries or bytes."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked source gives expected work or an observed example, but does not quantify primary whole-attack success at the stated fixed total budget. Component events and different-budget experiments remain separate.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments."
+    },
+    "components": [
+      {
+        "metric": "characteristic-propagation-per-trial",
+        "value": null,
+        "expression": "2^{-0}",
+        "basis": "author_model",
+        "description": "Section 4.5: backward characteristic factor, not whole-preimage success."
+      },
+      {
+        "metric": "padding-match-per-trial",
+        "value": null,
+        "expression": "2^{-1}",
+        "basis": "author_model",
+        "description": "Section 4.5 explicitly accounts for the original Keccak padding factor."
+      },
+      {
+        "metric": "symmetric-capacity-set-match-per-trial",
+        "value": null,
+        "expression": "2^{89.7} * 2^{-224}",
+        "basis": "author_model",
+        "description": "Section 4.5: match a prepared symmetric capacity state."
+      },
+      {
+        "metric": "remaining-digest-match-per-trial",
+        "value": null,
+        "expression": "2^{-5}",
+        "basis": "author_model",
+        "description": "Section 4.5: remaining digest conditions after linear restrictions."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-224",
+      "definition": "Keccak-224(M)=SPONGE[Keccak-f[1600],pad10*1,1152](M,224)",
+      "output_bits": 224
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Three-block construction from the fixed zero IV: TIDA first prepares symmetric capacity states with two blocks, then a final original-padded block matches the complete digest."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 224-bit target digest",
+        "condition": "Specified before the message search, not freely selected after finding a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 224,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "i",
+        "value": 32,
+        "meaning": "Symmetry period in the 64-bit lanes",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_starting_states",
+        "value": 89.7,
+        "meaning": "Base-2 size of the prepared symmetric capacity set",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "restricted_output_bits",
+        "value": 155,
+        "meaning": "Number t of controlled bits in the first i rows",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_trials",
+        "value": 140.3,
+        "meaning": "Expected second-stage system trials",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_solve_calls",
+        "value": 3.1,
+        "meaning": "Equivalent-call exponent per second-stage solve",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_first_stage_trials",
+        "value": 141.7,
+        "meaning": "Expected first-stage TIDA trials",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "log2_first_stage_solve_calls",
+        "value": 1.7,
+        "meaning": "Equivalent-call exponent per first-stage solve",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": [
+      "The generic Keccak-224/256 attacks use relative round labels and do not explicitly identify numeric Keccak-f initial indices in the checked target/cost passages. Do not infer the final-round Keccak-p convention."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "lhl2025-internal-differential-preimages",
+      "locator": "Publisher PDF pp. 3, 5–7, 10–20, 23–25, 30–46 (printed pp. 3763, 3765–3767, 3770–3780, 3783–3785, 3790–3806); Table 1, Sections 4.1/4.5/5.1–5.5/6 and appendices: original padding, initial state, characteristics, budgets and experiments.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "The target uses original Keccak pad10*1, not the standardized SHA3 domain suffix.",
+    "Huge lookup-table query cost is excluded from the reported solving-time calibration; no normalized complete memory-access model is supplied.",
+    "Section 6 validates smaller or free-initial-state experiments. The 5-round Keccak-256 experiment fixes only 64 digest bits and a symmetric free IV; the 4-round experiment also uses a symmetric free IV. Neither is a reproduced full fixed-zero-IV 224/256-bit attack.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

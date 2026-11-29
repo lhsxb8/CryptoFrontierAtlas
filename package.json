@@ -17,6 +17,11 @@
     "preview": "node scripts/preview.mjs",
     "preview:local": "node scripts/preview.mjs --local",
     "check:data": "node scripts/check-data.mjs",
+    "check:coverage": "node scripts/paper-coverage.mjs --check",
+    "update:coverage": "node scripts/paper-coverage.mjs --write",
+    "report:coverage": "node scripts/paper-coverage.mjs --report",
+    "check:literature-queue": "node scripts/literature-queue.mjs --check",
+    "next:literature": "node scripts/literature-queue.mjs --next",
     "check:catalog": "node scripts/check-catalog.mjs",
     "diagrams:build": "node scripts/build-diagrams.mjs",
     "diagrams:verify": "node scripts/build-diagrams.mjs --verify",
@@ -49,7 +54,7 @@
     "licenses:generate": "node scripts/licenses.mjs --write",
     "check:project": "node scripts/check-project.mjs",
     "check:publication": "node scripts/check-project.mjs --ready",
-    "check": "npm test && npm run check:types && npm run check:data && npm run check:published-data && npm run check:catalog && npm run check:diagrams && npm run check:version && npm run check:source && npm run check:project && npm run check:licenses",
+    "check": "npm test && npm run check:types && npm run check:data && npm run check:published-data && npm run check:coverage && npm run check:catalog && npm run check:diagrams && npm run check:version && npm run check:source && npm run check:project && npm run check:licenses",
     "prebuild": "npm run check:licenses"
   },
   "dependencies": {

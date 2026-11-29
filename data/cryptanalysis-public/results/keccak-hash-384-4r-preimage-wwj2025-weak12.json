@@ -1,0 +1,283 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-384-4r-preimage-wwj2025-weak12",
+  "title": "Keccak-384, 4 Rounds: Output-Bit MITM · Weak Digest (12 Fixed Bits) (WWJ+25)",
+  "display": {
+    "name": "Output-Bit MITM · Weak Digest (12 Fixed Bits)",
+    "method": "mitm"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-384"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-source-rounds-index-unconfirmed",
+    "description": "Four consecutive source-relative rounds labelled 0,1,2,3 in Figure 10 and Appendix C, ending at A^4. The numerical Keccak-f starting round constant is not fixed in the inspected main article or supplement; do not infer initial or final Keccak-p rounds."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Author-intended two-block Keccak preimage from the fixed zero IV. The first block supplies compatible capacity values and the second uses MITM. Final original-padding rank/degree-of-freedom accounting is not established in the inspected article or supplement.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined message/digest domain.",
+      "Author-reported resource estimates retain their native units and accounting. No best-known or constant-success claim is inferred.",
+      "Target belongs to the source-defined weak-digest subset with 12 fixed bits; subset density is not primary success."
+    ]
+  },
+  "techniques": [
+    "meet in the middle",
+    "MILP",
+    "additional output bits",
+    "chi relationships",
+    "weak digest constraints"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{376.1}",
+      "log2": 376.1,
+      "unit": "4-round-keccak-calls",
+      "qualifier": "estimate",
+      "note": "Source leading estimate of 2^8 * (2^104 + 2^104*552^3 + 2^244 + 2^318 + 2^310 + 2^366 + 2^365.7 + 2^364.7 + 2^367). The 2^104*552^3 solving term is in bit operations; the other main terms are reduced-round calls. No exact bit-work conversion is supplied. A table lookup is modeled as one Sbox application, 1/(4*320) of a four-round call. Under the stated random-capacity model, 2^104 trials yield only 2^(104-284)=2^-180 expected suitable first blocks. Large conditional candidate multiplicity does not establish constant whole-attack success. The 2^8 output-guess loop does not resolve this discrepancy; no corrected exponent is asserted."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle query budget is reported."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{73}+2^{65}",
+      "log2": 73,
+      "unit": "stored-mitm-entries",
+      "qualifier": "estimate",
+      "note": "Source headline 2^73 retains the dominant U table. These are stored variable/matching entries, not bits or bytes; no constant entry-size normalization is inferred."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Source connector, first-block allocation and table-building work remain in the reported total. No separate reusable preprocessing budget is established."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "No whole-attack probability is quantified at the claimed budget. The first-block eligibility conflict prevents treating an expected aggregate number of second-block candidates as constant-success preimage finding.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-29",
+      "scope": "Publisher PDF pp. 1, 3–6, 14–20 (printed pp. 4887, 4889–4892, 4900–4906); Table 1 and footnotes, Sections 2.1–2.2 and 4.1–4.2, Algorithms 1–3: prescribed digest domains, two-block construction, coupled costs and success scope."
+    },
+    "components": [
+      {
+        "metric": "first-block-linear-system-consistency",
+        "value": null,
+        "expression": "2^{-284}",
+        "basis": "author_model",
+        "description": "Source capacity-consistency probability for one randomly tested first block; not whole-preimage success."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-384",
+      "definition": "Keccak-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M,384)",
+      "output_bits": 384
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Valid padded messages for the registered sponge",
+        "condition": "Author-intended two-block Keccak preimage from the fixed zero IV. The first block supplies compatible capacity values and the second uses MITM. Final original-padding rank/degree-of-freedom accounting is not established in the inspected article or supplement."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 384-bit target digest",
+        "condition": "Specified before search and restricted to the 2^372 digests obeying the 12 fixed output-bit constraints in Section 4.2 and Supplement Figures C8–C11. Not an arbitrary 384-bit digest, and not an attacker-selected output after search."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 384,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "fixed_digest_bits",
+        "value": 12,
+        "meaning": "Prescribed digest bits defining the applicable target subset; not a success probability",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "red_variables",
+        "value": 73,
+        "meaning": "Red neutral variables",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "blue_variables",
+        "value": 65,
+        "meaning": "Blue neutral variables",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "red_consumption",
+        "value": 64,
+        "meaning": "Consumed red degrees of freedom",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "blue_consumption",
+        "value": 57,
+        "meaning": "Consumed blue degrees of freedom",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "matching_bits",
+        "value": 16,
+        "meaning": "MITM matching equations",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "extra_output_guesses",
+        "value": 8,
+        "meaning": "Non-digest output bits guessed outside each MITM run",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "capacity_conditions",
+        "value": 284,
+        "meaning": "Independent conditions on first-block capacity",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "linear_conditions",
+        "value": 552,
+        "meaning": "Total initial linear conditions",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "linear_rank",
+        "value": 268,
+        "meaning": "Rank in second-block variables",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "free_assignments_log2",
+        "value": 426,
+        "meaning": "Second-block solution count exponent after a compatible capacity is found",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      },
+      {
+        "name": "first_block_trials_log2",
+        "value": 104,
+        "meaning": "Source first-block trial budget exponent",
+        "domain": "Source-reported discrete assignment for this exact construction; no continuous interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, from the fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints; no cross-target generic bound transfer.",
+    "unresolved": [
+      "The numerical Keccak-f starting round-constant index is not explicitly established by the source-relative round labels.",
+      "The article and official supplement do not provide final pad10*1 rank and free-variable accounting for these exact patterns; no SHA3 suffix adaptation is inferred.",
+      "The weak-digest constraint is source-defined through the cited pattern figures; no machine-readable complete fixed-bit mask has been extracted.",
+      "Clarify a realizable first-block search/repetition schedule and its coupled success and time; do not promote the 2^376.1 headline to a verified constant-success bound."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "wwj2025-output-bits-mitm",
+      "locator": "Publisher PDF pp. 1, 3–6, 14–20 (printed pp. 4887, 4889–4892, 4900–4906); Table 1 and footnotes, Sections 2.1–2.2 and 4.1–4.2, Algorithms 1–3: prescribed digest domains, two-block construction, coupled costs and success scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Selected primary definitions, coupled resource costs and primary/component success checked together. An author estimate is not independent reproduction, a completed full-paper audit or a certified frontier."
+    },
+    {
+      "source_id": "wwj2025-output-bits-mitm-supplement",
+      "locator": "Supplement PDF pp. 15–17 (printed pp. 39–41): Appendix D, Algorithm 3 and Tables D2–D3; Appendix C patterns referenced by the main-text construction.",
+      "fields": [
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/experiment",
+        "/limitations",
+        "/field_conflicts"
+      ],
+      "interpretation": "The supplement preserves the first-block loop and does not supply a padding-rank proof. Its controlled three-round demonstration is a different event, not four-round complete-attack success."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-29",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result; the registered full-round function is not broken by this configuration.",
+    "This record preserves the intended original-padding Keccak claim with an explicit unresolved padding contract; it is not a verified standardized SHA3 preimage attack.",
+    "Only the source-defined 2^372 digests with 12 fixed bits are covered. Their fraction 2^-12 is applicability, not the success probability for a selected target. Table 1 retains 2^384 as the brute-force reference for each prescribed weak digest.",
+    "Supplement Appendix D directly initializes 48 conditions in a three-round toy MITM experiment and precomputes each target. Ten such tests do not measure success of any of these four-round fixed-zero-IV attacks.",
+    "The main cost enumeration charges two rounds for Algorithm 3 line 18 but gives no separate final-round complete-digest-test term for line 19. The source total is retained; its finite-constant accounting is not independently certified.",
+    "Targeted extraction is distinct from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/resources/time",
+      "label": "First-block budget does not establish complete-attack success",
+      "description": "The source headline is retained as a disputed author cost, not a constant-success attack estimate. The source equations use an average number of surviving first blocks below one.",
+      "observations": [
+        {
+          "source_id": "wwj2025-output-bits-mitm",
+          "locator": "Publisher PDF p. 19 / printed p. 4905, Section 4.2",
+          "reported": "284 independent capacity conditions; expected 2^284 random first blocks for one suitable capacity"
+        },
+        {
+          "source_id": "wwj2025-output-bits-mitm",
+          "locator": "Publisher PDF p. 20 / printed p. 4906, Section 4.2",
+          "reported": "x=104 from x-284+426+121+17=384; 2^104 first-block trials used to obtain the 2^376.1 headline"
+        },
+        {
+          "source_id": "wwj2025-output-bits-mitm-supplement",
+          "locator": "Supplement PDF p. 16 / printed p. 40, Algorithm 3 lines 1–4",
+          "reported": "Loop over 2^x first-block values, proceed to all 2^426 second-block assignments only if the linear equations have solutions."
+        }
+      ]
+    }
+  ]
+}

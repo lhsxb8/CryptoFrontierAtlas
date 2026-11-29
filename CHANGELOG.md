@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Replace the README scope inventory with reproducible unique-paper and question/result counts for the four research areas, with reviewed edition identities, stable-ID configuration deduplication and a CI freshness check.
+- Expand Hard Problems from nine to twenty definitions, including LPN, CDH/DDH, LWR/Module-LWR, SVP/CVP/BDD, syndrome decoding, MQ and MinRank; retain closed parameters, source references and domain-aware scheme links.
+- Add a dated, newest-first local literature queue that preserves historical checkpoints and separates extraction, audit and reproduction states.
+- Add four source-checked original-padding Keccak-384/512 preimage configurations from the 2026 DCC publisher paper, preserving allocation and equation-solving costs; the bounded SHA3-related collection now represents 21 papers and 139 configurations.
+- Continue with three research works and fifteen SHAKE/Keccak configurations, bringing the bounded collection to 24 papers and 154 points; preserve weak-digest domains, shifted round intervals, mixed resource units and explicit source conflicts without duplicating predecessor results.
+- Test that local literature queues/checkpoints remain ignored and that force-tracked private copies are rejected by source publication checks; keep operational queue contents out of public documentation and data.
+- Wrap parenthesized sums in resource notes at mathematical boundaries on narrow screens, preserving the complete source expressions and atomic scripts.
+
 - Add 42 configurations from ten further FSE/ToSC papers, bringing the bounded SHA3/SHAKE/Keccak collection to twenty papers and 135 configurations; keep 80-bit challenge outputs, small-width hash constructions, shifted round intervals, source conflicts and practical component experiments distinct.
 - Allow parameter-rich result titles to wrap at mathematical boundaries on small screens without changing their source expressions.
 - Extend directory and structure regressions to include analysis-only constructions and newly populated SHA3/SHAKE analysis routes while retaining definition-only page coverage.

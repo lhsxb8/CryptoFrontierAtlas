@@ -380,6 +380,61 @@
         "parameters": {
           "oneOf": [
             {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","dimension","sample_count","secret_distribution","noise_rate","error_distribution"],
+              "properties": {"type":{"const":"lpn"},"dimension":{"$ref":"#/$defs/text"},"sample_count":{"$ref":"#/$defs/text"},"secret_distribution":{"$ref":"#/$defs/text"},"noise_rate":{"$ref":"#/$defs/text"},"error_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","group","order","input_distribution"],
+              "properties": {"type":{"const":"cdh"},"group":{"$ref":"#/$defs/text"},"order":{"$ref":"#/$defs/text"},"input_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","group","order","input_distribution"],
+              "properties": {"type":{"const":"ddh"},"group":{"$ref":"#/$defs/text"},"order":{"$ref":"#/$defs/text"},"input_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","dimension","modulus","rounding_modulus","sample_count","secret_distribution","rounding_rule"],
+              "properties": {"type":{"const":"lwr"},"dimension":{"$ref":"#/$defs/text"},"modulus":{"$ref":"#/$defs/text"},"rounding_modulus":{"$ref":"#/$defs/text"},"sample_count":{"$ref":"#/$defs/text"},"secret_distribution":{"$ref":"#/$defs/text"},"rounding_rule":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","ring","module_rank","modulus","rounding_modulus","sample_count","secret_distribution","rounding_rule","representation"],
+              "properties": {"type":{"const":"module_lwr"},"ring":{"$ref":"#/$defs/text"},"module_rank":{"$ref":"#/$defs/text"},"modulus":{"$ref":"#/$defs/text"},"rounding_modulus":{"$ref":"#/$defs/text"},"sample_count":{"$ref":"#/$defs/text"},"secret_distribution":{"$ref":"#/$defs/text"},"rounding_rule":{"$ref":"#/$defs/text"},"representation":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","lattice","dimension","norm","approximation_factor"],
+              "properties": {"type":{"const":"svp"},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"approximation_factor":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","lattice","dimension","norm","target","approximation_factor"],
+              "properties": {"type":{"const":"cvp"},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"target":{"$ref":"#/$defs/text"},"approximation_factor":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","lattice","dimension","norm","target","decoding_radius"],
+              "properties": {"type":{"const":"bdd"},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"target":{"$ref":"#/$defs/text"},"decoding_radius":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","field","code_length","code_dimension","weight","matrix_distribution","syndrome_distribution"],
+              "properties": {"type":{"const":"syndrome_decoding"},"field":{"$ref":"#/$defs/text"},"code_length":{"$ref":"#/$defs/text"},"code_dimension":{"$ref":"#/$defs/text"},"weight":{"$ref":"#/$defs/text"},"matrix_distribution":{"$ref":"#/$defs/text"},"syndrome_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","field","variable_count","equation_count","input_distribution"],
+              "properties": {"type":{"const":"mq"},"field":{"$ref":"#/$defs/text"},"variable_count":{"$ref":"#/$defs/text"},"equation_count":{"$ref":"#/$defs/text"},"input_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","field","row_count","column_count","matrix_count","rank_bound","input_distribution"],
+              "properties": {"type":{"const":"minrank"},"field":{"$ref":"#/$defs/text"},"row_count":{"$ref":"#/$defs/text"},"column_count":{"$ref":"#/$defs/text"},"matrix_count":{"$ref":"#/$defs/text"},"rank_bound":{"$ref":"#/$defs/text"},"input_distribution":{"$ref":"#/$defs/text"}}
+            },
+            {
               "type": "object",
               "additionalProperties": false,
               "required": [

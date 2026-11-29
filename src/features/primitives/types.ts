@@ -3,6 +3,17 @@ export type PrimitiveCategory = 'block_cipher' | 'stream_cipher' | 'hash_functio
   | 'public_key_encryption' | 'key_agreement' | 'digital_signature' | 'kem';
 export type DirectoryCategory = PrimitiveCategory | 'hard_problem';
 export type HardProblemParameters =
+  | { type: 'lpn'; dimension: string; sample_count: string; secret_distribution: string; noise_rate: string; error_distribution: string }
+  | { type: 'cdh'; group: string; order: string; input_distribution: string }
+  | { type: 'ddh'; group: string; order: string; input_distribution: string }
+  | { type: 'lwr'; dimension: string; modulus: string; rounding_modulus: string; sample_count: string; secret_distribution: string; rounding_rule: string }
+  | { type: 'module_lwr'; ring: string; module_rank: string; modulus: string; rounding_modulus: string; sample_count: string; secret_distribution: string; rounding_rule: string; representation: string }
+  | { type: 'svp'; lattice: string; dimension: string; norm: string; approximation_factor: string }
+  | { type: 'cvp'; lattice: string; dimension: string; norm: string; target: string; approximation_factor: string }
+  | { type: 'bdd'; lattice: string; dimension: string; norm: string; target: string; decoding_radius: string }
+  | { type: 'syndrome_decoding'; field: string; code_length: string; code_dimension: string; weight: string; matrix_distribution: string; syndrome_distribution: string }
+  | { type: 'mq'; field: string; variable_count: string; equation_count: string; input_distribution: string }
+  | { type: 'minrank'; field: string; row_count: string; column_count: string; matrix_count: string; rank_bound: string; input_distribution: string }
   | { type: 'integer_factorization'; modulus: string; size: string; input_distribution: string }
   | { type: 'rsa_inversion'; modulus: string; exponent: string; input_distribution: string }
   | { type: 'discrete_logarithm'; group: string; order: string; input_distribution: string }

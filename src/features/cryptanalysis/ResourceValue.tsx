@@ -21,7 +21,7 @@ export function ResourceValue({ resource, expanded = false, display = false }: {
       {resource.unit !== null && <ResourceUnit unit={resource.unit} />}
       {resource.reported && resourceLegend(resource.reported) && <span className="a-resource-legend"><Formula expression={resourceLegend(resource.reported)!} readable /></span>}
       {qualifierLabels[resource.qualifier] && <span className="a-resource-qualifier">{qualifierLabels[resource.qualifier]}</span>}
-      {expanded && readerText(resource.note) && <p className="a-resource-note"><Formula expression={readerText(resource.note)} /></p>}
+      {expanded && readerText(resource.note) && <p className="a-resource-note"><Formula expression={readerText(resource.note)} readable /></p>}
     </div>
   );
 }
