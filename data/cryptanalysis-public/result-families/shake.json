@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cipher_family_id": "shake",
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "families": [
     {
       "id": "glst2022-shake128-6r-classical-tradeoff",
@@ -183,6 +183,115 @@
         "success": "Grover expected search estimate; no separately quantified complete collision success probability at the rounded headline budget.",
         "accounting": "S remains symbolic; no physically unjustified S=1 point or qRAM tag is fabricated."
       }
+    },
+    {
+      "id": "tsw2026-shake128-6r-d160-connector-tradeoff",
+      "title": "SHAKE128, 6 Rounds: SAT-Assisted Connector Tradeoff · d=160 (TSW+26)",
+      "construction": "The same single-block, fixed-zero-IV differential construction at d=160. Table 13 varies the absorbed third-round equations and resulting connector dimension; all resources stay attached to the same row.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Requested digest length in bits",
+          "domain": "This configuration fixes d=160; no implicit XOF output length."
+        },
+        {
+          "name": "k",
+          "meaning": "Absorbed third-round connector constraints",
+          "domain": "integer k in {15,16,17,18,19,20,21,22}"
+        },
+        {
+          "name": "df",
+          "meaning": "Log2 connector candidate-space size",
+          "domain": "Coupled to k by Table 13; not an independent tuning coordinate."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints15",
+          "values": {
+            "d": 160,
+            "k": 15,
+            "df": 50
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints16",
+          "values": {
+            "d": 160,
+            "k": 16,
+            "df": 43
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints17",
+          "values": {
+            "d": 160,
+            "k": 17,
+            "df": 36
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints18",
+          "values": {
+            "d": 160,
+            "k": 18,
+            "df": 30
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints19",
+          "values": {
+            "d": 160,
+            "k": 19,
+            "df": 21
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints20",
+          "values": {
+            "d": 160,
+            "k": 20,
+            "df": 12
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints21",
+          "values": {
+            "d": 160,
+            "k": 21,
+            "df": 5
+          }
+        },
+        {
+          "result_id": "shake128-6r-collision-tsw2026-d160-constraints22",
+          "values": {
+            "d": 160,
+            "k": 22,
+            "df": 2
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "tsw2026-sat-collisions",
+          "locator": "PDF pp. 24–25 and 37, Section 5.1 and Table 13."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "Tconnector(k)+Tsearch(k), with the eight coupled source-rounded Table 13 values",
+            "unit": "6-round-keccak-evaluations"
+          }
+        },
+        "constraints": [
+          "Only the eight reported Table 13 rows k=15..22; DF and resource values are coupled, not independently tunable.",
+          "All rows use d=160 and the source-calibrated 2^7 early-abort factor; no interpolation or projection to d=256."
+        ],
+        "success": "No fixed-budget whole-collision probability reported for these rows.",
+        "accounting": "Connector generation is included in total time once. Message-pair counts are offline data, not memory; no coordinate-wise minimum across rows."
+      }
     }
   ],
   "standalone_result_ids": [
@@ -200,9 +309,12 @@
     "shake256-3r-preimage-ls2019-d256-balanced",
     "shake256-3r-preimage-ls2019-d256-basic",
     "shake256-3r-preimage-lslw2017-d256-cross-linear",
+    "shake256-4r-collision-tsw2026-d512",
     "shake256-4r-collision-zhl2023-d512-conditional",
     "shake256-4r-preimage-ls2019-d256-allocating",
+    "shake256-4r-preimage-wwf2021-crossbred-d256",
     "shake256-4r-preimage-zhl2025-d512-squeeze-mitm",
+    "shake256-5r-collision-tsw2026-d512",
     "shake256-5r-collision-zhl2023-d1024-conditional",
     "shake256-5r-collision-zhl2023-d256-conditional",
     "shake256-5r-collision-zhl2023-d320-conditional",

@@ -1,0 +1,188 @@
+{
+  "schema_version": "0.12.0",
+  "id": "shake256-4r-collision-tsw2026-d512",
+  "title": "SHAKE256, 4 Rounds: SAT-Assisted Single-Block Collision · d=512 (TSW+26)",
+  "display": {
+    "name": "SAT-Assisted Single-Block Collision · d=512",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "shake256"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "Zero-based Keccak-f[1600] round indices 0 through 3 in every permutation invocation, with the registered suffix and padding. This is not the final-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One padded 1088-bit rate block per message, with fixed zero capacity, SHAKE suffix 1111 and pad10*1. Equality is required on all 512 requested output bits.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV and the exact source-defined output length, round interval and message domain.",
+      "Retain native phase costs and unknown resources. Reported witnesses and component hit rates do not establish a fixed-budget whole-attack probability."
+    ]
+  },
+  "techniques": [
+    "SAT differential-trail search",
+    "two-round partial connector",
+    "greedy chi-equation selection"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{16} pair tests + approximately 0.1 s connector construction",
+      "log2": null,
+      "unit": "mixed-message-pair-tests-and-seconds",
+      "qualifier": "estimate",
+      "note": "Table 1 headline is 2^16; Section 5.2 identifies pair tests and separately reports connector time. The complete cost keeps both native units; no source-backed conversion to hash evaluations is supplied."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{16}",
+      "log2": 16,
+      "unit": "message-pairs",
+      "qualifier": "estimate",
+      "note": "Expected offline search budget in Section 5.2; not an oracle-query budget or memory requirement."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No numerical peak-memory budget reported for this exact complete attack."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "approximately 0.1",
+      "log2": null,
+      "unit": "seconds",
+      "qualifier": "estimate",
+      "note": "Connector construction is included in the mixed total, not added a second time. The hardware/accounting model is not normalized across the search and connector phases."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked passages report expected search work, component frequencies or a successful fixed witness, without a whole-attack probability at the same complete budget.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-30",
+      "scope": "PDF pp. 5–8, 23–30 and 35–38; Tables 1–2, 9–13, Sections 2.1–2.3, 4.3 and 5.1–5.6: exact suffix/output/round conventions, one-block connectors, costs and success scope."
+    },
+    "components": [
+      {
+        "metric": "single-trail-collision-propagation",
+        "value": null,
+        "expression": "2^{-18}",
+        "basis": "author_model",
+        "description": "Section 5.2 gives trail weight 15+3 before the multiple-trail gain."
+      },
+      {
+        "metric": "conditional-collision-hit-rate-per-pair",
+        "value": null,
+        "expression": "approximately 2^{-16}",
+        "basis": "reported_experiment",
+        "description": "Six independent connectors are reported. Per 2^22-pair batch the source observes 59–74 collisions; first hits at 2^13.70–2^16.31 pairs. This conditional hit rate is not fixed-budget complete-attack success."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "SHAKE256",
+      "definition": "SHAKE256(M,d)=SPONGE[Keccak-f[1600],pad10*1,1088](M||1111,d)",
+      "output_bits": 512
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "One padded 1088-bit rate block per message, with fixed zero capacity, SHAKE suffix 1111 and pad10*1. Equality is required on all 512 requested output bits."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 512,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "d",
+        "value": 512,
+        "meaning": "Requested digest length in bits",
+        "domain": "This configuration fixes d=512; no implicit XOF output length."
+      },
+      {
+        "name": "absorbed_constraints",
+        "value": 22,
+        "meaning": "Second-round chi-compatible equations absorbed by the connector",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "df_min",
+        "value": 150,
+        "meaning": "Minimum source-reported connector dimension",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "df_max",
+        "value": 152,
+        "meaning": "Maximum source-reported connector dimension",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      }
+    ],
+    "distinctness": "Two distinct input messages; fixed zero IV, domain suffix and padding as registered.",
+    "reference": "Public sponge with the same state width, rate, capacity, output width, round interval and message constraints. Generic references must preserve these conditions.",
+    "unresolved": [
+      "The headline search exponent does not include a source-normalized total connector-plus-search cost. Retain mixed units pending a common, source-backed accounting model."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "tsw2026-sat-collisions",
+      "locator": "PDF pp. 5–8, 23–30 and 35–38; Tables 1–2, 9–13, Sections 2.1–2.3, 4.3 and 5.1–5.6: exact suffix/output/round conventions, one-block connectors, costs and success scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted primary-text extraction. Author estimates, published witnesses and component experiments are not independent attack reproduction or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-30",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research target, not a break of the full-round standardized function.",
+    "The six small-budget author runs are evidence for a conditional hit rate, not an independently reproduced attack or a fixed-budget probability at 2^16 pairs.",
+    "Targeted extraction is separate from a full-paper audit and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

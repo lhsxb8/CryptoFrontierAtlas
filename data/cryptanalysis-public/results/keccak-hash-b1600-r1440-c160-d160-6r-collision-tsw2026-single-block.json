@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b1600-r1440-c160-d160-6r-collision-tsw2026-single-block",
+  "title": "Keccak[b=1600, r=1440, c=160, d=160], 6 Rounds: SAT-Assisted Single-Block Collision (TSW+26)",
+  "display": {
+    "name": "SAT-Assisted Single-Block Collision",
+    "method": "differential"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b1600-r1440-c160-d160"
+    ],
+    "rounds": 6,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "Zero-based Keccak-f[1600] round indices 0 through 5 in every permutation invocation, with the registered suffix and padding. This is not the final-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "One padded 1440-bit rate block per message, with fixed zero capacity, original pad10*1 and no SHA3/SHAKE suffix. Complete 160-bit digest equality; source Table 10 is a full initial-state representation, not an arbitrary free IV.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV and the exact source-defined output length, round interval and message domain.",
+      "Retain native phase costs and unknown resources. Reported witnesses and component hit rates do not establish a fixed-budget whole-attack probability."
+    ]
+  },
+  "techniques": [
+    "SAT differential-trail search",
+    "three-round partial connector",
+    "GPU collision search"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "0.75",
+      "log2": null,
+      "unit": "A100-core-hours",
+      "qualifier": "estimate",
+      "note": "Section 5.5 and Table 2 report a successful search on one NVIDIA A100. This is observed native hardware time, not an expected-work bound or a normalized Keccak-call count; connector timing is separately reported."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle data budget reported."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No numerical peak-memory budget reported for this exact complete attack."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "4",
+      "log2": null,
+      "unit": "seconds",
+      "qualifier": "estimate",
+      "note": "Table 2 reports connector construction time separately. Its inclusion in the 0.75-core-hour figure is not specified; do not silently add or subtract unlike timing scopes."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked passages report expected search work, component frequencies or a successful fixed witness, without a whole-attack probability at the same complete budget.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-30",
+      "scope": "PDF pp. 5–8, 23–30 and 35–38; Tables 1–2, 9–13, Sections 2.1–2.3, 4.3 and 5.1–5.6: exact suffix/output/round conventions, one-block connectors, costs and success scope."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=1600, r=1440, c=160, d=160]",
+      "definition": "Keccak[b=1600, r=1440, c=160, d=160](M)=SPONGE[Keccak-f[1600],pad10*1,1440](M,160)",
+      "output_bits": 160
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "One padded 1440-bit rate block per message, with fixed zero capacity, original pad10*1 and no SHA3/SHAKE suffix. Complete 160-bit digest equality; source Table 10 is a full initial-state representation, not an arbitrary free IV."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest",
+    "output": {
+      "scope": "full",
+      "bits": 160,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "df_two_round",
+        "value": 205,
+        "meaning": "Initial two-round connector dimension",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "df_three_round",
+        "value": 68,
+        "meaning": "Final three-round connector dimension",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "padded_blocks",
+        "value": 1,
+        "meaning": "Absorbed rate-block count",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      }
+    ],
+    "distinctness": "Two distinct input messages; fixed zero IV, domain suffix and padding as registered.",
+    "reference": "Public sponge with the same state width, rate, capacity, output width, round interval and message constraints. Generic references must preserve these conditions.",
+    "unresolved": [
+      "Complete end-to-end timing scope and peak memory are not quantified; retain the 4-second connector and 0.75-core-hour search separately."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "tsw2026-sat-collisions",
+      "locator": "PDF pp. 5–8, 23–30 and 35–38; Tables 1–2, 9–13, Sections 2.1–2.3, 4.3 and 5.1–5.6: exact suffix/output/round conventions, one-block connectors, costs and success scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations"
+      ],
+      "interpretation": "Targeted primary-text extraction. Author estimates, published witnesses and component experiments are not independent attack reproduction or a certified frontier."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-30",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research target, not a break of the full-round standardized function.",
+    "The single-block input domain differs from multiblock constructions; do not merge it with other six-round contest results solely because the width and digest agree.",
+    "Table 10 does not establish equal unpadded message lengths. No common 1438-bit message length is inferred from the padded-state representation.",
+    "Targeted extraction is separate from a full-paper audit and independent reproduction."
+  ],
+  "related_problem_ids": []
+}

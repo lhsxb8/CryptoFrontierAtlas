@@ -1,18 +1,22 @@
 # SHA3 Analysis Coverage
 
-Extraction date: **November 29, 2026**. This is a bounded collection of twenty-four
+Extraction date: **November 30, 2026**. This is a bounded collection of thirty
 papers from CRYPTO, EUROCRYPT, ASIACRYPT, FSE, ToSC and Designs, Codes and
-Cryptography, together with an explicitly identified combined ePrint extension
+Cryptography, together with an SAC author full version and identified ePrint/arXiv works
 (2012–2026), not an
 exhaustive venue search or a best-known-security claim. Each inspected full PDF has a
 pinned hash; the records cite the checked definition, cost and success passages.
-Author manuscripts are identified separately from publisher editions.
+Author manuscripts are identified separately from publisher editions. Two additional
+standalone results cite official challenge submissions, which are not counted as papers.
 
 ## Papers and extracted configurations
 
 | Paper | Publication / Event | Configurations |
 | --- | --- | ---: |
 | Zhang, Hou, Liu, *Internal Differential Collision Attacks against Round-Reduced SHA-3* | ePrint 2026/3041, combined expanded work | 4 |
+| Liu et al., *Do Alice and Bob Dream of the Oracle? Wishful Cryptanalysis* | arXiv:2611.27729v1 (2026), pinned author supplements | 8 |
+| Tu et al., *Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants* | ePrint 2026/2107 | 11 |
+| Yan, Bao, Li, *Refining Probabilistic-Linearization TIDA for 5-Round SHA3-384 Collision Attacks* | ePrint 2026/2090, SAC 2026 author full version | 1 |
 | He, Lin, Yu, *Improved preimage attacks on round-reduced Keccak-384/512* | Designs, Codes and Cryptography 94, article 55 (2026) | 4 |
 | Lin et al., *Practical Preimage Attack on 5-Round Keccak[r=640, c=160]* | ToSC 2026(1) | 1 |
 | Weng et al., *Exploiting output bits and the χ operation in MitM preimage attacks on Keccak* | Designs, Codes and Cryptography 93(11), 4887–4909 (2025) | 3 |
@@ -25,10 +29,13 @@ Author manuscripts are identified separately from publisher editions.
 | Zhang, Hou, Liu, *Collision Attacks on Round-Reduced SHA-3 Using Conditional Internal Differentials* | EUROCRYPT 2023 | 12 |
 | Guo, Liu, Song, Tu, *Exploring SAT for Cryptanalysis: (Quantum) Collision Attacks against 6-Round SHA-3* | ASIACRYPT 2022 | 14 |
 | Huang, Agmon Ben-Yehuda, Dunkelman, Maximov, *Finding Collisions against 4-Round SHA-3-384 in Practical Time* | ToSC 2022(3) | 1 |
+| Wang et al., *Quantum Rotational Cryptanalysis for Preimage Recovery of Round-Reduced Keccak* | ePrint 2022/013, inspected author manuscript | 6 |
+| Wei et al., *Preimage Attacks on 4-round Keccak by Solving Multivariate Quadratic Systems* | ePrint 2021/732, inspected author manuscript | 8 |
 | Lin, He, Yu, *Improved Preimage Attacks on 3-Round Keccak-224/256* | ToSC 2021(3) | 3 |
 | He, Lin, Yu, *Improved Preimage Attacks on 4-Round Keccak-224/256* | ToSC 2021(1) | 4 |
 | Heim Boissier, Noûs, Rotella, *Algebraic Collision Attacks on Keccak* | ToSC 2021(1) | 12 |
 | Dinur, *Cryptanalytic Applications of the Polynomial Method for Solving Multivariate Equation Systems over GF(2)* | EUROCRYPT 2021 | 5 |
+| Liu, Isobe, Meier, Yang, *Algebraic Attacks on Round-Reduced Keccak/Xoodoo* | ePrint 2020/346, inspected author manuscript | 5 |
 | Li, Sun, *Preimage Attacks on Round-reduced Keccak-224/256 via an Allocating Approach* | EUROCRYPT 2019 | 19 |
 | Li, Sun, Liao, Wang, *Preimage Attacks on the Round-reduced Keccak with Cross-linear Structures* | ToSC 2017(4) | 6 |
 | Qiao, Song, Liu, Guo, *New Collision Attacks on Round-Reduced Keccak* | EUROCRYPT 2017 | 4 |
@@ -40,18 +47,24 @@ Author manuscripts are identified separately from publisher editions.
 The initial ten-paper batch contributes 93 configurations; the FSE/ToSC
 continuation adds 42: seven SHA3, one SHAKE and 34 original-padding Keccak
 configurations. The November 29 continuations add nineteen configurations from
-four research works. The cumulative 154 configurations comprise 31 SHA3, 38 SHAKE
-and 85 original-padding Keccak results. Ten explicit parameterized families
-retain 33 points; the other 121 points are standalone configurations.
-All 154 have detailed records and
+four research works. The first November 30 continuation adds nine collision
+configurations from two works. The second adds eleven configurations from one
+paper and two from official challenge submissions. The third adds nineteen
+preimage configurations from three author manuscripts. The cumulative 195
+configurations comprise 40 SHA3, 49 SHAKE and 106 original-padding Keccak results.
+Twelve explicit parameterized families retain 44 points; the other 151 points
+are standalone configurations. All 195 have detailed records and
 reference-only index entries. The source registry in
 `data/cryptanalysis-public/sources.json` carries publication identifiers, primary
 locations and inspected-version hashes; NIST FIPS 202 is an additional definition
-source, not one of the twenty-four research papers. The Weng et al. article and
+source, not one of the thirty research papers. The Weng et al. article and
 its separately fingerprinted supplement count as one work. The combined 2026
 extension counts separately for its new contributions: equating it with both
 predecessors would incorrectly merge two distinct conference works. Repeated
 predecessor results are not duplicated, and the extension remains labeled a preprint.
+Wishful Cryptanalysis and its pinned artifact versions count as one paper; the
+official contest submission is an additional provenance source, not a paper.
+The inspected YBL26 edition is the author full version, not the SAC proceedings PDF.
 Older scientific records, entries
 and source metadata were preserved during the continuation; later corrections
 are linked as explicit coverage issues rather than silent historical rewrites.
@@ -66,7 +79,9 @@ are linked as explicit coverage issues rather than silent historical rewrites.
 - **Small-width Keccak hashes** name state, rate, capacity and output separately.
   The 200-/400-/800-bit Crunchy preimage targets have only an 80-bit output;
   the 200-bit, rate-40 target requires two squeeze blocks. The new 400-/800-bit
-  collision targets instead request 160 bits. The
+  collision targets instead request 160 bits. The 1600-bit, rate-1440,
+  capacity-160 contest targets use separate 160-bit collision and 80-bit preimage
+  outputs; their full state width does not make them SHA3-1600. The
   algebraic inner-collision constructions use separate 200-/400-bit targets;
   their deterministic padded-message conversion supports full-digest collisions.
   The two non-contest `d=c` instances are explicit projections of that general
@@ -88,11 +103,14 @@ parameters cannot be combined into a coordinate-wise minimum.
 The three quantum collision models keep symbolic hardware parameter `S` and
 the source's time/size tradeoff. They are public-function evaluations, not
 secret-key Q1/Q2 experiments. No qRAM model or implementation-resource count is
-inferred. Classical and quantum results occupy separate sections.
+inferred for those collision records. Six additional rotational preimage claims
+explicitly require qRAM for eigenpoint metadata. They retain public-function
+access tags, not Q1/Q2 secret-key tags, and do not equate that metadata with total
+quantum memory. Classical and quantum results occupy separate sections.
 
 ## Evidence status and open work
 
-Primary success is unquantified for 142 configurations. Ten retain the first
+Primary success is unquantified for 183 configurations. Ten retain the first
 batch's 2025 conditional author-model probability; one additional configuration
 retains the 2026 paper's approximately 80% random-graph extrapolation, explicitly
 distinguished from a proved bound or repeated full-size experiment. One retains
@@ -100,7 +118,7 @@ a pending, disputed 2023 birthday-model claim. Component filter
 probabilities and smaller-width experiments do not fill unknown whole-attack
 success fields.
 
-Twenty-seven records carry explicit field conflicts. In addition to the initial
+Thirty-nine records carry explicit field conflicts. In addition to the initial
 batch's nine discrepancies, twelve algebraic inner-collision configurations
 retain the 2021 source's birthday-budget normalization issue; the 2022 SHA3-384
 record retains memory, experimental-denominator and padding-indexing discrepancies;
@@ -108,7 +126,12 @@ and the 2025 low-memory Keccak-384 record preserves the appendix exponent 361
 alongside the main-text/formula exponent 371. The latter is not a separate
 lower-cost attack point. Three 2026 contest collision configurations retain
 conflicting period labels, and one 2025 weak-digest MITM configuration retains a
-first-block budget/success conflict. Author clarification or a corrected edition remains
+first-block budget/success conflict. The later SAT table adds a connector-cost
+discrepancy, and a challenge submission has an extra displayed witness byte.
+Six rotational preimage claims retain target/applicability issues; three MQ
+solver choices retain padding, accounting and experimental-denominator conflicts;
+one algebraic result retains a printed base-three/base-two discrepancy.
+Author clarification or a corrected edition remains
 the next step where the source is unresolved.
 
 The continuation also links HLY21's padding correction to the older LS19 setup
@@ -124,10 +147,11 @@ QHD23 characteristic and both primary sources. Rounded 504 versus 504.58 time
 exponents are not treated as a demonstrated additional speedup.
 
 Same-instance, same-goal, same-setting and same-method checks certify no Pareto
-frontier or dominance in this collection: all 154 points retain unresolved comparison
+frontier or dominance in this collection: all 195 points retain unresolved comparison
 status. Missing normalized resources, symbolic models and success qualifications
-remain visible. The method inventory is 72 algebraic, 60 differential and 22
-meet-in-the-middle configurations.
+remain visible. The method inventory is 85 algebraic, 74 differential, 23
+meet-in-the-middle, six quantum-search and seven broadly classified collision-based configurations.
+The latter preserve reported experiments without guessing a finer attack method.
 
 This extraction checked selected primary passages, not full-paper audit and
 forward-literature gates. Permutation zero sums, keyed sponge results, unrelated
@@ -188,3 +212,147 @@ estimates exclude lookup overhead. The 400-bit challenge distinguishes theoretic
 `2^38.8`-bit storage from the reported implementation's roughly 300 GB, while
 the 200-bit challenge keeps both output squeeze blocks and the shifted round
 constants. Earlier source records and payload hashes remain unchanged.
+
+## November 30 Collision Continuation
+
+YBL26 refines the five-round SHA3-384 TIDA connector using simulated annealing
+and a harmonic estimator. Its `2^164.11` leading estimate retains the additional
+`2^113.38 * 2^q` verification term and `2^151.38` message work. The inspected cost
+paragraph does not fix `q` or establish an exact permutation-call conversion.
+The `2^14` component samples, `2^28` affine scans and inherited `p2=2^-10.58`
+are not a full-collision experiment. The earlier ZHL24 result is preserved.
+
+Wishful Cryptanalysis contributes eight distinct nominal collision configurations:
+
+| State width | Rounds / zero-based interval | Message lengths before padding | Retained scope |
+| ---: | --- | --- | --- |
+| 800 | 6 / 14–19 | 638 / 638 bits | Complete 160-bit digest; author estimate `2^49.46` equivalent calls |
+| 800 | 5 / 0–4 | 638 / 638 bits | Single-block digest collision; author run 30.2886 seconds |
+| 800 | 5 / 0–4 | 1278 / 1278 bits | Two-block digest collision; author run 0.009443 seconds |
+| 1600 | 6 / 0–5 and separately 18–23 | 1438 / 1438 bits | Two configurations; author estimate `2^38.52` equivalent calls |
+| 1600 | 5 / 0–4 | 1438 / 1438 bits | Single-block digest collision; author run 0.000899 seconds |
+| 1600 | 5 / 0–4 | 2878 / 2878 bits | Digest collision with an additional full-state equality claim; 0.000187 seconds |
+| 200 | 2 / 9–10 | 1080 / 6040 bits | Unequal-length digest collision with an additional full-state equality claim; 622.277781 seconds |
+
+Exact starts, lengths and precise timings cite the separately hashed author
+artifacts at commit `46bd25d63c7c8825692ab612dbf33f272b8e4062`.
+Requested output remains 160 bits even where the author reports a stronger
+internal-state equality. The 800-bit two-block result establishes only digest
+equality in the inspected evidence. Distinct message domains and round windows
+are not merged into one configuration or parameterized family.
+
+The 800-bit six-round fixture's 6093.071-second time and the official submission's
+approximately 16-hour, 1000-core report have unreconciled measurement scopes.
+Both observations remain separate from the paper's normalized cost estimate.
+Successful author witnesses have not been independently reproduced and do not
+provide a repeated-trial success rate.
+
+The 477-bit two-round preimage has a precise complete-digest target but lacks
+sufficient method evidence for classification; its predecessor's method and time
+are not transferred. Preimages at starts 93 and 73 use extended round-constant
+windows and require separate construction identities. They are not recorded as
+nominal Keccak-f results. Two witnessed six-round boundary windows likewise do
+not certify the paper's claimed coverage of all nineteen windows.
+
+## November 30 SAT and Challenge Continuation
+
+TSW+26 contributes an eight-point table family for six-round SHAKE128 with
+`d=160`, two single-block SHAKE256 configurations with `d=512`, and one
+six-round original-padding Keccak contest collision. All use the initial rounds.
+The family retains every row for 15–22 absorbed connector constraints, including
+the source's selected 18-constraint point. Its total is the sum of connector and
+search work; generated message pairs are not a memory budget.
+
+One row has a local discrepancy: at 17 constraints, Table 13 prints connector
+cost `2^35.81`, while its `2^55.81` candidates, dimension 36 and the stated
+`2^15` per-connector model imply `2^34.81`. The record preserves the printed
+value and exposes the discrepancy. The `2^7` early-abort factor remains an
+author-calibrated estimate, not a proven reduction or a reproduced mean runtime.
+
+The SHAKE256 headlines `2^16` and `2^36` count candidate-pair tests. The records
+also retain the separately timed connector work: approximately 0.1 seconds for
+one construction, or `2^24 * 0.14` seconds for repeated construction. They do not
+present those mixed units as normalized total hash evaluations. Reported per-pair
+hit rates and six connector experiments remain distinct from complete-attack
+success at the headline budget.
+
+The SHAKE128 witness collides on all 160 requested bits, but differs in eight
+bits when read at `d=256`. The SHA3-224/256 claims are likewise near-collisions,
+not full-digest collisions. The separate theoretical full-256-bit headline lacks
+a complete matching parameter assignment. None is silently added to the complete
+collision table. The Keccak witness occupies one padded rate block per message;
+equal unpadded lengths are not assumed.
+
+Two further configurations cite Stefan Kölbl's official contest submissions:
+
+| Submission | Exact target | Retained result |
+| --- | --- | --- |
+| November 19, 2026 | Keccak `b=1600, r=1440, c=160, d=80`; rounds 9–13 | 20-block prescribed-digest preimage; approximately `2^52` five-round evaluations and `2^32` table entries |
+| October 31, 2026 | Keccak `b=400, r=240, c=160, d=160`; rounds 0–4 | Three-block differential collision; author reports approximately 30 minutes on a 64-core machine |
+
+Both use the fixed zero IV and original `pad10*1`. The preimage submission's
+`2^50` backward and `2^51` forward phase estimates are retained alongside its
+coarsely rounded total. Table entries are not converted into bytes. Its nominal
+round window is distinct from the extended start-73 Wishful preimage.
+
+The collision submission specifies 712 significant bits for both inputs. Its
+displayed first-message hex string contains an extra trailing byte, while the
+verification snippet supplies 89-byte arrays and explicit 712-bit lengths.
+The source discrepancy is visible; it does not create a second 720-bit result.
+These are author-reported submissions with inspected definitions, not independent
+witness verification, peer-reviewed papers or certified frontier improvements.
+
+## November 30 Quantum and Algebraic Preimage Continuation
+
+Three inspected ePrint manuscripts add nineteen configurations. Their exact
+PDF versions are identified separately from any proceedings editions.
+
+| Work | Extracted configurations | Main distinction |
+| --- | ---: | --- |
+| WLG+22, ePrint 2022/013 | 6 | Four Grover-with-Grover and two SKW-with-Grover claims; explicit SHA3 suffix and qRAM |
+| WWF+21, ePrint 2021/732 | 8 | Five standard-target claims and three solver choices for the 80-bit Keccak challenge |
+| LIMY20, ePrint 2020/346 | 5 | Two-/three-/four-round original-padding preimages with equation-solving work included |
+
+WLG+22 calls its targets Keccak, but Section 2.1 explicitly appends `01`.
+The claims therefore appear under SHA3, with visible unresolved applicability:
+the rate-sized message description does not specify a complete padded-input
+embedding or rotational closure, and the inverse-chi argument does not establish
+all required coordinates from a truncated digest. No missing block count or
+round-constant interval is supplied by inference.
+
+The four printed Grover costs are `2^112.57`, `2^128.57`, `2^191.49` and
+`2^255.08`; the two printed SKW costs are `2^192.49` and `2^256.08`.
+These conservative estimates omit the theorem's `3/4` coefficient; the original
+formula and lower-order precheck/verification terms remain in the accounting
+notes. SKW's single-run author probability `1/2` is a component, while its
+headline cost includes expected retries. The appendix's claim that two runs
+ensure recovery is retained as a conflict, not converted into success `1`.
+
+WWF+21's original-padding Keccak-224/256 costs retain both phases:
+`2^129 + 2^182` and `2^193 + 2^214` reduced-round evaluations. Its explicitly
+stated SHA3-224, SHA3-256 and SHAKE256 extensions retain their time estimates;
+unreported suffix-specific parameters and memory are not copied from the
+original-padding construction. SHAKE256 fixes the requested output to 256 bits.
+
+The three challenge solver choices form one discrete family. Crossbred D=2
+retains the theoretical `2^58` cost and its 223 GPU-year extrapolation as two
+cost views of one configuration; D=3 and FES retain 308 and 253 GPU-years in
+native units. All refer to four CPU cores and one Tesla V100. Equation (18)
+sets two coordinates to both zero and one, and the implementation prose
+conflates 53 linearization guesses with the 32-bit residual digest factor.
+These conflicts remain explicit. The measured 50-GPU run found two distance-2
+near-preimages, not a complete 80-bit match. Table 6's rows sum to 495,609
+while its printed total is 425,279; neither is used as a verified success
+denominator.
+
+LIMY20's final cost exponents are 104, 270, 283, 452 and 375, including the
+source-calibrated cost of solving each linear system. The three-round
+Keccak-384 record also retains its `2^258` first-block term. Section 5's
+printed `2^(366+9)=3^375` conflicts with Table 1 and the preceding product;
+the record exposes the typo while retaining the supported `2^375` estimate.
+The paper's later cost interpretation of four GLS16 attacks is linked without
+changing their original `linear-system-solves` units or counting them twice.
+
+All nineteen primary fixed-budget success probabilities remain unquantified.
+Independent targeted reviews checked the consequential conflicts; no full-paper
+audit, attack reproduction or certified frontier improvement was completed.

@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-fes",
+  "title": "Keccak[b=800, r=640, c=160, d=80], 4 Rounds: MQ Challenge Preimage · FES (WWF+21)",
+  "display": {
+    "name": "MQ Challenge Preimage · FES",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b800-r640-c160-d80"
+    ],
+    "rounds": 4,
+    "full_round": false,
+    "round_convention": "source-reduced-round-interval-unspecified",
+    "description": "The source models 4 successive rounds of Keccak-f[800] per invocation, but does not supply an explicit zero-based round-constant window. No initial/final Keccak-p convention is inferred."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Prescribed 80-bit challenge digest, fixed zero IV and one original-padded 640-bit rate block. The two fixed padding bits imply an intended 638-bit message; Eq. (18) imposes incompatible values on the same capacity positions. No coordinate correction is silently substituted.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV and the declared registered digest, suffix and padding. Unresolved message-domain realizations remain explicit.",
+      "Source-estimated solver/search work and component probabilities do not establish a fixed-budget whole-preimage success probability."
+    ]
+  },
+  "techniques": [
+    "multivariate quadratic systems",
+    "paired-bit linearization",
+    "GPU MQ solving"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "253",
+      "log2": null,
+      "unit": "GPU-years",
+      "qualifier": "estimate",
+      "note": "Table 5 complete-preimage extrapolation with four CPU cores and one Tesla V100, not observed attack runtime. No source-backed normalized permutation-call cost is assigned for FES."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle data budget reported."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No numerical peak-memory budget reported for this exact complete attack."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "7.76",
+      "log2": null,
+      "unit": "seconds",
+      "qualifier": "estimate",
+      "note": "Table 5 one-time target initialization, distinct from the repeated setup/update cost. No normalized complete-attack preprocessing conversion is supplied."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked passages give expected work or component probabilities, not a quantified whole-preimage probability at the same complete fixed budget.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-30",
+      "scope": "PDF pp. 2–5 and 9–21; Tables 1, 5 and 6, Sections 2.3–2.4, 3.1–3.2 and 4.1–4.3: exact hash definitions, MQ parameters, coupled costs, Eq. (18), full-preimage extrapolation and near-preimage experiment."
+    },
+    "components": [
+      {
+        "metric": "remaining-mq-system-has-a-solution",
+        "value": null,
+        "expression": "2^{-7}",
+        "basis": "author_model",
+        "description": "38 equations in 31 variables under the author random-MQ model; included once in the 2^39-trial extrapolation."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=800, r=640, c=160, d=80]",
+      "definition": "Keccak[b=800, r=640, c=160, d=80](M)=SPONGE[Keccak-f[800],pad10*1,640](M,80)",
+      "output_bits": 80
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Messages for the declared registered sponge",
+        "condition": "Prescribed 80-bit challenge digest, fixed zero IV and one original-padded 640-bit rate block. The two fixed padding bits imply an intended 638-bit message; Eq. (18) imposes incompatible values on the same capacity positions. No coordinate correction is silently substituted."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 80-bit target digest",
+        "condition": "The prescribed challenge digest is 751a16e5e495e1e2ff22; success requires equality on all 80 bits."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 80,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "solver",
+        "value": "FES",
+        "meaning": "Solver choice for the same challenge MQ construction",
+        "domain": "One of Crossbred D=2, Crossbred D=3 or FES; only the three Table 5 choices."
+      },
+      {
+        "name": "mq_equations",
+        "value": 38,
+        "meaning": "Remaining quadratic equations",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "mq_variables",
+        "value": 31,
+        "meaning": "Remaining Boolean variables",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "padded_blocks",
+        "value": 1,
+        "meaning": "Intended absorbed rate-block count",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, with fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints. Author claims with unresolved realizations are not verified complete-hash attacks.",
+    "unresolved": [
+      "The numeric round-constant interval is not explicitly fixed by the inspected source.",
+      "The source Eq. (18) fixes A0[3,4,30] and A0[3,4,31] to 1 while also making every A0[x,4,z] zero. The intended padding coordinates require author clarification.",
+      "No complete 80-bit preimage was reported in the measured Section 4.3 run; Table 5 estimates are extrapolations.",
+      "The 53 linearization-constraint guesses are not established as 53 independent unresolved digest bits; preserve the author 32-bit residual-factor model without certifying it.",
+      "Table 6 prints a total of 425279 while its rows sum to 495609. No empirical success probability is derived from either unresolved denominator."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "wwf2021-crossbred-preimages",
+      "locator": "PDF pp. 2–5 and 9–21; Tables 1, 5 and 6, Sections 2.3–2.4, 3.1–3.2 and 4.1–4.3: exact hash definitions, MQ parameters, coupled costs, Eq. (18), full-preimage extrapolation and near-preimage experiment.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components",
+        "/field_conflicts"
+      ],
+      "interpretation": "Targeted primary-text extraction. Source models and author estimates remain distinct from completed full-paper review, independent reproduction and frontier certification."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-30",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round source claim, not a break of the full-round standardized function.",
+    "Per 2^14 guesses, Table 5 reports setup/update 21.21 s, FES solving 212.13 s and verification 4.43 s. Scaling their sum by 2^(39-14) gives approximately 253 GPU-years; the 2^-7 solvability penalty must not be charged a second time.",
+    "The 50-V100 experiment lasting 45 days 7 hours found two 78/80-bit near-preimages, not full-preimage successes or a new 78-bit target.",
+    "No independent attack reproduction or full-paper audit is claimed."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/experiment",
+      "label": "Challenge padding equation fixes the same bits to both zero and one",
+      "description": "Eq. (18) sets A0[3,4,30]=A0[3,4,31]=1, then sets A0[x,4,z]=0 for all x,z. These statements cannot both hold. Preserve the intended original-padded challenge and the author cost claim, but leave applicability unresolved rather than silently moving the padding bits.",
+      "observations": [
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF p. 15, Section 4.1, Eq. (18)",
+          "reported": "A0[3,4,30]=A0[3,4,31]=1; A0[x,4,z]=0 for every x,z."
+        },
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF pp. 19–21, Sections 4.2.5–4.3 and Tables 5–6",
+          "reported": "Full-preimage estimated runtimes; the actual experiment found two distance-2 near-preimages."
+        }
+      ]
+    },
+    {
+      "field": "/resources/time",
+      "label": "Linearization guesses and residual digest work are conflated in the prose",
+      "description": "The source iterates 53 linearization-constraint right-hand sides but describes them as guessed fourth-round hash bits. Its normalized cost instead uses a 32-bit residual digest factor and 2^39 expected trials. Keep the author cost and distinguish that expected workload from the full 2^53 assignment domain; no corrected total or verified probability is inferred.",
+      "observations": [
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF pp. 3 and 16, Table 1 and Section 4.1",
+          "reported": "2^39 guesses; normalized total 2^(32+7+19)=2^58."
+        },
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF pp. 18–20, Sections 4.2.2, 4.2.4 and 4.2.5",
+          "reported": "53 linearization guesses described as hash-bit guesses; 2^39 called the entire search space."
+        }
+      ]
+    },
+    {
+      "field": "/success",
+      "label": "Near-preimage frequency total does not match its table rows",
+      "description": "Table 6 reports a total of 425279 but the printed frequencies sum to 495609. The two distance-2 examples do not establish a complete-preimage probability, and the inconsistent denominator cannot certify a near-preimage frequency.",
+      "observations": [
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF p. 21, Table 6",
+          "reported": "Printed total 425279; printed rows sum to 495609."
+        },
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF p. 20, Section 4.3",
+          "reported": "Two near-preimages after 45 days 7 hours on 50 V100 GPUs; no complete 80-bit match."
+        }
+      ]
+    }
+  ]
+}

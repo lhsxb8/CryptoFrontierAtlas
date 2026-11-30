@@ -1,0 +1,211 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-384-3r-preimage-limy2020-algebraic",
+  "title": "Keccak-384, 3 Rounds: Algebraic Linearization Preimage (LIMY20)",
+  "display": {
+    "name": "Algebraic Linearization Preimage",
+    "method": "algebraic"
+  },
+  "result_kind": "preimage_attack",
+  "goal": "hash_preimage",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-384"
+    ],
+    "rounds": 3,
+    "full_round": false,
+    "round_convention": "keccak-f-first-rounds",
+    "description": "The first 3 rounds of Keccak-f[1600] per sponge permutation invocation, under the registered original padding; not the final-round Keccak-p convention."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret-key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two padded message blocks from the fixed zero IV, original pad10*1 and empty suffix. First-block filtering supplies 128 capacity conditions X xor Y=all-ones and Z xor W=0. In the second block, 256 variables are constrained using two guessed full column parities plus t bits of another parity; linearize 256-4t quadratic terms.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV and the declared registered digest, suffix and padding. Unresolved message-domain realizations remain explicit.",
+      "Source-estimated solver/search work and component probabilities do not establish a fixed-budget whole-preimage success probability."
+    ]
+  },
+  "techniques": [
+    "quadratic Boolean equations",
+    "linearization",
+    "Gaussian elimination"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{283} + 2^{258} (approximately 2^{283})",
+      "log2": 283,
+      "unit": "3-round-keccak-evaluations",
+      "qualifier": "estimate",
+      "note": "Try 2^{384-256+128+2}=2^{258} first blocks to obtain 2^{130} valid blocks, with 2^{141} solves for each valid block. Source's pre-normalization sum is 2^{130+141}+2^{258}; after applying its 2^{12} solve ratio, preserve 2^{283}+2^{258} in the accounting note while displaying the author's rounded 2^{283}. Do not omit the 2^{-128} capacity event or charge it twice. Table 1 final work includes the source-calibrated solve cost; guessing trials alone are not final time. Candidate verification remains part of the author procedure. 512-4t <= 448+t, so the chosen minimum integer is t=13. The proposed probabilistic extension has 5t+n>=64; the source chooses n=0 rather than introducing another point."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle data budget reported."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No numerical peak-memory budget reported for this exact complete attack."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget; do not infer zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-complete-digest-preimage",
+    "value": null,
+    "description": "The checked passages give expected work or component probabilities, not a quantified whole-preimage probability at the same complete fixed budget.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-30",
+      "scope": "PDF pp. 2–9, 10–17 and 21–23; Table 1, Sections 2.4–2.6, 3–5, Appendix B and Table 3: original padding, complete solver costs, fixed assignments and source discrepancy."
+    },
+    "components": [
+      {
+        "metric": "a-random-first-block-satisfies-the-128-capacity-conditions",
+        "value": null,
+        "expression": "2^{-128}",
+        "basis": "author_model",
+        "description": "a random first block satisfies the 128 capacity conditions; PDF p.14 Section 4.2; not whole-preimage success."
+      }
+    ]
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak-384",
+      "definition": "Keccak-384(M)=SPONGE[Keccak-f[1600],pad10*1,832](M,384)",
+      "output_bits": 384
+    },
+    "variables": [
+      {
+        "name": "M",
+        "control": "chosen",
+        "domain": "Messages for the declared registered sponge",
+        "condition": "Two padded message blocks from the fixed zero IV, original pad10*1 and empty suffix. First-block filtering supplies 128 capacity conditions X xor Y=all-ones and Z xor W=0. In the second block, 256 variables are constrained using two guessed full column parities plus t bits of another parity; linearize 256-4t quadratic terms."
+      },
+      {
+        "name": "y",
+        "control": "fixed",
+        "domain": "Complete 384-bit target digest",
+        "condition": "Specified before message search; not selected after computing a message."
+      }
+    ],
+    "relation": "H(M)=y for the complete specified digest",
+    "output": {
+      "scope": "full",
+      "bits": 384,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "padded_blocks",
+        "value": 2,
+        "meaning": "Absorbed message-block count",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "message_variables",
+        "value": 256,
+        "meaning": "message variables",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "t",
+        "value": 13,
+        "meaning": "Guessed parity-bit parameter",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "n_probabilistic_relations",
+        "value": 0,
+        "meaning": "n probabilistic relations",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "guessed_column_bits",
+        "value": 141,
+        "meaning": "guessed column bits",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "formal_quadratic_variables",
+        "value": 204,
+        "meaning": "formal quadratic variables",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "equations",
+        "value": 461,
+        "meaning": "equations",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      },
+      {
+        "name": "linearized_variables",
+        "value": 460,
+        "meaning": "linearized variables",
+        "domain": "Source-reported fixed assignment; no interpolation."
+      }
+    ],
+    "distinctness": "One message for a prescribed complete target, with fixed zero IV.",
+    "reference": "Public sponge with the same state, rate, capacity, digest width, suffix, round interval and message constraints. Author claims with unresolved realizations are not verified complete-hash attacks.",
+    "unresolved": [
+      "Appendix B reports rank variation and inconsistent systems; its average-work justification is not a proved fixed-budget success rate."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "limy2020-algebraic-preimages",
+      "locator": "PDF pp.13-16 Section 4.2, Table 1 p.3 and Appendix B pp.21-22; PDF pp. 2–9, 10–17 and 21–23; Table 1, Sections 2.4–2.6, 3–5, Appendix B and Table 3: original padding, complete solver costs, fixed assignments and source discrepancy.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/experiment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted primary-text extraction. Source models and author estimates remain distinct from completed full-paper review, independent reproduction and frontier certification."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-30",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round source claim, not a break of the full-round standardized function.",
+    "Earlier GLS16 costs remain in their original linear-system-solves units; this source-specific later calibration is not a retroactive rewrite.",
+    "No independent attack reproduction or full-paper audit is claimed."
+  ],
+  "related_problem_ids": []
+}

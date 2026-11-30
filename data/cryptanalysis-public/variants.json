@@ -520,5 +520,41 @@
       "name": "Keccak[b=800, r=640, c=160, d=160]",
       "definition": "Keccak[b=800, r=640, c=160, d=160](M)=SPONGE[Keccak-f[800],pad10*1,640](M,160)"
     }
+  },
+  {
+    "id": "keccak-hash-b1600-r1440-c160-d160",
+    "family": "keccak-hash",
+    "name": "Keccak[b=1600, r=1440, c=160, d=160]",
+    "full_rounds": 24,
+    "specification_source": "ljy2026-wishful-cryptanalysis",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1440,
+      "capacity_bits": 160,
+      "output_bits": 160,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=1600, r=1440, c=160, d=160]",
+      "definition": "Keccak[b=1600, r=1440, c=160, d=160](M)=SPONGE[Keccak-f[1600],pad10*1,1440](M,160)"
+    }
+  },
+  {
+    "id": "keccak-hash-b1600-r1440-c160-d80",
+    "family": "keccak-hash",
+    "name": "Keccak[b=1600, r=1440, c=160, d=80]",
+    "full_rounds": 24,
+    "specification_source": "kolbl2026-crunchy-five-round-preimage",
+    "sponge": {
+      "permutation_variant_id": "keccak-f-1600",
+      "state_bits": 1600,
+      "rate_bits": 1440,
+      "capacity_bits": 160,
+      "output_bits": 80,
+      "domain_suffix": "",
+      "padding": "pad10*1",
+      "name": "Keccak[b=1600, r=1440, c=160, d=80]",
+      "definition": "Keccak[b=1600, r=1440, c=160, d=80](M)=SPONGE[Keccak-f[1600],pad10*1,1440](M,80)"
+    }
   }
 ]

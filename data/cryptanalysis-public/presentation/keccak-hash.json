@@ -139,6 +139,35 @@
           "short_domain": "Source discrete configurations"
         }
       }
+    },
+    "wwf2021-keccak800-4r-preimage-mq-solvers": {
+      "display_name": "MQ Solver Choices · 80-Bit Challenge",
+      "parameters": {
+        "solver": {
+          "short_meaning": "MQ solver",
+          "short_domain": "Crossbred D=2 / D=3 / FES"
+        },
+        "mq_equations": {
+          "short_meaning": "MQ equations",
+          "short_domain": "38"
+        },
+        "mq_variables": {
+          "short_meaning": "Boolean variables",
+          "short_domain": "31"
+        },
+        "padded_blocks": {
+          "short_meaning": "padded blocks",
+          "short_domain": "1 (source padding conflict retained)"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": null,
+            "note": "Native normalized work and full-preimage hardware extrapolations; not completed attack timings."
+          }
+        }
+      }
     }
   }
 }

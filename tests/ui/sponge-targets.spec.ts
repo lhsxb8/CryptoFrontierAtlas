@@ -5,6 +5,25 @@ import variants from '../../data/cryptanalysis-public/variants.json' with {type:
 import type {AnalysisResult} from '../../src/features/cryptanalysis/types';
 
 test.use({locale:'en-US'});
+
+test('SAT tradeoffs and official contest results show exact outputs, costs and conflicts',async({page})=>{
+  test.setTimeout(90_000);
+  for(const [id,variant,needle] of [
+    ['shake128-6r-collision-tsw2026-d160-constraints17','shake128','Table 13 connector cost differs'],
+    ['shake256-5r-collision-tsw2026-d512','shake256','connector rebuilding must not be discarded'],
+    ['keccak-hash-b400-r240-c160-d160-5r-collision-kolbl2026-three-block','keccak-hash-b400-r240-c160-d160','Displayed witness storage length'],
+    ['keccak-hash-b1600-r1440-c160-d80-5r-preimage-kolbl2026-ir9','keccak-hash-b1600-r1440-c160-d80','table entries'],
+  ]){
+    await page.goto(`/#/cryptanalysis/results/${id}?variant=${variant}`);
+    await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    await expect(page.locator('main')).toContainText(needle);
+    await noOverflow(page);
+  }
+  await page.goto('/#/cryptanalysis/ciphers/shake/shake128');
+  await page.getByRole('button',{name:'Expand all',exact:true}).click();
+  await expect(page.locator('[data-family-id="tsw2026-shake128-6r-d160-connector-tradeoff"]').first()).toBeVisible();
+  await noOverflow(page);
+});
 const records=manifest.records.map(id=>JSON.parse(readFileSync(new URL('../../data/cryptanalysis-public/results/'+id+'.json',import.meta.url),'utf8')) as AnalysisResult)
   .filter(r=>r.experiment?.construction.type==='sponge_function');
 const catalogs=['sha3','shake','keccak-hash'].map(id=>JSON.parse(readFileSync(new URL('../../data/cryptanalysis-public/result-families/'+id+'.json',import.meta.url),'utf8')));
@@ -37,7 +56,43 @@ for(const family of ['sha3','shake','keccak-hash'])test(`${family} preserves eve
     }
     const expected=records.filter(r=>r.target.variant_ids.includes(variant.id)).map(r=>r.id).sort();
     expect(seen.sort()).toEqual(expected);expect(new Set(seen).size).toBe(seen.length);
-    await expect(page.locator('[data-model-tag="q1"],[data-model-tag="q2"],[data-model-tag="qram"]')).toHaveCount(0);
+    await expect(page.locator('[data-model-tag="q1"],[data-model-tag="q2"]')).toHaveCount(0);
+    await noOverflow(page);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('quantum and algebraic preimages expose model tags, solver budgets and source qualifications',async({page})=>{
+  test.setTimeout(90_000);
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  for(const width of [1280,320]){
+    await page.setViewportSize({width,height:800});
+    for(const [id,variant,needle] of [
+      ['sha3-224-4r-preimage-wlg2022-grover-rotational','sha3-224','Padded-message realization and rotational domain are unresolved'],
+      ['sha3-512-4r-preimage-wlg2022-skw-rotational','sha3-512','Expected retries are not fixed-budget certainty'],
+      ['keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-crossbred-d3','keccak-hash-b800-r640-c160-d80','GPU-years'],
+      ['shake256-4r-preimage-wwf2021-crossbred-d256','shake256','extension sentence supplies time only'],
+      ['keccak-hash-384-4r-preimage-limy2020-algebraic','keccak-hash-384','Printed base-three typo'],
+    ]){
+      await page.goto(`/#/cryptanalysis/results/${id}?variant=${variant}`);
+      await expect(page.getByRole('heading',{level:1})).toBeVisible();
+      await expect(page.locator('main')).toContainText(needle);
+      await expect(page.locator('[data-model-tag="q1"],[data-model-tag="q2"]')).toHaveCount(0);
+      if(id.includes('wlg2022')){
+        await expect(page.locator('[data-model-tag="offline"]')).toBeVisible();
+        await expect(page.locator('[data-model-tag="qram"]')).toBeVisible();
+        await expect(page.locator('.a-field-conflicts')).toBeVisible();
+      }else await expect(page.locator('[data-model-tag="qram"]')).toHaveCount(0);
+      await noOverflow(page);
+    }
+    await page.goto('/#/cryptanalysis/ciphers/sha3/sha3-384');
+    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expect(page.locator('.a-result-section[data-section-id^="quantum-"] [data-model-tag="qram"]').first()).toBeVisible();
+    await expect(page.locator('.a-result-section[data-section-id^="classical-"] [data-model-tag="qram"]')).toHaveCount(0);
+    await noOverflow(page);
+    await page.goto('/#/cryptanalysis/ciphers/keccak-hash/keccak-hash-b800-r640-c160-d80');
+    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expect(page.locator('[data-family-id="wwf2021-keccak800-4r-preimage-mq-solvers"]').first()).toBeVisible();
     await noOverflow(page);
   }
   expect(errors).toEqual([]);
@@ -86,6 +141,27 @@ test('original-padding hashing is searchable under Hash without inheriting permu
   await expect(page.getByRole('heading',{level:1})).toHaveText('Keccak-f[1600]');
   await expect(page.locator('tr[data-record-ids],tr[data-model-id]')).toHaveCount(0);
   await noOverflow(page);
+});
+
+test('new collision results expose exact intervals, stronger events and native timing limits',async({page})=>{
+  test.setTimeout(60_000);
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  for(const [id,needle] of [
+    ['sha3-384-5r-collision-ybl2026-refined-tida','harmonic-sampling model'],
+    ['keccak-hash-b800-r640-c160-d160-6r-collision-ljy2026-ir14-single-block','Their timing scopes are not reconciled'],
+    ['keccak-hash-b800-r640-c160-d160-5r-collision-ljy2026-ir0-two-block','not an established 800-bit full-state collision'],
+    ['keccak-hash-b1600-r1440-c160-d160-6r-collision-ljy2026-ir18-single-block','only the two separately evidenced boundary windows'],
+    ['keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-full-state','1600-bit internal-state equality'],
+    ['keccak-hash-b200-r40-c160-d160-2r-collision-ljy2026-ir9-full-state','four 40-bit squeeze blocks'],
+  ]){
+    const record=records.find(r=>r.id===id)!;expect(record).toBeTruthy();
+    await page.goto(`/#/cryptanalysis/results/${id}?variant=${record.target.variant_ids[0]}`);
+    await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    await expect(page.locator('main')).toContainText(needle);
+    await expect(page.locator('.a-experiment-summary').first()).toContainText(`${record.experiment!.output.bits}-bit full output`);
+    await noOverflow(page);
+  }
+  expect(errors).toEqual([]);
 });
 
 test('details expose exact digest length, public-function tags and source discrepancies',async({page})=>{
