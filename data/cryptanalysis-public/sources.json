@@ -6185,5 +6185,318 @@
     "locators": [
       "Supplement PDF pp. 15–17 (printed pp. 39–41), Appendix D, Algorithm 3 and Tables D2–D3; Appendix C source-defined patterns."
     ]
+  },
+  {
+    "id": "ybl2026-refined-probabilistic-tida",
+    "title": "Refining Probabilistic-Linearization TIDA for 5-Round SHA3-384 Collision Attacks",
+    "authors": [
+      "Luhan Yan",
+      "Zhenzhen Bao",
+      "Huina Li"
+    ],
+    "year": 2026,
+    "citation_label": "YBL26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive (SAC 2026 full version)",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/2090"
+    },
+    "inspected_version": "35-page full version, ePrint 2026/2090, revised September 30, 2026 after receipt September 18. The ePrint metadata identifies the forthcoming SAC 2026 proceedings version; that camera-ready edition was not inspected. PDF bytes obtained from the OpenCryptology mirror.",
+    "url": "https://eprint.iacr.org/2026/2090",
+    "eprint": "2026/2090",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "4ecfb1b92c882e73ce2f3bda64f1f7f1291168a5232dfd3e884515e3db3aa102",
+    "hash_note": "SHA-256 of the full inspected PDF. Targeted construction, probability and cost review; not a full-paper audit or attack reproduction.",
+    "locators": [
+      "Full-version PDF pp. 7–8, 13–14, 21–27 and 30–31; Sections 2.1, 3.4–3.5, 5–6, Eq. (8), Tables 3–5 and footnote 6: SHA3 padding, reused characteristic, harmonic estimator, source cost sum and component/primary success."
+    ]
+  },
+  {
+    "id": "ljy2026-wishful-cryptanalysis",
+    "title": "Do Alice and Bob Dream of the Oracle? Wishful Cryptanalysis",
+    "authors": [
+      "Guoxiao Liu",
+      "Keting Jia",
+      "Hongbo Yu",
+      "Zongyue Wang",
+      "Tianshuo Cong",
+      "Junfeng Fan",
+      "Anyu Wang",
+      "Xiaoyun Wang"
+    ],
+    "year": 2026,
+    "citation_label": "LJY+26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2611.27729"
+    },
+    "inspected_version": "23-page arXiv:2611.27729v1, submitted November 20, 2026; the title page is dated November 20, 2026 (Preview). Selected Keccak results only; AES examples do not expand the historical AES search cutoff.",
+    "url": "https://arxiv.org/abs/2611.27729v1",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "fb2ed030ae8c6dca466142d171b96e4073a2f8ce4f6ce92691a2dad5a667502b",
+    "hash_note": "SHA-256 of the inspected v1 PDF. Targeted extraction and independent scope review; author witness claims have not been independently reproduced.",
+    "locators": [
+      "arXiv v1 PDF pp. 12–15 and 21–22; Table 3 Part A, Sections 4.1–4.2 and Appendix A.1–A.3: exact sponge targets, distinct message domains, nominal/extended round boundaries, reported costs and witness scope."
+    ]
+  },
+  {
+    "id": "ljy2026-wishful-collision-fixtures",
+    "title": "Wishful Cryptanalysis — Pinned Collision Witness Metadata",
+    "authors": [
+      "Guoxiao Liu",
+      "Keting Jia",
+      "Hongbo Yu",
+      "Zongyue Wang",
+      "Tianshuo Cong",
+      "Junfeng Fan",
+      "Anyu Wang",
+      "Xiaoyun Wang"
+    ],
+    "year": 2026,
+    "citation_label": "LJY+26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2611.27729"
+    },
+    "inspected_version": "Author supplement at Git commit 46bd25d63c7c8825692ab612dbf33f272b8e4062 (November 28, 2026), later than arXiv v1. Same research work, not an additional paper. Static metadata inspection only.",
+    "url": "https://raw.githubusercontent.com/DayanCryptoLab/WishfulCryptanalysis/46bd25d63c7c8825692ab612dbf33f272b8e4062/hash-challenge/collision_witnesses.json",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "5df59bff9482e9bd8c55b7bb2ec4f804bac82b599034ec174023a011bb0c9db5",
+    "hash_note": "SHA-256 of the complete pinned author artifact. No code or witness verifier was executed; source flags are author statements, not our verification.",
+    "locators": [
+      "JSON collisions array: b800-6r-s14; b800-5r-s00-638b-a and -1278b-b; b1600-6r-s00/s18; b1600-5r-s00-1438b-a and -2878b-a; b200-2r-s09. Exact starts, lengths, elapsed seconds and full_state flags."
+    ]
+  },
+  {
+    "id": "ljy2026-wishful-artifact-readme",
+    "title": "Wishful Cryptanalysis — Pinned Artifact Index",
+    "authors": [
+      "Guoxiao Liu",
+      "Keting Jia",
+      "Hongbo Yu",
+      "Zongyue Wang",
+      "Tianshuo Cong",
+      "Junfeng Fan",
+      "Anyu Wang",
+      "Xiaoyun Wang"
+    ],
+    "year": 2026,
+    "citation_label": "LJY+26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2611.27729"
+    },
+    "inspected_version": "Author supplement at Git commit 46bd25d63c7c8825692ab612dbf33f272b8e4062 (November 28, 2026), later than arXiv v1. Same research work, not an additional paper. Static metadata inspection only.",
+    "url": "https://raw.githubusercontent.com/DayanCryptoLab/WishfulCryptanalysis/46bd25d63c7c8825692ab612dbf33f272b8e4062/README.md",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "7f9b11ca0f009701defddafcb54d7d6e924af84c21c16d48c6c0e3dd74df1de4",
+    "hash_note": "SHA-256 of the complete pinned author artifact. No code or witness verifier was executed; source flags are author statements, not our verification.",
+    "locators": [
+      "Keccak challenges / Collision fixtures and verification scope; cryptAnalysisAgent paper fixture index. Matching paper rows to pinned records and distinguishing complete digest from complete state."
+    ]
+  },
+  {
+    "id": "lll2026-crunchy-six-round-submission",
+    "title": "Six-Round Width-800 Keccak Collision: Crunchy Contest Submission",
+    "authors": [
+      "Guoxiao Liu",
+      "Xiaoen Lin",
+      "Zhengrong Lu",
+      "Zhenzhen Bao",
+      "Tianshuo Cong",
+      "Keting Jia",
+      "Lingyue Qin",
+      "Hongbo Yu",
+      "Zhongyi Zhang"
+    ],
+    "year": 2026,
+    "citation_label": "LLL+26",
+    "publication": {
+      "venue": "Keccak Crunchy Contest",
+      "year": 2026,
+      "kind": "submission",
+      "url": "https://keccak.team/crunchy_mails/coll-r6-w800-20261113.txt"
+    },
+    "inspected_version": "Author email dated November 13, 2026, hosted by the Keccak Team. The 638-bit pair and digest are repeated in Wishful Cryptanalysis; this submission is provenance for the same event, not another research paper or independent reproduction.",
+    "url": "https://keccak.team/crunchy_mails/coll-r6-w800-20261113.txt",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "19d810b61637d3d0ec87ffdc1ec8a6a1a1396eae3acc49e46c4d962e88cf45b5",
+    "hash_note": "SHA-256 of the complete official submission text. Static read of target, internal-differential method and reported cluster runtime; embedded code was not executed.",
+    "locators": [
+      "Opening target and digest; period-16 internal differential/algebraic connector description; approximately 16 hours on about 1000 CPU cores; embedded verifyCollisionChallenge parameters."
+    ]
+  },
+  {
+    "id": "tsw2026-sat-collisions",
+    "title": "Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants",
+    "authors": [
+      "Yi Tu",
+      "Ling Song",
+      "Huaijin Wu",
+      "Jian Guo",
+      "Jian Weng",
+      "Chaoping Xing"
+    ],
+    "year": 2026,
+    "citation_label": "TSW+26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/2107"
+    },
+    "inspected_version": "38-page author preprint, ePrint 2026/2107, received September 19 and approved September 22, 2026. Inspected PDF bytes retrieved from the OpenCryptology mirror; no proceedings publication is asserted.",
+    "url": "https://eprint.iacr.org/2026/2107",
+    "eprint": "2026/2107",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "557f461bbf8ffc8eb496bd3b66da7a95fd4fbbdf91dd57ac11c1b4ad8905e6e3",
+    "hash_note": "SHA-256 of the complete inspected PDF. Selected definition, attack, cost, probability and witness-table passages checked; not an independent reproduction or full-paper audit.",
+    "locators": [
+      "PDF pp. 5–8, 23–30 and 35–38; Tables 1–2, 9–13, Sections 2.1–2.3, 4.3 and 5.1–5.6: exact suffix/output/round conventions, one-block connectors, costs and success scope."
+    ]
+  },
+  {
+    "id": "kolbl2026-crunchy-five-round-preimage",
+    "title": "Five-Round Width-1600 Keccak Preimage: Crunchy Contest Submission",
+    "authors": [
+      "Stefan Kölbl"
+    ],
+    "year": 2026,
+    "citation_label": "Kol26p",
+    "publication": {
+      "venue": "Keccak Crunchy Contest",
+      "year": 2026,
+      "kind": "submission",
+      "url": "https://keccak.team/crunchy_mails/pre-r5-w1600-20261119.txt"
+    },
+    "inspected_version": "Author email dated November 19, 2026 hosted by the Keccak Team. This is a challenge submission, not a research paper or peer-reviewed proceedings edition.",
+    "url": "https://keccak.team/crunchy_mails/pre-r5-w1600-20261119.txt",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "df90e50047da6c98787d9fdf217950872019ce788b11bb32b354e1bfc7761b6e",
+    "hash_note": "SHA-256 of the complete submission text. Static inspection only; embedded code and the attack were not executed.",
+    "locators": [
+      "Author email dated November 19, 2026: opening target, message bit length, fixed digest, Summary paragraph and verifyPreimageChallenge arguments.",
+      "Official KeccakTools commit 5c21e3833c10f240b343a076c7ae0bd64e014a6d (February 22, 2017): KeccakCrunchyContest.cpp lines 19–60 specifies requested outputs and explicit bit lengths; Keccak.cpp lines 40–44 selects MultiRatePadding; sponge.cpp lines 23–36 and 153–162 specifies zero IV and final padding; padding.cpp lines 218–235 defines pad10*1. These historical definitions are not a verification log for the 2026 witnesses."
+    ],
+    "artifact_url": "https://raw.githubusercontent.com/KeccakTeam/KeccakTools/5c21e3833c10f240b343a076c7ae0bd64e014a6d/Sources/KeccakCrunchyContest.cpp",
+    "artifact_sha256": "3d4d627dbc1ca82f1171baa1f4c9e13863a8e554cbee431f0c8fb0fa3a9ed638"
+  },
+  {
+    "id": "kolbl2026-crunchy-five-round-collision",
+    "title": "Five-Round Width-400 Keccak Collision: Crunchy Contest Submission",
+    "authors": [
+      "Stefan Kölbl"
+    ],
+    "year": 2026,
+    "citation_label": "Kol26c",
+    "publication": {
+      "venue": "Keccak Crunchy Contest",
+      "year": 2026,
+      "kind": "submission",
+      "url": "https://keccak.team/crunchy_mails/coll-r5-w400-20261031.txt"
+    },
+    "inspected_version": "Author email dated October 31, 2026 hosted by the Keccak Team. This is a challenge submission, not a research paper or peer-reviewed proceedings edition.",
+    "url": "https://keccak.team/crunchy_mails/coll-r5-w400-20261031.txt",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "fed2f6ccbdd12802b22610cb49b3dee59cd7f72d85ee705cf5711607031f857c",
+    "hash_note": "SHA-256 of the complete submission text. Static inspection only; embedded code and the attack were not executed.",
+    "locators": [
+      "Author email dated October 31, 2026: target, M1/M2 lengths, digest, Summary paragraph and verifyCollisionChallenge arguments.",
+      "Official KeccakTools commit 5c21e3833c10f240b343a076c7ae0bd64e014a6d (February 22, 2017): KeccakCrunchyContest.cpp lines 19–60 specifies requested outputs and explicit bit lengths; Keccak.cpp lines 40–44 selects MultiRatePadding; sponge.cpp lines 23–36 and 153–162 specifies zero IV and final padding; padding.cpp lines 218–235 defines pad10*1. These historical definitions are not a verification log for the 2026 witnesses."
+    ],
+    "artifact_url": "https://raw.githubusercontent.com/KeccakTeam/KeccakTools/5c21e3833c10f240b343a076c7ae0bd64e014a6d/Sources/KeccakCrunchyContest.cpp",
+    "artifact_sha256": "3d4d627dbc1ca82f1171baa1f4c9e13863a8e554cbee431f0c8fb0fa3a9ed638"
+  },
+  {
+    "id": "wlg2022-quantum-rotational",
+    "title": "Quantum Rotational Cryptanalysis for Preimage Recovery of Round-Reduced Keccak",
+    "authors": [
+      "Runsong Wang",
+      "Xuelian Li",
+      "Juntao Gao",
+      "Hui Li",
+      "Baocang Wang"
+    ],
+    "year": 2022,
+    "citation_label": "WLG+22",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2022,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2022/013"
+    },
+    "inspected_version": "21-page author manuscript, ePrint 2022/013; inspected PDF bytes retrieved from the OpenCryptology mirror. No equivalence to a proceedings edition is asserted.",
+    "url": "https://eprint.iacr.org/2022/013",
+    "eprint": "2022/013",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "95d8464f75b5deeb5dc3fdc0dc3bc2060a87b72ff48533d46d82b8c255cc4d54",
+    "hash_note": "SHA-256 of the complete inspected PDF. Targeted definition, attack, cost and success review; not a full-paper audit or independent attack reproduction.",
+    "locators": [
+      "PDF pp. 3–8, 10–19; Table 1, Sections 2.1–2.6, Algorithms 1–3, Theorems 1–2, Section 4 and Appendices A–B: declared suffix, restricted message domain, qRAM, normalized search costs and success assumptions."
+    ]
+  },
+  {
+    "id": "wwf2021-crossbred-preimages",
+    "title": "Preimage Attacks on 4-round Keccak by Solving Multivariate Quadratic Systems",
+    "authors": [
+      "Congming Wei",
+      "Chenhao Wu",
+      "Ximing Fu",
+      "Xiaoyang Dong",
+      "Kai He",
+      "Jue Hong",
+      "Xiaoyun Wang"
+    ],
+    "year": 2021,
+    "citation_label": "WWF+21",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2021,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2021/732"
+    },
+    "inspected_version": "24-page author manuscript, ePrint 2021/732; inspected PDF bytes retrieved from the OpenCryptology mirror. No equivalence to a proceedings edition is asserted.",
+    "url": "https://eprint.iacr.org/2021/732",
+    "eprint": "2021/732",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "19be5a9b4083fc5bbc675e5073e31a1989ff3858a6fb263a1dc09551effe796c",
+    "hash_note": "SHA-256 of the complete inspected PDF. Targeted definition, attack, cost and success review; not a full-paper audit or independent attack reproduction.",
+    "locators": [
+      "PDF pp. 2–5 and 9–21; Tables 1, 5 and 6, Sections 2.3–2.4, 3.1–3.2 and 4.1–4.3: exact hash definitions, MQ parameters, coupled costs, Eq. (18), full-preimage extrapolation and near-preimage experiment."
+    ]
+  },
+  {
+    "id": "limy2020-algebraic-preimages",
+    "title": "Algebraic Attacks on Round-Reduced Keccak/Xoodoo",
+    "authors": [
+      "Fukang Liu",
+      "Takanori Isobe",
+      "Willi Meier",
+      "Zhonghao Yang"
+    ],
+    "year": 2020,
+    "citation_label": "LIMY20",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2020,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2020/346"
+    },
+    "inspected_version": "23-page author manuscript, ePrint 2020/346; inspected PDF bytes retrieved from the OpenCryptology mirror. No equivalence to a proceedings edition is asserted.",
+    "url": "https://eprint.iacr.org/2020/346",
+    "eprint": "2020/346",
+    "accessed_on": "2026-11-30",
+    "content_sha256": "b4388ae0efd30eeaf4083a371034ee592cac915e692742499d4cfe87b7bfd340",
+    "hash_note": "SHA-256 of the complete inspected PDF. Targeted definition, attack, cost and success review; not a full-paper audit or independent attack reproduction.",
+    "locators": [
+      "PDF pp. 2–9, 10–17 and 21–23; Table 1, Sections 2.4–2.6, 3–5, Appendix B and Table 3: original padding, complete solver costs, fixed assignments and source discrepancy."
+    ]
   }
 ]

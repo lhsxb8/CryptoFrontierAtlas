@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "family_ids": [
     "aes",
     "aes-dm",
@@ -12,7 +12,7 @@
   "coverage_kind": "version-locked-primary-source-atlas-in-progress",
   "exhaustive": false,
   "latest_or_best_known_claim": false,
-  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date. The November 29 chronological continuation adds one 2026 DCC publisher paper and four original-padding Keccak preimage configurations, bringing the bounded collection to 21 papers and 139 points. The subsequent November 29 continuation adds three works and 15 configurations (including one disputed MITM cost), bringing the bounded SHA3-related collection to 24 papers and 154 points. The combined 2026 preprint is counted for its new contributions; predecessor attack points are not duplicated.",
+  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date. The November 29 chronological continuation adds one 2026 DCC publisher paper and four original-padding Keccak preimage configurations, bringing the bounded collection to 21 papers and 139 points. The subsequent November 29 continuation adds three works and 15 configurations (including one disputed MITM cost), bringing the bounded SHA3-related collection to 24 papers and 154 points. The combined 2026 preprint is counted for its new contributions; predecessor attack points are not duplicated. The November 30 extraction adds two works and nine collision configurations, bringing the bounded SHA3-related collection to 26 papers and 163 points. Exact nominal windows and message domains are preserved; author artifacts and the official submission do not increase the paper count. The second November 30 batch adds one research paper and two non-paper challenge sources with thirteen configurations (one eight-point table family and five standalone points), bringing the bounded SHA3-related collection to 27 papers and 176 configurations. The third November 30 batch adds three papers and nineteen preimage configurations (one three-point solver family and sixteen standalone points), bringing the bounded SHA3-related collection to 30 papers and 195 configurations.",
   "included_counts": {
     "known_key_distinguisher": 30,
     "structural_property": 83,
@@ -33,8 +33,8 @@
     "fault_key_recovery": 38,
     "fault_partial_recovery": 69,
     "related_key_distinguisher": 1,
-    "hash_preimage": 90,
-    "hash_collision": 64,
+    "hash_preimage": 110,
+    "hash_collision": 85,
     "structural_bound": 1
   },
   "not_yet_covered": [
@@ -51,7 +51,11 @@
     "DDS12 five-round near-collisions, BNR21 partial-state implementation, HLY21 partial pseudo-preimage and HBDM22 relaxed internal-collision experiments are not promoted to complete-digest attack records. Qualitative extensions and continuous parameter domains remain outside the discrete extracted inventory.",
     "Further evidence tasks: low-memory SHA3-384 padding in QZH25; source round-index endpoints in BNR21/LSL17; author clarification of retained cost/probability/pseudocode conflicts. Full attack reproduction and forward-literature audits are not complete.",
     "Generic double-sponge distinguishers require a separate construction track rather than an attribution to the registered single-sponge SHA3/Keccak hash targets.",
-    "The combined 2026 collision extension now has four new extracted configurations. Its shifted-six-round SHAKE256 claim awaits padded-degree clarification; the two predecessor works remain separate and old configurations are not counted again. The 2025 MITM weak-384 cost and all three MITM padded-rank contracts retain explicit evidence gaps."
+    "The combined 2026 collision extension now has four new extracted configurations. Its shifted-six-round SHAKE256 claim awaits padded-degree clarification; the two predecessor works remain separate and old configurations are not counted again. The 2025 MITM weak-384 cost and all three MITM padded-rank contracts retain explicit evidence gaps.",
+    "LJY+26: the complete 477-bit two-round preimage awaits method evidence; no runtime is transferred from its predecessor. Extended-window preimages at starts 93 and 73 require distinct round-function identities, not nominal Keccak-f targets. Raw internal states, partial digests and unexpanded companion/all-window claims are not counted as complete hash attacks.",
+    "TSW+26: the theoretical full d=256 SHAKE128 headline 2^121 lacks an explicit matching connector assignment; its prose also places Phase 3 near 2^123–2^125. Retain the source claim for clarification, without treating the d=160 witness as a full 256-bit collision. Fixed-position near-collision tradeoffs are distinct goals, not complete hash collisions.",
+    "The allocating-rotational 2022/977 manuscript does not identify a suffix/padding realization sufficiently to select a registered complete hash target. Its cost inventory remains pending; do not borrow 01 from 2022/013.",
+    "The MQ manuscript reports two 78/80-bit near-preimages; these are not complete-preimage records. Generic solver results and LIMY20 Xoodoo zero sums are outside this bounded hash-preimage extraction."
   ],
   "review_process": {
     "independence_limit": "These are assistant-assisted source/transcription checks, not independent human peer review or proofs of attack correctness.",
@@ -7168,6 +7172,140 @@
       "evidence": [
         "Publisher PDF pp. 19–20 declares 284 independent first-block conditions but uses x=104 first-block trials; the official Supplement PDF p. 16 Algorithm 3 preserves this schedule.",
         "Under that random-capacity model the expected number of eligible first blocks is 2^-180. The conditional 2^426 second-block multiplicity does not establish constant success for the quoted total."
+      ]
+    },
+    {
+      "id": "sha3-ybl2026-estimator-and-cost-normalization",
+      "status": "needs_details",
+      "affected_records": [
+        "sha3-384-5r-collision-ybl2026-refined-tida"
+      ],
+      "action": "Keep the author headline with its complete source expression and unknown primary success. Resolve native cost normalization before quantitative dominance; do not rewrite the older 2^170.73 record.",
+      "evidence": [
+        "YBL26 Section 6 estimates p1 using 2^14 valid-difference samples and a 2^28 affine search; p2 is inherited from ZHL24.",
+        "The source reports leading 2^164.11 while retaining a 2^113.38 * 2^q verification term; the checked paragraph does not fix q or give an exact operation conversion."
+      ]
+    },
+    {
+      "id": "keccak-ljy2026-native-cost-and-method-scope",
+      "status": "needs_details",
+      "affected_records": [
+        "keccak-hash-b800-r640-c160-d160-6r-collision-ljy2026-ir14-single-block",
+        "keccak-hash-b800-r640-c160-d160-5r-collision-ljy2026-ir0-single-block",
+        "keccak-hash-b800-r640-c160-d160-5r-collision-ljy2026-ir0-two-block",
+        "keccak-hash-b1600-r1440-c160-d160-6r-collision-ljy2026-ir0-single-block",
+        "keccak-hash-b1600-r1440-c160-d160-6r-collision-ljy2026-ir18-single-block",
+        "keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-single-block",
+        "keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-full-state",
+        "keccak-hash-b200-r40-c160-d160-2r-collision-ljy2026-ir9-full-state"
+      ],
+      "action": "Preserve native units, exact experiment scopes and the unresolved timing relationship; check the complete algorithm derivations and cost accounting before method-specific frontier certification.",
+      "evidence": [
+        "LJY+26 Table 3 and Sections 4.1–4.2 combine theoretical equivalent-call costs and single-run times, not a homogeneous resource vector.",
+        "Pinned collision metadata supplies exact intervals and lengths. Seven configurations have only a broad collision-based method classification; no identity with an earlier differential or algebraic construction is established.",
+        "The width-800 six-round fixture reports 6093.071 seconds, while the official November 13 submission reports about 16 hours on about 1000 cores. The relationship between their measurement scopes is unspecified."
+      ]
+    },
+    {
+      "id": "tsw2026-mixed-costs-and-exact-digest-scope",
+      "status": "needs_details",
+      "affected_records": [
+        "shake128-6r-collision-tsw2026-d160-constraints15",
+        "shake128-6r-collision-tsw2026-d160-constraints16",
+        "shake128-6r-collision-tsw2026-d160-constraints17",
+        "shake128-6r-collision-tsw2026-d160-constraints18",
+        "shake128-6r-collision-tsw2026-d160-constraints19",
+        "shake128-6r-collision-tsw2026-d160-constraints20",
+        "shake128-6r-collision-tsw2026-d160-constraints21",
+        "shake128-6r-collision-tsw2026-d160-constraints22",
+        "shake256-4r-collision-tsw2026-d512",
+        "shake256-5r-collision-tsw2026-d512",
+        "keccak-hash-b1600-r1440-c160-d160-6r-collision-tsw2026-single-block"
+      ],
+      "action": "Keep all eight d=160 rows, explicit mixed units and unquantified primary success. Do not promote near-collisions or the under-specified d=256 accounting to complete, comparable collision configurations.",
+      "evidence": [
+        "Table 13 fixes SHAKE128 d=160 and an empirical early-abort factor 2^7; its eight resource vectors remain coupled. The k=17 connector exponent 35.81 conflicts with the uniform per-connector derivation 34.81, and the printed value is retained.",
+        "SHAKE256 Section 5.2 reports pair-testing work and separate connector seconds. The headline exponents 16 and 36 do not establish a complete normalized cost.",
+        "SHA3-224/256 claims are near-collisions, not full-digest collisions. The separate d=256 SHAKE128 headline lacks an explicit coupled parameter assignment."
+      ]
+    },
+    {
+      "id": "kolbl2026-collision-displayed-message-length",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-b400-r240-c160-d160-5r-collision-kolbl2026-three-block"
+      ],
+      "action": "Preserve the snippet-defined 712-bit message domain and expose the extra displayed trailing byte as a source representation discrepancy. No new 720-bit configuration or independent verification is claimed.",
+      "evidence": [
+        "Heading: 89 bytes / 712 bits; literal displayed M1 storage: 90 bytes including one extra trailing 00.",
+        "Both significant lengths are explicitly 712 bits; each C++ byte string contains 89 bytes."
+      ]
+    },
+    {
+      "id": "wlg2022-quantum-rotational-target-and-success",
+      "status": "source_conflict",
+      "affected_records": [
+        "sha3-224-4r-preimage-wlg2022-grover-rotational",
+        "sha3-256-4r-preimage-wlg2022-grover-rotational",
+        "sha3-384-4r-preimage-wlg2022-grover-rotational",
+        "sha3-512-4r-preimage-wlg2022-grover-rotational",
+        "sha3-384-4r-preimage-wlg2022-skw-rotational",
+        "sha3-512-4r-preimage-wlg2022-skw-rotational"
+      ],
+      "action": "Keep all six numerical claims visibly qualified with explicit qRAM assumptions. Resolve message embedding, truncated-output inversion and composed success before frontier certification.",
+      "evidence": [
+        "Section 2.1 declares suffix 01; the rate-sized restricted message, appended padding and one-state verification leave the full SHA3 input realization unresolved.",
+        "Inverse chi from a truncated digest and rotational closure of the fixed-tail search domain remain unestablished. Generic public coherent evaluation is not a Q1/Q2 secret-key oracle.",
+        "Theorems use (r-1)/r, not its reciprocal. Section 4 printed costs omit the 3/4 coefficient; SKW headline time includes expected retries, not fixed-budget certainty."
+      ]
+    },
+    {
+      "id": "wwf2021-mq-padding-and-near-preimages",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-crossbred-d2",
+        "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-crossbred-d3",
+        "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-fes"
+      ],
+      "action": "Retain the three solver choices with native costs and the shared applicability conflict; do not report the partial matches as complete preimages.",
+      "evidence": [
+        "Eq. (18) sets the same two positions to both 1 and 0; no corrected coordinates are silently substituted.",
+        "Table 5 estimates 223/308/253 GPU-years for full preimages. Section 4.3 actually found only two 78/80-bit near-preimages.",
+        "The implementation prose conflates 53 linearization-constraint guesses with hash bits, while the expected-work model uses a 32-bit residual factor and 2^39 trials.",
+        "Table 6 prints total 425279 although its rows sum to 495609. No empirical success denominator is treated as verified."
+      ]
+    },
+    {
+      "id": "limy2020-solving-cost-and-printed-base",
+      "status": "source_conflict",
+      "affected_records": [
+        "keccak-hash-384-2r-preimage-limy2020-algebraic",
+        "keccak-hash-512-2r-preimage-limy2020-algebraic",
+        "keccak-hash-384-3r-preimage-limy2020-algebraic",
+        "keccak-hash-512-3r-preimage-limy2020-algebraic",
+        "keccak-hash-384-4r-preimage-limy2020-algebraic"
+      ],
+      "action": "Preserve the base conflict and source-calibrated total costs; do not normalize earlier scientific records silently.",
+      "evidence": [
+        "Table 1 final work includes solve ratios; the five new cost exponents are 104, 270, 283, 452 and 375, not the guessing exponents 93, 258, 271, 440 and 366.",
+        "PDF p. 17 prints 2^{366+9}=3^{375}, while Table 1 and the preceding product give 2^375."
+      ]
+    },
+    {
+      "id": "limy2020-later-gls2016-cost-calibration",
+      "status": "needs_details",
+      "affected_records": [
+        "keccak-hash-384-2r-preimage-gls2016-linear",
+        "keccak-hash-512-2r-preimage-gls2016-linear",
+        "keccak-hash-384-3r-preimage-gls2016-improved",
+        "keccak-hash-512-3r-preimage-gls2016-improved"
+      ],
+      "action": "Keep the historical payloads and units unchanged. These are later accounting interpretations of the same attacks, not four new attack configurations; original-source review is required before any scientific rewrite.",
+      "evidence": [
+        "keccak-hash-384-2r-preimage-gls2016-linear: GLS16 retains 2^129 linear-system solves; LIMY20 Table 1 later estimates 2^139 reduced-round calls using its own solver calibration.",
+        "keccak-hash-512-2r-preimage-gls2016-linear: GLS16 retains 2^384 linear-system solves; LIMY20 Table 1 later estimates 2^392 reduced-round calls using its own solver calibration.",
+        "keccak-hash-384-3r-preimage-gls2016-improved: GLS16 retains 2^322 linear-system solves; LIMY20 Table 1 later estimates 2^332 reduced-round calls using its own solver calibration.",
+        "keccak-hash-512-3r-preimage-gls2016-improved: GLS16 retains 2^482 linear-system solves; LIMY20 Table 1 later estimates 2^490 reduced-round calls using its own solver calibration."
       ]
     }
   ],

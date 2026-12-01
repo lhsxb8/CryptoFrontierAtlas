@@ -46,6 +46,31 @@
           }
         }
       }
+    },
+    "tsw2026-shake128-6r-d160-connector-tradeoff": {
+      "display_name": "SAT-Assisted Connector Tradeoff · d=160",
+      "parameters": {
+        "d": {
+          "short_meaning": "output bits",
+          "short_domain": "d=160"
+        },
+        "k": {
+          "short_meaning": "connector constraints",
+          "short_domain": "k in {15,16,17,18,19,20,21,22}"
+        },
+        "df": {
+          "short_meaning": "log2 candidate-space size",
+          "short_domain": "Coupled to k by Table 13"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": null,
+            "note": "Table 13: each total includes its own connector and early-abort search costs."
+          }
+        }
+      }
     }
   }
 }

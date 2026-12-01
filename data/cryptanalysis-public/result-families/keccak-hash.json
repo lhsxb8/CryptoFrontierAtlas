@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cipher_family_id": "keccak-hash",
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "families": [
     {
       "id": "slg2017-keccak224-5r-search-modes",
@@ -414,6 +414,83 @@
           "locator": "PDF pp.5–9,18,20–22,40–41; Table1, Eqs10–11, Sections6–7, padding remark, Algorithms1–3 and AppendixB.3."
         }
       ]
+    },
+    {
+      "id": "wwf2021-keccak800-4r-preimage-mq-solvers",
+      "title": "Keccak[800], 4 Rounds: MQ Solver Choices (WWF+21)",
+      "construction": "The same fixed-zero-IV, 80-bit prescribed-digest challenge construction with three MQ solvers. The intended padding equation has a shared explicit source conflict; performance estimates are not completed attacks.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "solver",
+          "meaning": "Solver choice for the same challenge MQ construction",
+          "domain": "One of Crossbred D=2, Crossbred D=3 or FES; only the three Table 5 choices."
+        },
+        {
+          "name": "mq_equations",
+          "meaning": "Remaining quadratic equations",
+          "domain": "Source-reported fixed assignment; no interpolation."
+        },
+        {
+          "name": "mq_variables",
+          "meaning": "Remaining Boolean variables",
+          "domain": "Source-reported fixed assignment; no interpolation."
+        },
+        {
+          "name": "padded_blocks",
+          "meaning": "Intended absorbed rate-block count",
+          "domain": "Source-reported fixed assignment; no interpolation."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-crossbred-d2",
+          "values": {
+            "solver": "Crossbred D=2",
+            "mq_equations": 38,
+            "mq_variables": 31,
+            "padded_blocks": 1
+          }
+        },
+        {
+          "result_id": "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-crossbred-d3",
+          "values": {
+            "solver": "Crossbred D=3",
+            "mq_equations": 38,
+            "mq_variables": 31,
+            "padded_blocks": 1
+          }
+        },
+        {
+          "result_id": "keccak-hash-b800-r640-c160-d80-4r-preimage-wwf2021-fes",
+          "values": {
+            "solver": "FES",
+            "mq_equations": 38,
+            "mq_variables": 31,
+            "padded_blocks": 1
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "wwf2021-crossbred-preimages",
+          "locator": "PDF pp. 15–21, Sections 4.1–4.3, Eq. (18) and Tables 5–6."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "Table 5: 223 / 308 / 253 GPU-years for Crossbred D=2 / D=3 / FES; D=2 also has the Section 4.1 estimate 2^58 reduced-round calls.",
+            "unit": "source-native-solver-costs"
+          }
+        },
+        "constraints": [
+          "Only the three explicitly tabulated solver choices; no interpolation and no coordinate-wise minima across solvers.",
+          "Same target, 38 quadratic equations in 31 variables and disputed Eq. (18). No complete 80-bit witness is claimed."
+        ],
+        "success": "Whole-attack fixed-budget success is unquantified. The 2^-7 MQ-solvability component is already charged once.",
+        "accounting": "Preserve normalized D=2 work and hardware extrapolations as different cost views, not duplicate configurations. D=3/FES memory is unknown."
+      }
     }
   ],
   "standalone_result_ids": [
@@ -429,6 +506,7 @@
     "keccak-hash-224-4r-preimage-lhl2025-period16",
     "keccak-hash-224-4r-preimage-lhl2025-period32-tmto",
     "keccak-hash-224-4r-preimage-ls2019-allocating",
+    "keccak-hash-224-4r-preimage-wwf2021-crossbred",
     "keccak-hash-224-5r-collision-qslg2017-connector-search",
     "keccak-hash-224-5r-preimage-lhl2025-period16",
     "keccak-hash-256-2r-preimage-gls2016-linear",
@@ -445,40 +523,57 @@
     "keccak-hash-256-4r-preimage-lhl2025-period16",
     "keccak-hash-256-4r-preimage-lhl2025-period32-tmto",
     "keccak-hash-256-4r-preimage-ls2019-allocating",
+    "keccak-hash-256-4r-preimage-wwf2021-crossbred",
     "keccak-hash-256-5r-collision-dds2013-internal",
     "keccak-hash-256-5r-preimage-lhl2025-period16",
     "keccak-hash-384-2r-preimage-gls2016-linear",
     "keccak-hash-384-2r-preimage-hly2026-extra-linear",
+    "keccak-hash-384-2r-preimage-limy2020-algebraic",
     "keccak-hash-384-3r-collision-dds2013-internal",
     "keccak-hash-384-3r-preimage-gls2016-basic",
     "keccak-hash-384-3r-preimage-gls2016-improved",
     "keccak-hash-384-3r-preimage-hly2026-extra-linear",
+    "keccak-hash-384-3r-preimage-limy2020-algebraic",
     "keccak-hash-384-4r-collision-dds2013-internal",
     "keccak-hash-384-4r-preimage-dinur2021-polynomial",
+    "keccak-hash-384-4r-preimage-limy2020-algebraic",
     "keccak-hash-384-4r-preimage-wwj2025-weak12",
     "keccak-hash-512-2r-preimage-gls2016-linear",
     "keccak-hash-512-2r-preimage-hly2026-extra-linear",
+    "keccak-hash-512-2r-preimage-limy2020-algebraic",
     "keccak-hash-512-3r-collision-dds2013-internal",
     "keccak-hash-512-3r-preimage-gls2016-basic",
     "keccak-hash-512-3r-preimage-gls2016-improved",
     "keccak-hash-512-3r-preimage-hly2026-extra-linear",
+    "keccak-hash-512-3r-preimage-limy2020-algebraic",
     "keccak-hash-512-4r-collision-dinur2021-polynomial",
     "keccak-hash-512-4r-preimage-dinur2021-polynomial",
     "keccak-hash-512-4r-preimage-qhd2023-mitm",
     "keccak-hash-512-4r-preimage-wwj2025-all-digests",
     "keccak-hash-512-4r-preimage-wwj2025-weak57",
+    "keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-full-state",
+    "keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-single-block",
+    "keccak-hash-b1600-r1440-c160-d160-6r-collision-ljy2026-ir0-single-block",
+    "keccak-hash-b1600-r1440-c160-d160-6r-collision-ljy2026-ir18-single-block",
+    "keccak-hash-b1600-r1440-c160-d160-6r-collision-tsw2026-single-block",
+    "keccak-hash-b1600-r1440-c160-d80-5r-preimage-kolbl2026-ir9",
     "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-memoryless",
     "keccak-hash-b200-r40-c160-d160-2r-collision-bnr2021-optimized-table",
+    "keccak-hash-b200-r40-c160-d160-2r-collision-ljy2026-ir9-full-state",
     "keccak-hash-b200-r40-c160-d80-2r-preimage-lhl2025-ir3",
     "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-memoryless",
     "keccak-hash-b200-r72-c128-d128-2r-collision-bnr2021-optimized-table",
     "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-memoryless",
     "keccak-hash-b400-r144-c256-d256-2r-collision-bnr2021-optimized-table",
+    "keccak-hash-b400-r240-c160-d160-5r-collision-kolbl2026-three-block",
     "keccak-hash-b400-r240-c160-d160-5r-collision-zhl2026-four-block",
     "keccak-hash-b400-r240-c160-d160-6r-collision-zhl2026-four-block",
     "keccak-hash-b400-r240-c160-d80-3r-preimage-lslw2017-cross-1",
     "keccak-hash-b400-r240-c160-d80-3r-preimage-lslw2017-cross-2",
     "keccak-hash-b400-r240-c160-d80-4r-preimage-lhl2025-ir5",
+    "keccak-hash-b800-r640-c160-d160-5r-collision-ljy2026-ir0-single-block",
+    "keccak-hash-b800-r640-c160-d160-5r-collision-ljy2026-ir0-two-block",
+    "keccak-hash-b800-r640-c160-d160-6r-collision-ljy2026-ir14-single-block",
     "keccak-hash-b800-r640-c160-d160-6r-collision-zhl2026-four-block",
     "keccak-hash-b800-r640-c160-d80-3r-preimage-lslw2017-observed",
     "keccak-hash-b800-r640-c160-d80-4r-preimage-lhy2025-milp-linearization",

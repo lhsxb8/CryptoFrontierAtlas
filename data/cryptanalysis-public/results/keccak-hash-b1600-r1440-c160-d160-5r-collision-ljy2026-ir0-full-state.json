@@ -1,0 +1,205 @@
+{
+  "schema_version": "0.12.0",
+  "id": "keccak-hash-b1600-r1440-c160-d160-5r-collision-ljy2026-ir0-full-state",
+  "title": "Keccak[b=1600, r=1440, c=160, d=160], 5 Rounds: Two-Block Full-State Collision · Start 0 (LJY+26)",
+  "display": {
+    "name": "Two-Block Full-State Collision · Start 0",
+    "method": "collision"
+  },
+  "result_kind": "collision_construction",
+  "goal": "hash_collision",
+  "target": {
+    "variant_ids": [
+      "keccak-hash-b1600-r1440-c160-d160"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "keccak-round-indices-0-through-4",
+    "description": "Each permutation invocation uses zero-based Keccak-f[1600] round indices 0 through 4. Exact interval from the pinned b1600-5r-s00-2878b-a metadata; within the registered 24-round permutation."
+  },
+  "setting": {
+    "key_model": "unkeyed",
+    "oracle_access": [
+      "offline_public_hash_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "No secret key or related-key oracle.",
+    "key_population": "Unkeyed public hash function.",
+    "plaintext_model": "Two distinct equal-length messages of 2878 and 2878 bits, excluding padding; 2 and 2 absorbed rate blocks after pad10*1. Fixed zero IV; no SHA3/SHAKE suffix. Complete 160-bit digest.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Fixed zero IV, public unkeyed sponge and the exact source-defined round interval, message domain and padding.",
+      "Keep reported estimates and fixed-run timings in native units. Unknown memory and whole-attack success are not filled from another configuration."
+    ]
+  },
+  "techniques": [
+    "zero-gate connector",
+    "reported fixed collision witness"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "0.000187",
+      "log2": null,
+      "unit": "seconds",
+      "qualifier": "estimate",
+      "note": "Elapsed time of the selected author run in the pinned fixture, not an expected-work bound, repeated-run average or normalized permutation-call estimate. The complete hardware/setup accounting is not specified in the checked passages."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Offline public computation; no separate secret-oracle data budget is reported."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No numerical peak-memory budget established for this exact configuration."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified reusable preprocessing budget. Do not interpret an absent estimate as zero."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "find-distinct-messages-with-complete-digest-collision",
+    "value": null,
+    "description": "The checked source gives an expected-work model or a successful fixed witness, without a whole-attack probability at the same complete budget or a repeated-trial denominator.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-11-30",
+      "scope": "arXiv v1 PDF pp. 12–15 and 21–22; Table 3 Part A, Sections 4.1–4.2 and Appendix A.1–A.3: exact sponge targets, distinct message domains, nominal/extended round boundaries, reported costs and witness scope."
+    }
+  },
+  "bound": null,
+  "experiment": {
+    "construction": {
+      "type": "sponge_function",
+      "name": "Keccak[b=1600, r=1440, c=160, d=160]",
+      "definition": "Keccak[b=1600, r=1440, c=160, d=160](M)=SPONGE[Keccak-f[1600],pad10*1,1440](M,160)",
+      "output_bits": 160
+    },
+    "variables": [
+      {
+        "name": "M1,M2",
+        "control": "chosen",
+        "domain": "Distinct messages for the registered padded sponge",
+        "condition": "Two distinct equal-length messages of 2878 and 2878 bits, excluding padding; 2 and 2 absorbed rate blocks after pad10*1. Fixed zero IV; no SHA3/SHAKE suffix. Complete 160-bit digest."
+      }
+    ],
+    "relation": "H(M1)=H(M2) and M1!=M2 on the complete requested digest; the author additionally reports S_after_padding(M1)=S_after_padding(M2) on all 1600 internal-state bits before squeezing",
+    "output": {
+      "scope": "full",
+      "bits": 160,
+      "mask": null
+    },
+    "parameters": [
+      {
+        "name": "start_round",
+        "value": 0,
+        "meaning": "Zero-based first retained round constant",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      },
+      {
+        "name": "message1_bits",
+        "value": 2878,
+        "meaning": "First input length before padding",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      },
+      {
+        "name": "message2_bits",
+        "value": 2878,
+        "meaning": "Second input length before padding",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      },
+      {
+        "name": "padded_blocks1",
+        "value": 2,
+        "meaning": "First padded rate-block count, derived from the exact length and pad10*1",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      },
+      {
+        "name": "padded_blocks2",
+        "value": 2,
+        "meaning": "Second padded rate-block count, derived from the exact length and pad10*1",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      },
+      {
+        "name": "internal_collision_bits",
+        "value": 1600,
+        "meaning": "Stronger author-reported equality of the complete padded sponge state; requested hash output remains 160 bits",
+        "domain": "Source-reported fixed assignment for this exact configuration; no interpolation."
+      }
+    ],
+    "distinctness": "Two distinct input messages; fixed zero IV, domain suffix and padding as registered. Also require the source-reported 1600-bit internal-state equality; this stronger event is not interchangeable with digest-only collision finding.",
+    "reference": "Public sponge with the same state width, rate, capacity, output width, round interval and message constraints. Generic cost references must preserve all of these.",
+    "unresolved": [
+      "Collision-based analysis is a broad descriptive method label. The inspected campaign summary and witness metadata do not establish equivalence with any prior differential/algebraic construction; finer method classification requires the algorithm derivation."
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "ljy2026-wishful-cryptanalysis",
+      "locator": "arXiv v1 PDF pp. 12–15 and 21–22; Table 3 Part A, Sections 4.1–4.2 and Appendix A.1–A.3: exact sponge targets, distinct message domains, nominal/extended round boundaries, reported costs and witness scope.",
+      "fields": [
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/experiment",
+        "/limitations",
+        "/bound"
+      ],
+      "interpretation": "Targeted primary evidence check. A source estimate or author-reported successful witness does not establish an independently reproduced attack, full-paper audit or certified frontier."
+    },
+    {
+      "source_id": "ljy2026-wishful-collision-fixtures",
+      "locator": "Pinned JSON collisions entry b1600-5r-s00-2878b-a: rate, capacity, rounds, start, bitlen1/bitlen2, digest_hex, reported_elapsed_sec, full_state=true.",
+      "fields": [
+        "/target",
+        "/setting/plaintext_model",
+        "/resources/time",
+        "/experiment",
+        "/limitations"
+      ],
+      "interpretation": "Static read binds the precise witnessed experiment and author timing. A fixture flag is not independent verification; byte strings and author code are not redistributed in this result."
+    },
+    {
+      "source_id": "ljy2026-wishful-artifact-readme",
+      "locator": "Keccak collision scope and paper fixture index; b1600-5r-s00-2878b-a.",
+      "fields": [
+        "/target",
+        "/setting/plaintext_model",
+        "/experiment",
+        "/limitations"
+      ],
+      "interpretation": "Later author artifact mapping is distinguished from the inspected arXiv PDF version. Repeated metadata is not another experiment."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-11-30",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round research result, not a break of the full-round standardized function.",
+    "The selected fixed witness is attributed to the authors. No author code was executed and neither the witness nor its search was independently reproduced.",
+    "Targeted extraction is separate from full-paper audit, forward-literature review and independent reproduction."
+  ],
+  "related_problem_ids": []
+}
