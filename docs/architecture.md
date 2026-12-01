@@ -74,7 +74,12 @@ and publication pipeline through `problem-results/` and `problem-analyses/`.
 `target.kind = hard_problem` never fabricates a cipher instance or round count.
 The schema composer shares resource, probability, evidence and family contracts;
 the comparator dispatches by target kind before considering matching cost vectors.
-Integer Factorization is the first supported analysis target in this branch.
+Integer Factorization retains its version-1 records; selected lattice algorithms
+and directed reductions use version 2. Reductions have their own display section
+and link from both problem endpoints without duplicate storage or paper counts.
+Source research annotations are projected through the same public policy. The
+shared `research-tags.cjs` model derives provenance badges from explicit evidence
+and scoped proof mappings, independently of attack-model labels.
 The same adapter validates parameter-bound TikZ/SVG structure assets and their
 explicit instance registry. Figures are compiled offline, committed and checked
 without TeX in ordinary builds. The frontend shares one structure panel across

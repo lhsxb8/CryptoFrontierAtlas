@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "problem_id": "sis",
+  "reviewed_on": "2026-12-01",
+  "records": [
+    "svp-sis-anthropic2026-theorem-a",
+    "sis-del2025-theorem-4-1"
+  ],
+  "families": [
+    {
+      "id": "svp-sis-anthropic2026-theorem-a-family",
+      "title": "Search SVP to SIS · Theorem A(a)",
+      "construction": "An SIS oracle yields a lattice filtration approximation within $\\gamma=C\\beta\\sqrt{n\\log_2(nm/\\delta)}$; selecting the shortest returned vector solves search $\\mathrm{SVP}_\\gamma$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Lattice rank / SIS row count",
+          "domain": "Integer $n\\ge2$."
+        },
+        {
+          "name": "m",
+          "meaning": "SIS column count",
+          "domain": "Integer $m\\ge1$."
+        },
+        {
+          "name": "q",
+          "meaning": "Modulus",
+          "domain": "Integer $q\\ge2$; $q\\ge C\\beta\\sqrt{n\\log_2 n}$."
+        },
+        {
+          "name": "beta",
+          "meaning": "SIS Euclidean norm bound",
+          "domain": "$\\beta\\ge1$, $\\beta^2\\in\\mathbb Z$."
+        },
+        {
+          "name": "delta",
+          "meaning": "SIS oracle success",
+          "domain": "Rational $0<\\delta\\le1$."
+        },
+        {
+          "name": "C",
+          "meaning": "Absolute theorem constant",
+          "domain": "Existential absolute constant; shared within this theorem."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "svp-sis-anthropic2026-theorem-a",
+          "values": {
+            "n": "n",
+            "m": "m",
+            "q": "q",
+            "beta": "beta",
+            "delta": "delta",
+            "C": "C"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "anthropic2026-search-svp-reductions",
+          "locator": "PDF/printed pp. 13–15, definitions and Theorem A(a); Section 7, proof of Theorem A(a)."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}(b,m,1/\\delta)$",
+            "unit": "oracle-reduction-steps"
+          }
+        },
+        "constraints": [
+          "Integer $n\\ge2$.",
+          "Integer $m\\ge1$.",
+          "Integer $q\\ge2$; $q\\ge C\\beta\\sqrt{n\\log_2 n}$.",
+          "$\\beta\\ge1$, $\\beta^2\\in\\mathbb Z$.",
+          "Rational $0<\\delta\\le1$.",
+          "Existential absolute constant; shared within this theorem."
+        ],
+        "success": "$P\\ge1-2^{-n}$",
+        "accounting": "b is input bit length. Classical oracle-reduction overhead, not the cost of constructing an SIS solver; no concrete exponent is supplied."
+      }
+    },
+    {
+      "id": "sis-del2025-theorem-4-1-family",
+      "title": "Wagner Sampling for Unstructured SIS",
+      "construction": "For the source's uniform full-rank unstructured SIS matrix, the Wagner-style Gaussian sampler produces a nonzero relation of coefficient infinity norm at most $\\beta=(q/f)\\sqrt{\\ln m}$, with the stated expected time and high-probability guarantee.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Scalar equation dimension",
+          "domain": "Sufficiently large positive integer $n$."
+        },
+        {
+          "name": "m",
+          "meaning": "Number of SIS variables",
+          "domain": "$m=n+\\omega(n/\\ln\\ln n)$; one may restrict to $m\\le\\operatorname{poly}(n)$ by ignoring variables."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Prime $q=\\operatorname{poly}(n)$ with $q^{1-n/m}\\ge6$."
+        },
+        {
+          "name": "f",
+          "meaning": "Gaussian shrinkage parameter",
+          "domain": "$f>1$ and $q/f\\ge\\sqrt{\\ln(1/\\varepsilon)}$."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Sampler approximation budget",
+          "domain": "$0<\\varepsilon\\le1/(mq^4)$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Coefficient infinity-norm bound",
+          "domain": "$\\beta=(q/f)\\sqrt{\\ln m}$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sis-del2025-theorem-4-1",
+          "values": {
+            "n": "n",
+            "m": "m",
+            "q": "q",
+            "f": "f",
+            "epsilon": "epsilon",
+            "beta": "(q/f)*sqrt(ln m)"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ducas-engelberts-loyer2025-wagner-sis",
+          "locator": "Inspected PDF/printed pp. 29–30, Theorem 4.1 and proof; p. 26, Theorem 3.3; p. 28, time and memory accounting."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{\\frac{n/2}{\\ln(\\ln q)-\\ln(\\ln f+\\frac12\\ln\\ln(1/\\varepsilon))-O(1)}}\\operatorname{poly}(m)$",
+            "unit": "paper-defined-operations"
+          },
+          "memory": {
+            "expression": "$N\\operatorname{poly}(m),\\quad \\log_2 N=\\frac{n/2}{\\ln(\\ln q)-\\ln(\\ln f+\\frac12\\ln\\ln(1/\\varepsilon))-O(1)}$",
+            "unit": "sampler-storage"
+          }
+        },
+        "constraints": [
+          "Sufficiently large positive integer $n$.",
+          "$m=n+\\omega(n/\\ln\\ln n)$; one may restrict to $m\\le\\operatorname{poly}(n)$ by ignoring variables.",
+          "Prime $q=\\operatorname{poly}(n)$ with $q^{1-n/m}\\ge6$.",
+          "$f>1$ and $q/f\\ge\\sqrt{\\ln(1/\\varepsilon)}$.",
+          "$0<\\varepsilon\\le1/(mq^4)$.",
+          "$\\beta=(q/f)\\sqrt{\\ln m}$.",
+          "Inherits the uniform full-rank matrix and sampler hypotheses of Theorem 3.3; sufficiently large n and the displayed coupled parameters."
+        ],
+        "success": "$1-\\frac{1}{\\Omega(n)}$",
+        "accounting": "Expected time from Theorem 4.1; the polynomial factor and the O(1) term in the denominator remain source-symbolic. Not a concrete measured runtime. Source's list-memory accounting (p. 28), using the same list size N as the time analysis. Storage is retained in source units rather than converted to physical bytes."
+      }
+    }
+  ],
+  "standalone_result_ids": [],
+  "coverage": {
+    "search_cutoff": "2026-12-01",
+    "comparison_as_of": "2026-12-01",
+    "selection": "Selected direct algorithms and explicitly directed hardness reductions for this problem, including the November 2026 lattice release and source-checked related literature. Each configuration retains its own input distribution, parameters, resources and guarantees.",
+    "source_ids": [
+      "anthropic2026-search-svp-reductions",
+      "ducas-engelberts-loyer2025-wagner-sis"
+    ],
+    "exhaustive": false,
+    "latest_or_best_known_claim": false,
+    "not_yet_covered": [
+      "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
+      "Continue directly cited Wagner/BKW and discrete-Gaussian-sampling predecessors; do not transfer unstructured-matrix results to module distributions."
+    ],
+    "exclusions": []
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": "0.12.0",
+  "id": "aes128-7r-mobius-chi-star-nc2026",
+  "title": "7-Round AES-128 Möbius MITM, Möbius Bridge · χ★",
+  "display": {
+    "name": "Möbius Bridge · χ★",
+    "method": "mitm"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "aes-128"
+    ],
+    "rounds": 7,
+    "full_round": false,
+    "round_convention": "nc2026-whitening-seven-rounds-final-no-mixcolumns",
+    "description": "Initial master-key whitening, seven AES rounds numbered 0 through 6, no final MixColumns. Full 128-bit master-key completion is described, with the standard key schedule."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "chosen_plaintext_encryption"
+    ],
+    "related_key_count": null,
+    "target_selection": "designated_target",
+    "key_relation": "One unknown master key under the standard AES-128 schedule.",
+    "key_population": "general secret key; no weak-key restriction reported",
+    "plaintext_model": "$2^{41}$ structures of $2^{64}$ chosen plaintexts; $2^{105}$ total.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "One AES encryption is 160 S-box-equivalent table lookups. Linear operations, key schedule and wide word arithmetic are not charged as runtime under this paper convention.",
+      "The Möbius bridge removes one guessed byte: $2^{96}$ iterations become $2^{88}$; this is not by itself a $256$-fold runtime speedup.",
+      "False-positive accounting for the actual truncated fingerprints uses author models and component measurements; no uniform wrong-key theorem for complete AES is established.",
+      "Source memory figures are not collapsed to a numerical block count without accounting for both parity keys, shared payloads and table overhead.",
+      "The mixed-radix DDT handling is retained; skipping four-solution branches is not this configuration."
+    ]
+  },
+  "techniques": [
+    "demirci-selcuk-meet-in-the-middle",
+    "mobius-bridge",
+    "affine-invariant-fingerprint",
+    "parity-orbit-fingerprint",
+    "ddt-gray-code",
+    "w-cache",
+    "uu-cache"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{88}\\cdot 395/160\\approx2^{89.3}$",
+      "log2": 89.3,
+      "unit": "aes-encryption-equivalents",
+      "qualifier": "estimate",
+      "note": "Online lookup-model work for Table 2's Möbius Bridge · χ★ point. Offline table construction is separate; acquisition of 2^105 chosen plaintexts is not folded into this runtime. Not a wall-clock estimate."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "$2^{105}$",
+      "log2": 105,
+      "unit": "chosen-plaintext-blocks",
+      "qualifier": "estimate",
+      "note": "Section 4.1: 2^41 structures, each with 2^64 chosen plaintexts."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "$2^{88}$ payloads; up to $2^{89}$ parity keys",
+      "log2": null,
+      "unit": "table-items",
+      "qualifier": "estimate",
+      "note": "Base table enumeration has 2^88 entries. Each stores an approximately 26-byte payload; the two parity keys use a 13-byte prefix of the canonical parity-vector fingerprint. Section 5.5 uses 2^89 stored fingerprints. The exact combined memory layout is not numerically specified."
+    },
+    "preprocessing": {
+      "status": "reported",
+      "reported": "$2^{88}(255\\cdot 1.00+15)/160$",
+      "log2": null,
+      "unit": "aes-encryption-equivalents",
+      "qualifier": "estimate",
+      "note": "UU-cache offline cost from Appendix A.3 with the 15-lookup combine of Section 4.2.1; an author lookup-model expression, not a measured full construction."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "full-master-key-recovery",
+    "value": null,
+    "description": "The checked attack passages give right-pair, filter and component-test events, but do not supply a single end-to-end probability for this complete parameter/accounting choice. The balanced Appendix C configuration has its own success discussion and is not substituted here.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Sections 4.1–4.2, 5.2–5.5 and Appendices A.2–A.3: separated right-pair, wrong-key filtering and scaled experiment events from complete recovery."
+    },
+    "components": [
+      {
+        "metric": "truncated-fingerprint-false-positive-per-lookup",
+        "value": 0.000244140625,
+        "expression": "$\\approx2^{-12}$",
+        "basis": "author_model",
+        "description": "Section 4.2.1 uses measured collision entropy of about 101 bits for 13 bytes and approximately 2^89 stored keys; not the Lean full-orbit bound or master-key success."
+      },
+      {
+        "metric": "uniform-full-orbit-hits-prescribed-set",
+        "value": null,
+        "expression": "$P\\le |T|2^{-200}$",
+        "basis": "source_proof",
+        "description": "Section 5.5, chi_fp: for independent uniform 255-tuples over a 256-element field and full 256-bit orbit classes. Does not apply to the attack table’s 13-byte prefix or prove wrong-key uniformity."
+      }
+    ]
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "nasr-carlini2026-aes-mobius",
+      "locator": "PDF/printed pp. 4–5, Section 3.1; pp. 14–18, Section 4.1 and Table 2; pp. 22–23, Section 4.2.1; pp. 36–38, Appendices A.2–A.3.",
+      "fields": [
+        "/goal",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/bound"
+      ],
+      "interpretation": "Source-native online, data, memory-layout and separately optimized offline accounting. No physical runtime or whole-attack execution claimed."
+    },
+    {
+      "source_id": "nasr-carlini2026-aes-mobius",
+      "locator": "PDF/printed pp. 18, 23–30, Sections 4.2.1 and 5; pp. 38–39, Appendix A.4.",
+      "fields": [
+        "/success",
+        "/success/review",
+        "/success/components"
+      ],
+      "interpretation": "Preserves component probabilities and the full-orbit-only formalization scope. Scaled toy tests and planted-candidate AES tests are not full-budget attack reproduction."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Reduced-round AES-128 only; this does not break full ten-round AES-128.",
+    "Time follows the paper lookup convention; chosen-plaintext data remains 2^105 and dominates max(D,T,M).",
+    "No source attack code or Lean artifact was run by Atlas. The authors report toy and component tests; full-size recovery is computationally infeasible.",
+    "The further cumulative DDT-Gray, W-cache and chi-star-prime points and the balanced Appendix C variants remain separate extraction tasks, not silently counted here.",
+    "Lean proves a conditional full-orbit counting bound only. It neither validates the 13-byte fingerprint false-positive rate nor the complete cryptanalysis."
+  ],
+  "related_problem_ids": []
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "id": "msis-anthropic2026-theorem-da",
+  "title": "Module-SIS · Theorem D(a)",
+  "method": "module-lattice-decomposition",
+  "result_kind": "algorithm",
+  "goal": "short_integer_solution",
+  "statement": "Find $y\\ne0$ with $Ay=0\\bmod q$, $\\|y\\|_2\\le\\Phi_rq^{d/k}$ and $\\|y\\|_\\infty\\le\\Phi^\\infty_rq^{d/k}$ simultaneously. Here $\\Phi_r=(\\sqrt r+7)^2/(2\\pi)$ and $\\Phi^\\infty_r=(\\sqrt r+7)\\sqrt{\\ln(16r)}/\\pi$.",
+  "presentation": {
+    "title": "Module-SIS",
+    "conditions": [
+      "Power-of-two cyclotomic ring; $r=kn$ and $1\\le d<k$.",
+      "Any integer $q\\ge2$; the stated output norm bounds, not an arbitrary SIS bound."
+    ],
+    "time_summary": {
+      "label": "Quasi-Polynomial in n",
+      "condition": "For polylogarithmic module rank $k$ in $n$; polynomial in input bit length $\\beta$."
+    },
+    "guarantee": "Nonzero kernel vector with $\\|y\\|_2\\le\\Phi_rq^{d/k}$ and $\\|y\\|_\\infty\\le\\Phi^\\infty_rq^{d/k}$, using the stated factors. Correct output or explicit failure.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-galactic-lattices",
+        "locator": "PDF/printed pp. 87–89, Theorem D(a), construction and failure analysis; p. 46, Definition 9.8."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-sis",
+    "input_class": "module_sis_distribution",
+    "description": "Any matrix $A\\in(R/qR)^{d\\times k}$, $R=\\mathbb Z[x]/(x^n+1)$, with coefficient norms; the matrix need not be random.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Ring degree",
+        "domain": "Power of two.",
+        "value": "n"
+      },
+      {
+        "name": "d",
+        "meaning": "Matrix row count",
+        "domain": "Integer $1\\le d<k$.",
+        "value": "d"
+      },
+      {
+        "name": "k",
+        "meaning": "Matrix column count",
+        "domain": "Integer $k>d$.",
+        "value": "k"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Any integer $q\\ge2$; not necessarily prime.",
+        "value": "q"
+      },
+      {
+        "name": "r",
+        "meaning": "Coefficient lattice rank",
+        "domain": "$r=kn$.",
+        "value": "kn"
+      },
+      {
+        "name": "beta",
+        "meaning": "Input bit-length bound",
+        "domain": "$\\beta\\ge2$.",
+        "value": "beta"
+      },
+      {
+        "name": "C",
+        "meaning": "Absolute theorem constant",
+        "domain": "Existential absolute constant.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "proved",
+    "input_access": "public_matrix",
+    "assumptions": [],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{C(\\log_2 m_*)^2}\\beta^C$",
+      "unit": "paper-defined-algorithm-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "$m_*=\\lceil(2n)^{Ck^2}2^{Ck^4}\\rceil$. Every-execution time, not an implementation estimate."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "return-nonzero-kernel-vector-with-both-bounds",
+    "value": 0.5,
+    "relation": ">=",
+    "expression": "$P\\ge1/2$",
+    "basis": "source_proof",
+    "description": "Correct vector or failure on every admissible matrix; zero-error convention of Definition 9.8.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the selected theorem, probability definitions and indicated proof passages; no independent reproduction."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-galactic-lattices",
+      "locator": "PDF/printed pp. 87–89, Theorem D(a), construction and failure analysis; p. 46, Definition 9.8.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "Targeted primary-text extraction of this theorem and its parameter, resource and success conditions. Not a complete-paper audit or an independent proof replay."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "The theorem allows all $q\\ge2$. Beating the trivial $q$-multiple of a coordinate vector additionally needs $q^{1-d/k}>\\Phi_r$ for the Euclidean bound, or $>\\Phi^\\infty_r$ for the infinity bound.",
+    "Coefficient norms here differ by $\\sqrt n$ from the canonical-embedding normalization in LS15.",
+    "No numerical concrete-parameter attack or full Lean replay is asserted."
+  ],
+  "related_result_ids": []
+}

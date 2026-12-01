@@ -1,0 +1,10 @@
+.a-research-tags { position: relative; display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+.a-research-tag { display: inline-flex; align-items: center; border: 1px solid currentColor; border-radius: .3rem; padding: .12rem .4rem; font-size: .65rem; font-weight: 650; line-height: 1.5; letter-spacing: .02em; cursor: help; }
+.a-research-tag-ai { color: #64518f; background: #f5f1fa; }
+.a-research-tag-preprint { color: #7b622b; background: #fcf8ec; }
+.a-research-tag-lean { color: #27635c; background: #edf7f3; }
+.a-research-tooltip { display: none; position: absolute; z-index: 20; top: calc(100% + .3rem); left: 0; width: min(19rem, calc(100vw - 3rem)); max-width: 100%; padding: .6rem; border: 1px solid #d5d9dc; border-radius: .35rem; background: #fff; color: #35404c; font-size: .72rem; font-weight: 400; white-space: normal; overflow-wrap: anywhere; box-shadow: 0 3px 12px #0001; pointer-events: none; }
+.a-research-tag:hover .a-research-tooltip, .a-research-tag:focus .a-research-tooltip { display: block; }
+.a-research-tag:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.a-research-evidence { margin-block: 1rem; overflow-wrap: anywhere; }
+.a-research-evidence h4 { margin-bottom: .5rem; }

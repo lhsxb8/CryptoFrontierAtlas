@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Extract seven configurations from five related module-lattice papers: retain short- and arbitrary-secret Module-LWE variants, homogeneous Module-SIS, the unstructured SIS predecessor and a conditional Module-SIVP self-reduction with explicit source conflicts. Preserve expected versus worst-case costs, success events and source-scoped AI/Preprint tags.
+- Recognize complete rational-field degree notation during publication checks without rewriting source mathematics; continue rejecting adjacent, serialized and math-wrapped local paths.
+- Refine hard-problem result tables around applicability, complete resource vectors and guarantees; use type-specific algorithm, reduction and benchmark columns, remove generic Theorem badges and keep exact long expressions visible below their rows.
+- Add source-bound display annotations for existing hard-problem records, including parameter-qualified quasi-polynomial headlines for the three module-lattice algorithms, without changing scientific statements or comparison semantics.
+- Add evidence-backed AI, Preprint and result-scoped Lean badges, with component-proof labels, pinned artifacts and explicit replay limitations.
+- Extend hard-problem analyses to lattice algorithms and directed reductions; add SIVP and GapSVP definitions, endpoint backlinks and conservative comparison boundaries.
+- Extract eleven configurations from four November 2026 Anthropic lattice preprints, three directly related predecessor papers and the Nasr–Carlini AES preprint; retain parameter domains, native cost models and scoped success events.
+
 - Replace the README scope inventory with reproducible unique-paper and question/result counts for the four research areas, with reviewed edition identities, stable-ID configuration deduplication and a CI freshness check.
 - Expand Hard Problems from nine to twenty definitions, including LPN, CDH/DDH, LWR/Module-LWR, SVP/CVP/BDD, syndrome decoding, MQ and MinRank; retain closed parameters, source references and domain-aware scheme links.
 - Add a dated, newest-first local literature queue that preserves historical checkpoints and separates extraction, audit and reproduction states.

@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "complete_factorization",
   "statement": "Complete factorization with overall success tending to one using one quantum order-finding run and polynomial classical postprocessing.",
+  "presentation": {
+    "conditions": [
+      "Uniform random group element; one quantum order-finding run.",
+      "Coupled asymptotic parameter choices of Corollary 3.5 and polynomial classical postprocessing."
+    ],
+    "guarantee": "Overall complete factorization, including order recovery and classical postprocessing; asymptotic, not a fixed finite-size success rate.",
+    "evidence": [
+      {
+        "source_id": "ekera2024-order-finding-v2",
+        "locator": "PDF/printed pp. 22–24, Section 4.2.1, Corollaries 3.3–3.5; Equation (20)."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

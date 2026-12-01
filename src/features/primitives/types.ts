@@ -8,7 +8,8 @@ export type HardProblemParameters =
   | { type: 'ddh'; group: string; order: string; input_distribution: string }
   | { type: 'lwr'; dimension: string; modulus: string; rounding_modulus: string; sample_count: string; secret_distribution: string; rounding_rule: string }
   | { type: 'module_lwr'; ring: string; module_rank: string; modulus: string; rounding_modulus: string; sample_count: string; secret_distribution: string; rounding_rule: string; representation: string }
-  | { type: 'svp'; lattice: string; dimension: string; norm: string; approximation_factor: string }
+  | { type: 'svp' | 'sivp'; lattice: string; dimension: string; norm: string; approximation_factor: string }
+  | { type: 'gap_svp'; lattice: string; dimension: string; norm: string; approximation_factor: string; threshold: string }
   | { type: 'cvp'; lattice: string; dimension: string; norm: string; target: string; approximation_factor: string }
   | { type: 'bdd'; lattice: string; dimension: string; norm: string; target: string; decoding_radius: string }
   | { type: 'syndrome_decoding'; field: string; code_length: string; code_dimension: string; weight: string; matrix_distribution: string; syndrome_distribution: string }

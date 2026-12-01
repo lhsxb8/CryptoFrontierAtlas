@@ -113,7 +113,7 @@ test('factorization citations link to shared sources and back without polluting 
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Record Not Found');
   await page.goto(detail('does-not-exist'));
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Record Not Found');
-  await page.goto('/#/asymmetric-cryptanalysis/problems/lwe');
+  await page.goto('/#/asymmetric-cryptanalysis/problems/lpn');
   await expect(page.locator('.hp-analyses')).toHaveCount(0);
 });
 

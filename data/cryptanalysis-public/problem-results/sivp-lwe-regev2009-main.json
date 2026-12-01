@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "id": "sivp-lwe-regev2009-main",
+  "title": "SIVP to Search LWE · Regev",
+  "method": "quantum-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "A quantum polynomial-time reduction uses search LWE to solve worst-case SIVP within $\\widetilde O(n/\\alpha)$, via discrete Gaussian sampling.",
+  "presentation": {
+    "title": "SIVP to Search LWE",
+    "conditions": [
+      "Polynomially bounded modulus $p$ and Gaussian width $\\alpha$ with $\\alpha p>2\\sqrt n$.",
+      "Requires the stated efficient search-LWE solver; quantum reduction overhead only."
+    ],
+    "guarantee": "Worst-case SIVP within $\\widetilde O(n/\\alpha)$, retaining negligible sampling error.",
+    "evidence": [
+      {
+        "source_id": "regev2009-lwe-manuscript",
+        "locator": "Author manuscript PDF/printed p. 2, Theorem 1.1; p. 18, Theorem 3.1; pp. 28–29, Section 3.3 and Lemma 3.17; p. 34, final composition."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "lwe",
+    "input_class": "lwe_distribution",
+    "description": "Dimension-$n$ search LWE with discretized Gaussian errors $\\bar\\Psi_\\alpha$, polynomial samples. The proof passes through torus errors $\\Psi_\\alpha$ using Lemma 4.3.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Lattice rank / LWE dimension",
+        "domain": "Positive integer; asymptotic family.",
+        "value": "n"
+      },
+      {
+        "name": "p",
+        "meaning": "Modulus",
+        "domain": "Integer $p\\ge2$, polynomially bounded under the source's LWE convention; $\\alpha p>2\\sqrt n$. No extra primality for this search-oracle reduction.",
+        "value": "p"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Noise width",
+        "domain": "$0<\\alpha<1$.",
+        "value": "alpha"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Smoothing error",
+        "domain": "Negligible function of n, Theorem 3.1.",
+        "value": "epsilon"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [],
+    "auxiliary_information": [
+      "Efficient search solver recovering arbitrary secrets with probability exponentially close to one under the manuscript definition. The quantum reduction assumes this solver."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(n,b)$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Quantum/classical reduction overhead, polynomial samples and calls to the supplied solver; not unconditional lattice or LWE runtime."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": null,
+    "expression": "$P\\ge1-\\operatorname{negl}(n)$",
+    "basis": "source_proof",
+    "description": "Conservative composition of negligible sampling error with the exponentially close-to-one independent-vector event in Lemma 3.17; no finite constant substituted.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the stated reduction guarantee and defining probability convention; not a local replay."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "regev2009-lwe-manuscript",
+      "locator": "Author manuscript PDF/printed p. 2, Theorem 1.1; p. 18, Theorem 3.1; pp. 28–29, Section 3.3 and Lemma 3.17; p. 34, final composition.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Selected SIVP branch only; GapSVP and the cryptosystem are not additional configurations.",
+    "May 2, 2009 manuscript, associated with the journal version of the STOC 2005 work, counted once.",
+    "No AI/Lean provenance inherited from later citations."
+  ],
+  "related_result_ids": [
+    "sivp-lwe-anthropic2026-theorem-b"
+  ],
+  "reduction": {
+    "from": {
+      "problem_id": "sivp",
+      "variant": "Worst-case Euclidean SIVP",
+      "parameters": "Rank $n$, approximation $\\widetilde O(n/\\alpha)$."
+    },
+    "to": {
+      "problem_id": "lwe",
+      "variant": "Search LWE, discretized Gaussian",
+      "parameters": "Arbitrary secret in $\\mathbb Z_p^n$, polynomial samples, error $\\bar\\Psi_\\alpha$; $\\alpha p>2\\sqrt n$."
+    },
+    "oracle_model": "Efficient search solver recovering arbitrary secrets with probability exponentially close to one under the manuscript definition. The quantum reduction assumes this solver.",
+    "guarantee": "Theorem 3.1 followed by Lemma 3.17 returns $n$ independent vectors of the required length, retaining negligible sampling error."
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "problem_id": "sivp",
+  "reviewed_on": "2026-12-01",
+  "records": [
+    "sivp-anthropic2026-theorem-bb",
+    "sivp-dbptw2025-theorem-1"
+  ],
+  "families": [
+    {
+      "id": "sivp-anthropic2026-theorem-bb-family",
+      "title": "Module Successive Minima · Theorem B(b)",
+      "construction": "Return $r$ linearly independent lattice vectors satisfying $\\|y_j\\|\\le\\Phi_r\\,\\operatorname{nd}_j(\\Lambda)\\le\\Phi_r\\lambda_j(\\Lambda)$ for every $j$, with $\\Phi_r=(\\sqrt r+7)^2/(2\\pi)$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Ring degree",
+          "domain": "Power of two."
+        },
+        {
+          "name": "k",
+          "meaning": "Module rank",
+          "domain": "Positive integer; $k_*=k+1$."
+        },
+        {
+          "name": "r",
+          "meaning": "Underlying lattice rank",
+          "domain": "$r=kn$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Input bit-length bound",
+          "domain": "$\\beta\\ge2$."
+        },
+        {
+          "name": "C",
+          "meaning": "Absolute theorem constant",
+          "domain": "Existential absolute constant."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sivp-anthropic2026-theorem-bb",
+          "values": {
+            "n": "n",
+            "k": "k",
+            "r": "kn",
+            "beta": "beta",
+            "C": "C"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "anthropic2026-galactic-lattices",
+          "locator": "PDF/printed pp. 42–43, Definition 9.3; p. 46, Definition 9.8; p. 63, Definition 11.7 and Theorem B(b); pp. 84–85, proof."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{C(\\log_2 m_*)^2}\\beta^C$",
+            "unit": "paper-defined-algorithm-steps"
+          }
+        },
+        "constraints": [
+          "Power of two.",
+          "Positive integer; $k_*=k+1$.",
+          "$r=kn$.",
+          "$\\beta\\ge2$.",
+          "Existential absolute constant.",
+          "Module structure and rational inner-product representation as in Definition 9.3; not an arbitrary unstructured lattice of the same dimension.",
+          "The sampler hypothesis is discharged by the paper; no external sampling oracle is silently assumed."
+        ],
+        "success": "$P\\ge1/2$",
+        "accounting": "$m_*=\\lceil(2n)^{C(k+1)^2}2^{C(k+1)^4}\\rceil$. Bounded time on every run; includes classical bit work and quantum operations."
+      }
+    },
+    {
+      "id": "sivp-dbptw2025-theorem-1-family",
+      "title": "Fixed-Rank Module-SIVP Worst-to-Average Reduction",
+      "construction": "Assuming ERH, worst-case approximate SIVP on rank-$r$ module lattices reduces to SIVP on the discretized invariant distribution $\\operatorname{RoundLat}(\\mu_{\\mathrm{cut}})$, for fixed $r>1$. The required oracle's success $p=2^{-o(n)}$ produces an expected inverse-$p$ oracle budget; this is not a direct solver or an unconditional polynomial total-runtime guarantee.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Number field degree",
+          "domain": "$d=[K:\\mathbb Q]$."
+        },
+        {
+          "name": "r",
+          "meaning": "Fixed module rank",
+          "domain": "Fixed integer $r>1$; polynomial exponents may depend on $r$."
+        },
+        {
+          "name": "n",
+          "meaning": "Real lattice dimension",
+          "domain": "$n=rd$."
+        },
+        {
+          "name": "Delta",
+          "meaning": "Field discriminant",
+          "domain": "$\\Delta_K$ is the discriminant of $K$."
+        },
+        {
+          "name": "gammaPrime",
+          "meaning": "Average-case approximation factor",
+          "domain": "Oracle approximation factor $\\gamma'$."
+        },
+        {
+          "name": "gamma",
+          "meaning": "Worst-case approximation factor",
+          "domain": "$\\gamma=\\operatorname{poly}_r(|\\Delta_K|^{1/d},d)\\gamma'$."
+        },
+        {
+          "name": "p",
+          "meaning": "Average-case oracle success",
+          "domain": "$p=2^{-o(n)}$; need not be inverse polynomial."
+        },
+        {
+          "name": "b",
+          "meaning": "Input encoding length",
+          "domain": "Bit length of the specified field and pseudo-basis input; field representation and integral basis follow Section 2.3.3."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sivp-dbptw2025-theorem-1",
+          "values": {
+            "d": "d",
+            "r": "r",
+            "n": "rd",
+            "Delta": "Delta_K",
+            "gammaPrime": "gamma'",
+            "gamma": "poly_r(|Delta_K|^(1/d),d)*gamma'",
+            "p": "p",
+            "b": "b"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "arXiv v1 PDF p. 7 / printed p. 5, Theorem 1; PDF p. 23 / printed p. 21, Problem 2.25; PDF pp. 97–100 / printed pp. 95–98, Section 10 and Algorithm 5."
+        },
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "arXiv v1 PDF pp. 66–67 / printed pp. 64–65, Theorem 7; PDF p. 98 / printed p. 96, Algorithm 5."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}_r(b)\\text{ per iteration}$",
+            "unit": "oracle-reduction-steps"
+          },
+          "oracle_calls": {
+            "expression": "$\\operatorname{poly}_r(\\log|\\Delta_K|)\\,p^{-1}$",
+            "unit": "oracle-calls"
+          }
+        },
+        "constraints": [
+          "$d=[K:\\mathbb Q]$.",
+          "Fixed integer $r>1$; polynomial exponents may depend on $r$.",
+          "$n=rd$.",
+          "$\\Delta_K$ is the discriminant of $K$.",
+          "Oracle approximation factor $\\gamma'$.",
+          "$\\gamma=\\operatorname{poly}_r(|\\Delta_K|^{1/d},d)\\gamma'$.",
+          "$p=2^{-o(n)}$; need not be inverse polynomial.",
+          "Bit length of the specified field and pseudo-basis input; field representation and integral basis follow Section 2.3.3.",
+          "ERH for the L-functions of every Hecke character of K of trivial modulus.",
+          "The field is supplied in the specified polynomial-size representation with an integral basis; module lattices use pseudo-bases. Module rank r is fixed."
+        ],
+        "success": "Theorem 1 does not separately quantify the end-to-end probability. Theorem 7's probability at least 1/2 assumes a suitable balanced oracle; Algorithm 5's high-probability statement applies to balanced input. Neither is silently promoted to the whole composition.",
+        "accounting": "Non-oracle work per iteration, not total solver time. Theorem 1's polynomial-time wording must be read with the separate expected $\\operatorname{poly}_r(\\log|\\Delta_K|)/p$ call budget; a subexponentially small $p$ may yield superpolynomial total work. No separate overall memory bound in the selected theorem and reduction passages. Expected oracle-call count from Theorem 1 and Section 10(3); oracle running time is not included in the overhead. Source O(p)/Ω(p) notation discrepancy is retained below."
+      }
+    }
+  ],
+  "standalone_result_ids": [],
+  "coverage": {
+    "search_cutoff": "2026-12-01",
+    "comparison_as_of": "2026-12-01",
+    "selection": "Selected direct algorithms and explicitly directed hardness reductions for this problem, including the November 2026 lattice release and source-checked related literature. Each configuration retains its own input distribution, parameters, resources and guarantees.",
+    "source_ids": [
+      "anthropic2026-galactic-lattices",
+      "deboer-page-toma-wesolowski2025-module-sivp-v1"
+    ],
+    "exhaustive": false,
+    "latest_or_best_known_claim": false,
+    "not_yet_covered": [
+      "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
+      "Seek a corrected edition or author clarification for Algorithm 5 and the expected-call accounting; retain invariant-measure self-reduction separately from the existing direct successive-minima algorithm."
+    ],
+    "exclusions": []
+  }
+}

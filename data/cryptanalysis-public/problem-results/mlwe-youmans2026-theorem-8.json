@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-youmans2026-theorem-8",
+  "title": "Short-Secret Module-LWE with Few Samples",
+  "method": "wagner-gaussian-sampling",
+  "result_kind": "algorithm",
+  "goal": "recover_lwe_secret",
+  "statement": "For each fixed low-energy secret/error pair independent of the uniform matrix, a randomized search algorithm recovers $s\\bmod q$ from $\\ell$ ring samples, allowing growing module ranks when the source depth parameter $\\Upsilon$ tends to infinity.",
+  "presentation": {
+    "title": "Short-Secret Module-LWE with Few Samples",
+    "conditions": [
+      "Joint bound $\\|s\\|^2+\\|e\\|^2\\le B^2(k+\\ell)d$; prime $q=n^{\\kappa+o(1)}$, $\\kappa>1/2$.",
+      "$\\ell$ ring samples, $\\ell\\le C_+k$ and $\\Upsilon=\\frac{\\ell}{k+\\ell}\\ln(q/\\sqrt{\\ell d})\\to\\infty$; ranks may grow."
+    ],
+    "evidence": [
+      {
+        "source_id": "youmans2026-module-sis-lwe",
+        "locator": "Inspected PDF/printed pp. 22–24, Section 5.6, Lemma 23, Theorem 8 and its search proof; pp. 3–4, complexity conventions."
+      }
+    ],
+    "guarantee": "Recovers $s\\bmod q$; recovery of the original integer representative is not claimed.",
+    "time_summary": {
+      "label": "Subexponential in n",
+      "condition": "When the stated depth Υ tends to infinity; worst-case time and space. Fixed ranks give the n/ln ln n exponent."
+    }
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "Uniform $A\\in R_q^{k\\times\\ell}$, public $b=A^\\dagger s+e\\in R_q^\\ell$. Coefficient Euclidean norms of $s\\in R^k,e\\in R^\\ell$ share one joint energy bound; there are $\\ell d$ scalar responses.",
+    "parameters": [
+      {
+        "name": "d",
+        "meaning": "Cyclotomic degree",
+        "domain": "A power of two; $R=\\mathbb Z[x]/(x^d+1)$.",
+        "value": "d"
+      },
+      {
+        "name": "k",
+        "meaning": "Secret module rank",
+        "domain": "Integer $k\\ge1$, possibly growing.",
+        "value": "k"
+      },
+      {
+        "name": "ell",
+        "meaning": "Ring sample count",
+        "domain": "Integer $\\ell\\ge1$, possibly growing, with $\\ell\\le C_+k$.",
+        "value": "ell"
+      },
+      {
+        "name": "n",
+        "meaning": "Scalar secret dimension",
+        "domain": "$n=kd\\to\\infty$.",
+        "value": "kd"
+      },
+      {
+        "name": "m",
+        "meaning": "Secret and error dimension",
+        "domain": "$m=(k+\\ell)d$.",
+        "value": "(k+ell)d"
+      },
+      {
+        "name": "B",
+        "meaning": "Joint energy constant",
+        "domain": "Fixed $B\\ge1$ with $\\|s\\|^2+\\|e\\|^2\\le B^2m$.",
+        "value": "B"
+      },
+      {
+        "name": "kappa",
+        "meaning": "Prime modulus exponent",
+        "domain": "Fixed $\\kappa>1/2$.",
+        "value": "kappa"
+      },
+      {
+        "name": "q",
+        "meaning": "Prime modulus",
+        "domain": "Prime $q=n^{\\kappa+o(1)}$.",
+        "value": "q"
+      },
+      {
+        "name": "Cplus",
+        "meaning": "Sample to rank constant",
+        "domain": "Fixed $C_+\\ge1$.",
+        "value": "Cplus"
+      },
+      {
+        "name": "xi",
+        "meaning": "Complexity slack",
+        "domain": "Arbitrary fixed $\\xi>0$.",
+        "value": "xi"
+      },
+      {
+        "name": "Upsilon",
+        "meaning": "Sampling depth parameter",
+        "domain": "$\\Upsilon=\\frac{\\ell}{k+\\ell}\\ln(q/\\sqrt{\\ell d})\\to\\infty$.",
+        "value": "ell/(k+ell)*ln(q/sqrt(ell*d))"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "randomized",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [
+      "The theorem is uniform over each fixed admissible (s,e); averaging also covers distributions independent of A that satisfy the joint energy bound with probability 1−o(1).",
+      "No residue-degree restriction; the same fixed constants and sample parameters govern time, space and success."
+    ],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{(\\frac12+\\xi)n/\\ln\\Upsilon}$",
+      "unit": "bit-operations",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Worst-case bit complexity, with the supplied ℓ ring samples only."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "$2^{(\\frac12+\\xi)n/\\ln\\Upsilon}$",
+      "unit": "bits",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Worst-case space, coupled to exactly the same depth Υ and slack."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "recover-narrow-module-lwe-secret-modulo-q",
+    "value": null,
+    "expression": "$1-o(1)$",
+    "basis": "source_proof",
+    "description": "For every fixed admissible pair, over the uniform matrix and algorithm coins. For admitted distributions, add their o(1) energy-tail failure without assuming coordinate independence.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Inspected PDF/printed pp. 22–24, Section 5.6, Lemma 23, Theorem 8 and its search proof; pp. 3–4, complexity conventions."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "youmans2026-module-sis-lwe",
+      "locator": "Inspected PDF/printed pp. 22–24, Section 5.6, Lemma 23, Theorem 8 and its search proof; pp. 3–4, complexity conventions.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "Targeted check of the stated parameter family, coupled resource bounds and primary success event; no concrete-parameter attack or independent reproduction is inferred."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "The one-ring-sample specialization uses $\\ell=1$, $k=\\lceil\\ln\\ln d\\rceil$ and about $n/\\ln\\ln n$ scalar responses, not one scalar observation.",
+    "Theorem 8 also treats decision, but only its search claim is represented by this recovery record.",
+    "An asymptotic family with an ML-KEM-shaped matrix is not a demonstrated concrete attack on standardized parameters."
+  ],
+  "related_result_ids": [
+    "mlwe-anthropic2026-theorem-9-1",
+    "mlwe-youmans2026-theorem-7",
+    "mlwe-ghh2026-theorem-8-4"
+  ]
+}

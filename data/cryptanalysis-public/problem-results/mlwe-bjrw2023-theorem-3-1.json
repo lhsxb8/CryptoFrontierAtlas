@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-bjrw2023-theorem-3-1",
+  "title": "Hardness Transfer to Uniform Bounded Secrets",
+  "method": "classical-short-secret-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Theorem 3.1 transfers the joint hardness of standard-secret search Module-LWE at width $\\beta q$ and $d$-secret decision Module-LWE at width $\\alpha q$ to uniform $\\eta$-bounded-secret search Module-LWE at rank $d$. The decision-hardness premise is part of the statement, not an unmentioned free oracle.",
+  "presentation": {
+    "title": "Uniform Bounded-Secret Hardness",
+    "conditions": [
+      "Monogenic ring $R=\\mathbb Z[\\zeta]$ of degree $n$; prime $q$; $d,m=\\operatorname{poly}(n)$.",
+      "$d\\log_2(2\\eta+1)\\ge k\\log_2q+\\Omega(\\log_2n)$, the stated noise growth and smoothing bounds; joint search/decision hardness premise."
+    ],
+    "guarantee": "Hardness transfer with increased module rank and noise; not a direct secret-recovery algorithm or a fixed-rank practical-parameter security proof.",
+    "evidence": [
+      {
+        "source_id": "boudgoust-jeudy-roux-langlois-wen2023-short-distributions",
+        "locator": "Publisher PDF pp. 21–23, Theorem 3.1 and its hybrid proof; Section 2.5, discrete search/decision Module-LWE and short-secret definitions."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "Target oracle solves search $\\eta$-M-SLWE over $R$ with uniform coefficient-bounded secret in $S_\\eta^d$ and discrete Gaussian error $D_{R^m,\\beta q}$. Degree $n$, sample count $m$ and modulus $q$ are preserved.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Number field degree",
+        "domain": "$[K:\\mathbb Q]=n$, $K=\\mathbb Q(\\zeta)$ and $\\mathcal O_K=\\mathbb Z[\\zeta]$.",
+        "value": "n"
+      },
+      {
+        "name": "k",
+        "meaning": "Source module rank",
+        "domain": "Positive integer $k$.",
+        "value": "k"
+      },
+      {
+        "name": "d",
+        "meaning": "Target module rank",
+        "domain": "Positive $d=\\operatorname{poly}(n)$ with $d\\log_2(2\\eta+1)\\ge k\\log_2q+\\Omega(\\log_2n)$.",
+        "value": "d"
+      },
+      {
+        "name": "m",
+        "meaning": "Ring sample count",
+        "domain": "Positive $m=\\operatorname{poly}(n)$, preserved by the reduction.",
+        "value": "m"
+      },
+      {
+        "name": "eta",
+        "meaning": "Coefficient secret bound",
+        "domain": "Positive integer $\\eta$; target secret uniform in the coefficient box $S_\\eta^d$.",
+        "value": "eta"
+      },
+      {
+        "name": "q",
+        "meaning": "Prime modulus",
+        "domain": "Positive prime q, preserved by the reduction.",
+        "value": "q"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Source decision noise scale",
+        "domain": "$\\alpha>0$.",
+        "value": "alpha"
+      },
+      {
+        "name": "beta",
+        "meaning": "Search noise scale",
+        "domain": "$\\beta\\ge\\alpha d\\sqrt m\\,\\|V\\|_2\\,\\eta\\sqrt n\\,\\log_2n$ and $\\beta q\\ge\\eta_\\varepsilon(R^m)$.",
+        "value": "beta"
+      },
+      {
+        "name": "Vnorm",
+        "meaning": "Embedding matrix spectral norm",
+        "domain": "$\\|V\\|_2$ for the source's Vandermonde embedding matrix; $\\sqrt n$ for power-of-two cyclotomics.",
+        "value": "||V||_2"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Smoothing parameter tolerance",
+        "domain": "$\\varepsilon\\in(0,1/2)$.",
+        "value": "epsilon"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [
+      "The hardness implication uses both search M-SLWE at width $\\beta q$ and $d$-secret decision M-LWE at width $\\alpha q$; retaining only the search premise would change the theorem.",
+      "The target bounded secret is uniform, not an arbitrary distribution on small coefficients."
+    ],
+    "auxiliary_information": [
+      "A solver for uniform bounded-secret search Module-LWE with non-negligible success. The hybrid argument either yields a standard-secret search solver or distinguishes the d-secret decision distributions; it does not claim simultaneous unconditional solutions of both source tasks."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(\\text{input length})$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Probabilistic polynomial-time reduction overhead under the stated polynomial parameter lengths; excludes running time of the required solver."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate memory bound is stated for the selected theorem's complete reduction."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "transfer-nonnegligible-success-under-joint-search-decision-hardness-premises",
+    "value": null,
+    "description": "The selected theorem states a hardness reduction, not a numerical whole-reduction success probability. Its hybrid proof relates source and target advantages and includes statistical and Rényi-divergence losses.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Publisher PDF pp. 21–23, Theorem 3.1 and its hybrid proof; Section 2.5, discrete search/decision Module-LWE and short-secret definitions."
+    }
+  },
+  "reduction": {
+    "from": {
+      "problem_id": "module-lwe",
+      "variant": "Standard-secret search plus d-secret decisional hardness premise",
+      "parameters": "Rank $k$, $m$ samples, modulus $q$: search M-SLWE with $D_{R,\\beta q}$ and $d$-secret decision M-LWE with $D_{R,\\alpha q}$. Both hardness premises are required for the stated implication."
+    },
+    "to": {
+      "problem_id": "module-lwe",
+      "variant": "Uniform η-bounded-secret search Module-LWE",
+      "parameters": "Rank $d$, the same degree $n$, $m$ samples and modulus $q$, uniform $S_\\eta^d$ secret and Gaussian width $\\beta q$."
+    },
+    "oracle_model": "Bounded-secret search solver with non-negligible success; the reduction's hybrid branches can instead yield a source decision distinguisher. The decision premise is not assumed away.",
+    "guarantee": "If both specified source tasks are hard, then the target bounded-secret search task is hard. The reduction preserves n,m,q and increases rank/noise as stated; it is not a one-premise search-to-search claim."
+  },
+  "evidence": [
+    {
+      "source_id": "boudgoust-jeudy-roux-langlois-wen2023-short-distributions",
+      "locator": "Publisher PDF pp. 21–23, Theorem 3.1 and its hybrid proof; Section 2.5, discrete search/decision Module-LWE and short-secret definitions.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction and its complete oracle requirements, not an unconditional solver. The selected theorem/proof passages do not establish a numerical end-to-end primary success bound."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Theorem 3.2's bounded-secret decision result and Section 4's bounded-error variants are not extracted as additional copies of this search result.",
+    "The logarithmic/rank-growth and noise conditions cannot be replaced by the fixed small module ranks of standardized ML-KEM.",
+    "The 2023 journal paper is counted once; its earlier online date and precursor versions do not create extra papers."
+  ],
+  "related_result_ids": [
+    "mlwe-ls2015-search-decision-thm-4-7",
+    "mlwe-anthropic2026-theorem-9-1",
+    "mlwe-youmans2026-theorem-8"
+  ]
+}

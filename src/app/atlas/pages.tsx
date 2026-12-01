@@ -2,7 +2,9 @@ import { ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, FileWarn
 import { problems } from '../../features/questions/data';
 import { analysisEnabled, analysisManifest, ciphers, results, resultPoints, familyCatalogs, sources, variants, coverage, problemAnalyses } from '../../features/cryptanalysis/data';
 import { problemResultHref } from '../../features/cryptanalysis/ProblemAnalysis';
+import { problemResultTitle } from '../../../lib/cryptanalysis/problem-results.cjs';
 import type { AnalysisResult, AnalysisSource, CipherVariant, KeyModel } from '../../features/cryptanalysis/types';
+import { ResearchTags, ResearchEvidence } from '../../features/cryptanalysis/ResearchTags';
 import { AnalysisUnavailable, CitationLabel } from '../../features/cryptanalysis';
 import { activeResultPoints, citationLabel, goalLabels, instanceHref, isCostResult, keyModelLabels, publicationLabel, resultFamilyViews, resultHref } from '../../features/cryptanalysis/model';
 import { countLabel } from '../../features/cryptanalysis/copy';
@@ -89,12 +91,14 @@ function SourceCard({ source, expanded = false, searchParams, records }: { sourc
   if (searchParams.has('variant')) context.set('variant', searchParams.get('variant')!);
   return <article className="atlas-source-card"><div className="atlas-entry-line"><a href={source.publication.url} target="_blank" rel="noreferrer">{publicationLabel(source)}<ArrowUpRight size={12} aria-hidden="true" /></a><span>{enumLabel(source.publication.kind)}</span></div>
     {expanded ? <h2><CitationLabel label={citationLabel(source)} /> {source.title}</h2> : <h2><a href={routeHref('/cryptanalysis/sources/' + source.id, searchParams)}><CitationLabel label={citationLabel(source)} /> {source.title}<ArrowUpRight size={16} /></a></h2>}
+    <ResearchTags sources={[source]} />
     <p className="atlas-source-authors">{source.authors.join(' · ')}</p>{source.publication.event_year && source.publication.event_year !== source.publication.year && <p>Conference event: {source.publication.event_year} · Proceedings published: {source.publication.year}</p>}<ExternalReferences source={source} />
     <details open={expanded ? true : undefined}><summary>Version &amp; Evidence <ChevronRight size={14} /></summary><dl className="atlas-metadata"><div><dt>Inspected version</dt><dd>{source.inspected_version}</dd></div><div><dt>Accessed</dt><dd>{source.accessed_on}</dd></div><div><dt>Source ID</dt><dd><code>{source.id}</code></dd></div><div><dt>SHA-256</dt><dd>{source.content_sha256 ? <code>{source.content_sha256}</code> : 'Hash not available'}</dd></div><div><dt>Hash scope</dt><dd>{source.hash_note}</dd></div></dl>
       {source.locators.length > 0 && <><h3>Inspected Locations</h3><ul>{source.locators.map(locator => <li key={locator}>{locator}</li>)}</ul></>}
       {source.artifact_url && <><h3>Associated Artifact</h3><ExternalReferences source={{ url: source.artifact_url }} />{source.artifact_sha256 && <p className="atlas-long-code"><code>{source.artifact_sha256}</code></p>}</>}
+      <ResearchEvidence source={source} />
       <h3>Directly Citing Results · {linked.length + problemLinked.length}</h3>{linked.length ? <ul className="atlas-link-list">{linked.map(result => <li key={result.id}><a href={resultHref(result.id, context)}>{result.title}<ArrowUpRight size={13} /></a></li>)}</ul> : null}
-      {problemLinked.length > 0 && <ul className="atlas-link-list">{problemLinked.map(r => <li key={r.id}><a href={problemResultHref(r)}>{r.title}<ArrowUpRight size={13} /></a></li>)}</ul>}
+      {problemLinked.length > 0 && <ul className="atlas-link-list">{problemLinked.map(r => <li key={r.id}><a href={problemResultHref(r)}>{problemResultTitle(r)}<ArrowUpRight size={13} /></a></li>)}</ul>}
       {discrepancyLinked.length > 0 && <><h3>Discrepancy Citations · {discrepancyLinked.length}</h3><ul className="atlas-link-list">{discrepancyLinked.map(result => <li key={result.id}><a href={resultHref(result.id, context)}>{result.title}<ArrowUpRight size={13} /></a></li>)}</ul></>}
     </details>
   </article>;

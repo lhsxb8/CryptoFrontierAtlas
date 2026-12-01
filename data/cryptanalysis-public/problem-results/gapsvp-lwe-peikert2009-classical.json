@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "id": "gapsvp-lwe-peikert2009-classical",
+  "title": "GapSVP to Search LWE · Peikert",
+  "method": "classical-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Classical polynomial-time reduction from $\\zeta$-to-$\\gamma$ GapSVP to search LWE; ordinary GapSVP is included when $\\zeta\\ge2^{n/2}$.",
+  "presentation": {
+    "title": "GapSVP to Search LWE",
+    "conditions": [
+      "Classical search-LWE solver with the specified continuous Gaussian noise.",
+      "Ordinary-GapSVP specialization: $\\zeta\\ge2^{n/2}$ and the stated large-modulus constraints."
+    ],
+    "guarantee": "Worst-case promise-problem reduction with overwhelming probability; ordinary GapSVP uses the large-zeta specialization.",
+    "evidence": [
+      {
+        "source_id": "peikert2009-classical-lwe-manuscript",
+        "locator": "Author manuscript PDF pp. 10–11, Definition 2.7 and Remark 2.8; pp. 12–14, Theorem 3.1 and proof (printed pp. 9–13)."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "lwe",
+    "input_class": "lwe_distribution",
+    "description": "Search $\\mathrm{LWE}_{q,\\Psi_\\alpha}$ with continuous Gaussian errors modulo one, polynomial samples and arbitrary secret; decision and discrete-error variants need their own conversions.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Lattice rank / LWE dimension",
+        "domain": "Positive integer; asymptotic family.",
+        "value": "n"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Gaussian width",
+        "domain": "$0<\\alpha<1$.",
+        "value": "alpha"
+      },
+      {
+        "name": "gamma",
+        "meaning": "Approximation factor",
+        "domain": "$\\gamma(n)\\ge n/(\\alpha\\sqrt{\\log n})$.",
+        "value": "gamma"
+      },
+      {
+        "name": "zeta",
+        "meaning": "Outer promise scale",
+        "domain": "$\\zeta(n)\\ge\\max(\\gamma(n),2^{n/2})$ for this ordinary-GapSVP specialization.",
+        "value": "zeta"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Integer $q\\ge2$, $q\\ge\\zeta\\cdot\\omega(\\sqrt{\\log n/n})$.",
+        "value": "q"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [],
+    "auxiliary_information": [
+      "Classical access to a search solver under Section 2.1; the theorem supplies a reduction, not an LWE algorithm."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(n,b)$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Reduction overhead only; the required solver is not supplied as an unconditional algorithm."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": null,
+    "expression": "$P\\ge1-\\operatorname{negl}(n)$",
+    "basis": "source_proof",
+    "description": "Overwhelming probability explicitly stated in Theorem 3.1; no finite numerical success inferred.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the stated reduction guarantee and defining probability convention; not a local replay."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "peikert2009-classical-lwe-manuscript",
+      "locator": "Author manuscript PDF pp. 10–11, Definition 2.7 and Remark 2.8; pp. 12–14, Theorem 3.1 and proof (printed pp. 9–13).",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Small-zeta/small-modulus results have a different promise, not ordinary GapSVP on every lattice.",
+    "September 1, 2009 manuscript associated with STOC 2009; version-specific numbering preserved.",
+    "No unconditional attack runtime or AI/Lean provenance inferred."
+  ],
+  "related_result_ids": [
+    "gapsvp-lwe-anthropic2026-theorem-1-2"
+  ],
+  "reduction": {
+    "from": {
+      "problem_id": "gap-svp",
+      "variant": "Ordinary worst-case GapSVP via large-zeta specialization",
+      "parameters": "Intermediate promises: $\\lambda_1(\\Lambda)\\le\\zeta$, $\\min_i\\|\\widetilde b_i\\|\\ge1$, $1\\le d\\le\\zeta/\\gamma$. Remark 2.8 relates it to ordinary GapSVP when $\\zeta\\ge2^{n/2}$."
+    },
+    "to": {
+      "problem_id": "lwe",
+      "variant": "Continuous-Gaussian search LWE",
+      "parameters": "Dimension $n$, modulus $q$, error $\\Psi_\\alpha$, polynomial samples, overwhelming oracle success."
+    },
+    "oracle_model": "Classical access to a search solver under Section 2.1; the theorem supplies a reduction, not an LWE algorithm.",
+    "guarantee": "Theorem 3.1 solves the worst-case promise problem with overwhelming probability; the large-zeta restriction connects it to ordinary GapSVP."
+  }
+}

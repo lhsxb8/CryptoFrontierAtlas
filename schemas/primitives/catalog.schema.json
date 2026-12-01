@@ -407,7 +407,12 @@
             {
               "type": "object", "additionalProperties": false,
               "required": ["type","lattice","dimension","norm","approximation_factor"],
-              "properties": {"type":{"const":"svp"},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"approximation_factor":{"$ref":"#/$defs/text"}}
+              "properties": {"type":{"enum":["svp", "sivp"]},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"approximation_factor":{"$ref":"#/$defs/text"}}
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["type","lattice","dimension","norm","approximation_factor","threshold"],
+              "properties": {"type":{"const":"gap_svp"},"lattice":{"$ref":"#/$defs/text"},"dimension":{"$ref":"#/$defs/text"},"norm":{"$ref":"#/$defs/text"},"approximation_factor":{"$ref":"#/$defs/text"},"threshold":{"$ref":"#/$defs/text"}}
             },
             {
               "type": "object", "additionalProperties": false,

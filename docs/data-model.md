@@ -107,9 +107,10 @@ for field classes, transformations and synthetic regression requirements.
 
 ## Hard-problem analyses
 
-`problem-result.schema.json` defines an explicit target-discriminated branch, first
-for Integer Factorization. Its closed kind/goal contract distinguishes algorithms,
-supporting subroutines and reported computations. Do not add factorization methods
+`problem-result.schema.json` defines an explicit target-discriminated branch:
+version 1 retains Integer Factorization and version 2 supports selected lattice
+problems. Its closed kind/goal contract distinguishes algorithms, directed
+reductions, supporting subroutines and reported computations. Do not add problem methods
 to cipher attack enums or use `related_problem_ids`, which links cipher analyses to
 Open Questions rather than primitive hard problems.
 
@@ -124,9 +125,40 @@ Comparison uses the same entry point and cost arithmetic as cipher analyses.
 Different target kinds never compare. Hard-problem algorithm comparisons require
 identical inputs, goals, methods, settings, numerical parameter assignments,
 verified exact success and compatible complete resource vectors. Symbolic bounds,
-supporting results and hardware computation records cannot certify dominance.
+supporting results, reductions and hardware computation records cannot certify dominance.
 Quantum factorization uses a public integer input; it does not acquire Q1/Q2
 secret-oracle labels from AES. A quantum-memory tag requires positive evidence.
+
+Each reduction declares `from`, `to`, its solver-access model and guarantee.
+Its primary target is the `to` (required oracle) problem; `from` pages link to
+that same stable record instead of storing duplicates. Runtime is reduction
+overhead, never an unconditional solver cost. Search/decision variants, noise
+distributions, approximation factors and promises remain explicit.
+
+Optional hard-problem `presentation` annotations provide a short title,
+conditions, a guarantee summary and a `time_summary` pairing a label with its
+applicability condition. Annotations require locators in inspected sources already
+cited by the result; a time summary additionally requires a reported time
+expression. They supplement, rather than overwrite, scientific fields and never
+participate in comparison or review-status decisions. They are maintained in the
+raw problem record and exported through individually classified publication paths.
+Original titles remain searchable and stable result routes do not change.
+
+## Research provenance tags
+
+Source-level `ai_assistance` records a disclosed system, scope and evidence URL.
+`Preprint` follows the publication association, not the presence of an ePrint
+URL. Neither label is a correctness or peer-review assessment.
+
+`formal_verification` binds a fixed artifact revision, declaration names and
+explicit result IDs to an author-reported Lean check. Main-result and component
+coverage are distinct; component coverage displays as `Lean · Partial`. A proof
+never propagates to other results citing the same paper, and a grouped row only
+shows Lean when every included configuration has an explicit mapping. Detail
+views retain assumptions, paper/formalization differences and replay limitations.
+These fields have independent publication classifications and cross-reference
+checks in both internal and public validation. They do not upgrade scientific
+review or reproduction status.
 
 ## Verification
 

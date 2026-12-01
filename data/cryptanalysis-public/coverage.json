@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-01",
   "family_ids": [
     "aes",
     "aes-dm",
@@ -20,7 +20,7 @@
     "single_key_partial_recovery": 64,
     "other_key_recovery": 60,
     "key_collision": 12,
-    "single_key_mitm": 58,
+    "single_key_mitm": 60,
     "compression_collision": 3,
     "compression_preimage": 13,
     "key_space_reduction": 7,

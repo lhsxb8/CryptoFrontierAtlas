@@ -6,6 +6,18 @@
   "result_kind": "algorithm",
   "goal": "complete_factorization",
   "statement": "Theorem 1.1 recovers both prime factors of a balanced semiprime.",
+  "presentation": {
+    "conditions": [
+      "Balanced semiprime $N=pq$; both factors have order $N^{1/2}$."
+    ],
+    "guarantee": "Both prime factors on the declared input domain.",
+    "evidence": [
+      {
+        "source_id": "gao2025-rank-three-factoring-v1",
+        "locator": "PDF/printed pp. 1–2, computational model and Theorem 1.1; Section 4, balanced-semiprime factorization."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

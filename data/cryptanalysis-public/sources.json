@@ -1,5 +1,157 @@
 [
   {
+    "id": "youmans2026-module-sis-lwe",
+    "title": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
+    "authors": [
+      "William Youmans"
+    ],
+    "year": 2026,
+    "citation_label": "You26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/2420"
+    },
+    "inspected_version": "32-page manuscript obtained from the OpenCryptology mirror on December 1, 2026. The mirror PDF is fingerprinted independently; byte identity with an original-host edition was not checked.",
+    "url": "https://opencryptology.org/2026/2420.pdf",
+    "eprint": "2026/2420",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "f861b91d1917b3e0a5e20aa90109d20606ad96febdf48d2b24e10f27a7f7d126",
+    "hash_note": "SHA-256 of the inspected mirror PDF, not a claim that all host editions are byte-identical.",
+    "locators": [
+      "Inspected PDF/printed pp. 19–20, Theorem 5 and Corollary 5; pp. 3–4, complexity conventions; Section 5.2, normalization.",
+      "Inspected PDF/printed pp. 20–22, shared hypotheses (7)–(8), Algorithm 2 and Theorem 7; pp. 3–4, complexity conventions.",
+      "Inspected PDF/printed pp. 22–24, Section 5.6, Lemma 23, Theorem 8 and its search proof; pp. 3–4, complexity conventions.",
+      "PDF p. 1, explicit predominantly AI-generated-work disclosure."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "OpenAI GPT-5.5",
+        "OpenAI GPT-5.6 Sol",
+        "OpenAI GPT-6 Astra",
+        "Anthropic Claude Opus 5.5"
+      ],
+      "scope": "The author discloses predominantly AI-generated work: models proposed approaches, developed arguments and proofs, wrote checking/estimation code and drafted the manuscript; the author directed the work and retains responsibility. PDF p. 1.",
+      "evidence_url": "https://opencryptology.org/2026/2420.pdf"
+    }
+  },
+  {
+    "id": "gao-han-hu2026-lattice-families-v1",
+    "title": "Provable Subexponential Algorithms for NIST Third-Round Lattice Families",
+    "authors": [
+      "Yiming Gao",
+      "Xuyuan Han",
+      "Honggang Hu"
+    ],
+    "year": 2026,
+    "citation_label": "GHH26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2610.11254v1"
+    },
+    "inspected_version": "arXiv:2610.11254v1, October 8, 2026; 100-page manuscript.",
+    "url": "https://arxiv.org/pdf/2610.11254v1",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "3a0a8c81a6d58d0e7adbe2997315e671a769300fc74d69c402472df7feb384f8",
+    "hash_note": "SHA-256 of the exact inspected arXiv v1 PDF. Later revisions have not been substituted.",
+    "locators": [
+      "arXiv v1 PDF/printed pp. 40–41, Definition 8.1; pp. 44–45, Theorem 8.4, proof and Lemma 8.5; p. 29, Theorem 5.1; Appendix A, finite arithmetic.",
+      "PDF p. 1, AI-assistance disclosure and concrete-security qualification."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "OpenAI GPT-5.6-sol via Codex",
+        "OpenAI GPT-6-astra via Codex"
+      ],
+      "scope": "The authors disclose assistance exploring extensions, proposing ideas and derivations, and organizing/drafting the manuscript; they state that they substantially verified and revised it and retain responsibility. PDF p. 1.",
+      "evidence_url": "https://arxiv.org/pdf/2610.11254v1"
+    }
+  },
+  {
+    "id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+    "title": "Average hardness of SIVP for module lattices of fixed rank",
+    "authors": [
+      "Koen de Boer",
+      "Aurel Page",
+      "Radu Toma",
+      "Benjamin Wesolowski"
+    ],
+    "year": 2025,
+    "citation_label": "dBPTW25",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2025,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2511.13659v1"
+    },
+    "inspected_version": "arXiv:2511.13659v1, submitted November 17, 2025; cover dated November 18, 2025. 111 PDF pages including two front-matter pages.",
+    "url": "https://arxiv.org/pdf/2511.13659v1",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "b6e440e8f88ecd213a5cc926651774230c106a3529bed6e9244f5f8c05524f4a",
+    "hash_note": "SHA-256 of the exact inspected arXiv v1 PDF; PDF and printed pagination are distinguished.",
+    "locators": [
+      "arXiv v1 PDF p. 7 / printed p. 5, Theorem 1; PDF p. 23 / printed p. 21, Problem 2.25; PDF pp. 97–100 / printed pp. 95–98, Section 10 and Algorithm 5.",
+      "PDF pp. 66–67 / printed pp. 64–65, Theorem 7; PDF p. 17 / printed p. 15, Section 2.3.3 input representation."
+    ]
+  },
+  {
+    "id": "ducas-engelberts-loyer2025-wagner-sis",
+    "title": "Wagner’s Algorithm Provably Runs in Subexponential Time for SIS∞",
+    "authors": [
+      "Léo Ducas",
+      "Lynn Engelberts",
+      "Johanna Loyer"
+    ],
+    "year": 2025,
+    "citation_label": "DEL25",
+    "publication": {
+      "venue": "CRYPTO 2025",
+      "year": 2025,
+      "event_year": 2025,
+      "kind": "conference",
+      "url": "https://eprint.iacr.org/2025/575"
+    },
+    "inspected_version": "36-page ePrint manuscript obtained from the OpenCryptology mirror on December 1, 2026; inspected manuscript title and theorem numbering retained separately from the CRYPTO 2025 publication association.",
+    "url": "https://opencryptology.org/2025/575.pdf",
+    "eprint": "2025/575",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "29a4a2d0533741c7e24dd073f3a4c99611957ec2519ea1204ae6c9de9b6196d8",
+    "hash_note": "SHA-256 of the exact inspected mirror manuscript; not a hash of the publisher proceedings edition.",
+    "locators": [
+      "Inspected PDF/printed pp. 29–30, Theorem 4.1 and proof; p. 26, Theorem 3.3; p. 28, time and memory accounting."
+    ]
+  },
+  {
+    "id": "boudgoust-jeudy-roux-langlois-wen2023-short-distributions",
+    "title": "On the Hardness of Module Learning with Errors with Short Distributions",
+    "authors": [
+      "Katharina Boudgoust",
+      "Corentin Jeudy",
+      "Adeline Roux-Langlois",
+      "Weiqiang Wen"
+    ],
+    "year": 2023,
+    "citation_label": "BJRW23",
+    "publication": {
+      "venue": "Journal of Cryptology 36, Article 1",
+      "year": 2023,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s00145-022-09441-3"
+    },
+    "inspected_version": "Publisher article, Journal of Cryptology (2023) 36:1; first published online November 30, 2022. 70-page PDF.",
+    "url": "https://link.springer.com/content/pdf/10.1007/s00145-022-09441-3.pdf",
+    "doi": "10.1007/s00145-022-09441-3",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "acdd686110a7f473756952d6e47af69151b818753b5aa41ce23add57ba16ec1d",
+    "hash_note": "SHA-256 of the exact inspected publisher PDF; journal year and earlier online-publication date remain distinct.",
+    "locators": [
+      "Publisher PDF pp. 21–23, Theorem 3.1 and its hybrid proof; Section 2.5, discrete search/decision Module-LWE and short-secret definitions."
+    ]
+  },
+  {
     "id": "harvey-hittmeir2026-large-order-v2",
     "title": "Deterministic Methods for Finding Elements of Large Multiplicative Order",
     "authors": [
@@ -6497,6 +6649,348 @@
     "hash_note": "SHA-256 of the complete inspected PDF. Targeted definition, attack, cost and success review; not a full-paper audit or independent attack reproduction.",
     "locators": [
       "PDF pp. 2–9, 10–17 and 21–23; Table 1, Sections 2.4–2.6, 3–5, Appendix B and Table 3: original padding, complete solver costs, fixed assignments and source discrepancy."
+    ]
+  },
+  {
+    "id": "anthropic2026-galactic-lattices",
+    "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+    "authors": [
+      "Anthropic"
+    ],
+    "year": 2026,
+    "citation_label": "Ant26a",
+    "publication": {
+      "venue": "Anthropic research preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+    },
+    "inspected_version": "November 2026 PDF at formal-math commit 44431b0b294e191241f480adc840c811fda1f44e, committed November 30, 2026 UTC; inspected December 1. The PDF does not give a December 1 publication date.",
+    "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "7b71950d47bea41760b3e32908c7f90f470074d2d8e289c5daec01c139559b22",
+    "hash_note": "SHA-256 of inspected complete PDF bytes; selected statements and definitions checked, not a full-paper audit or independent proof replay.",
+    "locators": [
+      "PDF/printed p. 42, Theorem 9.1 and Remark 9.2; p. 75, proof; p. 250, Definition A.8.",
+      "PDF/printed pp. 42–43, Definition 9.3; p. 46, Definition 9.8; p. 63, Definition 11.7 and Theorem B(b); pp. 84–85, proof.",
+      "PDF/printed pp. 87–89, Theorem D(a), construction and failure analysis; p. 46, Definition 9.8."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Internal research Claude model"
+      ],
+      "scope": "The pinned authors’ README reports AI discovery of these results and AI-authored formalizations. This is research provenance, not a correctness or peer-review rating.",
+      "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md"
+    },
+    "formal_verification": [
+      {
+        "system": "Lean 4",
+        "repository_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/PaperDefs/P01/PartTwo.lean",
+        "revision": "44431b0b294e191241f480adc840c811fda1f44e",
+        "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "verification": "author_reported",
+        "coverage": "main_result",
+        "scope": "Author-provided formal statements and corresponding proof/comparator artifacts for the explicitly linked selected results. Atlas inspected statement mappings and documented departures; it did not execute Lean, nanoda or the comparator.",
+        "declarations": [
+          "QL.P01.Theorem_9_1",
+          "QL.P01.Theorem_Bb",
+          "QL.P01.Theorem_Da"
+        ],
+        "result_ids": [
+          "mlwe-anthropic2026-theorem-9-1",
+          "sivp-anthropic2026-theorem-bb",
+          "msis-anthropic2026-theorem-da"
+        ],
+        "limitations": [
+          "Author-reported kernel/comparator checks, not independently replayed by Atlas.",
+          "PaperDefs existence statements and explicit QLStatement program correspondence have different roles; the latter constrains reported events/calls, not every intermediate step.",
+          "Formal time counts the custom machine or circuit-writing programs; printed bit operations and quantum gates are not identical units.",
+          "Simplified Cases.lean formulations are not substituted for the selected theorem domains and success events; no practical attack on standardized ML-KEM/ML-DSA is established."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anthropic2026-search-svp-reductions",
+    "title": "Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP",
+    "authors": [
+      "Anthropic"
+    ],
+    "year": 2026,
+    "citation_label": "Ant26b",
+    "publication": {
+      "venue": "Anthropic research preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/02-search-svp-to-sis-and-lwe.pdf"
+    },
+    "inspected_version": "November 2026 PDF at formal-math commit 44431b0b294e191241f480adc840c811fda1f44e, committed November 30, 2026 UTC; inspected December 1. The PDF does not give a December 1 publication date.",
+    "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/02-search-svp-to-sis-and-lwe.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "98374475fc7853a167716b524bef3ac093ca60a5c93b27e9af8b3974aaa78eb3",
+    "hash_note": "SHA-256 of inspected complete PDF bytes; selected statements and definitions checked, not a full-paper audit or independent proof replay.",
+    "locators": [
+      "PDF/printed pp. 13–15, definitions and Theorem A(a); Section 7, proof of Theorem A(a)."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Internal research Claude model"
+      ],
+      "scope": "The pinned authors’ README reports AI discovery of these results and AI-authored formalizations. This is research provenance, not a correctness or peer-review rating.",
+      "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md"
+    },
+    "formal_verification": [
+      {
+        "system": "Lean 4",
+        "repository_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/PaperDefs/P02.lean",
+        "revision": "44431b0b294e191241f480adc840c811fda1f44e",
+        "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "verification": "author_reported",
+        "coverage": "main_result",
+        "scope": "Author-provided formal statements and corresponding proof/comparator artifacts for the explicitly linked selected results. Atlas inspected statement mappings and documented departures; it did not execute Lean, nanoda or the comparator.",
+        "declarations": [
+          "QL.P02.Theorem_A",
+          "QL.P02.Abstract_SIS"
+        ],
+        "result_ids": [
+          "svp-sis-anthropic2026-theorem-a"
+        ],
+        "limitations": [
+          "Author-reported kernel/comparator checks, not independently replayed by Atlas.",
+          "PaperDefs existence statements and explicit QLStatement program correspondence have different roles; the latter constrains reported events/calls, not every intermediate step.",
+          "Formal time counts the custom machine or circuit-writing programs; printed bit operations and quantum gates are not identical units."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anthropic2026-converse-dual-attack",
+    "title": "A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates",
+    "authors": [
+      "Anthropic"
+    ],
+    "year": 2026,
+    "citation_label": "Ant26c",
+    "publication": {
+      "venue": "Anthropic research preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/03-converse-of-the-dual-attack.pdf"
+    },
+    "inspected_version": "November 2026 PDF at formal-math commit 44431b0b294e191241f480adc840c811fda1f44e, committed November 30, 2026 UTC; inspected December 1. The PDF does not give a December 1 publication date.",
+    "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/03-converse-of-the-dual-attack.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "e298dbf0ffcf6e514ae50ce96c83328e39e51865a25ec0fcac770d8b5367f29d",
+    "hash_note": "SHA-256 of inspected complete PDF bytes; selected statements and definitions checked, not a full-paper audit or independent proof replay.",
+    "locators": [
+      "PDF/printed p. 53, Theorem B; Definitions 2.1 and 3.1; Section 18.3, proof."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Internal research Claude model"
+      ],
+      "scope": "The pinned authors’ README reports AI discovery of these results and AI-authored formalizations. This is research provenance, not a correctness or peer-review rating.",
+      "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md"
+    },
+    "formal_verification": [
+      {
+        "system": "Lean 4",
+        "repository_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/PaperDefs/P03.lean",
+        "revision": "44431b0b294e191241f480adc840c811fda1f44e",
+        "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "verification": "author_reported",
+        "coverage": "main_result",
+        "scope": "Author-provided formal statements and corresponding proof/comparator artifacts for the explicitly linked selected results. Atlas inspected statement mappings and documented departures; it did not execute Lean, nanoda or the comparator.",
+        "declarations": [
+          "QL.P03.Theorem_B"
+        ],
+        "result_ids": [
+          "sivp-lwe-anthropic2026-theorem-b"
+        ],
+        "limitations": [
+          "Author-reported kernel/comparator checks, not independently replayed by Atlas.",
+          "PaperDefs existence statements and explicit QLStatement program correspondence have different roles; the latter constrains reported events/calls, not every intermediate step.",
+          "Formal time counts the custom machine or circuit-writing programs; printed bit operations and quantum gates are not identical units.",
+          "Theorem B in PaperDefs counts the circuit-writing program with unit-cost calls; detailed machine forms must be consulted for runtime interpretation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anthropic2026-classical-gapsvp-lwe",
+    "title": "Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus",
+    "authors": [
+      "Anthropic"
+    ],
+    "year": 2026,
+    "citation_label": "Ant26d",
+    "publication": {
+      "venue": "Anthropic research preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf"
+    },
+    "inspected_version": "November 2026 PDF at formal-math commit 44431b0b294e191241f480adc840c811fda1f44e, committed November 30, 2026 UTC; inspected December 1. The PDF does not give a December 1 publication date.",
+    "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "a3722f255c79b4c4e604e0e5ec00971e133239b9bf83c14ed4bf6beb1bb38968",
+    "hash_note": "SHA-256 of inspected complete PDF bytes; selected statements and definitions checked, not a full-paper audit or independent proof replay.",
+    "locators": [
+      "PDF/printed pp. 1–3, Definition 1.1 and Theorem 1.2; Section 7, Theorem 7.15 and proof of Theorem 1.2."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Internal research Claude model"
+      ],
+      "scope": "The pinned authors’ README reports AI discovery of these results and AI-authored formalizations. This is research provenance, not a correctness or peer-review rating.",
+      "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md"
+    },
+    "formal_verification": [
+      {
+        "system": "Lean 4",
+        "repository_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/PaperDefs/P04.lean",
+        "revision": "44431b0b294e191241f480adc840c811fda1f44e",
+        "evidence_url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "verification": "author_reported",
+        "coverage": "main_result",
+        "scope": "Author-provided formal statements and corresponding proof/comparator artifacts for the explicitly linked selected results. Atlas inspected statement mappings and documented departures; it did not execute Lean, nanoda or the comparator.",
+        "declarations": [
+          "QL.P04.Theorem_1_2"
+        ],
+        "result_ids": [
+          "gapsvp-lwe-anthropic2026-theorem-1-2"
+        ],
+        "limitations": [
+          "Author-reported kernel/comparator checks, not independently replayed by Atlas.",
+          "PaperDefs existence statements and explicit QLStatement program correspondence have different roles; the latter constrains reported events/calls, not every intermediate step.",
+          "Formal time counts the custom machine or circuit-writing programs; printed bit operations and quantum gates are not identical units.",
+          "The exact formal runtime uses n*ceil(log2 n)^k; the heuristic Remark 6.4 is not formalized, and Remark 7.17 retains its hypothesis."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "langlois-stehle2015-module-lattices-manuscript",
+    "title": "Worst-Case to Average-Case Reductions for Module Lattices",
+    "authors": [
+      "Adeline Langlois",
+      "Damien Stehlé"
+    ],
+    "year": 2015,
+    "citation_label": "LS15",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2015,
+      "kind": "journal",
+      "url": "https://perso.ens-lyon.fr/damien.stehle/downloads/MSIS.pdf"
+    },
+    "url": "https://perso.ens-lyon.fr/damien.stehle/downloads/MSIS.pdf",
+    "content_sha256": "ce8acdcb51c80c94fc46b75360b57844078d86fb351186b1cdaa35c02e3840be",
+    "inspected_version": "29-page author manuscript associated with DCC 75:565–599 (2015), ePrint 2012/090. Its PDF metadata date is not treated as publication date; no identity with the publisher PDF is asserted.",
+    "accessed_on": "2026-12-01",
+    "hash_note": "SHA-256 of the complete inspected author PDF, not a certificate of equivalence to proceedings/journal bytes.",
+    "locators": [
+      "Author manuscript PDF/printed p. 16, Theorem 4.7 second paragraph; pp. 20–22, Section 4.3; p. 8, noise-family definitions."
+    ]
+  },
+  {
+    "id": "regev2009-lwe-manuscript",
+    "title": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography",
+    "authors": [
+      "Oded Regev"
+    ],
+    "year": 2009,
+    "citation_label": "Reg09",
+    "publication": {
+      "venue": "Journal of the ACM",
+      "year": 2009,
+      "kind": "journal",
+      "url": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf"
+    },
+    "url": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf",
+    "content_sha256": "15cfcb652725246f647a07bf9e993e723daa9207270fb688d342afbf51a0a656",
+    "inspected_version": "Author manuscript dated May 2, 2009, associated with the journal version of the STOC 2005 work. Version-specific numbering retained.",
+    "accessed_on": "2026-12-01",
+    "hash_note": "SHA-256 of the complete inspected author PDF, not a certificate of equivalence to proceedings/journal bytes.",
+    "locators": [
+      "Author manuscript PDF/printed p. 2, Theorem 1.1; p. 18, Theorem 3.1; pp. 28–29, Section 3.3 and Lemma 3.17; p. 34, final composition."
+    ]
+  },
+  {
+    "id": "peikert2009-classical-lwe-manuscript",
+    "title": "Public-Key Cryptosystems from the Worst-Case Shortest Vector Problem",
+    "authors": [
+      "Chris Peikert"
+    ],
+    "year": 2009,
+    "citation_label": "Pei09",
+    "publication": {
+      "venue": "STOC 2009",
+      "year": 2009,
+      "kind": "conference",
+      "url": "https://www.cs.cmu.edu/~odonnell/hits09/peikert-crypto-from-worst-case-svp.pdf"
+    },
+    "url": "https://www.cs.cmu.edu/~odonnell/hits09/peikert-crypto-from-worst-case-svp.pdf",
+    "content_sha256": "a36dfb224abe68deb40904f175b78f18524c10b49abe8582ad017f867afe8304",
+    "inspected_version": "Author manuscript dated September 1, 2009, associated with STOC 2009; source numbering and continuous-Gaussian formulation retained.",
+    "accessed_on": "2026-12-01",
+    "hash_note": "SHA-256 of the complete inspected author PDF, not a certificate of equivalence to proceedings/journal bytes.",
+    "locators": [
+      "Author manuscript PDF pp. 10–11, Definition 2.7 and Remark 2.8; pp. 12–14, Theorem 3.1 and proof (printed pp. 9–13)."
+    ]
+  },
+  {
+    "id": "nasr-carlini2026-aes-mobius",
+    "title": "Cryptanalysis of 7-Round AES via the Algebraic Structure of its S-box",
+    "authors": [
+      "Milad Nasr",
+      "Nicholas Carlini"
+    ],
+    "year": 2026,
+    "citation_label": "NC26",
+    "publication": {
+      "venue": "Anthropic research preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://assets.claude.com/c88771e1bf5ee8885349eed05e5484c0e5f7e02b.pdf"
+    },
+    "inspected_version": "Inspected author-hosted PDF with the algebraic-structure title and Section 5.5 Lean bound. The artifact README retains the earlier title Further Single-Key Recovery Attacks on Reduced-Round AES. Artifact commit is dated July 29, 2026; no PDF publication day is inferred from it.",
+    "url": "https://assets.claude.com/c88771e1bf5ee8885349eed05e5484c0e5f7e02b.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "0857732bb46795de3d14a9df403a5537b4f06c0bf924e0dcb7d9f23ec22cf7ad",
+    "hash_note": "SHA-256 of complete inspected PDF. Targeted source review and source-code statement inspection only; no attack or Lean execution.",
+    "locators": [
+      "PDF/printed pp. 1–5, authors, research disclosure and round/cost conventions; pp. 14–18, Table 2; pp. 22–30, chi-star and scoped formal bound; pp. 36–38, offline optimizations."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Large language model"
+      ],
+      "scope": "The abstract states that the attack improvements were discovered autonomously end to end by a large language model. No particular model version is inferred.",
+      "evidence_url": "https://assets.claude.com/c88771e1bf5ee8885349eed05e5484c0e5f7e02b.pdf"
+    },
+    "formal_verification": [
+      {
+        "system": "Lean 4",
+        "repository_url": "https://github.com/anthropics/cryptography-research-demo/tree/fa01c398b42bb7d94eadff75a42dfb45da484457/AES/lean/chi-fp",
+        "revision": "fa01c398b42bb7d94eadff75a42dfb45da484457",
+        "evidence_url": "https://github.com/anthropics/cryptography-research-demo/blob/fa01c398b42bb7d94eadff75a42dfb45da484457/AES/lean/chi-fp/README.md",
+        "verification": "author_reported",
+        "coverage": "component",
+        "scope": "Only the chi-star full-orbit counting inequality in Section 5.5, under an independent uniform 255-tuple over a 256-element field; associated with the chi-star configuration, not the polynomial-ratio variant.",
+        "declarations": [
+          "ChiFp/MainTheorem.lean: chi_fp"
+        ],
+        "result_ids": [
+          "aes128-7r-mobius-chi-star-nc2026"
+        ],
+        "limitations": [
+          "No independent Atlas Lean build; README reports standard Lean/Mathlib axioms.",
+          "The theorem is about full 256-bit orbits, not the actual 13-byte prefix; the 2^-200 bound does not apply to the truncated table.",
+          "Wrong-key uniformity and full AES key-recovery correctness/cost are outside this theorem.",
+          "The prior packed polynomial-ratio fingerprint is not certified by this proof."
+        ]
+      }
     ]
   }
 ]

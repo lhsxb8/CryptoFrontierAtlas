@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "id": "sivp-anthropic2026-theorem-bb",
+  "title": "Module Successive Minima · Theorem B(b)",
+  "method": "module-lattice-decomposition",
+  "result_kind": "algorithm",
+  "goal": "short_independent_vectors",
+  "statement": "Return $r$ linearly independent lattice vectors satisfying $\\|y_j\\|\\le\\Phi_r\\,\\operatorname{nd}_j(\\Lambda)\\le\\Phi_r\\lambda_j(\\Lambda)$ for every $j$, with $\\Phi_r=(\\sqrt r+7)^2/(2\\pi)$.",
+  "presentation": {
+    "title": "Module Successive Minima",
+    "conditions": [
+      "Power-of-two cyclotomic module lattices with rational inner-product representation.",
+      "Ring degree $n$, module rank $k$, lattice rank $r=kn$."
+    ],
+    "time_summary": {
+      "label": "Quasi-Polynomial in n",
+      "condition": "For polylogarithmic module rank $k$ in $n$; polynomial in input bit length $\\beta$."
+    },
+    "guarantee": "Full independent set with $\\|y_j\\|\\le\\Phi_r\\lambda_j$, where $\\Phi_r=(\\sqrt r+7)^2/(2\\pi)$. Correct output or explicit failure.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-galactic-lattices",
+        "locator": "PDF/printed pp. 42–43, Definition 9.3; p. 46, Definition 9.8; p. 63, Definition 11.7 and Theorem B(b); pp. 84–85, proof."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "sivp",
+    "input_class": "module_lattice",
+    "description": "Rank-$k$ module lattice over $\\mathbb Z[x]/(x^n+1)$ with rational inner products and multiplication by $x$ an isometry; underlying lattice rank $r=kn$.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Ring degree",
+        "domain": "Power of two.",
+        "value": "n"
+      },
+      {
+        "name": "k",
+        "meaning": "Module rank",
+        "domain": "Positive integer; $k_*=k+1$.",
+        "value": "k"
+      },
+      {
+        "name": "r",
+        "meaning": "Underlying lattice rank",
+        "domain": "$r=kn$.",
+        "value": "kn"
+      },
+      {
+        "name": "beta",
+        "meaning": "Input bit-length bound",
+        "domain": "$\\beta\\ge2$.",
+        "value": "beta"
+      },
+      {
+        "name": "C",
+        "meaning": "Absolute theorem constant",
+        "domain": "Existential absolute constant.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "proved",
+    "input_access": "public_lattice_basis",
+    "assumptions": [
+      "Module structure and rational inner-product representation as in Definition 9.3; not an arbitrary unstructured lattice of the same dimension.",
+      "The sampler hypothesis is discharged by the paper; no external sampling oracle is silently assumed."
+    ],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{C(\\log_2 m_*)^2}\\beta^C$",
+      "unit": "paper-defined-algorithm-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "$m_*=\\lceil(2n)^{C(k+1)^2}2^{C(k+1)^4}\\rceil$. Bounded time on every run; includes classical bit work and quantum operations."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "return-full-independent-set",
+    "value": 0.5,
+    "relation": ">=",
+    "expression": "$P\\ge1/2$",
+    "basis": "source_proof",
+    "description": "Definition 9.8: zero error means a correct output or explicit failure, whose probability is at most 1/2. It does not mean unconditional success one.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the selected theorem, probability definitions and indicated proof passages; no independent reproduction."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-galactic-lattices",
+      "locator": "PDF/printed pp. 42–43, Definition 9.3; p. 46, Definition 9.8; p. 63, Definition 11.7 and Theorem B(b); pp. 84–85, proof.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "Targeted primary-text extraction of this theorem and its parameter, resource and success conditions. Not a complete-paper audit or an independent proof replay."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "The full theorem is a successive-minima/independent-vector guarantee, not merely shortest-vector recovery.",
+    "Quasi-polynomial-in-degree description requires polylogarithmic module rank; no concrete standardized-parameter runtime.",
+    "No separate concrete memory estimate or local Lean replay."
+  ],
+  "related_result_ids": [
+    "sivp-lwe-anthropic2026-theorem-b"
+  ]
+}

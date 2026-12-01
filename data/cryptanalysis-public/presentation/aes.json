@@ -2857,6 +2857,15 @@
         }
       }
     },
+    "aes128-7r-mobius-fingerprints-nc2026": {
+      "display_name": "Möbius-bridge fingerprints",
+      "parameters": {
+        "fingerprint": {
+          "short_meaning": "fingerprint and paired offline optimization",
+          "short_domain": "Packed POW / χ★"
+        }
+      }
+    },
     "aes128-4r-subspace-ee-grr2016-family": {
       "display_name": "Subspace-trail end extension",
       "parameters": {

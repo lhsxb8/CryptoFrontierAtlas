@@ -6,6 +6,18 @@
   "result_kind": "supporting_result",
   "goal": "large_order_or_factor",
   "statement": "Deterministic output of either an invertible residue with order greater than D or a nontrivial divisor of N.",
+  "presentation": {
+    "conditions": [
+      "Integer $N\\ge3$ and threshold $1\\le D<N-1$."
+    ],
+    "guarantee": "Either an invertible residue of order greater than D or a nontrivial divisor; not necessarily complete factorization.",
+    "evidence": [
+      {
+        "source_id": "harvey-hittmeir2026-large-order-v2",
+        "locator": "PDF/printed pp. 3–4, Theorem 1.1, Equation (1.2), small-D convention and space remark; Section 3 algorithm and proof."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

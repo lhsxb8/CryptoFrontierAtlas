@@ -2353,6 +2353,88 @@
       ]
     },
     {
+      "id": "sivp",
+      "name": "Shortest Independent Vectors Problem",
+      "category": "hard_problem",
+      "aliases": [
+        "SIVP",
+        "Approximate SIVP",
+        "最短独立向量问题"
+      ],
+      "description": "Find a full-rank set of short independent lattice vectors.",
+      "statement": "Given a basis of a rank-$n$ lattice $L$, output $n$ linearly independent vectors $v_1,\\ldots,v_n\\in L$ with $\\max_i\\|v_i\\|\\le\\gamma\\lambda_n(L)$.",
+      "parameters": {
+        "type": "sivp",
+        "lattice": "A basis and its finite encoding.",
+        "dimension": "Lattice rank $n$.",
+        "norm": "Specified norm, here Euclidean $\\ell_2$.",
+        "approximation_factor": "$\\gamma\\ge1$; the reference scale is the final successive minimum $\\lambda_n(L)$."
+      },
+      "formulations": [
+        {
+          "kind": "search",
+          "description": "Return the entire independent set, not only one nonzero vector."
+        }
+      ],
+      "qualifications": [
+        "SIVP, approximate successive-minima output, and GIVP with a smoothing-parameter reference are different guarantees. A stronger per-index bound may imply SIVP but is retained explicitly."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-regev-lwe",
+          "locator": "Author manuscript PDF/printed p. 16, Definition 2.7 (SIVP) and Definition 2.8 (GIVP)."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "svp",
+        "gap-svp",
+        "lwe",
+        "module-lwe"
+      ]
+    },
+    {
+      "id": "gap-svp",
+      "name": "Gap Shortest Vector Problem",
+      "category": "hard_problem",
+      "aliases": [
+        "GapSVP",
+        "Gap-SVP",
+        "间隙最短向量问题"
+      ],
+      "description": "Decide between short and long lattice minima under a gap promise.",
+      "statement": "Given a rank-$n$ lattice $L$ and $d>0$, distinguish $\\lambda_1(L)\\le d$ from $\\lambda_1(L)>\\gamma d$, promised that one case holds.",
+      "parameters": {
+        "type": "gap_svp",
+        "lattice": "A lattice basis and its finite encoding.",
+        "dimension": "Lattice rank $n$.",
+        "norm": "Specified norm, here Euclidean $\\ell_2$.",
+        "approximation_factor": "$\\gamma\\ge1$, defining the promise gap.",
+        "threshold": "A positive rational distance threshold $d$."
+      },
+      "formulations": [
+        {
+          "kind": "decision",
+          "description": "Return which promise case holds; no lattice vector is requested."
+        }
+      ],
+      "qualifications": [
+        "Do not conflate search SVP with GapSVP or erase additional promises such as the zeta-to-gamma variant. A hardness reduction is not an unconditional solver."
+      ],
+      "references": [
+        {
+          "source_id": "problem-source-regev-lwe",
+          "locator": "Author manuscript PDF/printed p. 16, Definition 2.6."
+        }
+      ],
+      "related_scheme_ids": [],
+      "related_problem_ids": [
+        "svp",
+        "sivp",
+        "lwe"
+      ]
+    },
+    {
       "id": "cvp",
       "name": "Closest Vector Problem",
       "category": "hard_problem",

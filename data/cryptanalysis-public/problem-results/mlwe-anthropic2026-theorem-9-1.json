@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-anthropic2026-theorem-9-1",
+  "title": "Short-Secret Module-LWE · Theorem 9.1",
+  "method": "module-lattice-decomposition",
+  "result_kind": "algorithm",
+  "goal": "recover_lwe_secret",
+  "statement": "A quantum algorithm recovers the sampled short secret and error in power-of-two cyclotomic Module-LWE, subject to the theorem's sample, noise and exceptional-instance conditions.",
+  "presentation": {
+    "title": "Short-Secret Module-LWE",
+    "conditions": [
+      "Power-of-two cyclotomic ring of degree $n$.",
+      "Secret rank $d$; $m$ supplied samples; $k=d+m$.",
+      "Prime modulus and bounded, independent secret/error coefficients satisfying the stated noise and modulus inequalities."
+    ],
+    "time_summary": {
+      "label": "Quasi-Polynomial in n",
+      "condition": "For polylogarithmic $k=d+m$ in $n$; polynomial in input bit length $\\beta$."
+    },
+    "guarantee": "Recovery of the sampled secret and error. Here $\\delta$ bounds exceptional instances; this lower bound is vacuous when $\\delta\\ge1$.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-galactic-lattices",
+        "locator": "PDF/printed p. 42, Theorem 9.1 and Remark 9.2; p. 75, proof; p. 250, Definition A.8."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "Input $(q,A,u)$ with $R=\\mathbb Z[x]/(x^n+1)$, $A\\leftarrow(R/qR)^{m\\times d}$ uniform and $u=As+e\\bmod q$. Output the whole pair $(s,e)$ or failure, not a decision bit.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Cyclotomic degree",
+        "domain": "A power of two.",
+        "value": "n"
+      },
+      {
+        "name": "d",
+        "meaning": "Secret module rank",
+        "domain": "Integer $d\\ge1$.",
+        "value": "d"
+      },
+      {
+        "name": "m",
+        "meaning": "Supplied sample count",
+        "domain": "Integer $m\\ge1$; fixed in the problem instance.",
+        "value": "m"
+      },
+      {
+        "name": "k",
+        "meaning": "Combined module rank",
+        "domain": "$k=d+m$.",
+        "value": "d+m"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Prime; $q^{dm/k}\\ge2(10(\\ln n+2))^k$.",
+        "value": "q"
+      },
+      {
+        "name": "sigma",
+        "meaning": "Coefficient second-moment scale",
+        "domain": "$\\sigma\\ge0$ and $3\\sigma\\sqrt{kn}\\le q^{m/k}$.",
+        "value": "sigma"
+      },
+      {
+        "name": "B",
+        "meaning": "Coefficient support multiplier",
+        "domain": "$B\\ge1$. Each coefficient $x$ of $(s,e)$ is integer-valued with $\\mathbb E[x^2]\\le\\sigma^2$ and $|x|\\le B\\sigma$.",
+        "value": "B"
+      },
+      {
+        "name": "beta",
+        "meaning": "Total input bit-length bound",
+        "domain": "$\\beta\\ge2$.",
+        "value": "beta"
+      },
+      {
+        "name": "C",
+        "meaning": "Absolute theorem constant",
+        "domain": "Existential absolute constant, not a concrete implementation parameter.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [
+      "All coefficients of $(s,e)$ are mutually independent; their distributions need not coincide. The matrix is independent of the sampled secret/error.",
+      "Base-2 logarithms in the time bound; $\\ln$ is the natural logarithm.",
+      "The printed (Sampler) hypothesis is discharged in Corollary 1.5 and Lemma 9.6(c)."
+    ],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{C(k^2\\log_2 n+k^4)^2}\\beta^C$",
+      "unit": "paper-defined-algorithm-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Every-execution bound. Counts classical bit operations, including circuit construction, plus quantum gates and single-qubit measurements, not gate-only work."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "recover-sampled-secret-and-error",
+    "value": null,
+    "expression": "$P\\ge\\max(0,(1-\\delta)/2)$",
+    "basis": "derived_from_source",
+    "description": "Derived by conditioning on good instances, with $\\delta=13(3/2)^k\\ln(2q)\\exp(-n/(10B^4))$. The exceptional-instance bound can exceed one, in which case this displayed lower bound is vacuous.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the selected theorem, probability definitions and indicated proof passages; no independent reproduction."
+    },
+    "components": [
+      {
+        "metric": "nonfailure-on-every-input",
+        "value": 0.5,
+        "relation": ">=",
+        "basis": "source_proof",
+        "description": "Theorem 9.1 bounds the explicit failure output by 1/2 on every input; nonfailure is not unconditional correctness on bad instances."
+      },
+      {
+        "metric": "good-instance-mass",
+        "value": null,
+        "expression": "$P\\ge1-\\delta$",
+        "basis": "source_proof",
+        "description": "Outside instance mass at most $\\delta$, every nonfailure output equals the sampled pair. Remark 9.2 gives when $\\delta<1$."
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-galactic-lattices",
+      "locator": "PDF/printed p. 42, Theorem 9.1 and Remark 9.2; p. 75, proof; p. 250, Definition A.8.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/success/components"
+      ],
+      "interpretation": "Targeted primary-text extraction of this theorem and its parameter, resource and success conditions. Not a complete-paper audit or an independent proof replay."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Not unrestricted Module-LWE with arbitrary noise or a sample oracle.",
+    "Quasi-polynomial in the ring degree only when the module-rank parameter is polylogarithmic; no practical break of standardized ML-KEM or ML-DSA parameters is established.",
+    "PaperDefs/P01/PartTwo.lean is the selected exact statement; simplified Cases.lean variants have different quantified domains and success statements.",
+    "The paper step bound and the formal machine-step bound are recorded with their distinct accounting; neither has been independently run."
+  ],
+  "related_result_ids": [
+    "mlwe-ls2015-search-decision-thm-4-7"
+  ]
+}
