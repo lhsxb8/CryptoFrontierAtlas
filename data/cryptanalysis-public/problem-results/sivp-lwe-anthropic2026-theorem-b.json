@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "id": "sivp-lwe-anthropic2026-theorem-b",
+  "title": "SIVP to Small-Noise LWE · Theorem B",
+  "method": "quantum-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Coherent access to an LWE solver or distinguisher solves rank-$n$ SIVP within $\\gamma=Cn^{5/4}\\sqrt{\\ell_\\delta}\\,\\alpha^{-1/2}$ under the theorem's dimension and noise constraints.",
+  "presentation": {
+    "title": "SIVP to Small-Noise LWE",
+    "conditions": [
+      "Coherent access to the supplied LWE circuit and its inverse; no quantum advice.",
+      "Power-of-two modulus $q=2^{\\ell_q}$, with the stated noise, dimension and advantage constraints."
+    ],
+    "guarantee": "Approximate SIVP with $\\gamma=Cn^{5/4}\\sqrt{\\ln(nm/\\delta)}\\,\\alpha^{-1/2}$. Requires the qualifying LWE circuit.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-converse-dual-attack",
+        "locator": "PDF/printed p. 53, Theorem B; Definitions 2.1 and 3.1; Section 18.3, proof."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "lwe",
+    "input_class": "lwe_distribution",
+    "description": "Continuous-Gaussian $\\mathrm{LWE}_{k,m,q,\\alpha}$ with a power-of-two modulus; the required solver/distinguisher is a circuit without quantum advice, used coherently with its inverse.",
+    "parameters": [
+      {
+        "name": "xi",
+        "meaning": "Fixed rank-range factor",
+        "domain": "$1\\le\\xi<2$; constants may depend on $\\xi$.",
+        "value": "xi"
+      },
+      {
+        "name": "n",
+        "meaning": "SIVP rank",
+        "domain": "Integer $n\\ge2$ and $n\\le\\xi(k\\ell_q/\\log_2(Q/\\alpha)-C\\sqrt n)$.",
+        "value": "n"
+      },
+      {
+        "name": "k",
+        "meaning": "LWE secret dimension",
+        "domain": "Integer $k\\ge1$.",
+        "value": "k"
+      },
+      {
+        "name": "m",
+        "meaning": "LWE sample count",
+        "domain": "Integer $m\\ge1$.",
+        "value": "m"
+      },
+      {
+        "name": "q",
+        "meaning": "LWE modulus",
+        "domain": "$q=2^{\\ell_q}\\ge2$.",
+        "value": "q"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Gaussian noise rate",
+        "domain": "Rational $0<\\alpha<1$; $\\alpha q\\ge Q$.",
+        "value": "alpha"
+      },
+      {
+        "name": "delta",
+        "meaning": "Solver success or distinguishing advantage",
+        "domain": "Rational $0<\\delta\\le1$ under the source definitions.",
+        "value": "delta"
+      },
+      {
+        "name": "Q",
+        "meaning": "Dimension/noise threshold",
+        "domain": "$Q=Cn^{5/2}\\sqrt{\\ell_\\delta\\ln n}$, $\\ell_\\delta=\\ln(nm/\\delta)$.",
+        "value": "C*n^(5/2)*sqrt(ln(nm/delta)*ln(n))"
+      },
+      {
+        "name": "C",
+        "meaning": "Constant for fixed xi",
+        "domain": "Existential constant.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [],
+    "auxiliary_information": [
+      "A circuit without quantum advice is supplied; the reduction coherently applies it without measurements and also its inverse. This is not a Q1/Q2 secret-encryption-oracle claim."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(n,m,1/\\delta,\\ell_q,|V|,b)$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "For fixed xi; |V| is supplied circuit size and b contains basis, alpha and delta bit lengths. Paper runtime includes circuit size. Lean PaperDefs counts the circuit-writing program with unit-cost calls; detailed machine forms are separate."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": null,
+    "expression": "$P\\ge1-2^{-n}$",
+    "basis": "source_proof",
+    "description": "SIVP output using the qualifying LWE circuit, not secret recovery by an unconditional LWE algorithm.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the stated reduction guarantee and defining probability convention; not a local replay."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-converse-dual-attack",
+      "locator": "PDF/printed p. 53, Theorem B; Definitions 2.1 and 3.1; Section 18.3, proof.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "The reciprocal reduction and full equivalence theorem have additional conditions and are not inferred from this direction.",
+    "No Q1/Q2 or qRAM tag is inferred from coherent circuit use.",
+    "Q=C*n^(5/2)*sqrt(ell_delta*ln n) retains the entire radical.",
+    "Lean machine/circuit-writing accounting differs from the printed runtime presentation; no local replay."
+  ],
+  "related_result_ids": [
+    "sivp-lwe-regev2009-main",
+    "gapsvp-lwe-anthropic2026-theorem-1-2"
+  ],
+  "reduction": {
+    "from": {
+      "problem_id": "sivp",
+      "variant": "Worst-case Euclidean approximate SIVP",
+      "parameters": "Rank $n$, $\\gamma=Cn^{5/4}\\sqrt{\\ln(nm/\\delta)}\\,\\alpha^{-1/2}$."
+    },
+    "to": {
+      "problem_id": "lwe",
+      "variant": "Continuous-Gaussian search or decision LWE",
+      "parameters": "Dimension $k$, $m$ samples, modulus $q=2^{\\ell_q}$, noise rate $\\alpha$."
+    },
+    "oracle_model": "A circuit without quantum advice is supplied; the reduction coherently applies it without measurements and also its inverse. This is not a Q1/Q2 secret-encryption-oracle claim.",
+    "guarantee": "Solve SIVP with probability at least $1-2^{-n}$ for each admissible lattice when the circuit meets the $\\delta$-success/advantage condition."
+  }
+}

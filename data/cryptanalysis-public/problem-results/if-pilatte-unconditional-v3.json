@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "nontrivial_factor",
   "statement": "Unconditional nontrivial-divisor algorithm with modified randomized base selection.",
+  "presentation": {
+    "conditions": [
+      "Randomized base selection: small primes plus one uniform unit.",
+      "Any composite input after the stated classical preliminary steps; per-call gate counts are separate from call counts."
+    ],
+    "guarantee": "A nontrivial divisor, including the randomized base-selection event.",
+    "evidence": [
+      {
+        "source_id": "pilatte2026-unconditional-factoring-v3",
+        "locator": "PDF/printed p. 2, Theorem 1.1; pp. 5–6, Section 1.4; p. 23, proof of Theorem 1.1."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

@@ -12,6 +12,12 @@ export function problemResultFixture(id = 'synthetic-factoring-point') {
     evidence: [{source_id: 'synthetic-model-source', locator: 'Synthetic theorem 1, page 2.', fields: ['/statement', '/target', '/setting', '/resources', '/success', '/success/review'], interpretation: 'Synthetic evidence, not a real paper.'}],
     assessment: {claim_status: 'author_reported', review_scope: 'targeted_primary_text', reproduction: 'not_attempted', reviewed_on: '2026-11-26', frontier_status: 'not_assessed'}, limitations: ['Synthetic test only.'], related_result_ids: []};
 }
+export function problemPresentationFixture() {
+  return {title: 'Synthetic Short Result', conditions: ['Synthetic fixed input size and model.'],
+    guarantee: 'Synthetic complete-factorization event.',
+    time_summary: {label: 'Synthetic Time Summary', condition: 'Only for the declared synthetic parameter choice.'},
+    evidence: [{source_id: 'synthetic-model-source', locator: 'Synthetic theorem 1, page 2.'}]};
+}
 export function writeProblemFixture(root) {
   const fixture = writePublicationFixture(root), record = problemResultFixture();
   mkdirSync(join(root, 'data/primitives'), {recursive: true});

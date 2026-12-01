@@ -220,6 +220,12 @@ export interface AnalysisSource {
   hash_note: string;
   artifact_url?: string;
   artifact_sha256?: string;
+  ai_assistance?: {systems: string[]; scope: string; evidence_url: string};
+  formal_verification?: {
+    system: 'Lean 4'; repository_url: string; revision: string; evidence_url: string;
+    verification: 'author_reported'; coverage: 'main_result' | 'component'; scope: string;
+    declarations: string[]; result_ids: string[]; limitations: string[];
+  }[];
   locators: string[];
 }
 

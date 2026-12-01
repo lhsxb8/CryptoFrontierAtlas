@@ -129,6 +129,24 @@ test('hard problems are first, source-backed definitions separate from algorithm
   }
 });
 
+test('SIVP and GapSVP retain distinct output contracts and a required gap threshold', () => {
+  const c = expandedHardProblemCatalogFixture(), svp = c.hard_problems.find(p => p.parameters.type === 'svp');
+  for (const type of ['sivp', 'gap_svp']) {
+    const p = structuredClone(svp); p.id = type.replace('_', '-'); p.parameters.type = type;
+    p.formulations = [{kind: type === 'sivp' ? 'search' : 'decision', description: 'Synthetic task.'}];
+    if (type === 'gap_svp') p.parameters.threshold = 'Synthetic positive threshold.';
+    c.hard_problems.push(p);
+  }
+  validatePrimitiveCatalog(c);
+  const bad = structuredClone(c); delete bad.hard_problems.at(-1).parameters.threshold;
+  assert.throws(() => validatePrimitiveCatalog(bad));
+  for (const index of [c.hard_problems.length - 2, c.hard_problems.length - 1]) {
+    const wrong = structuredClone(c);
+    wrong.hard_problems[index].formulations[0].kind = index === c.hard_problems.length - 2 ? 'decision' : 'search';
+    assert.throws(() => validatePrimitiveCatalog(wrong), /formulations/);
+  }
+});
+
 test('problem contracts reject missing parameters, implicit publication fields and invalid links', () => {
   for (const mutate of [
     c => {c.hard_problems[0].parameters.key_bits = 128;},

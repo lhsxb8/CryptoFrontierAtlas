@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "problem_id": "module-sis",
+  "reviewed_on": "2026-12-01",
+  "records": [
+    "msis-anthropic2026-theorem-da",
+    "msis-youmans2026-theorem-5"
+  ],
+  "families": [
+    {
+      "id": "msis-anthropic2026-theorem-da-family",
+      "title": "Module-SIS · Theorem D(a)",
+      "construction": "Find $y\\ne0$ with $Ay=0\\bmod q$, $\\|y\\|_2\\le\\Phi_rq^{d/k}$ and $\\|y\\|_\\infty\\le\\Phi^\\infty_rq^{d/k}$ simultaneously. Here $\\Phi_r=(\\sqrt r+7)^2/(2\\pi)$ and $\\Phi^\\infty_r=(\\sqrt r+7)\\sqrt{\\ln(16r)}/\\pi$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Ring degree",
+          "domain": "Power of two."
+        },
+        {
+          "name": "d",
+          "meaning": "Matrix row count",
+          "domain": "Integer $1\\le d<k$."
+        },
+        {
+          "name": "k",
+          "meaning": "Matrix column count",
+          "domain": "Integer $k>d$."
+        },
+        {
+          "name": "q",
+          "meaning": "Modulus",
+          "domain": "Any integer $q\\ge2$; not necessarily prime."
+        },
+        {
+          "name": "r",
+          "meaning": "Coefficient lattice rank",
+          "domain": "$r=kn$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Input bit-length bound",
+          "domain": "$\\beta\\ge2$."
+        },
+        {
+          "name": "C",
+          "meaning": "Absolute theorem constant",
+          "domain": "Existential absolute constant."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "msis-anthropic2026-theorem-da",
+          "values": {
+            "n": "n",
+            "d": "d",
+            "k": "k",
+            "q": "q",
+            "r": "kn",
+            "beta": "beta",
+            "C": "C"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "anthropic2026-galactic-lattices",
+          "locator": "PDF/printed pp. 87–89, Theorem D(a), construction and failure analysis; p. 46, Definition 9.8."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{C(\\log_2 m_*)^2}\\beta^C$",
+            "unit": "paper-defined-algorithm-steps"
+          }
+        },
+        "constraints": [
+          "Power of two.",
+          "Integer $1\\le d<k$.",
+          "Integer $k>d$.",
+          "Any integer $q\\ge2$; not necessarily prime.",
+          "$r=kn$.",
+          "$\\beta\\ge2$.",
+          "Existential absolute constant."
+        ],
+        "success": "$P\\ge1/2$",
+        "accounting": "$m_*=\\lceil(2n)^{Ck^2}2^{Ck^4}\\rceil$. Every-execution time, not an implementation estimate."
+      }
+    },
+    {
+      "id": "msis-youmans2026-theorem-5-family",
+      "title": "Module-SIS with a Coefficient Infinity-Norm Bound",
+      "construction": "For fixed module ranks over $R=\\mathbb Z[x]/(x^d+1)$ and the stated prime-modulus growth, a randomized algorithm finds a nonzero homogeneous relation $Az=0\\bmod q$ with $\\|z\\|_\\infty\\le q/(\\ln n)^c$ in worst-case subexponential bit time and space.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Cyclotomic degree",
+          "domain": "A power of two tending to infinity."
+        },
+        {
+          "name": "k",
+          "meaning": "Equation module rank",
+          "domain": "Fixed integer $k\\ge1$."
+        },
+        {
+          "name": "ell",
+          "meaning": "Excess module rank",
+          "domain": "Fixed integer $\\ell\\ge1$."
+        },
+        {
+          "name": "n",
+          "meaning": "Scalar equation dimension",
+          "domain": "$n=kd$."
+        },
+        {
+          "name": "m",
+          "meaning": "Scalar relation dimension",
+          "domain": "$m=(k+\\ell)d$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Odd prime with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$."
+        },
+        {
+          "name": "b",
+          "meaning": "Modulus growth exponent",
+          "domain": "Fixed $b>0$."
+        },
+        {
+          "name": "c",
+          "meaning": "Norm improvement exponent",
+          "domain": "Fixed $c>0$."
+        },
+        {
+          "name": "xi",
+          "meaning": "Complexity slack",
+          "domain": "Arbitrary fixed $\\xi>0$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Coefficient infinity-norm bound",
+          "domain": "$\\beta=q/(\\ln n)^c$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "msis-youmans2026-theorem-5",
+          "values": {
+            "d": "d",
+            "k": "k",
+            "ell": "ell",
+            "n": "kd",
+            "m": "(k+ell)d",
+            "q": "q",
+            "b": "b",
+            "c": "c",
+            "xi": "xi",
+            "beta": "q/(ln n)^c"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "youmans2026-module-sis-lwe",
+          "locator": "Inspected PDF/printed pp. 19–20, Theorem 5 and Corollary 5; pp. 3–4, complexity conventions; Section 5.2, normalization."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{(\\frac{1}{2b}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bit-operations"
+          },
+          "memory": {
+            "expression": "$2^{(\\frac{1}{2b}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bits"
+          }
+        },
+        "constraints": [
+          "A power of two tending to infinity.",
+          "Fixed integer $k\\ge1$.",
+          "Fixed integer $\\ell\\ge1$.",
+          "$n=kd$.",
+          "$m=(k+\\ell)d$.",
+          "Odd prime with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$.",
+          "Fixed $b>0$.",
+          "Fixed $c>0$.",
+          "Arbitrary fixed $\\xi>0$.",
+          "$\\beta=q/(\\ln n)^c$."
+        ],
+        "success": "$1-o(1)$",
+        "accounting": "Worst-case bit-complexity bound, not merely an expected runtime. Worst-case space bound under the same parameters and slack as time."
+      }
+    }
+  ],
+  "standalone_result_ids": [],
+  "coverage": {
+    "search_cutoff": "2026-12-01",
+    "comparison_as_of": "2026-12-01",
+    "selection": "Selected direct algorithms and explicitly directed hardness reductions for this problem, including the November 2026 lattice release and source-checked related literature. Each configuration retains its own input distribution, parameters, resources and guarantees.",
+    "source_ids": [
+      "anthropic2026-galactic-lattices",
+      "youmans2026-module-sis-lwe"
+    ],
+    "exhaustive": false,
+    "latest_or_best_known_claim": false,
+    "not_yet_covered": [
+      "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
+      "Next inspect other norm profiles and finite-parameter estimates separately; do not treat a homogeneous relation as an inhomogeneous solution."
+    ],
+    "exclusions": []
+  }
+}

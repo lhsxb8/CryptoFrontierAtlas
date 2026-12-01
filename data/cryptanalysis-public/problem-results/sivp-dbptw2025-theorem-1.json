@@ -1,0 +1,251 @@
+{
+  "schema_version": 2,
+  "id": "sivp-dbptw2025-theorem-1",
+  "title": "Fixed-Rank Module-SIVP Worst-to-Average Reduction",
+  "method": "classical-module-sivp-self-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Assuming ERH, worst-case approximate SIVP on rank-$r$ module lattices reduces to SIVP on the discretized invariant distribution $\\operatorname{RoundLat}(\\mu_{\\mathrm{cut}})$, for fixed $r>1$. The required oracle's success $p=2^{-o(n)}$ produces an expected inverse-$p$ oracle budget; this is not a direct solver or an unconditional polynomial total-runtime guarantee.",
+  "presentation": {
+    "title": "Fixed-Rank Module-SIVP Self-Reduction",
+    "conditions": [
+      "Fixed rank $r>1$, field degree $d$, $n=rd$; ERH for trivial-modulus Hecke characters of $K$.",
+      "Average-case oracle success $p=2^{-o(n)}$ on $\\operatorname{RoundLat}(\\mu_{\\mathrm{cut}})$; retain the expected $p^{-1}$ call budget."
+    ],
+    "guarantee": "Finds $n$ independent vectors with $\\|x_i\\|\\le\\gamma\\lambda_n(L)$, where $\\gamma=\\operatorname{poly}_r(|\\Delta_K|^{1/d},d)\\gamma'$. Source pseudocode/accounting discrepancies remain unresolved.",
+    "evidence": [
+      {
+        "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+        "locator": "arXiv v1 PDF p. 7 / printed p. 5, Theorem 1; PDF p. 23 / printed p. 21, Problem 2.25; PDF pp. 97–100 / printed pp. 95–98, Section 10 and Algorithm 5."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "sivp",
+    "input_class": "module_lattice",
+    "description": "Rank-$r$ modules over $\\mathcal O_K$ in the canonical Euclidean embedding, with $n=rd$. The target oracle sees the paper's truncated and discretized invariant measure, not the cryptographic q-ary/Module-LWE distribution. SIVP requires $n$ real-linearly independent lattice vectors with one common $\\gamma'\\lambda_n$ norm bound.",
+    "parameters": [
+      {
+        "name": "d",
+        "meaning": "Number field degree",
+        "domain": "$d=[K:\\mathbb Q]$.",
+        "value": "d"
+      },
+      {
+        "name": "r",
+        "meaning": "Fixed module rank",
+        "domain": "Fixed integer $r>1$; polynomial exponents may depend on $r$.",
+        "value": "r"
+      },
+      {
+        "name": "n",
+        "meaning": "Real lattice dimension",
+        "domain": "$n=rd$.",
+        "value": "rd"
+      },
+      {
+        "name": "Delta",
+        "meaning": "Field discriminant",
+        "domain": "$\\Delta_K$ is the discriminant of $K$.",
+        "value": "Delta_K"
+      },
+      {
+        "name": "gammaPrime",
+        "meaning": "Average-case approximation factor",
+        "domain": "Oracle approximation factor $\\gamma'$.",
+        "value": "gamma'"
+      },
+      {
+        "name": "gamma",
+        "meaning": "Worst-case approximation factor",
+        "domain": "$\\gamma=\\operatorname{poly}_r(|\\Delta_K|^{1/d},d)\\gamma'$.",
+        "value": "poly_r(|Delta_K|^(1/d),d)*gamma'"
+      },
+      {
+        "name": "p",
+        "meaning": "Average-case oracle success",
+        "domain": "$p=2^{-o(n)}$; need not be inverse polynomial.",
+        "value": "p"
+      },
+      {
+        "name": "b",
+        "meaning": "Input encoding length",
+        "domain": "Bit length of the specified field and pseudo-basis input; field representation and integral basis follow Section 2.3.3.",
+        "value": "b"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "conditional",
+    "input_access": "public_lattice_basis",
+    "assumptions": [
+      "ERH for the L-functions of every Hecke character of K of trivial modulus.",
+      "The field is supplied in the specified polynomial-size representation with an integral basis; module lattices use pseudo-bases. Module rank r is fixed."
+    ],
+    "auxiliary_information": [
+      "Monte Carlo $\\gamma'$-SIVP oracle with success probability $p$ on $\\operatorname{RoundLat}(\\mu_{\\mathrm{cut}})$; failures may be wrong answers rather than explicit failure. No solver for this average-case distribution is supplied."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}_r(b)\\text{ per iteration}$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Non-oracle work per iteration, not total solver time. Theorem 1's polynomial-time wording must be read with the separate expected $\\operatorname{poly}_r(\\log|\\Delta_K|)/p$ call budget; a subexponentially small $p$ may yield superpolynomial total work."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate overall memory bound in the selected theorem and reduction passages."
+    },
+    "oracle_calls": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}_r(\\log|\\Delta_K|)\\,p^{-1}$",
+      "unit": "oracle-calls",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Expected oracle-call count from Theorem 1 and Section 10(3); oracle running time is not included in the overhead. Source O(p)/Ω(p) notation discrepancy is retained below."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "solve-worst-case-module-sivp-using-average-case-oracle",
+    "value": null,
+    "description": "Theorem 1 does not separately quantify the end-to-end probability. Theorem 7's probability at least 1/2 assumes a suitable balanced oracle; Algorithm 5's high-probability statement applies to balanced input. Neither is silently promoted to the whole composition.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Theorem 1, Problem 2.25, Theorem 7, Section 10 and PDF-rendered Algorithm 5 were checked, including the reported source discrepancies."
+    },
+    "components": [
+      {
+        "metric": "worst-case-to-balanced-stage-with-qualified-oracle",
+        "value": 0.5,
+        "relation": ">=",
+        "basis": "author_statement",
+        "description": "Theorem 7's stage-specific success, assuming its suitable balanced-SIVP oracle; not the overall Theorem 1 composition."
+      },
+      {
+        "metric": "balanced-input-reduction-claimed-success",
+        "value": null,
+        "expression": "$1-2^{-\\Omega(n)}$",
+        "basis": "author_statement",
+        "description": "Algorithm 5's stated guarantee for balanced input; unresolved pseudocode discrepancies are retained, and this is not a verified complete worst-case success claim."
+      }
+    ]
+  },
+  "reduction": {
+    "from": {
+      "problem_id": "sivp",
+      "variant": "Worst-case fixed-rank module γ-SIVP",
+      "parameters": "Arbitrary module lattice over the fixed number field, fixed $r>1$, $n=rd$; output $n$ real-linearly independent vectors with lengths at most $\\gamma\\lambda_n(L)$."
+    },
+    "to": {
+      "problem_id": "sivp",
+      "variant": "Average-case fixed-rank module γ′-SIVP",
+      "parameters": "Lattice distributed as $\\operatorname{RoundLat}(\\mu_{\\mathrm{cut}})$; oracle success $p=2^{-o(n)}$."
+    },
+    "oracle_model": "Monte Carlo solver for the specified average-case distribution, possibly producing wrong answers; expected inverse-p calls with fixed-rank polynomial factors.",
+    "guarantee": "Under ERH, the author-stated reduction loses $\\operatorname{poly}_r(|\\Delta_K|^{1/d},d)$ in approximation and uses expected $\\operatorname{poly}_r(\\log|\\Delta_K|)/p$ calls. Selected pseudocode and intermediate accounting have unresolved source inconsistencies."
+  },
+  "evidence": [
+    {
+      "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+      "locator": "arXiv v1 PDF p. 7 / printed p. 5, Theorem 1; PDF p. 23 / printed p. 21, Problem 2.25; PDF pp. 97–100 / printed pp. 95–98, Section 10 and Algorithm 5.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction and its complete oracle requirements, not an unconditional solver. The selected theorem/proof passages do not establish a numerical end-to-end primary success bound."
+    },
+    {
+      "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+      "locator": "arXiv v1 PDF pp. 66–67 / printed pp. 64–65, Theorem 7; PDF p. 98 / printed p. 96, Algorithm 5.",
+      "fields": [
+        "/success/components"
+      ],
+      "interpretation": "Two distinct stage-specific author probability statements, not a combined whole-reduction probability."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Uniform $\\lambda_n$ output bound, not the per-index $\\lambda_j$ guarantee of the separate Anthropic module-successive-minima algorithm; no cross-model timing ranking.",
+    "The distribution is invariant/Haar-derived, not an assertion of average-case hardness for every q-ary module distribution.",
+    "Algorithm 5 also reverses a quotient direction, omits explicit membership/independence checks despite possible erroneous oracle answers, and contains a positive-exponent failure-probability typo. Section 10(2) alternates discriminant exponents 1/(2d) and 1/(2n). The extraction retains Theorem 1's coarser factor and does not repair or certify the proof."
+  ],
+  "related_result_ids": [
+    "sivp-anthropic2026-theorem-bb"
+  ],
+  "field_conflicts": [
+    {
+      "field": "/reduction/guarantee",
+      "label": "Output cardinality in Algorithm 5",
+      "description": "The theorem and SIVP definition require n=rd independent vectors, but the inspected pseudocode return line lists r vectors. The author statement is retained without silently correcting the code.",
+      "observations": [
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 7 / printed p. 5, Theorem 1; PDF p. 23 / printed p. 21, Problem 2.25.",
+          "reported": "SIVP requires $n=rd$ real-linearly independent vectors."
+        },
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 98 / printed p. 96, Algorithm 5 line 12 (visually checked).",
+          "reported": "Return line lists $(v_1^{(0)},\\ldots,v_r^{(0)})$, although line 11 uses $n$ vectors."
+        }
+      ]
+    },
+    {
+      "field": "/resources/oracle_calls",
+      "label": "Oracle success lower bound versus O(p)",
+      "description": "The expected inverse-p call estimate requires a lower bound on per-call success. Section 10 gives inconsistent O(p) and Ω(p) formulations; the theorem's expected call budget is preserved as an author claim.",
+      "observations": [
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 97 / printed p. 95, Section 10 opening reduction outline.",
+          "reported": "Calls with success $\\Omega(p)$ give an expected $O(p^{-1})$ budget."
+        },
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 100 / printed p. 98, Section 10(3).",
+          "reported": "Writes sound-output probability $O(p)$ before asserting $O(p^{-1})$ calls."
+        }
+      ]
+    },
+    {
+      "field": "/resources/time",
+      "label": "Polynomial wording and inverse-p budget",
+      "description": "The theorem calls the reduction probabilistic polynomial time while allowing p=2^{-o(n)} and explicitly counting inverse-p calls. Record polynomial non-oracle work per iteration and the complete expected oracle budget separately.",
+      "observations": [
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 7 / printed p. 5, Theorem 1.",
+          "reported": "Uses probabilistic polynomial-time wording, allows $p=2^{-o(n)}$, and gives expected $\\operatorname{poly}_r(\\log|\\Delta_K|)/p$ calls."
+        },
+        {
+          "source_id": "deboer-page-toma-wesolowski2025-module-sivp-v1",
+          "locator": "PDF p. 100 / printed p. 98, Section 10(3).",
+          "reported": "Per-step work is polynomial, with expected $O(p^{-1})$ balanced-stage calls and an additional fixed-rank polynomial factor."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "id": "gapsvp-lwe-anthropic2026-theorem-1-2",
+  "title": "GapSVP to Decision LWE · Theorem 1.2",
+  "method": "classical-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "A classical adaptive reduction solves GapSVP within $\\gamma=C\\sqrt k\\,nT_0(T_0/\\alpha)^{1/k}$ using decision LWE in dimension $kn$, where $T_0=\\ln n+\\sqrt{k\\ln\\ln n}$.",
+  "presentation": {
+    "title": "GapSVP to Decision LWE",
+    "conditions": [
+      "Adaptive classical queries to a stateless decision-LWE oracle with the stated advantage.",
+      "LWE dimension $kn$; exponential-modulus condition $\\alpha q\\ge2^{n/2}$.",
+      "The overhead is not uniformly polynomial in $n$ for unrestricted $k$."
+    ],
+    "guarantee": "GapSVP decision at the stated approximation factor $\\gamma$; requires the qualifying decision oracle.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-classical-gapsvp-lwe",
+        "locator": "PDF/printed pp. 1–3, Definition 1.1 and Theorem 1.2; Section 7, Theorem 7.15 and proof of Theorem 1.2."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "lwe",
+    "input_class": "lwe_distribution",
+    "description": "Rounded-Gaussian decision $\\mathrm{LWE}_{kn,m,q,\\alpha}$. Uniform secret and coefficient vectors; independent rounded errors from a Gaussian of width $\\alpha q$.",
+    "parameters": [
+      {
+        "name": "c",
+        "meaning": "Fixed polynomial bound",
+        "domain": "$c\\ge1$.",
+        "value": "c"
+      },
+      {
+        "name": "n",
+        "meaning": "GapSVP rank",
+        "domain": "Integer $n\\ge3$.",
+        "value": "n"
+      },
+      {
+        "name": "k",
+        "meaning": "Dimension multiplier",
+        "domain": "Integer $1\\le k\\le n^c$.",
+        "value": "k"
+      },
+      {
+        "name": "m",
+        "meaning": "Samples per decision query",
+        "domain": "Integer $1\\le m\\le n^c$.",
+        "value": "m"
+      },
+      {
+        "name": "p",
+        "meaning": "Inverse advantage bound",
+        "domain": "Integer $1\\le p\\le n^c$.",
+        "value": "p"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Noise rate",
+        "domain": "$0<\\alpha<1$, $\\alpha^2\\in\\mathbb Q$, $1/\\alpha\\le n^c$.",
+        "value": "alpha"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Integer $q\\ge2$; $\\alpha q\\ge2^{n/2}$.",
+        "value": "q"
+      },
+      {
+        "name": "C",
+        "meaning": "Theorem constant",
+        "domain": "Depends on fixed c only.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [],
+    "auxiliary_information": [
+      "Stateless classical oracle with advantage at least 1/p: conditional on a query its answer is independent of earlier answers and other random choices. The reduction may query adaptively."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$(n(\\ln n)^k)^C\\operatorname{poly}(b)$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "b is input bit length. Not uniformly polynomial in n for unrestricted k. Lean uses a power of n*ceil(log2 n)^k and is told that bound."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": 0.6666666666666666,
+    "relation": ">=",
+    "expression": "$P\\ge2/3$",
+    "basis": "source_proof",
+    "description": "Correct GapSVP decision using the specified decision oracle.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the stated reduction guarantee and defining probability convention; not a local replay."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-classical-gapsvp-lwe",
+      "locator": "PDF/printed pp. 1–3, Definition 1.1 and Theorem 1.2; Section 7, Theorem 7.15 and proof of Theorem 1.2.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Hardness reduction, not a decryption attack or an unconditional LWE algorithm.",
+    "Encryption corollaries and modulus-switching consequences are outside this selected configuration.",
+    "Heuristic Remark 6.4 and conditional Remark 7.17 are not advertised as unconditional formal results."
+  ],
+  "related_result_ids": [
+    "gapsvp-lwe-peikert2009-classical"
+  ],
+  "reduction": {
+    "from": {
+      "problem_id": "gap-svp",
+      "variant": "Worst-case Euclidean gap decision problem",
+      "parameters": "Rank $n$, rational $d>0$, promised $\\lambda_1(L)\\le d$ or $\\lambda_1(L)>\\gamma d$, with the exact $\\gamma$ above."
+    },
+    "to": {
+      "problem_id": "lwe",
+      "variant": "Rounded-Gaussian decision LWE",
+      "parameters": "Dimension $kn$, $m$ samples, noise $\\alpha$, exponential-modulus constraint $\\alpha q\\ge2^{n/2}$."
+    },
+    "oracle_model": "Stateless classical oracle with advantage at least 1/p: conditional on a query its answer is independent of earlier answers and other random choices. The reduction may query adaptively.",
+    "guarantee": "Correct GapSVP decision with probability at least $2/3$; the positive case meets this probability even without the advantage hypothesis."
+  }
+}

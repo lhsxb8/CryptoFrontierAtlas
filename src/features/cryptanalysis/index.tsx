@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { QuantumModelTags } from './QuantumModelTags';
+import { ResearchTags, ResearchEvidence } from './ResearchTags';
 import { quantumModelValue } from './quantum-model';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, ExternalLink, Filter, Layers3, Search, TriangleAlert, X } from 'lucide-react';
 import { analysisEnabled, ciphers, resultPoints, familyCatalogs, sources, variants, comparability, compareReportedCosts } from './data';
@@ -36,6 +37,7 @@ import { readerNotes, recoveryScopeLabel } from './presentation';
 import { useLocale } from '../../app/locale';
 import { SUBMISSION_GUIDE_URL } from '../../app/reporting';
 import './analyses.css';
+import './research-tags.css';
 
 export { ResourceValue } from './ResourceValue';
 
@@ -242,6 +244,8 @@ export function ResultDetail({ id, searchParams }: { id: string; searchParams: U
   return <article className="a-page a-detail" aria-labelledby="a-detail-heading">
     <div className="a-detail-topbar"><a className="a-back-link" href={backHref}><ArrowLeft size={15} aria-hidden="true" /> {current ? `${variantName(current)} results` : commonFamily.length === 1 ? `${ciphers.find(cipher => cipher.id === commonFamily[0])?.name ?? commonFamily[0]} results` : 'Cipher Directory'}</a><span>Reviewed <time dateTime={record.assessment.reviewed_on}>{record.assessment.reviewed_on}</time></span></div>
     <header className="a-detail-heading"><div className="a-target-tags"><span>{surfaceLabels[record.setting.attack_surface]}</span><span><Formula expression={roundLabel(record)} /> rounds · {roundScopeLabel(record).toLowerCase()} round</span><span>{goalLabels[record.goal]}</span><SharedBadge record={record} /></div><h1 id="a-detail-heading" tabIndex={-1}><ResultTitle title={record.title} recordId={record.id} /></h1><p><Formula expression={record.target.description} /></p><div className="a-detail-badges"><QuantumModelTags record={record} /><ClaimBadge record={record} /><span className="a-badge"><Check size={12} aria-hidden="true" /> {record.assessment.primary_text === 'checked' ? 'Primary text checked' : 'Source review: ' + humanize(record.compact_review?.scope || 'not_recorded')}</span></div></header>
+    <ResearchTags sources={sourcesForResult(record, sources)} resultIds={[record.id]} />
+    {sourcesForResult(record, sources).filter(source => source.formal_verification?.some(proof => proof.result_ids.includes(record.id))).map(source => <details key={source.id} className="a-research-evidence"><summary>Formal Verification Scope</summary><ResearchEvidence source={{...source, formal_verification: source.formal_verification?.filter(proof => proof.result_ids.includes(record.id))}} /></details>)}
     {exclusion && <div className="a-notice"><p>Historical record · excluded from the active collection. {exclusion.reason}</p></div>}
     {invalidContext && <div className="a-notice a-notice-warning"><TriangleAlert size={17} aria-hidden="true" /><p>The requested instance does not apply to this result. Choose an applicable instance below.</p></div>}
     <section className="a-instance-context"><h2>Applicable Instances</h2><InstanceNavigation variants={applicable} activeId={current?.id} current="true" label="Applicable Instances"

@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "problem_id": "module-lwe",
+  "reviewed_on": "2026-12-01",
+  "records": [
+    "mlwe-anthropic2026-theorem-9-1",
+    "mlwe-ls2015-search-decision-thm-4-7",
+    "mlwe-youmans2026-theorem-7",
+    "mlwe-youmans2026-theorem-8",
+    "mlwe-ghh2026-theorem-8-4",
+    "mlwe-bjrw2023-theorem-3-1"
+  ],
+  "families": [
+    {
+      "id": "mlwe-anthropic2026-theorem-9-1-family",
+      "title": "Short-Secret Module-LWE · Theorem 9.1",
+      "construction": "A quantum algorithm recovers the sampled short secret and error in power-of-two cyclotomic Module-LWE, subject to the theorem's sample, noise and exceptional-instance conditions.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Cyclotomic degree",
+          "domain": "A power of two."
+        },
+        {
+          "name": "d",
+          "meaning": "Secret module rank",
+          "domain": "Integer $d\\ge1$."
+        },
+        {
+          "name": "m",
+          "meaning": "Supplied sample count",
+          "domain": "Integer $m\\ge1$; fixed in the problem instance."
+        },
+        {
+          "name": "k",
+          "meaning": "Combined module rank",
+          "domain": "$k=d+m$."
+        },
+        {
+          "name": "q",
+          "meaning": "Modulus",
+          "domain": "Prime; $q^{dm/k}\\ge2(10(\\ln n+2))^k$."
+        },
+        {
+          "name": "sigma",
+          "meaning": "Coefficient second-moment scale",
+          "domain": "$\\sigma\\ge0$ and $3\\sigma\\sqrt{kn}\\le q^{m/k}$."
+        },
+        {
+          "name": "B",
+          "meaning": "Coefficient support multiplier",
+          "domain": "$B\\ge1$. Each coefficient $x$ of $(s,e)$ is integer-valued with $\\mathbb E[x^2]\\le\\sigma^2$ and $|x|\\le B\\sigma$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Total input bit-length bound",
+          "domain": "$\\beta\\ge2$."
+        },
+        {
+          "name": "C",
+          "meaning": "Absolute theorem constant",
+          "domain": "Existential absolute constant, not a concrete implementation parameter."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-anthropic2026-theorem-9-1",
+          "values": {
+            "n": "n",
+            "d": "d",
+            "m": "m",
+            "k": "d+m",
+            "q": "q",
+            "sigma": "sigma",
+            "B": "B",
+            "beta": "beta",
+            "C": "C"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "anthropic2026-galactic-lattices",
+          "locator": "PDF/printed p. 42, Theorem 9.1 and Remark 9.2; p. 75, proof; p. 250, Definition A.8."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{C(k^2\\log_2 n+k^4)^2}\\beta^C$",
+            "unit": "paper-defined-algorithm-steps"
+          }
+        },
+        "constraints": [
+          "A power of two.",
+          "Integer $d\\ge1$.",
+          "Integer $m\\ge1$; fixed in the problem instance.",
+          "$k=d+m$.",
+          "Prime; $q^{dm/k}\\ge2(10(\\ln n+2))^k$.",
+          "$\\sigma\\ge0$ and $3\\sigma\\sqrt{kn}\\le q^{m/k}$.",
+          "$B\\ge1$. Each coefficient $x$ of $(s,e)$ is integer-valued with $\\mathbb E[x^2]\\le\\sigma^2$ and $|x|\\le B\\sigma$.",
+          "$\\beta\\ge2$.",
+          "Existential absolute constant, not a concrete implementation parameter.",
+          "All coefficients of $(s,e)$ are mutually independent; their distributions need not coincide. The matrix is independent of the sampled secret/error.",
+          "Base-2 logarithms in the time bound; $\\ln$ is the natural logarithm.",
+          "The printed (Sampler) hypothesis is discharged in Corollary 1.5 and Lemma 9.6(c)."
+        ],
+        "success": "$P\\ge\\max(0,(1-\\delta)/2)$",
+        "accounting": "Every-execution bound. Counts classical bit operations, including circuit construction, plus quantum gates and single-qubit measurements, not gate-only work."
+      }
+    },
+    {
+      "id": "mlwe-ls2015-search-decision-thm-4-7-family",
+      "title": "Module-LWE Search to Decision · LS15",
+      "construction": "Classical probabilistic polynomial-time reduction from search Module-LWE with fixed noise in $\\Psi_{\\le\\alpha}$ to decision Module-LWE with noise drawn from $\\Upsilon_\\alpha$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "nu",
+          "meaning": "Cyclotomic index",
+          "domain": "$K=\\mathbb Q(\\zeta_\\nu)$."
+        },
+        {
+          "name": "n",
+          "meaning": "Field degree",
+          "domain": "$n=\\varphi(\\nu)$."
+        },
+        {
+          "name": "d",
+          "meaning": "Module rank",
+          "domain": "Integer $d\\ge1$."
+        },
+        {
+          "name": "N",
+          "meaning": "Total dimension",
+          "domain": "$N=nd$."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Noise bound",
+          "domain": "$0<\\alpha<1$ and $\\alpha q>2\\sqrt d\\,\\omega(\\sqrt{\\log n})$."
+        },
+        {
+          "name": "q",
+          "meaning": "Modulus",
+          "domain": "Prime, $q\\le\\operatorname{poly}(N)$, $q\\equiv1\\bmod\\nu$; shared known-factorization hypothesis retained."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Shared negligible parameter",
+          "domain": "$\\varepsilon(N)=N^{-\\omega(1)}$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-ls2015-search-decision-thm-4-7",
+          "values": {
+            "nu": "nu",
+            "n": "phi(nu)",
+            "d": "d",
+            "N": "nd",
+            "alpha": "alpha",
+            "q": "q",
+            "epsilon": "epsilon"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "langlois-stehle2015-module-lattices-manuscript",
+          "locator": "Author manuscript PDF/printed p. 16, Theorem 4.7 second paragraph; pp. 20–22, Section 4.3; p. 8, noise-family definitions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}(N,\\text{input length})$",
+            "unit": "oracle-reduction-steps"
+          }
+        },
+        "constraints": [
+          "$K=\\mathbb Q(\\zeta_\\nu)$.",
+          "$n=\\varphi(\\nu)$.",
+          "Integer $d\\ge1$.",
+          "$N=nd$.",
+          "$0<\\alpha<1$ and $\\alpha q>2\\sqrt d\\,\\omega(\\sqrt{\\log n})$.",
+          "Prime, $q\\le\\operatorname{poly}(N)$, $q\\equiv1\\bmod\\nu$; shared known-factorization hypothesis retained.",
+          "$\\varepsilon(N)=N^{-\\omega(1)}$."
+        ],
+        "success": "No numerical primary success bound in the selected statement.",
+        "accounting": "Reduction overhead only; the required solver is not supplied as an unconditional algorithm."
+      }
+    },
+    {
+      "id": "mlwe-youmans2026-theorem-7-family",
+      "title": "Arbitrary-Secret Module-LWE Recovery",
+      "construction": "A randomized algorithm recovers an arbitrary secret $s\\in R_q^k$ from the given $k+\\ell$ ring samples $(A,A^\\dagger s+e)$, for the stated error-energy and modulus-growth regime, without a restriction on the residue degree of $q$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Cyclotomic degree",
+          "domain": "A power of two tending to infinity."
+        },
+        {
+          "name": "k",
+          "meaning": "Equation module rank",
+          "domain": "Fixed integer $k\\ge1$."
+        },
+        {
+          "name": "ell",
+          "meaning": "Excess module rank",
+          "domain": "Fixed integer $\\ell\\ge1$."
+        },
+        {
+          "name": "n",
+          "meaning": "Scalar equation dimension",
+          "domain": "$n=kd$."
+        },
+        {
+          "name": "m",
+          "meaning": "Scalar relation dimension",
+          "domain": "$m=(k+\\ell)d$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Odd prime with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$."
+        },
+        {
+          "name": "a",
+          "meaning": "Noise growth exponent",
+          "domain": "Fixed $0\\le a<b$."
+        },
+        {
+          "name": "b",
+          "meaning": "Modulus growth exponent",
+          "domain": "Fixed $b>a$."
+        },
+        {
+          "name": "sigma",
+          "meaning": "Error norm scale",
+          "domain": "$\\sigma\\ge1$, $\\ln(2+\\sigma)=(\\ln n)^{a+o(1)}$ and $\\Pr[\\|e\\|>\\sigma\\sqrt m]=o(1)$."
+        },
+        {
+          "name": "xi",
+          "meaning": "Complexity slack",
+          "domain": "Arbitrary fixed $\\xi>0$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-youmans2026-theorem-7",
+          "values": {
+            "d": "d",
+            "k": "k",
+            "ell": "ell",
+            "n": "kd",
+            "m": "(k+ell)d",
+            "q": "q",
+            "a": "a",
+            "b": "b",
+            "sigma": "sigma",
+            "xi": "xi"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "youmans2026-module-sis-lwe",
+          "locator": "Inspected PDF/printed pp. 20–22, shared hypotheses (7)–(8), Algorithm 2 and Theorem 7; pp. 3–4, complexity conventions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bit-operations"
+          },
+          "memory": {
+            "expression": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bits"
+          }
+        },
+        "constraints": [
+          "A power of two tending to infinity.",
+          "Fixed integer $k\\ge1$.",
+          "Fixed integer $\\ell\\ge1$.",
+          "$n=kd$.",
+          "$m=(k+\\ell)d$.",
+          "Odd prime with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$.",
+          "Fixed $0\\le a<b$.",
+          "Fixed $b>a$.",
+          "$\\sigma\\ge1$, $\\ln(2+\\sigma)=(\\ln n)^{a+o(1)}$ and $\\Pr[\\|e\\|>\\sigma\\sqrt m]=o(1)$.",
+          "Arbitrary fixed $\\xi>0$.",
+          "The error vector is independent of the public matrix A. Its coordinates need not be independent; the secret is arbitrary.",
+          "No prescribed residue degree or splitting pattern of the prime modulus is required."
+        ],
+        "success": "$1-o(1)$",
+        "accounting": "Worst-case bit operations with the fixed sample supply; no extra sample oracle. Worst-case space for the same algorithm and parameter assignment."
+      }
+    },
+    {
+      "id": "mlwe-youmans2026-theorem-8-family",
+      "title": "Short-Secret Module-LWE with Few Samples",
+      "construction": "For each fixed low-energy secret/error pair independent of the uniform matrix, a randomized search algorithm recovers $s\\bmod q$ from $\\ell$ ring samples, allowing growing module ranks when the source depth parameter $\\Upsilon$ tends to infinity.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Cyclotomic degree",
+          "domain": "A power of two; $R=\\mathbb Z[x]/(x^d+1)$."
+        },
+        {
+          "name": "k",
+          "meaning": "Secret module rank",
+          "domain": "Integer $k\\ge1$, possibly growing."
+        },
+        {
+          "name": "ell",
+          "meaning": "Ring sample count",
+          "domain": "Integer $\\ell\\ge1$, possibly growing, with $\\ell\\le C_+k$."
+        },
+        {
+          "name": "n",
+          "meaning": "Scalar secret dimension",
+          "domain": "$n=kd\\to\\infty$."
+        },
+        {
+          "name": "m",
+          "meaning": "Secret and error dimension",
+          "domain": "$m=(k+\\ell)d$."
+        },
+        {
+          "name": "B",
+          "meaning": "Joint energy constant",
+          "domain": "Fixed $B\\ge1$ with $\\|s\\|^2+\\|e\\|^2\\le B^2m$."
+        },
+        {
+          "name": "kappa",
+          "meaning": "Prime modulus exponent",
+          "domain": "Fixed $\\kappa>1/2$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Prime $q=n^{\\kappa+o(1)}$."
+        },
+        {
+          "name": "Cplus",
+          "meaning": "Sample to rank constant",
+          "domain": "Fixed $C_+\\ge1$."
+        },
+        {
+          "name": "xi",
+          "meaning": "Complexity slack",
+          "domain": "Arbitrary fixed $\\xi>0$."
+        },
+        {
+          "name": "Upsilon",
+          "meaning": "Sampling depth parameter",
+          "domain": "$\\Upsilon=\\frac{\\ell}{k+\\ell}\\ln(q/\\sqrt{\\ell d})\\to\\infty$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-youmans2026-theorem-8",
+          "values": {
+            "d": "d",
+            "k": "k",
+            "ell": "ell",
+            "n": "kd",
+            "m": "(k+ell)d",
+            "B": "B",
+            "kappa": "kappa",
+            "q": "q",
+            "Cplus": "Cplus",
+            "xi": "xi",
+            "Upsilon": "ell/(k+ell)*ln(q/sqrt(ell*d))"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "youmans2026-module-sis-lwe",
+          "locator": "Inspected PDF/printed pp. 22–24, Section 5.6, Lemma 23, Theorem 8 and its search proof; pp. 3–4, complexity conventions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{(\\frac12+\\xi)n/\\ln\\Upsilon}$",
+            "unit": "bit-operations"
+          },
+          "memory": {
+            "expression": "$2^{(\\frac12+\\xi)n/\\ln\\Upsilon}$",
+            "unit": "bits"
+          }
+        },
+        "constraints": [
+          "A power of two; $R=\\mathbb Z[x]/(x^d+1)$.",
+          "Integer $k\\ge1$, possibly growing.",
+          "Integer $\\ell\\ge1$, possibly growing, with $\\ell\\le C_+k$.",
+          "$n=kd\\to\\infty$.",
+          "$m=(k+\\ell)d$.",
+          "Fixed $B\\ge1$ with $\\|s\\|^2+\\|e\\|^2\\le B^2m$.",
+          "Fixed $\\kappa>1/2$.",
+          "Prime $q=n^{\\kappa+o(1)}$.",
+          "Fixed $C_+\\ge1$.",
+          "Arbitrary fixed $\\xi>0$.",
+          "$\\Upsilon=\\frac{\\ell}{k+\\ell}\\ln(q/\\sqrt{\\ell d})\\to\\infty$.",
+          "The theorem is uniform over each fixed admissible (s,e); averaging also covers distributions independent of A that satisfy the joint energy bound with probability 1−o(1).",
+          "No residue-degree restriction; the same fixed constants and sample parameters govern time, space and success."
+        ],
+        "success": "$1-o(1)$",
+        "accounting": "Worst-case bit complexity, with the supplied ℓ ring samples only. Worst-case space, coupled to exactly the same depth Υ and slack."
+      }
+    },
+    {
+      "id": "mlwe-ghh2026-theorem-8-4-family",
+      "title": "Short-Secret Recovery with Matrix-Dependent Noise",
+      "construction": "For the prime-modulus cyclotomic module family of Definition 8.1, the low-energy recovery algorithm returns the original integer secret from $k$ ring equations in expected subexponential time and space. The joint secret/error law may depend on the public matrix.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Cyclotomic degree",
+          "domain": "A power of two tending to infinity."
+        },
+        {
+          "name": "k",
+          "meaning": "Square module rank",
+          "domain": "Fixed integer $k\\ge1$."
+        },
+        {
+          "name": "n",
+          "meaning": "Scalar secret dimension",
+          "domain": "$n=kd$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Odd prime with $\\ln q\\le(\\ln n)^c$ and constant residue degree; these conditions force $q=\\Omega(n)$."
+        },
+        {
+          "name": "delta",
+          "meaning": "Residue degree",
+          "domain": "Fixed $\\delta=\\operatorname{ord}_{2d}(q)$."
+        },
+        {
+          "name": "c",
+          "meaning": "Modulus bit-growth constant",
+          "domain": "Fixed positive $c$ with $\\ln q\\le(\\ln n)^c$."
+        },
+        {
+          "name": "V",
+          "meaning": "Energy envelope",
+          "domain": "Deterministic rational $V\\ge1$ of polynomial bit length, fixed before drawing $A$, with $\\Pr[\\|s\\|^2+\\|e\\|^2>nV]\\le p_E$."
+        },
+        {
+          "name": "U",
+          "meaning": "Coefficient energy scale",
+          "domain": "$U=\\sqrt V$."
+        },
+        {
+          "name": "pE",
+          "meaning": "Energy-tail probability bound",
+          "domain": "$0\\le p_E\\le1$ bounds the joint energy-tail probability."
+        },
+        {
+          "name": "D",
+          "meaning": "Algorithm depth parameter",
+          "domain": "$D=\\ln\\!\\left(\\frac{\\ln(q/\\sqrt n)}{1+\\ln U}\\right)\\to\\infty$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-ghh2026-theorem-8-4",
+          "values": {
+            "d": "d",
+            "k": "k",
+            "n": "kd",
+            "q": "q",
+            "delta": "ord_(2d)(q)",
+            "c": "c",
+            "V": "V",
+            "U": "sqrt(V)",
+            "pE": "pE",
+            "D": "ln(ln(q/sqrt(n))/(1+ln(U)))"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "gao-han-hu2026-lattice-families-v1",
+          "locator": "arXiv v1 PDF/printed pp. 40–41, Definition 8.1; pp. 44–45, Theorem 8.4, proof and Lemma 8.5; p. 29, Theorem 5.1; Appendix A, finite arithmetic."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{(\\frac12+o(1))n/D}$",
+            "unit": "paper-defined-algorithm-steps"
+          },
+          "memory": {
+            "expression": "$2^{(\\frac12+o(1))n/D}$",
+            "unit": "paper-defined-space"
+          }
+        },
+        "constraints": [
+          "A power of two tending to infinity.",
+          "Fixed integer $k\\ge1$.",
+          "$n=kd$.",
+          "Odd prime with $\\ln q\\le(\\ln n)^c$ and constant residue degree; these conditions force $q=\\Omega(n)$.",
+          "Fixed $\\delta=\\operatorname{ord}_{2d}(q)$.",
+          "Fixed positive $c$ with $\\ln q\\le(\\ln n)^c$.",
+          "Deterministic rational $V\\ge1$ of polynomial bit length, fixed before drawing $A$, with $\\Pr[\\|s\\|^2+\\|e\\|^2>nV]\\le p_E$.",
+          "$U=\\sqrt V$.",
+          "$0\\le p_E\\le1$ bounds the joint energy-tail probability.",
+          "$D=\\ln\\!\\left(\\frac{\\ln(q/\\sqrt n)}{1+\\ln U}\\right)\\to\\infty$.",
+          "Fixed module rank and constant prime residue degree are part of the family; no arbitrary-splitting generalization is made.",
+          "The joint law of the integer secret and error may depend on A; only the stated energy envelope and tail bound are required."
+        ],
+        "success": "$1-p_E-o(1)$",
+        "accounting": "Expected time, not a worst-case cap. Theorem 5.1 and finite-precision procedures in Appendix A underlie the source's bound; no conversion to cipher evaluations. Expected space as stated in Theorem 8.4, with the same depth D as time; not an estimate of physical bytes for an implementation."
+      }
+    },
+    {
+      "id": "mlwe-bjrw2023-theorem-3-1-family",
+      "title": "Hardness Transfer to Uniform Bounded Secrets",
+      "construction": "Theorem 3.1 transfers the joint hardness of standard-secret search Module-LWE at width $\\beta q$ and $d$-secret decision Module-LWE at width $\\alpha q$ to uniform $\\eta$-bounded-secret search Module-LWE at rank $d$. The decision-hardness premise is part of the statement, not an unmentioned free oracle.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Number field degree",
+          "domain": "$[K:\\mathbb Q]=n$, $K=\\mathbb Q(\\zeta)$ and $\\mathcal O_K=\\mathbb Z[\\zeta]$."
+        },
+        {
+          "name": "k",
+          "meaning": "Source module rank",
+          "domain": "Positive integer $k$."
+        },
+        {
+          "name": "d",
+          "meaning": "Target module rank",
+          "domain": "Positive $d=\\operatorname{poly}(n)$ with $d\\log_2(2\\eta+1)\\ge k\\log_2q+\\Omega(\\log_2n)$."
+        },
+        {
+          "name": "m",
+          "meaning": "Ring sample count",
+          "domain": "Positive $m=\\operatorname{poly}(n)$, preserved by the reduction."
+        },
+        {
+          "name": "eta",
+          "meaning": "Coefficient secret bound",
+          "domain": "Positive integer $\\eta$; target secret uniform in the coefficient box $S_\\eta^d$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime modulus",
+          "domain": "Positive prime q, preserved by the reduction."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Source decision noise scale",
+          "domain": "$\\alpha>0$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Search noise scale",
+          "domain": "$\\beta\\ge\\alpha d\\sqrt m\\,\\|V\\|_2\\,\\eta\\sqrt n\\,\\log_2n$ and $\\beta q\\ge\\eta_\\varepsilon(R^m)$."
+        },
+        {
+          "name": "Vnorm",
+          "meaning": "Embedding matrix spectral norm",
+          "domain": "$\\|V\\|_2$ for the source's Vandermonde embedding matrix; $\\sqrt n$ for power-of-two cyclotomics."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Smoothing parameter tolerance",
+          "domain": "$\\varepsilon\\in(0,1/2)$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-bjrw2023-theorem-3-1",
+          "values": {
+            "n": "n",
+            "k": "k",
+            "d": "d",
+            "m": "m",
+            "eta": "eta",
+            "q": "q",
+            "alpha": "alpha",
+            "beta": "beta",
+            "Vnorm": "||V||_2",
+            "epsilon": "epsilon"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "boudgoust-jeudy-roux-langlois-wen2023-short-distributions",
+          "locator": "Publisher PDF pp. 21–23, Theorem 3.1 and its hybrid proof; Section 2.5, discrete search/decision Module-LWE and short-secret definitions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}(\\text{input length})$",
+            "unit": "oracle-reduction-steps"
+          }
+        },
+        "constraints": [
+          "$[K:\\mathbb Q]=n$, $K=\\mathbb Q(\\zeta)$ and $\\mathcal O_K=\\mathbb Z[\\zeta]$.",
+          "Positive integer $k$.",
+          "Positive $d=\\operatorname{poly}(n)$ with $d\\log_2(2\\eta+1)\\ge k\\log_2q+\\Omega(\\log_2n)$.",
+          "Positive $m=\\operatorname{poly}(n)$, preserved by the reduction.",
+          "Positive integer $\\eta$; target secret uniform in the coefficient box $S_\\eta^d$.",
+          "Positive prime q, preserved by the reduction.",
+          "$\\alpha>0$.",
+          "$\\beta\\ge\\alpha d\\sqrt m\\,\\|V\\|_2\\,\\eta\\sqrt n\\,\\log_2n$ and $\\beta q\\ge\\eta_\\varepsilon(R^m)$.",
+          "$\\|V\\|_2$ for the source's Vandermonde embedding matrix; $\\sqrt n$ for power-of-two cyclotomics.",
+          "$\\varepsilon\\in(0,1/2)$.",
+          "The hardness implication uses both search M-SLWE at width $\\beta q$ and $d$-secret decision M-LWE at width $\\alpha q$; retaining only the search premise would change the theorem.",
+          "The target bounded secret is uniform, not an arbitrary distribution on small coefficients."
+        ],
+        "success": "The selected theorem states a hardness reduction, not a numerical whole-reduction success probability. Its hybrid proof relates source and target advantages and includes statistical and Rényi-divergence losses.",
+        "accounting": "Probabilistic polynomial-time reduction overhead under the stated polynomial parameter lengths; excludes running time of the required solver. No separate memory bound is stated for the selected theorem's complete reduction."
+      }
+    }
+  ],
+  "standalone_result_ids": [],
+  "coverage": {
+    "search_cutoff": "2026-12-01",
+    "comparison_as_of": "2026-12-01",
+    "selection": "Selected direct algorithms and explicitly directed hardness reductions for this problem, including the November 2026 lattice release and source-checked related literature. Each configuration retains its own input distribution, parameters, resources and guarantees.",
+    "source_ids": [
+      "anthropic2026-galactic-lattices",
+      "langlois-stehle2015-module-lattices-manuscript",
+      "youmans2026-module-sis-lwe",
+      "gao-han-hu2026-lattice-families-v1",
+      "boudgoust-jeudy-roux-langlois-wen2023-short-distributions"
+    ],
+    "exhaustive": false,
+    "latest_or_best_known_claim": false,
+    "not_yet_covered": [
+      "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
+      "Next extract the short-distribution decision/bounded-error branches under explicit search-versus-decision contracts, then follow the low-sample decision-LWE predecessor chain. Keep fixed-rank and growing-rank hypotheses distinct."
+    ],
+    "exclusions": []
+  }
+}

@@ -6,7 +6,7 @@ import {mkdtempSync, readFileSync, writeFileSync, rmSync, renameSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {build} from 'esbuild';
-import {writeProblemFixture, problemResultFixture} from '../helpers/problem-analysis-fixtures.mjs';
+import {writeProblemFixture, problemResultFixture, problemPresentationFixture} from '../helpers/problem-analysis-fixtures.mjs';
 import {resultFixture} from '../helpers/result-model-fixtures.mjs';
 
 const require = createRequire(import.meta.url), root = resolve('.');
@@ -70,6 +70,58 @@ test('Node and bundled-browser comparison give identical hard-problem decisions'
   assert.deepEqual(browser.compareReportedCosts(a, b), compareReportedCosts(a, b));
 });
 
+function latticeFixture() {
+  const r = problemResultFixture('synthetic-lattice-reduction');
+  r.schema_version = 2; r.goal = 'hardness_reduction'; r.result_kind = 'reduction';
+  r.target = {kind: 'hard_problem', problem_id: 'lwe', input_class: 'lwe_distribution', description: 'Synthetic LWE oracle target.', parameters: r.target.parameters};
+  r.setting.model = 'oracle_assisted'; r.setting.input_access = 'public_samples'; r.setting.auxiliary_information = ['Synthetic qualifying solver.'];
+  r.reduction = {from: {problem_id: 'sivp', variant: 'Synthetic search problem', parameters: 'Synthetic rank n.'},
+    to: {problem_id: 'lwe', variant: 'Synthetic decision oracle', parameters: 'Synthetic parameters.'},
+    oracle_model: 'Synthetic oracle queries.', guarantee: 'Synthetic reduction guarantee.'};
+  r.evidence[0].fields.push('/reduction');
+  return r;
+}
+
+test('lattice v2 reductions preserve direction, solver access and independent algorithm sections', () => {
+  const r = latticeFixture();
+  assert(valid(r), ajv.errorsText(valid.errors)); assert.deepEqual(problemResultErrors(r), []);
+  assert.equal(sectionFor(r), 'reductions');
+  assert.equal(compareReportedCosts(r, structuredClone(r)).relation, 'incomparable');
+  for (const mutate of [r => {r.schema_version = 1;}, r => {r.target.modulus_bits = 32;},
+    r => {r.reduction.to.problem_id = 'sis';}, r => {r.reduction.from.problem_id = 'unknown';},
+    r => {delete r.reduction;}, r => {r.goal = 'recover_lwe_secret';},
+    r => {r.setting.model = 'randomized';}, r => {r.setting.auxiliary_information = [];},
+    r => {r.setting.input_access = 'public_integer';}]) {
+    const next = structuredClone(r); mutate(next); assert(problemResultErrors(next).length, JSON.stringify(next));
+  }
+  const algorithm = structuredClone(r); delete algorithm.reduction;
+  algorithm.result_kind = 'algorithm'; algorithm.goal = 'recover_lwe_secret';
+  algorithm.setting.computation = 'quantum'; algorithm.setting.model = 'quantum';
+  assert.deepEqual(problemResultErrors(algorithm), []); assert.equal(sectionFor(algorithm), 'quantum');
+  assert.equal(compareReportedCosts(r, algorithm).relation, 'incomparable');
+});
+
+test('directed reductions export once, preserve endpoint evidence and reject undefined endpoints', t => {
+  const f = fixture(t), r = latticeFixture(), catalog = structuredClone(f.problemCatalog);
+  edit(join(f.root, 'data/primitives/catalog.json'), p => {p.hard_problems.push({id: 'lwe'}, {id: 'sivp'});});
+  catalog.problem_id = 'lwe'; catalog.records = [r.id]; catalog.families = []; catalog.standalone_result_ids = [r.id];
+  catalog.ingestion_batches[0].id = 'synthetic-lattice-batch'; catalog.ingestion_batches[0].new_records = [r.id];
+  catalog.ingestion_batches[0].provenance_receipt = 'provenance/reviews/synthetic-lattice-batch.json';
+  const receipt = read(join(f.directory, f.problemCatalog.ingestion_batches[0].provenance_receipt));
+  receipt.batch_id = 'synthetic-lattice-batch'; receipt.decisions[0].result_ids = [r.id];
+  f.write(catalog.ingestion_batches[0].provenance_receipt, receipt);
+  f.write(`problem-results/${r.id}.json`, r); f.write('problem-analyses/lwe.json', catalog);
+  exportPublishedDataset(f.root);
+  const data = validatePublishedDataset(f.root).data;
+  assert.equal(data.problemAnalyses.flatMap(c => c.results).filter(p => p.id === r.id).length, 1);
+  assert.deepEqual(data.problemAnalyses.find(c => c.problem_id === 'lwe').results[0].reduction, r.reduction);
+  const bad = structuredClone(r); bad.reduction.from.problem_id = 'bdd'; f.write(`problem-results/${r.id}.json`, bad);
+  assert.throws(() => validateDataset(f.root), /Unknown reduction endpoint/);
+  bad.reduction.from.problem_id = 'sivp'; bad.evidence[0].fields = bad.evidence[0].fields.filter(p => p !== '/reduction');
+  f.write(`problem-results/${r.id}.json`, bad);
+  assert.throws(() => validateDataset(f.root), /missing directed reduction evidence/);
+});
+
 test('problem records, family parameters, provenance and counts round-trip without the private corpus', t => {
   const f = fixture(t); assert.equal(validateDataset(f.root).problemAnalyses[0].results.length, 1);
   const summary = exportPublishedDataset(f.root);
@@ -116,4 +168,58 @@ test('new unused nested problem fields need explicit publication classification'
   edit(join(f.output, name), r => {r.target.curator_note = 'Synthetic internal research discussion';});
   edit(join(f.output, 'publication.json'), p => {p.files[name] = hash(readFileSync(join(f.output, name))); p.data_sha256 = hash(json(p.files));});
   assert.throws(() => validatePublishedDataset(f.root), /internal field in public data/);
+});
+
+test('problem presentation requires scoped evidence and a qualified reported time summary', () => {
+  const r = problemResultFixture(); r.presentation = problemPresentationFixture();
+  assert(valid(r), ajv.errorsText(valid.errors)); assert.deepEqual(problemResultErrors(r), []);
+  for (const mutate of [p => {delete p.evidence;}, p => {p.evidence = [];}, p => {p.conditions = [];},
+    p => {delete p.time_summary.condition;}, p => {p.time_summary.automatic_ranking = true;}]) {
+    const next = structuredClone(r); mutate(next.presentation); assert.equal(valid(next), false);
+  }
+  const bad = structuredClone(r); bad.presentation.evidence[0].source_id = 'unrelated-source';
+  assert(problemResultErrors(bad).some(e => /Presentation evidence/.test(e)));
+  bad.presentation = structuredClone(r.presentation); bad.resources.time.status = 'not_reported';
+  assert(problemResultErrors(bad).some(e => /time summary/.test(e)));
+  assert.deepEqual(compareReportedCosts(r, problemResultFixture()), compareReportedCosts(problemResultFixture(), problemResultFixture()), 'Editorial annotations cannot change comparison semantics');
+});
+
+test('presentation round-trips independently without changing scientific fields', t => {
+  const f = fixture(t); f.problemRecord.presentation = problemPresentationFixture();
+  f.write(`problem-results/${f.problemRecord.id}.json`, f.problemRecord);
+  exportPublishedDataset(f.root); checkExport(f.root);
+  renameSync(f.directory, join(f.root, 'research-unavailable'));
+  const r = validatePublishedDataset(f.root).data.problemAnalyses[0].results[0];
+  assert.deepEqual(r.presentation, f.problemRecord.presentation);
+  delete r.presentation;
+  assert.deepEqual(r, problemResultFixture());
+});
+
+test('nested presentation additions need publication permission even when unused', t => {
+  const f = fixture(t), schema = join(f.root, 'schemas/cryptanalysis/problem-result.schema.json');
+  exportPublishedDataset(f.root);
+  edit(schema, s => {s.properties.presentation.properties.time_summary.properties.private_note = {type: 'string'};});
+  assert.doesNotThrow(() => validateDataset(f.root));
+  assert.throws(() => createPublicationPolicy(f.root), /private_note: unclassified/);
+  assert.throws(() => exportPublishedDataset(f.root), /private_note: unclassified/);
+  assert.throws(() => validatePublishedDataset(f.root), /private_note: unclassified/);
+  edit(join(f.root, 'schemas/cryptanalysis/publication-fields.json'), p => {p.documents['problem-result'].internal.push('/presentation/time_summary/private_note');});
+  f.problemRecord.presentation = problemPresentationFixture();
+  f.problemRecord.presentation.time_summary.private_note = 'Synthetic private planning';
+  f.write(`problem-results/${f.problemRecord.id}.json`, f.problemRecord);
+  exportPublishedDataset(f.root);
+  assert.equal(validatePublishedDataset(f.root).data.problemAnalyses[0].results[0].presentation.time_summary.private_note, undefined);
+  const name = `problem-results/${f.problemRecord.id}.json`, hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  edit(join(f.output, name), r => {r.presentation.time_summary.private_note = 'Synthetic private planning';});
+  edit(join(f.output, 'publication.json'), p => {p.files[name] = hash(readFileSync(join(f.output, name))); p.data_sha256 = hash(json(p.files));});
+  assert.throws(() => validatePublishedDataset(f.root), /internal field in public data/);
+});
+
+test('public presentation evidence cannot cite an unrelated source after integrity receipts are recomputed', t => {
+  const f = fixture(t); f.problemRecord.presentation = problemPresentationFixture();
+  f.write(`problem-results/${f.problemRecord.id}.json`, f.problemRecord); exportPublishedDataset(f.root);
+  const name = `problem-results/${f.problemRecord.id}.json`, hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  edit(join(f.output, name), r => {r.presentation.evidence[0].source_id = 'unrelated-source';});
+  edit(join(f.output, 'publication.json'), p => {p.files[name] = hash(readFileSync(join(f.output, name))); p.data_sha256 = hash(json(p.files));});
+  assert.throws(() => validatePublishedDataset(f.root), /invalid problem semantics/);
 });

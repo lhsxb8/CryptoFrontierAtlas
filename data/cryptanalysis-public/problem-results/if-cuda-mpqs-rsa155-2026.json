@@ -6,6 +6,19 @@
   "result_kind": "computation_record",
   "goal": "complete_factorization",
   "statement": "Reported complete factorization of RSA-155 with GPU-assisted self-initializing quadratic sieving.",
+  "presentation": {
+    "conditions": [
+      "RSA-155 challenge: 512-bit modulus.",
+      "Fixed run configuration from Section V-G(c); GPU work and elapsed time are separate."
+    ],
+    "guarantee": "Two 78-digit prime factors, with product checks reported by the authors; not independently reproduced by Atlas.",
+    "evidence": [
+      {
+        "source_id": "januszewski-heinrichs2026-cuda-mpqs-v1",
+        "locator": "PDF pp. 8–9, Section V-G (RSA-155); PDF p. 3, Section IV-B host residuals; PDF p. 7, Table III."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

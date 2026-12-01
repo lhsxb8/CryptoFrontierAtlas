@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "complete_factorization",
   "statement": "Theorem 5.3 reduces complete factorization of special integers to amplified squarefree-part-or-prime extraction; Corollary 5.4 instantiates it quantumly.",
+  "presentation": {
+    "conditions": [
+      "Pairwise-distinct prime exponents; ordinary RSA semiprimes are outside this class.",
+      "Amplification $T=\\omega(\\log N)$; each amplified subroutine uses up to $T$ base calls."
+    ],
+    "guarantee": "Complete factorization of the declared special inputs with the stated amplification.",
+    "evidence": [
+      {
+        "source_id": "kahanamoku-meyer2026-jacobi-v4",
+        "locator": "PDF pp. 33–36 / printed pp. 31–34, Definition 5.1, Lemma 5.2, Theorem 5.3, Algorithm 5.1 and Corollary 5.4."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

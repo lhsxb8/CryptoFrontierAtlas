@@ -99,6 +99,28 @@ Comparisons preserve the scientific comparator's cross-surface rejection.
 
 ## Review
 
+Hard-problem result tables use four columns with type-specific meanings: algorithms
+show problem/conditions, resources and guarantees; reductions show directed
+endpoints, overhead and conditional guarantees; computations show instances,
+environments, resources and observed outcomes. The existing vertical sections
+remain, without additional tabs, filters or promotional panels.
+
+Reviewed presentation annotations may provide a short title, applicability notes,
+a guarantee summary and a qualified time headline. A headline never replaces the
+source expression, its units, bound/estimate qualifier or accounting. Missing
+annotations fall back to the recorded scientific text, not title/ID heuristics.
+All supplied resource coordinates remain visible, including memory, logical
+qubits, unknowns and conflicts. Overflowing resource expressions move to a
+full-width row immediately below their result, using the shared glyph-measurement
+hook; they are mounted once and never hidden behind a disclosure.
+
+Citation and research provenance share a quiet metadata line. Proved results do
+not receive a generic Theorem badge; their basis remains in detail metadata.
+Conditional, heuristic, oracle, memory-model and conflict qualifications remain
+visible. Resource details precede parameters. Source theorem identifiers stay in
+the scientific record and evidence, while explicit display titles may omit them.
+No cross-model winner or automatic complexity class is inferred.
+
 - Check English and Chinese at 320, 375, 768 and 1440 pixels.
 - Confirm chapter/entry hierarchy in color and grayscale.
 - Check complete long names, status labels and public/internal counts.

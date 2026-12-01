@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "nontrivial_factor",
   "statement": "Nontrivial-factor recovery from noisy quantum samples using the classical postprocessing of Theorem 4.5.",
+  "presentation": {
+    "conditions": [
+      "Short-vector conjecture and independent uniform additive sample noise.",
+      "Noise rate $p<1/70$, with all sample and Gaussian-radius constraints retained."
+    ],
+    "guarantee": "Nontrivial factor under the declared conjecture and sample-corruption model, not arbitrary adversarial noise.",
+    "evidence": [
+      {
+        "source_id": "ragavan-vaikuntanathan2025-noise-robust-v5",
+        "locator": "PDF pp. 17–19 / printed pp. 14–16, Section 4.2, Lemma 4.4 and Theorem 4.5."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

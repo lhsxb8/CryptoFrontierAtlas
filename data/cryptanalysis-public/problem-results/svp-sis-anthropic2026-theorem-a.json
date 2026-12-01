@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "id": "svp-sis-anthropic2026-theorem-a",
+  "title": "Search SVP to SIS · Theorem A(a)",
+  "method": "classical-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "An SIS oracle yields a lattice filtration approximation within $\\gamma=C\\beta\\sqrt{n\\log_2(nm/\\delta)}$; selecting the shortest returned vector solves search $\\mathrm{SVP}_\\gamma$.",
+  "presentation": {
+    "title": "Search SVP to SIS",
+    "conditions": [
+      "Classical access to an SIS solver succeeding with probability at least $\\delta$ on uniform matrices.",
+      "Modulus $q\\ge C\\beta\\sqrt{n\\log_2 n}$; SIS norm bound $\\beta$."
+    ],
+    "guarantee": "Approximate search SVP via the stronger lattice-filtration output, with $\\gamma=C\\beta\\sqrt{n\\log_2(nm/\\delta)}$. Requires the qualifying solver.",
+    "evidence": [
+      {
+        "source_id": "anthropic2026-search-svp-reductions",
+        "locator": "PDF/printed pp. 13–15, definitions and Theorem A(a); Section 7, proof of Theorem A(a)."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "sis",
+    "input_class": "sis_distribution",
+    "description": "The required oracle solves average-case $\\mathrm{SIS}_{n,m,q,\\beta}$: for uniform $A\\in\\mathbb Z_q^{n\\times m}$ return nonzero $z\\in\\mathbb Z^m$ with $Az=0\\bmod q$ and $\\|z\\|_2\\le\\beta$.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Lattice rank / SIS row count",
+        "domain": "Integer $n\\ge2$.",
+        "value": "n"
+      },
+      {
+        "name": "m",
+        "meaning": "SIS column count",
+        "domain": "Integer $m\\ge1$.",
+        "value": "m"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Integer $q\\ge2$; $q\\ge C\\beta\\sqrt{n\\log_2 n}$.",
+        "value": "q"
+      },
+      {
+        "name": "beta",
+        "meaning": "SIS Euclidean norm bound",
+        "domain": "$\\beta\\ge1$, $\\beta^2\\in\\mathbb Z$.",
+        "value": "beta"
+      },
+      {
+        "name": "delta",
+        "meaning": "SIS oracle success",
+        "domain": "Rational $0<\\delta\\le1$.",
+        "value": "delta"
+      },
+      {
+        "name": "C",
+        "meaning": "Absolute theorem constant",
+        "domain": "Existential absolute constant; shared within this theorem.",
+        "value": "C"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_matrix",
+    "assumptions": [],
+    "auxiliary_information": [
+      "Classical queries to an SIS solver. The running-time bound applies for every oracle; output correctness requires the stated average-case success."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(b,m,1/\\delta)$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "b is input bit length. Classical oracle-reduction overhead, not the cost of constructing an SIS solver; no concrete exponent is supplied."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": null,
+    "expression": "$P\\ge1-2^{-n}$",
+    "basis": "source_proof",
+    "description": "Probability of the filtration guarantee, hence its SVP projection, using the qualifying SIS oracle.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the stated reduction guarantee and defining probability convention; not a local replay."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "anthropic2026-search-svp-reductions",
+      "locator": "PDF/printed pp. 13–15, definitions and Theorem A(a); Section 7, proof of Theorem A(a).",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Selected Theorem A(a) only; the CVP branch and other reductions are not additional configurations.",
+    "A hardness reduction does not break SIS and cannot be reversed into an SIS solver.",
+    "Fixed-revision formalization inspected, but no Atlas kernel/comparator replay."
+  ],
+  "related_result_ids": [],
+  "reduction": {
+    "from": {
+      "problem_id": "svp",
+      "variant": "Worst-case approximate search SVP, as a projection of the stronger filtration output",
+      "parameters": "Rank $n$, nonsingular rational basis; $\\gamma=C\\beta\\sqrt{n\\log_2(nm/\\delta)}$."
+    },
+    "to": {
+      "problem_id": "sis",
+      "variant": "Average-case Euclidean SIS",
+      "parameters": "$(n,m,q,\\beta)$ with success at least $\\delta$ on uniform matrices."
+    },
+    "oracle_model": "Classical queries to an SIS solver. The running-time bound applies for every oracle; output correctness requires the stated average-case success.",
+    "guarantee": "With $\\varepsilon=(\\delta/(nm))^C$, the full output consists of independent vectors with $L'\\subseteq\\operatorname{span}\\{v_i:\\|v_i\\|\\le C\\beta\\sqrt n\\,\\eta_\\varepsilon(L')\\}$ for every nonzero sublattice $L'\\subseteq L$. The SVP projection uses their shortest vector."
+  }
+}

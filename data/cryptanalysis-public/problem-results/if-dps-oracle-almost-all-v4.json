@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "nontrivial_factor",
   "statement": "With the specified elliptic-curve point-count-multiple oracle, Theorem 1.2 deterministically finds a nontrivial factor for almost all inputs in the bounded population.",
+  "presentation": {
+    "conditions": [
+      "Bounded input population $n\\le X$, with the stated exceptional-set bound.",
+      "Requires the MultEll point-count-multiple oracle; its computation is excluded from the time bound."
+    ],
+    "guarantee": "Deterministic guarantee for almost all inputs, not a randomized success probability for a chosen RSA integer.",
+    "evidence": [
+      {
+        "source_id": "dabrowski2023-oracle-factoring-v4",
+        "locator": "PDF/printed pp. 5–7, Definition 1.1, Theorem 1.2, Remark 1.5 and oracle-cost discussion; pp. 13–14, Algorithm 3.1."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

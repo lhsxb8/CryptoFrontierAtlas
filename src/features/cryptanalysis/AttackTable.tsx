@@ -13,6 +13,7 @@ import type { ResultFamilyView } from './model';
 import { attackName, readerText, recoveryScopeLabel, settingSummary } from './presentation';
 import { Conditions } from './Conditions';
 import { QuantumModelTags } from './QuantumModelTags';
+import { ResearchTags } from './ResearchTags';
 import { attackBlocks, attackRows, type AttackRow } from './attack-rows';
 import { useWideCosts } from './use-wide-costs';
 export { attackRows, attackBlocks, type AttackRow } from './attack-rows';
@@ -108,6 +109,7 @@ export function AttackTable({ views = [], rows: suppliedRows, sources, variant, 
                 <a className="a-result-title" href={resultHref(first.id, params)} title={title}><CitationLabel label={resultCitationLabel({ evidence: view.records.flatMap(item => item.evidence) }, sources)} /></a>
                 <span className="a-attack-name"><Formula expression={attackName(view)} /></span>
                 {publications.map(({ source }) => <a className="a-attack-publication" key={source.publication.url} href={sourceHref(source.id, variant.id)} title={source.title}>{publicationLabel(source)}</a>)}
+                <ResearchTags sources={publications.map(p => p.source)} resultIds={view.records.map(r => r.id)} />
                 {view.records.some(item => item.assessment.claim_status === 'source_conflict') && <span className="a-badge a-badge-warning">Source conflict</span>}
                 {view.records.some(item => item.assessment.primary_text !== 'checked') && <span className="a-badge">Review pending</span>}
                 <button className="a-text-button a-attack-detail-toggle" aria-expanded={open} aria-controls={`attack-details-${id}`} onClick={() => toggleDetails(id)}>{open ? 'Hide details' : 'Details'}</button>

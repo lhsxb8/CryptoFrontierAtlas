@@ -6,6 +6,19 @@
   "result_kind": "algorithm",
   "goal": "nontrivial_factor",
   "statement": "Conditional nontrivial-factor algorithm using independent multidimensional quantum samples and lattice postprocessing.",
+  "presentation": {
+    "conditions": [
+      "Requires a short vector in $L\\setminus L_0$ for the chosen small bases.",
+      "Main quantum step: odd composite inputs with at least two distinct prime factors."
+    ],
+    "guarantee": "Nontrivial-factor probability remains unresolved because the cited corollary and theorem proof disagree.",
+    "evidence": [
+      {
+        "source_id": "regev2024-quantum-factoring-v3",
+        "locator": "PDF/printed p. 3, Theorem 1.1; pp. 7–8, Corollary 4.5 and proof of Theorem 1.1."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

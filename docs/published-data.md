@@ -38,6 +38,19 @@ complete projected bytes.
 
 ## Extending a contract
 
+Public source annotations may disclose AI assistance and pinned Lean artifacts.
+Proof mappings must resolve to results that cite the source; both export and
+independent public validation enforce this. Author-reported proof availability
+does not change the recorded review or reproduction status. Directed reduction
+endpoints and guarantees are public scientific fields; ingestion receipts and
+the operational literature queue remain local.
+
+Hard-problem presentation annotations have explicit publication permissions for
+each title, condition, qualified time summary and evidence locator. They preserve
+the original statement, parameters, resources, success events and review status.
+Neither an annotation nor a short display title grants permission to publish a
+new nested field or changes a result's scientific comparison semantics.
+
 Before adding a field, classify its path in the publication policy:
 
 - `public`: retain the value. Public objects require classifications for their

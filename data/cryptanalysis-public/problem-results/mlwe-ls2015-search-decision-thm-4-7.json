@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-ls2015-search-decision-thm-4-7",
+  "title": "Module-LWE Search to Decision · LS15",
+  "method": "classical-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Classical probabilistic polynomial-time reduction from search Module-LWE with fixed noise in $\\Psi_{\\le\\alpha}$ to decision Module-LWE with noise drawn from $\\Upsilon_\\alpha$.",
+  "presentation": {
+    "title": "Module-LWE Search to Decision",
+    "conditions": [
+      "Cyclotomic field degree $n$ and module rank $d$; $N=nd$.",
+      "Prime splitting modulus $q\\equiv1\\bmod\\nu$, polynomial in $N$, and the specified Gaussian noise families."
+    ],
+    "guarantee": "Search-to-decision reduction using a decision solver with non-negligible average advantage; no numerical end-to-end probability is stated.",
+    "evidence": [
+      {
+        "source_id": "langlois-stehle2015-module-lattices-manuscript",
+        "locator": "Author manuscript PDF/printed p. 16, Theorem 4.7 second paragraph; pp. 20–22, Section 4.3; p. 8, noise-family definitions."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "Cyclotomic $K=\\mathbb Q(\\zeta_\\nu)$, $n=\\varphi(\\nu)$, $R=\\mathcal O_K$, dual module formulation, module rank $d$, total dimension $N=nd$.",
+    "parameters": [
+      {
+        "name": "nu",
+        "meaning": "Cyclotomic index",
+        "domain": "$K=\\mathbb Q(\\zeta_\\nu)$.",
+        "value": "nu"
+      },
+      {
+        "name": "n",
+        "meaning": "Field degree",
+        "domain": "$n=\\varphi(\\nu)$.",
+        "value": "phi(nu)"
+      },
+      {
+        "name": "d",
+        "meaning": "Module rank",
+        "domain": "Integer $d\\ge1$.",
+        "value": "d"
+      },
+      {
+        "name": "N",
+        "meaning": "Total dimension",
+        "domain": "$N=nd$.",
+        "value": "nd"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Noise bound",
+        "domain": "$0<\\alpha<1$ and $\\alpha q>2\\sqrt d\\,\\omega(\\sqrt{\\log n})$.",
+        "value": "alpha"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Prime, $q\\le\\operatorname{poly}(N)$, $q\\equiv1\\bmod\\nu$; shared known-factorization hypothesis retained.",
+        "value": "q"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Shared negligible parameter",
+        "domain": "$\\varepsilon(N)=N^{-\\omega(1)}$.",
+        "value": "epsilon"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [],
+    "auxiliary_information": [
+      "Classical decision solver with source-defined non-negligible average advantage for the decision noise family; not an arbitrary-noise solver."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(N,\\text{input length})$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Reduction overhead only; the required solver is not supplied as an unconditional algorithm."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate concrete memory bound in the selected statement; no zero-memory assumption."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "solve-source-problem-using-required-oracle",
+    "value": null,
+    "description": "No numerical primary success bound in the selected statement.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-01",
+      "scope": "Checked the theorem, definitions and identified proof passages."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "langlois-stehle2015-module-lattices-manuscript",
+      "locator": "Author manuscript PDF/printed p. 16, Theorem 4.7 second paragraph; pp. 20–22, Section 4.3; p. 8, noise-family definitions.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Directed reduction with exact source and oracle problems. Polynomial reduction overhead is not a solver-free attack cost."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Second clause only. The first, quantum Mod-GIVP reduction is not relabelled as ordinary SIVP.",
+    "Solving the worst-case side of a hardness reduction does not by itself solve average-case Module-LWE.",
+    "2015 journal association and inspected author-manuscript edition remain distinct."
+  ],
+  "related_result_ids": [
+    "mlwe-anthropic2026-theorem-9-1"
+  ],
+  "reduction": {
+    "from": {
+      "problem_id": "module-lwe",
+      "variant": "Search M-SLWE with fixed unknown elliptical Gaussian",
+      "parameters": "Any secret $s\\in(R^\\vee/qR^\\vee)^d$, fixed $\\psi\\in\\Psi_{\\le\\alpha}$, canonical-embedding widths at most $\\alpha$; polynomial samples."
+    },
+    "to": {
+      "problem_id": "module-lwe",
+      "variant": "Decision M-LWE with sampled elliptical Gaussian",
+      "parameters": "Uniform secret, $\\psi\\leftarrow\\Upsilon_\\alpha$: conjugate paired widths $r_j=r_{\\nu-j}=\\alpha\\sqrt{1+\\sqrt n\\,x_j}$ with independent $x_j\\sim\\Gamma(2,1)$."
+    },
+    "oracle_model": "Classical decision solver with source-defined non-negligible average advantage for the decision noise family; not an arbitrary-noise solver.",
+    "guarantee": "Theorem 4.7 gives a polynomial-time search-to-decision reduction under shared hypotheses and extra prime/splitting-modulus constraints; no numerical end-to-end probability in this clause."
+  }
+}

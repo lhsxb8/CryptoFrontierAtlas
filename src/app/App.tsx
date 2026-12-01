@@ -4,6 +4,7 @@ import ProblemExplorer from '../features/questions/Explorer';
 import { problems } from '../features/questions/data';
 import { analysisEnabled, ciphers, resultPoints, variants, problemAnalyses } from '../features/cryptanalysis/data';
 import { ProblemResultDetail } from '../features/cryptanalysis/ProblemAnalysis';
+import { problemResultTitle } from '../../lib/cryptanalysis/problem-results.cjs';
 import { ResultsPage, ResultDetail, ComparePage } from '../features/cryptanalysis';
 import { PortalPage, CipherDirectory, SourcesPage, CoveragePage, NotFound, PlannedCollection } from './atlas/pages';
 import { PrimitiveDirectory, PrimitivePage } from '../features/primitives/pages';
@@ -78,7 +79,7 @@ export default function App() {
     const scientific = route.domain !== 'asymmetric';
     const title = route.page === 'questions' && route.id ? problems.find(problem => problem.id === route.id)?.title
       : route.page === 'hard-problem' ? primitiveCatalog.hard_problems.find(problem => problem.id === route.id)?.name
-      : route.page === 'problem-result' ? problemAnalyses.find(c => c.problem_id === route.problemId)?.results.find(r => r.id === route.id)?.title
+      : route.page === 'problem-result' ? problemResultTitle(problemAnalyses.find(c => c.problem_id === route.problemId)?.results.find(r => r.id === route.id))
       : route.page === 'result' && route.id ? resultPoints.find(result => result.id === route.id)?.title
         : route.page === 'cipher' ? family?.name ?? (scientific ? ciphers.find(cipher => cipher.id === route.cipherId)?.name : undefined)
           : route.page === 'instance' ? (family && primitiveCatalog.instances.find(i => i.id === route.variantId && i.family_id === family.id)?.name) ?? (scientific ? variants.filter(variant => variant.id === route.variantId && variant.family === route.cipherId).map(variantLabel)[0] : undefined)

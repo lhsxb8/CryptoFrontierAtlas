@@ -6,6 +6,18 @@
   "result_kind": "algorithm",
   "goal": "complete_factorization",
   "statement": "Author-proved general deterministic factorization bound using quadratic-image restrictions and the large-order subroutine.",
+  "presentation": {
+    "conditions": [
+      "General positive integers with the stated preliminary reductions and recursion."
+    ],
+    "guarantee": "Complete factorization on the declared domain; asymptotic time bound.",
+    "evidence": [
+      {
+        "source_id": "stanica2026-quadratic-image-v1",
+        "locator": "PDF/printed pp. 20–22, Theorem 3.13, Equation (16) and its proof; p. 23, finite-size projection qualification."
+      }
+    ]
+  },
   "target": {
     "kind": "hard_problem",
     "problem_id": "integer-factorization",

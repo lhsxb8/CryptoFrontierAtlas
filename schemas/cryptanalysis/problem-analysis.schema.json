@@ -6,7 +6,7 @@
   "required": ["schema_version", "problem_id", "reviewed_on", "records", "families", "standalone_result_ids", "coverage"],
   "properties": {
     "schema_version": {"const": 1},
-    "problem_id": {"const": "integer-factorization"},
+    "problem_id": {"enum": ["integer-factorization", "lwe", "module-lwe", "sis", "module-sis", "svp", "sivp", "gap-svp", "cvp", "bdd"]},
     "reviewed_on": {"type": "string", "format": "date"},
     "records": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
     "families": {"type": "array", "items": {"$ref": "#/$defs/shared_family"}},
