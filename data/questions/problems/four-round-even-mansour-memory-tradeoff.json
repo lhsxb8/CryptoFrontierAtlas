@@ -4,6 +4,52 @@
   "group_id": "dinur-two-key-even-mansour",
   "title": "Memory minimum for the four-round Even--Mansour tradeoff curve",
   "summary": "Determine the least memory that can retain the source four-round two-key Even--Mansour attack curve, including the highlighted low-memory EC9 regime.",
+  "context": {
+    "setup": [
+      {
+        "id": "two-key-iterated-even-mansour",
+        "kind": "construction",
+        "title": "Public Permutations and a Two-Key Schedule",
+        "body": "Let $n$ be the block size and $N=2^n$. Sample two independent uniform secret $n$-bit keys $K_0,K_1$. A schedule $[s_0,\\ldots,s_r]$ specifies the whitening keys around $r$ independent uniform public permutations $F_i$ of $\\{0,1\\}^n$:\n$$\\begin{aligned}\nX_0&=P,\\\\\nX_i&=F_i(X_{i-1}\\oplus s_{i-1}),\\\\\nC&=X_r\\oplus s_r.\n\\end{aligned}$$\nHere $1\\le i\\le r$, and $\\oplus$ is bitwise XOR. The public permutations and their inverses are available to the attacker. Repeated entries in the schedule reuse the same secret key; they are not independent round keys. The last entry is output whitening, so four rounds require five schedule entries.",
+        "references": [
+          {
+            "label": "Dinur–Dunkelman–Keller–Shamir, Cryptanalysis of Iterated Even-Mansour Schemes with Two Keys",
+            "url": "https://eprint.iacr.org/2013/674",
+            "edition": "ePrint 2013/674, inspected 21-page conference-associated manuscript; ASIACRYPT 2014",
+            "locator": "Section 2 and Figure 1, p. 5; two-key model in Section 1"
+          }
+        ]
+      },
+      {
+        "id": "known-plaintext-total-cost",
+        "kind": "definition",
+        "title": "Known Plaintexts and Total Attack Cost",
+        "body": "The attacker receives $D$ known plaintext–ciphertext pairs under one fixed secret key pair and seeks key recovery. The model does not grant chosen-plaintext access. Let $T$ count all attack operations, including preprocessing, and let $M$ count stored block-sized values. The source suppresses multiplicative factors polynomial in $n$.\n\nThe benchmark tradeoff is\n$$T=N^2/D,\\qquad D\\le N.$$\nThe block domain has size $N$, but the two-key space has size $N^2$. A lower data requirement is not automatically a lower running time: attacks must be compared at the same $D$, with preprocessing included. The benchmark is an attack upper bound, not a proved universal lower bound.",
+        "references": [
+          {
+            "label": "Dinur–Dunkelman–Keller–Shamir, Cryptanalysis of Iterated Even-Mansour Schemes with Two Keys",
+            "url": "https://eprint.iacr.org/2013/674",
+            "edition": "ePrint 2013/674, inspected 21-page conference-associated manuscript; ASIACRYPT 2014",
+            "locator": "Section 2, p. 5; Section 6, items 1, 3 and 4, pp. 17–18"
+          }
+        ]
+      },
+      {
+        "id": "four-round-memory-benchmarks",
+        "kind": "definition",
+        "title": "The Four Nonweak Schedule Classes",
+        "body": "The nonweak four-round classes in the source are represented by\n$$\\begin{aligned}\n\\mathrm{EC6}:&\\ [K_0,K_1,K_1,K_1,K_0],\\\\\n\\mathrm{EC7}:&\\ [K_0,K_1,K_0,K_1,K_0],\\\\\n\\mathrm{EC8}:&\\ [K_0,K_1,K_0,K_1,K_1],\\\\\n\\mathrm{EC9}:&\\ [K_0,K_1,K_0,K_0,K_1].\n\\end{aligned}$$\nAll have the displayed time–data benchmark. The source's EC6–EC8 attacks use $M=D$. For EC9 the listed memory is $M=D$ when $D\\le\\sqrt N$, but $M=N$ when $\\sqrt N<D\\le N$. The latter range is the specific memory bottleneck: can memory decrease below $N$ without increasing $T=N^2/D$? These are the inspected edition's resource bounds; the optimization question asks for the least necessary memory, not merely a rearrangement of its existing attack.",
+        "references": [
+          {
+            "label": "Dinur–Dunkelman–Keller–Shamir, Cryptanalysis of Iterated Even-Mansour Schemes with Two Keys",
+            "url": "https://eprint.iacr.org/2013/674",
+            "edition": "ePrint 2013/674, inspected 21-page conference-associated manuscript; ASIACRYPT 2014",
+            "locator": "Table 2, p. 14; Section 5.2, p. 16; Section 6(4), pp. 17–18"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $N=2^n$ and consider the non-weak four-round two-key iterated Even--Mansour schedule classes analyzed by the source in the known-plaintext model. Determine the minimum asymptotic memory $M(D)$ for a key-recovery attack that retains total time $T=N^2/D$ (up to the source's ignored polynomial factors) for each admissible data size $D\\le N$. In particular, for EC9 with round-key sequence $[K_0,K_1,K_0,K_0,K_1]$ and $N^{1/2}<D\\le N$, decide whether an attack with $M<N$ and $T=N^2/D$ exists, or prove a matching lower bound on $M$."

@@ -4,9 +4,41 @@
   "group_id": "koelsch-inverse-function-open-problems",
   "title": "Inverse-plus-linearized permutations in characteristic three",
   "summary": "Determine whether two nonzero linearized polynomials can combine with inversion to form a permutation over a finite field of characteristic three.",
+  "context": {
+    "definitions": [
+      {
+        "id": "linearized-maps-and-zero-inversion",
+        "kind": "definition",
+        "title": "Linear Maps over a Ternary Extension Field",
+        "body": "On $\\mathbb F_{3^n}$ every $\\mathbb F_3$-linear map has a unique reduced representation\n$$L(x)=\\sum_{i=0}^{n-1}c_i x^{3^i},\\qquad c_i\\in\\mathbb F_{3^n}.$$\nNonzero means a nonzero induced map, equivalently at least one nonzero coefficient in this reduced representation. An unreduced polynomial such as $x^{3^n}-x$ is formally nonzero but induces the zero map and must not qualify.\n\nDefine $I(0)=0$ and $I(x)=x^{-1}$ for $x\\ne0$. The target expression is the map $L_1\\circ I+L_2$, where neither $L_1$ nor $L_2$ is zero; they need not individually be permutations. The question is whether their combined map is a bijection of the entire field.",
+        "references": [
+          {
+            "label": "Kölsch, On CCZ-Equivalence of the Inverse Function",
+            "url": "https://doi.org/10.1109/TIT.2021.3065068",
+            "edition": "IEEE Transactions on Information Theory 67(7), July 2021, pp. 4856–4862",
+            "locator": "Section I, Proposition 1 and zero-inverse convention; Section II-A, linearized representation; conclusion on characteristic three, pp. 4857–4858, 4862"
+          }
+        ]
+      },
+      {
+        "id": "characteristic-three-small-dimension-boundary",
+        "kind": "definition",
+        "title": "The Literal n = 1 Case Needs a Scope Audit",
+        "body": "The current statement allows $n=1$. On $\\mathbb F_3$, inversion with $I(0)=0$ equals the identity: the values at $0,1,2$ are $0,1,2$. Taking $L_1=L_2=\\mathrm{id}$ gives\n$$L_1(I(x))+L_2(x)=2x,$$\nwhose values are $0,2,1$, a permutation. Thus the literal all-dimensions existence question already admits this elementary example.\n\nThe source's brief characteristic-three closing question does not specify how to exclude this small case. Establishing its intended nontrivial dimension range is a separate scope/provenance task. This supplemental context exposes the mismatch rather than silently imposing $n>1$ or changing the recorded open status.",
+        "references": [
+          {
+            "label": "Kölsch, On CCZ-Equivalence of the Inverse Function",
+            "url": "https://doi.org/10.1109/TIT.2021.3065068",
+            "edition": "IEEE Transactions on Information Theory 67(7), July 2021, pp. 4856–4862",
+            "locator": "Conclusion, p. 4862; zero-inverse convention, p. 4857; explicit substitution in the prime field"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Does there exist an integer $n\\ge1$ and nonzero $\\mathbb F_3$-linearized polynomials $L_1,L_2$ over $\\mathbb F_{3^n}$ such that $$x\\longmapsto L_1(x^{-1})+L_2(x),\\qquad 0^{-1}:=0,$$ is a permutation of $\\mathbb F_{3^n}$? Construct one such permutation, or prove that none exists for any $n$ and any nonzero pair $(L_1,L_2)$."
+    "body": "Does there exist an integer $n\\ge1$ and nonzero $\\mathbb F_3$-linearized polynomials $L_1,L_2$ over $\\mathbb F_{3^n}$ such that $$\\begin{gathered}x\\longmapsto L_1(x^{-1})+L_2(x),\\\\0^{-1}:=0,\\end{gathered}$$ is a permutation of $\\mathbb F_{3^n}$? Construct one such permutation, or prove that none exists for any $n$ and any nonzero pair $(L_1,L_2)$."
   },
   "scope": {
     "domain": "Permutation polynomials formed from inversion and linearized polynomials in characteristic three",

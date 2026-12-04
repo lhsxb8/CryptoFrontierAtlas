@@ -4,6 +4,38 @@
   "group_id": "aggarwal-boddu-jain-quantum-split-state-open-questions",
   "title": "Quantum-proof security of the seeded extractor IExt",
   "summary": "Prove that the exact seeded extractor IExt is quantum-secure with parameters and reverse-sampling properties sufficient for the source's non-malleable-code construction.",
+  "context": {
+    "definitions": [
+      {
+        "id": "quantum-proof-seeded-test",
+        "kind": "definition",
+        "title": "An Independent Public Seed and Quantum Side Information",
+        "body": "Let $X$ be classical and $E$ quantum. A source with conditional min-entropy at least $k$ satisfies $\\rho_{XE}\\le2^{-k}I_X\\otimes\\sigma_E$ for some density operator $\\sigma_E$. Take $S$ uniform on $d$ bits, independent of $XE$, and put $O=\\operatorname{IExt}(X,S)$. The strong requirement is\n$$\\|\\rho_{OSE}-U_m\\otimes U_d\\otimes\\rho_E\\|_1\\le\\varepsilon.$$\nThe seed remains visible in the test. The norm is $\\operatorname{Tr}\\sqrt{T^\\dagger T}$, with no factor $1/2$. Bilinearity alone does not establish this guarantee for weak sources.",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain, Quantum Secure Non-Malleable Codes in the Split-State Model",
+            "url": "https://doi.org/10.1109/TIT.2023.3328839",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Definition 6, p. 355; proof overview, p. 353"
+          }
+        ]
+      },
+      {
+        "id": "reverse-sampling-fibers",
+        "kind": "definition",
+        "title": "Why the Specific Extractor Matters to the Encoder",
+        "body": "For fixed seed $s$ and output $o$, reverse sampling means sampling the source conditioned on $\\operatorname{IExt}(X,s)=o$. The named classical construction is bilinear and sends independent uniform source/seed inputs to exactly independent uniform output/seed values. Its linear fibers permit exact sampling. The quantum code instead uses a known quantum-secure Trevisan extractor and controls approximation error in the backtracking sampler. The requested substitution must preserve both quantum extraction and the enclosing sampler's error bounds. The original IExt formula and parameter theorem remain to be supplied from Chattopadhyay–Goyal–Li, reference [6].",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain, Quantum Secure Non-Malleable Codes in the Split-State Model",
+            "url": "https://doi.org/10.1109/TIT.2023.3328839",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Proof overview, pp. 352–353; linearity and sampling discussion"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\operatorname{IExt}:\\{0,1\\}^n\\times\\{0,1\\}^d\\to\\{0,1\\}^m$ be the exact bilinear seeded extractor used by Chattopadhyay, Goyal, and Li and identified in the source. For every cq state $\\rho_{XE}$ with $H_{\\min}(X\\mid E)\\ge k$ and an independent uniform seed $S$, prove the source's strong trace-distance bound $\\lVert\\rho_{\\operatorname{IExt}(X,S)SE}-U_m\\otimes U_d\\otimes\\rho_E\\rVert_1\\le\\varepsilon$ at the entropy, seed, output, and error parameters required by $\\mathrm{new\\text{-}2nmext\\text{-}q}$. Also show that substituting IExt preserves the efficient approximate reverse sampling and final non-malleable-code error bounds, or give a valid quantum-side-information counterexample."

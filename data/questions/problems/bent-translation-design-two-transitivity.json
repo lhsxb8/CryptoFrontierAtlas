@@ -4,9 +4,57 @@
   "group_id": "polujan-pott-bent-translation-designs",
   "title": "Two-transitive translation designs of Boolean bent functions",
   "summary": "Classify Boolean bent functions whose translation designs have 2-transitive automorphism groups by the proposed degree-three Maiorana-McFarland EA class.",
+  "context": {
+    "setup": [
+      {
+        "id": "support-development",
+        "kind": "construction",
+        "title": "Translation Design of a Bent Support",
+        "body": "Let $n$ be even and $f:\\mathbb F_2^n\\to\\mathbb F_2$ be bent. Its support is\n$$D_f=\\{x\\in\\mathbb F_2^n:f(x)=1\\}.$$\nThe points of $\\operatorname{dev}(D_f)$ are all elements of $\\mathbb F_2^n$; the blocks are the translates $D_f+t$ for $t\\in\\mathbb F_2^n$. Incidence means membership of a point in a block. Its automorphism group consists of point permutations carrying blocks to blocks. The action is 2-transitive if it can send any ordered pair of distinct points to any other such pair.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Support definition, p. 1028; Definition III.1, p. 1030; Open Problem V.2, p. 1035"
+          }
+        ]
+      },
+      {
+        "id": "extended-affine-equivalence",
+        "kind": "definition",
+        "title": "Extended-Affine Equivalence",
+        "body": "Two maps from $\\mathbb F_2^n$ to $\\mathbb F_2^m$ are EA-equivalent if\n$$F'=A_1\\circ F\\circ A_2+A_3,$$\nwhere $A_1$ is an invertible linear output map, $A_2$ an invertible affine input map, and $A_3$ an affine map from input to output. For Boolean functions, $A_1$ is the identity. An incidence-design isomorphism is more general than a prescribed affine change of these coordinates.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Section I-A, p. 1029"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "bent-components",
+        "kind": "definition",
+        "title": "Bent Boolean and Vectorial Functions",
+        "body": "For a Boolean function $f$ on $\\mathbb F_2^n$, let\n$$W_f(a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{f(x)+a\\cdot x}.$$\nIt is bent if $|W_f(a)|=2^{n/2}$ for every $a$. A map $F:\\mathbb F_2^n\\to\\mathbb F_2^m$ is vectorial bent if each nonzero component $x\\mapsto b\\cdot F(x)$ is bent. Here $n$ is even and $m\\le n/2$.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Section I-A, Definition I.1 and Remark I.2, pp. 1028–1029"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $n$ be even and let $f:\\mathbb F_2^n\\to\\mathbb F_2$ be bent. Prove or refute that $\\operatorname{Aut}(\\operatorname{dev}(D_f))$ is 2-transitive if and only if $f$ is EA-equivalent to a Maiorana--McFarland function $$f_0(x,y)=x\\cdot y+g(y),\\qquad x,y\\in\\mathbb F_2^{n/2},\\quad \\deg(g)\\le 3.$$"
+    "body": "Prove or refute the following equivalence for every even $n$ and every Boolean bent $f$: the automorphism group of $\\operatorname{dev}(D_f)$ is 2-transitive if and only if $f$ is EA-equivalent to\n$$f_0(x,y)=x\\cdot y+g(y),$$\nwhere $x,y\\in\\mathbb F_2^{n/2}$ and $g$ is a Boolean function of algebraic degree at most three. Degree is measured in the binary algebraic normal form."
   },
   "scope": {
     "domain": "Automorphism groups of translation designs derived from Boolean bent functions",

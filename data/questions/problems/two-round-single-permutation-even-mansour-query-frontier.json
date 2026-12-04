@@ -6,20 +6,21 @@
   "summary": "Determine the tight outer-versus-inner query-security boundary for two-round single-permutation Even--Mansour with a good one-master-key schedule.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $N=2^n$ and let $\\operatorname{EMSP}[n,2,\\gamma]$ be the source construction: one public random $n$-bit permutation is reused in both rounds, and the three round keys are derived from one $n$-bit master key by a good schedule $\\gamma$ in the sense of Definition 2. For a computationally unbounded adversary making $q_e$ adaptive two-sided cipher queries and $q_p$ adaptive two-sided permutation queries, determine the asymptotically tight boundary between negligible and non-negligible strong-PRP advantage throughout the still-open region of Figure 2, up to the source's polylogarithmic convention."
+    "body": "For the two-round single-permutation Even–Mansour construction and good one-master-key schedule defined above, determine the asymptotically tight strong-PRP query frontier as a function of the separate budgets $(q_e,q_p)$. Close the gaps between the historical sufficient-security bounds and generic-attack scale described here, up to the source's polylogarithmic convention. The remaining cases after recorded later progress are stated below."
   },
   "scope": {
     "domain": "Information-theoretic strong-PRP security of two-round single-permutation Even--Mansour",
     "assumptions": [
-      "One public random n-bit permutation is reused in both rounds",
-      "All three round keys are derived from one n-bit master key by a Definition 2 good schedule",
+      "One public random $n$-bit permutation is reused in both rounds.",
+      "All three round keys come from one $n$-bit master key through the good schedule defined above.",
       "The adversary is computationally unbounded and may query the cipher and public permutation adaptively in both directions"
     ],
     "parameters": [
-      "block length n and N=2^n",
-      "outer-cipher query count q_e",
-      "public-permutation query count q_p",
-      "Definition 2 good key schedule gamma"
+      "$n$: block length and master-key length in bits; $N=2^n$.",
+      "$\\gamma=(\\gamma_0,\\gamma_1,\\gamma_2)$: good schedule satisfying the bijectivity conditions in the setup.",
+      "$q_e$: total adaptive forward/inverse cipher queries.",
+      "$q_p$: total adaptive forward/inverse queries to the reused public permutation.",
+      "$\\operatorname{Adv}^{\\mathrm{cca}}_{\\mathrm{EMSP}}(q_e,q_p)$: maximum distinguishing probability gap at those two query budgets."
     ],
     "unresolved_remainder": "The 2019 attacks improve the attainable low-data and low-memory tradeoffs but explicitly leave a gap. Every remaining $(q_e,q_p)$ regime between the proved security bound and known attacks for the exact single-permutation, one-master-key construction still needs matching bounds."
   },
@@ -96,5 +97,67 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "two-round-emsp",
+        "title": "Construction and Good Schedule",
+        "body": "Let $N=2^n$. Let $P$ be a public uniform random permutation on $\\{0,1\\}^n$ and $k$ an independent uniform $n$-bit secret key. Define$$\\begin{aligned}x_0&=x\\oplus\\gamma_0(k),\\\\x_1&=\\gamma_1(k)\\oplus P(x_0),\\\\\\operatorname{EMSP}_k^P(x)&=\\gamma_2(k)\\oplus P(x_1).\\end{aligned}$$A good schedule has linear bijections $\\gamma_0,\\gamma_1,\\gamma_2$ on $\\mathbb F_2^n$, with $\\gamma_0\\oplus\\gamma_1$, $\\gamma_1\\oplus\\gamma_2$, and $\\gamma_0\\oplus\\gamma_1\\oplus\\gamma_2$ also bijective. XOR is pointwise: $(\\gamma_i\\oplus\\gamma_j)(k)=\\gamma_i(k)\\oplus\\gamma_j(k)$.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "§6.1, pp. 32–33; Definition 2"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "two-round-experiment",
+        "title": "The two query budgets",
+        "body": "A computationally unbounded adversary distinguishes $(\\operatorname{EMSP}_k^P,P)$ from $(R,P)$, where $R$ and $P$ are independent uniformly random permutations on $\\{0,1\\}^n$. Both interfaces accept adaptive forward and inverse queries. The separate budgets $q_e$ and $q_p$ count cipher and public-permutation queries, respectively. Strong-PRP advantage is the maximum absolute difference of output-one probabilities in the two experiments; it is not key-recovery probability.\nThe 2014 source leaves gaps between proofs controlling $q_eq_p/N$ at low $q_e$, or $(q_e+q_p)/N^{2/3}$ with polynomial-in-$n$ factors at intermediate $q_e$, and a generic attack using roughly $q_p=N/\\sqrt{q_e}$. Its proof becomes uninformative above the $N^{2/3}$ cipher-query scale. These are historical reference bounds; later progress is recorded separately below.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "§2.3, pp. 12–13; Figure 2, p. 6; Theorem 5, pp. 33–34"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "historical-emsp-bounds",
+        "title": "Historical Query Bounds (December 2014)",
+        "body": "Assume $n\\ge9$, $q_e,q_p\\ge9n$, and $4q_e+2q_p\\le N$. For $q_e\\le N^{1/3}$, the December 2014 source proves$$\\operatorname{Adv}\\le23N^{-1/3}+16q_eq_p/N.$$For $q_e\\ge N^{1/3}$, it proves$$\\begin{aligned}\n\\operatorname{Adv}&\\le10/N\\\\\n&\\quad+(23+6\\sqrt n)q_e/N^{2/3}\\\\\n&\\quad+(39+9\\sqrt n)q_p/N^{2/3}.\n\\end{aligned}$$These are sufficient upper bounds, not an exact characterization of security. The figure's leading exponents alone do not settle equality boundaries or suppressed polynomial factors.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "Theorem 5, pp. 33–34; Eqs. (21)–(22)"
+          }
+        ],
+        "kind": "theorem"
+      }
+    ],
+    "examples": [
+      {
+        "id": "two-round-schedule-example",
+        "title": "A good schedule for even block length",
+        "body": "For even $n$, split $k=(k_L,k_R)$ into equal halves. Choose $\\gamma_0=\\gamma_2=\\mathrm{id}$ and $\\gamma_1(k_L,k_R)=(k_R,k_L\\oplus k_R)$. Both $\\gamma_1$ and $\\mathrm{id}\\oplus\\gamma_1$ are bijections, so this satisfies the good-schedule conditions. It is one example, not a restriction of the question to this schedule.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "§6.1, p. 33, first orthomorphism example"
+          }
+        ]
+      }
+    ]
   }
 }

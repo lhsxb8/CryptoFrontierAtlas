@@ -4,6 +4,38 @@
   "group_id": "li-lin-affine-fsr-adjacency",
   "title": "Attainable linear complexities of de Bruijn sequences",
   "summary": "Characterize exactly which values in the known interval occur as linear complexities of binary de Bruijn sequences.",
+  "context": {
+    "setup": [
+      {
+        "id": "cyclic-words-and-linear-recurrences",
+        "kind": "definition",
+        "title": "De Bruijn Order and Linear Complexity",
+        "body": "A binary de Bruijn sequence of order $n$ is a periodic bit sequence $s=(s_i)$ of period $N=2^n$ such that every word in $\\mathbb F_2^n$ occurs exactly once among\n$$\\begin{gathered}(s_i,s_{i+1},\\ldots,s_{i+n-1}),\\\\0\\le i<N.\\end{gathered}$$\nIndices are taken modulo $N$, so words crossing the period boundary count. Its linear complexity $LC(s)$ is the smallest register length $L$ admitting coefficients $c_0,\\ldots,c_{L-1}\\in\\mathbb F_2$ with\n$$s_{i+L}=\\sum_{j=0}^{L-1}c_j s_{i+j}\\quad\\text{for every }i.$$\nThe feedback used to generate a de Bruijn sequence need not be linear. $LC(s)$ measures the shortest linear recurrence for the resulting sequence, not that nonlinear register's order $n$.",
+        "references": [
+          {
+            "label": "Li–Lin, The Adjacency Graphs of FSRs With Affine Characteristic Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120841",
+            "edition": "IEEE Transactions on Information Theory 68(1), January 2022; inspected journal edition",
+            "locator": "Section I and Section II-A, pp. 649–650"
+          }
+        ]
+      },
+      {
+        "id": "attainable-linear-complexities",
+        "kind": "definition",
+        "title": "An Attainability Spectrum, Not a Sequence Count",
+        "body": "For $n\\ge3$, the inspected source records\n$$2^{n-1}+n\\le LC(s)\\le2^n-1.$$\nThe target set $S_n$ contains those integers in this interval that occur as linear complexities. A sequence witnessing one value settles only that value; counting all de Bruijn cycles does not determine $S_n$. Cyclic shifts have the same linear complexity.",
+        "references": [
+          {
+            "label": "Li–Lin, The Adjacency Graphs of FSRs With Affine Characteristic Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120841",
+            "edition": "IEEE Transactions on Information Theory 68(1), January 2022; inspected journal edition",
+            "locator": "Section I, linear-complexity paragraph, p. 650"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every admissible order $n\\ge 3$, define $S_n=\\{LC(s):s\\text{ is a binary de Bruijn sequence of order }n\\}$. Determine $S_n$ exactly. In particular, decide for every integer $L$ satisfying $2^{n-1}+n\\le L\\le 2^n-1$ whether there is an order-$n$ de Bruijn sequence $s$ with $LC(s)=L$."

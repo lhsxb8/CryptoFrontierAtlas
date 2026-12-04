@@ -4,6 +4,38 @@
   "group_id": "carlet-13-3-14",
   "title": "Affine derivatives of nonquadratic bent Boolean functions",
   "summary": "For even dimension, determine the largest number of distinct affine derivatives of a nonquadratic bent Boolean function.",
+  "context": {
+    "setup": [
+      {
+        "id": "bentness-and-affine-derivatives",
+        "kind": "definition",
+        "title": "Affine Derivative Directions of a Bent Function",
+        "body": "For even $n$, a Boolean function $f:\\mathbb F_2^n\\to\\mathbb F_2$ is bent when\n$$\\left|\\sum_x(-1)^{f(x)+b\\cdot x}\\right|=2^{n/2}$$\nfor every $b\\in\\mathbb F_2^n$.\nIts algebraic degree is the largest monomial size in its algebraic normal form. Nonquadratic here means degree greater than two. For a direction $a$, define $D_af(x)=f(x+a)+f(x)$ and\n$$A_f=\\{a:D_af\\text{ is affine}\\}.$$\nAffine means $D_af(x)=b\\cdot x+c$ for some $b\\in\\mathbb F_2^n$, $c\\in\\mathbb F_2$ and every $x$. The zero direction is included. The affine description allows a constant term, not just a homogeneous linear function.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions for Cryptography and Coding Theory",
+            "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+            "edition": "Author-hosted preliminary book; inspected December 4, 2026",
+            "locator": "Section 13.3, open question 14, p. 517; bent and algebraic-degree definitions"
+          }
+        ]
+      },
+      {
+        "id": "direction-count-versus-function-count",
+        "kind": "proposition",
+        "title": "Counting Directions Also Counts Distinct Derivatives",
+        "body": "The set $A_f$ is a vector space of directions. For bent $f$, different directions yield different derivative functions: equality of two derivatives would give a nonzero period of $f$, contrary to the balanced-derivative property of bent functions. Consequently the number sought is $|A_f|=2^{\\dim A_f}$. This does not assert that the derivative functions themselves form a vector space under ordinary pointwise addition. The source gives a construction with $2^{n-3}$ affine derivatives for even $n\\ge6$, and asks for the maximum.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions for Cryptography and Coding Theory",
+            "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+            "edition": "Author-hosted preliminary book; inspected December 4, 2026",
+            "locator": "Section 13.3, open question 14 and its quadratic-plus-cubic example, p. 517"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For even $n$, let $f:\\mathbb F_2^n\\to\\mathbb F_2$ be bent and nonquadratic, and define $\\Delta_a f(x)=f(x+a)+f(x)$. Determine the maximum number of distinct affine functions among the derivatives $\\Delta_a f$, equivalently the maximum dimension of $A_f=\\{a\\in\\mathbb F_2^n:\\Delta_a f\\text{ is affine in }x\\}$."

@@ -4,6 +4,38 @@
   "group_id": "carlet-apn-differential-spectrum-open-problems",
   "title": "Maximum affine spaces of bent Boolean functions",
   "summary": "Determine the largest dimension of an affine space of bent Boolean functions in every even dimension.",
+  "context": {
+    "setup": [
+      {
+        "id": "bent-boolean-function",
+        "kind": "definition",
+        "title": "Bent Boolean Functions",
+        "body": "For even $n$, a Boolean function $f:\\mathbb F_2^n\\to\\mathbb F_2$ is bent if\n$$|W_f(u)|=2^{n/2}\\quad\\text{for every }u,$$\nwhere $W_f(u)=\\sum_x(-1)^{f(x)+u\\cdot x}$. Bentness is a condition on all frequencies, not just the largest coefficient.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section II, p. 6927"
+          }
+        ]
+      },
+      {
+        "id": "affine-space-of-functions",
+        "kind": "definition",
+        "title": "Affine Dimension in a Space of Functions",
+        "body": "The space $\\mathcal B_n$ contains all Boolean functions on $\\mathbb F_2^n$, with pointwise addition modulo two. An affine family of dimension $d$ is\n$$\\begin{aligned}\nh_t&=f+\\sum_{i=1}^d t_i g_i,\\\\\n\\mathcal A&=\\{h_t:t\\in\\mathbb F_2^d\\},\n\\end{aligned}$$\nwhere the direction functions $g_1,\\ldots,g_d$ are linearly independent. It contains $2^d$ distinct functions. Requiring an affine space of bent functions means every member is bent; the individual functions need not be affine in their input bits. The quantity maximized is $d$, not the input dimension $n$.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Open problems 2–3, p. 6931; affine-family descriptions, p. 6932"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every positive even integer $n$, determine the maximum dimension of an affine space of bent Boolean functions on $\\mathbb F_2^n$. Give matching upper bounds and constructions."

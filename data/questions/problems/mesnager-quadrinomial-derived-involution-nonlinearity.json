@@ -2,11 +2,11 @@
   "schema_version": "0.2.0",
   "id": "mesnager-quadrinomial-derived-involution-nonlinearity",
   "group_id": "mesnager-yuan-zheng-conjecture12",
-  "title": "Nonlinearity of the Conjecture 12 fiber involution",
-  "summary": "Determine whether the fixed-point-free involution pairing the two preimages of the Conjecture 12 quadrinomial is nonlinear for every family parameter.",
+  "title": "Nonlinearity of the Mesnager–Yuan–Zheng fiber involution",
+  "summary": "Determine whether the fixed-point-free involution pairing the two preimages of the specified quadrinomial is nonlinear for every family parameter.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each source-admissible positive integer $m$, put $n=2m+1$ and let $F_m(x)=x+x^3+x^{2^{m+1}}+x^{2^{m+1}+2}$ on $\\mathbb F_{2^n}$. For every $x$, let $I_m(x)\\ne x$ be the other element of the two-point fiber of $F_m$, so that $F_m(I_m(x))=F_m(x)$. Prove that the source-derived involution $I_m$ has algebraic degree greater than one for every admissible $m$, or exhibit an admissible member for which $I_m$ is affine."
+    "body": "For every positive integer $m$, let $I_m$ be the specified involution exchanging the two elements of each nonempty fiber of $F_m$. Prove that $I_m$ has algebraic degree greater than one for every $m\\ge1$, or exhibit an $m$ for which it is affine."
   },
   "scope": {
     "domain": "Fixed-point-free finite-field involutions derived from two-to-one mappings for cryptographic S-box design",
@@ -77,5 +77,54 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "quadrinomial-family",
+        "kind": "construction",
+        "title": "The Quadrinomial and Trace-Zero Set",
+        "body": "Let $m\\ge1$ be an integer, set $n=2m+1$, and work in $K=\\mathbb F_{2^n}$. Define\n$$\\begin{aligned}\nF_m(x)&=x+x^3+x^{2^{m+1}}\\\\\n&\\quad+x^{2^{m+1}+2}.\n\\end{aligned}$$\nThe absolute trace and its zero set are\n$$\\begin{aligned}\n\\operatorname{Tr}(x)&=\\sum_{j=0}^{n-1}x^{2^j},\\\\\nT_0&=\\{x\\in K:\\operatorname{Tr}(x)=0\\}.\n\\end{aligned}$$\nThe parameter range here is every positive $m$, with no additional congruence condition. The last exponent is $2^{m+1}+2$.",
+        "references": [
+          {
+            "label": "Mesnager–Yuan–Zheng, More About the Corpus of Involutions From Two-to-One Mappings and Related Cryptographic S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2022.3211329",
+            "edition": "IEEE TIT 69(2), 2023",
+            "locator": "Section II, p. 1316; Conjecture 12, p. 1325"
+          }
+        ]
+      },
+      {
+        "id": "fiber-involution",
+        "kind": "construction",
+        "title": "The Involution Defined by the Fibers",
+        "body": "For an even-cardinality domain, a two-to-one map has either zero or exactly two preimages for each output. When $F_m$ has this property, define $I_m(x)$ to be the unique $y\\ne x$ such that\n$$F_m(y)=F_m(x).$$\nThus $I_m$ exchanges the two elements of each nonempty fiber: $I_m(I_m(x))=x$ and $I_m(x)\\ne x$. It is the specified fiber involution, not an arbitrary choice of an involution and not an inverse function of $F_m$.",
+        "references": [
+          {
+            "label": "Mesnager–Yuan–Zheng, More About the Corpus of Involutions From Two-to-One Mappings and Related Cryptographic S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2022.3211329",
+            "edition": "IEEE TIT 69(2), 2023",
+            "locator": "Definition 1, p. 1317; Lemma 5 and following paragraph, p. 1318; Conjecture 12, p. 1325"
+          }
+        ]
+      },
+      {
+        "id": "non-affine-target",
+        "kind": "definition",
+        "title": "Nonlinearity over the Binary Field",
+        "body": "Identify $K$ with $\\mathbb F_2^n$. An affine map has the form $x\\mapsto L(x)+c$, where $L$ is $\\mathbb F_2$-linear and $c\\in K$. The vectorial algebraic degree is the maximum degree of the binary coordinate algebraic normal forms. The target is that $I_m$ is non-affine, equivalently has degree greater than one, for every positive $m$. Showing only that $I_m$ is not linear would not exclude an affine map with a nonzero constant.",
+        "references": [
+          {
+            "label": "Mesnager–Yuan–Zheng, More About the Corpus of Involutions From Two-to-One Mappings and Related Cryptographic S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2022.3211329",
+            "edition": "IEEE TIT 69(2), 2023",
+            "locator": "Conjecture 12, p. 1325"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "relative-trace"
+    ]
   }
 }

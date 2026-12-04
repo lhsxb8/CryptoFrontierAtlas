@@ -4,6 +4,38 @@
   "group_id": "low-error-two-source-extraction",
   "title": "Low-error two-source extraction at polylogarithmic min-entropy",
   "summary": "Construct an explicit low-error extractor for two independent sources that each have only polylogarithmic min-entropy.",
+  "context": {
+    "definitions": [
+      {
+        "id": "weak-sources-and-explicit-extraction",
+        "kind": "definition",
+        "title": "Extracting Uniform Bits from Two Independent Weak Sources",
+        "body": "An $(n,k)$-source is a random $n$-bit string $X$ satisfying $\\max_x\\Pr[X=x]\\le2^{-k}$, equivalently $H_\\infty(X)\\ge k$. A deterministic, explicit extractor is computable in polynomial time from its two inputs and satisfies\n$$d_{\\rm TV}(\\operatorname{Ext}_n(X,Y),U_m)\\le\\varepsilon$$\nfor every independent pair of qualifying sources. Here $d_{\\rm TV}(P,Q)=\\tfrac12\\sum_z|P(z)-Q(z)|$. Polylogarithmic entropy means $k$ grows as a fixed power of $\\log n$, rather than proportionally to $n$. The source contrasts its desired low error with the polynomially small error of known polylog-entropy extractors. Its open cue does not specify a unique quantitative $\\varepsilon(n,k)$ target; no particular exponential error formula is imposed here.",
+        "references": [
+          {
+            "label": "Aggarwal--Obremski--Ribeiro--Simkin--Siniscalchi, low-error two-source extractor restatement",
+            "url": "https://doi.org/10.1109/TIT.2022.3167404",
+            "edition": "TIT 68(8), August 2022; archived journal proof; inspected primary text",
+            "locator": "Introduction, pp. 5475–5476; Definition 5, p. 5483"
+          }
+        ]
+      },
+      {
+        "id": "strong-average-case-convention",
+        "kind": "definition",
+        "title": "The Stronger Convention Used by the Reduction",
+        "body": "The source also uses strong average-case extraction. For $(X,W)$ independent of $Y$, it controls the distance of $(\\operatorname{Ext}(X,Y),Y,W)$ from $(U_m,Y,W)$ using\n$$\\begin{gathered}\\widetilde H_\\infty(X|W)=\\\\-\\log_2\\mathbb E_w\\max_x\\Pr[X=x|W=w].\\end{gathered}$$\nRetaining $Y,W$ makes this stronger than uniformity of the output alone. The requested standard-model construction has no common reference string or computational assumption. The source's reduction for low linear entropy does not supply the polylogarithmic-entropy construction.",
+        "references": [
+          {
+            "label": "Aggarwal--Obremski--Ribeiro--Simkin--Siniscalchi, low-error two-source extractor restatement",
+            "url": "https://doi.org/10.1109/TIT.2022.3167404",
+            "edition": "TIT 68(8), August 2022; archived journal proof; inspected primary text",
+            "locator": "Definition 5 and Propositions 1–3, p. 5483; Theorem 7, p. 5487"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Construct an explicit family $\\operatorname{Ext}_n:\\{0,1\\}^n\\times\\{0,1\\}^n\\to\\{0,1\\}^{m(n)}$ such that, for every pair of independent $(n,k)$-sources $X,Y$ with $k=\\operatorname{polylog}(n)$, the distribution $\\operatorname{Ext}_n(X,Y)$ is within the source's low-error regime of $U_{m(n)}$. The construction must achieve the low-error guarantee in the standard model, not only polynomially small error or a model with a common reference string."

@@ -6,7 +6,7 @@
   "summary": "Generalize sporadic APN representative number 30 over nine binary dimensions into an infinite trivariate APN family.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Over $\\mathbb F_{2^3}^3\\cong\\mathbb F_2^9$, let $R_{30}(x,y,z)=(x^3+xz^2+yz^2+z^3,\\ x^2y+x^2z+z^3,\\ x^2z+y^3)$. Construct an explicit family $F_m:\\mathbb F_{2^m}^3\\to\\mathbb F_{2^m}^3$ for infinitely many extension degrees $m$, prove every $F_m$ is APN, and prove that the $m=3$ specialization is CCZ-equivalent to $R_{30}$."
+    "body": "Construct an explicit family $F_m:\\mathbb F_{2^m}^3\\to\\mathbb F_{2^m}^3$ for infinitely many distinct extension degrees $m$, prove every admitted member is APN, and prove that the $m=3$ member is CCZ-equivalent to the fixed seed $R_{30}$ defined above."
   },
   "scope": {
     "domain": "Infinite trivariate APN generalizations of a fixed sporadic nine-dimensional representative",
@@ -72,5 +72,27 @@
     "related": [],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "sporadic-seed",
+        "kind": "construction",
+        "title": "The Fixed Nine-Dimensional Seed",
+        "body": "Over $K=\\mathbb F_8$, write $R_{30}=(r_1,r_2,r_3):K^3\\to K^3$ with\n$$\\begin{aligned}\nr_1(x,y,z)&=x^3+xz^2+yz^2+z^3,\\\\\nr_2(x,y,z)&=x^2y+x^2z+z^3,\\\\\nr_3(x,y,z)&=x^2z+y^3.\n\\end{aligned}$$\nThe label 30 identifies this fixed sporadic CCZ class, not an exponent or a parameter. The question asks for infinitely many distinct extension degrees $m$ admitting explicit APN maps $F_m:\\mathbb F_{2^m}^3\\to\\mathbb F_{2^m}^3$, with the $m=3$ member CCZ-equivalent to this seed. Literal equality to $R_{30}$ or a permutation property is not required.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Section V-C, p. 1450"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence"
+    ]
   }
 }

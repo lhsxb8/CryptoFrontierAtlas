@@ -6,7 +6,7 @@
   "summary": "Determine whether every case-(v) relative-trace APN function is CCZ-equivalent to a Budaghyan--Carlet APN function.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every source-admissible APN function $f$ in case (v) of Theorem 2, prove that there exists a Budaghyan--Carlet APN function $B$ with $f\\sim_{\\mathrm{CCZ}}B$, or exhibit an admissible $f$ outside the Budaghyan--Carlet CCZ classes."
+    "body": "For every admissible case-(v) function $f$ defined above, does there exist a member $B_{j,d,\\eta}$ of the displayed Budaghyan–Carlet family on the same field with\n$$f\\sim_{\\mathrm{CCZ}}B_{j,d,\\eta}?$$\nProve this for all case-(v) instances, or exhibit one outside every CCZ class represented by the comparison family."
   },
   "scope": {
     "domain": "CCZ-equivalence classes of the source's relative-trace quadratic APN functions",
@@ -83,5 +83,56 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "relative-trace-family",
+        "kind": "construction",
+        "title": "Relative-Trace Construction",
+        "body": "Let $m\\ge1$ be an odd integer, $n=2m$, $q=2^m$, $K=\\mathbb F_{2^n}$, and $K_0=\\mathbb F_q$. The relative trace is $T(z)=z+z^q$. Choose\n$$1\\le i\\le m,\\qquad \\gcd(i,n)=1,$$\na positive integer $s$, $a\\in K\\setminus K_0$, and $b,c\\in K^*$. Define\n$$\\begin{aligned}\nf_{i,s,a,b,c}(x)&=aT(bx^{2^i+1})\\\\\n&\\quad+a^qT(cx^{2^s+1}).\n\\end{aligned}$$\nAn admissible instance must also satisfy its case conditions below. A noncube in $K^*$ is an element outside $\\{u^3:u\\in K^*\\}$. These cases are sufficient APN constructions; the normalized range $i\\le m$ is the comparison convention in Remark 2.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-v",
+        "kind": "definition",
+        "title": "Case (v)",
+        "body": "Use $s=m$, require $b$ to be a noncube in $K^*$, and require $c\\in K\\setminus K_0$. The other common parameter conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "budaghyan-carlet-family",
+        "kind": "construction",
+        "title": "Budaghyan–Carlet Comparison Family",
+        "body": "On the same field $K=\\mathbb F_{q^2}$, choose an integer $j\\ge1$ with $\\gcd(j,m)=1$, $d\\in K$, and $\\eta\\in K\\setminus K_0$. Define\n$$\\begin{aligned}\nB_{j,d,\\eta}(x)&=\\eta x^{q+1}+x^{2^j+1}\\\\\n&\\quad+x^{q(2^j+1)}+d x^{2^j q+1}\\\\\n&\\quad+d^q x^{2^j+q}.\n\\end{aligned}$$\nRequire that\n$$R_{j,d}(X)=X^{2^j+1}+dX^{2^j}+d^qX+1$$\nhas no zero $X\\in K$ with $X^{q+1}=1$. This is a root exclusion on the norm-one set, not on all of $K$. The target is membership in a CCZ class represented by some admissible $B_{j,d,\\eta}$. Its parameters may depend on the input instance; neither $j=i$ nor shared coefficients are required.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Table II, family F3, and introduction, p. 7529; Remark 2(5), p. 7535"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence",
+      "relative-trace"
+    ]
   }
 }

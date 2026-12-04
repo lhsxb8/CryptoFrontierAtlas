@@ -4,9 +4,41 @@
   "group_id": "pathegama-barg-linear-code-hashing-open-questions",
   "title": "Asymptotically uniform expected maximum bucket for linear hashing",
   "summary": "Prove that random linear hashing has expected normalized maximum bucket size tending to one below source min-entropy by a linear gap.",
+  "context": {
+    "setup": [
+      {
+        "id": "random-linear-syndrome",
+        "kind": "construction",
+        "title": "Random Linear Syndrome Hashing",
+        "body": "Fix a prime power $q$ and integers $1\\le m\\le n$. The source $Z$ has an arbitrary probability distribution on $\\mathbb F_q^n$. Independently of $Z$, choose $C$ uniformly among all $(n-m)$-dimensional linear subspaces of $\\mathbb F_q^n$.\n\nChoose a full-row-rank parity-check matrix $H$ with kernel $C$. Its hash output is $HZ\\in\\mathbb F_q^m$. Write $P_{HZ}$ for the output distribution with this selected code held fixed; $\\mathbb E_C$ then averages the stated quantity over codes. Different full-rank parity-check matrices for the same code only relabel output values. All logarithms and entropies here use base $q$, so entropy is measured in $q$-ary symbols.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Sections II-A–B, pp. 5810–5811; Section III, p. 5812"
+          }
+        ]
+      },
+      {
+        "id": "maximum-bucket-and-min-entropy",
+        "kind": "definition",
+        "title": "Normalized Maximum Bucket Mass",
+        "body": "Define the source min-entropy and normalized largest bucket mass by\n$$\\begin{aligned}H_\\infty(Z)&=-\\log_q\\max_z P_Z(z),\\\\B(C,Z)&=q^m\\max_y P_{HZ}(y).\\end{aligned}$$\nThe uniform output has $B(C,Z)=1$. For a general source, a bucket is measured by probability mass. If the source is uniform on a finite set, $B(C,Z)$ is also the largest bucket size divided by the average bucket size.\n\nFix $q$ and a positive constant $\\epsilon$ as $n$ grows. The output length obeys $m\\le H_\\infty(Z)-\\epsilon n$. The target averages $B(C,Z)$ over all codes, including exceptional codes with large buckets; a high-probability statement by itself does not settle this expectation.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Section II-B, pp. 5810–5811; Section III-A, Proposition 3 and Remark 6, pp. 5815–5816"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Fix a prime power $q$ and $\\epsilon>0$. Let $Z$ be an arbitrary distribution on $\\mathbb F_q^n$, choose $m\\le H_\\infty(Z)-n\\epsilon$, and let $H$ be a parity-check matrix of a uniformly random $[n,n-m]_q$ linear code $C$. Prove that $\\mathbb E_C[\\lVert q^m P_{HZ}\\rVert_\\infty]=1+o_n(1)$ uniformly over all admissible source sequences, or exhibit a source family that refutes this limit."
+    "body": "Fix a prime power $q$ and $\\epsilon>0$. For the random syndrome ensemble above, let the source $Z=Z_n$ and integer output length $m=m_n$ vary with $n$, subject to\n$$m\\le H_\\infty(Z)-\\epsilon n.$$\nProve the expected maximum-bucket limit\n$$\\mathbb E_C[B(C,Z)]=1+o_n(1)$$\nuniformly over all admissible source sequences, or exhibit a source family that refutes it."
   },
   "scope": {
     "domain": "Expected maximum-bucket uniformity of random linear syndrome hashing",

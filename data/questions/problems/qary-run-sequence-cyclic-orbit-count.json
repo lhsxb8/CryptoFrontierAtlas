@@ -4,6 +4,38 @@
   "group_id": "kim-song-run-sequences",
   "title": "Cyclic orbit count for q-ary run sequences",
   "summary": "Count cyclically distinct q-ary sequences whose run distribution matches that of a q-ary maximum-length linear sequence.",
+  "context": {
+    "definitions": [
+      {
+        "id": "qary-runs-and-shifts",
+        "kind": "definition",
+        "title": "Nonbinary Runs and Cyclic Classes",
+        "body": "For a prime power $q$, a $q$-ary sequence uses the alphabet $\\mathbb F_q$. A run is a maximal cyclic string of the same symbol. There are $q$ symbol types of runs; adjacent runs must have different symbols. A cyclic shift identifies $s_j$ with $s_{j+t}$, with indices modulo the period $q^n-1$.\n\nAn order-$n$ $q$-ary $m$-sequence is a maximum-length linear-feedback sequence of period $q^n-1$. The paper proposes extending its binary run-count problem by taking the run distribution from such sequences. Its conclusion does not supply a nonbinary run-count table or a complete parameter convention. Those missing specifications are required before this proposed family has a complete setup.",
+        "references": [
+          {
+            "label": "Kim–Song, Statistical Span Property of Binary Run Sequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3222527",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Introduction, p. 2713; Conclusion, p. 2720, first future-research paragraph"
+          }
+        ]
+      },
+      {
+        "id": "binary-run-distribution",
+        "kind": "definition",
+        "title": "Binary Run Sequences",
+        "body": "Let $n\\ge2$ and $N=2^n-1$. Write a period as $s=(s_j)_{j\\in\\mathbb Z/N\\mathbb Z}$ with $s_j\\in\\{0,1\\}$. A run is a maximal consecutive string of one symbol, counted cyclically: a run can cross the boundary of the displayed period.\n\nThe family $\\mathcal R_n$ consists of sequences with the following exact counts. For each length $1\\le j\\le n-2$, there are $2^{n-2-j}$ zero-runs and $2^{n-2-j}$ one-runs. In addition, there is one zero-run of length $n-1$ and one one-run of length $n$, and no other runs. Thus an all-zero $n$-tuple never occurs. For $n=2$, the short-run range is empty and the unique cyclic class is represented by $011$.",
+        "references": [
+          {
+            "label": "Kim–Song, Statistical Span Property of Binary Run Sequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3222527",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Introduction, pp. 2713–2714; Table II; n=2 obtained directly from the stated run counts"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every source-admissible prime power $q$ and order $n$, define q-ary run sequences of period $q^n-1$ by requiring the source-proposed run distribution of a q-ary $m$-sequence. Determine and prove an exact formula for the number of these sequences modulo cyclic rotation."

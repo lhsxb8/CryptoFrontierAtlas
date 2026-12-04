@@ -4,9 +4,45 @@
   "group_id": "bent-concatenation-m-subspace-open-problems",
   "title": "Bent-function counts at a fixed linearity index",
   "summary": "Determine cardinality bounds for bent functions in n+2 variables after fixing the linearity index, with special attention to those outside the completed Maiorana--McFarland class.",
+  "context": {
+    "setup": [
+      {
+        "id": "linearity-index",
+        "kind": "definition",
+        "title": "Vanishing Second Derivatives and Linearity Index",
+        "body": "For a Boolean function $g$ on $\\mathbb F_2^N$, write\n$$D_ag(x)=g(x+a)+g(x).$$\nA linear subspace $U\\le\\mathbb F_2^N$ is an M-subspace when $D_aD_bg$ is the zero function for every $a,b\\in U$. The linearity index $\\operatorname{ind}(g)$ is the largest dimension of such a subspace. For bent $g$ on an even number $N$ of variables,\n$$1\\le\\operatorname{ind}(g)\\le N/2.$$\nThe upper endpoint is equivalent to $g\\in\\mathcal M^\\#$; index one is called $\\ell$-optimality. These are identities of functions, not evaluations at one input.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Definition 1, Eq. (II.1) and index bounds, pp. 4000–4001"
+          }
+        ]
+      },
+      {
+        "id": "fixed-index-count",
+        "kind": "definition",
+        "title": "Counting Functions at a Fixed Index",
+        "body": "For even $n\\ge6$, let $\\mathcal B_{n+2}$ denote the set of bent Boolean functions on $\\mathbb F_2^{n+2}$. Fix an admissible index $1\\le r\\le(n+2)/2$ and write\n$$C_{n,r}=\\#\\{f\\in\\mathcal B_{n+2}:\\operatorname{ind}(f)=r\\}.$$\nThis counts distinct functions on fixed coordinates, not EA-equivalence classes or descriptions of constructions. The outside-$\\mathcal M^\\#$ count consists precisely of the strata $r<(n+2)/2$.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Section II, pp. 4000–4001; Theorem 5, p. 4006; Conclusion, item 4, p. 4010"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions",
+      "completed-maiorana-mcfarland"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every even $n\\ge 6$ and every admissible $r$ with $1\\le r\\le (n+2)/2$, let $C_{n,r}=|\\{f\\in\\mathcal B_{n+2}:\\operatorname{ind}(f)=r\\}|$. Determine nontrivial valid upper and lower bounds, ideally exact formulas, for $C_{n,r}$; in particular resolve the contribution from $f\\notin\\mathcal M^{\\#}$ that Article 044 identifies as the desired refined count."
+    "body": "For every even $n\\ge6$ and every admissible $r$, determine nontrivial upper and lower bounds, ideally exact formulas, for $C_{n,r}$. In particular, resolve the strata $r<(n+2)/2$ that count bent functions outside $\\mathcal M^\\#$."
   },
   "scope": {
     "domain": "Cardinality stratification of bent Boolean functions by linearity index",

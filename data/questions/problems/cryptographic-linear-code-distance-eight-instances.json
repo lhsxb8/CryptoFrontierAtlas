@@ -4,6 +4,54 @@
   "group_id": "pride-linear-layer-open-problems",
   "title": "Exact distances of eight PRIDE linear-layer code instances",
   "summary": "Determine the exact maximum minimum distance for eight linear-code instances used to bound PRIDE branch numbers.",
+  "context": {
+    "setup": [
+      {
+        "id": "linear-code-distance-objective",
+        "kind": "definition",
+        "title": "Maximizing the Minimum Hamming Distance",
+        "body": "Put $q=2^b$. A linear $[2n,n]_q$ code is an $n$-dimensional $\\mathbb F_q$-subspace $C$ of $\\mathbb F_q^{2n}$. For a word $c$, its Hamming weight counts nonzero field coordinates, not nonzero bits. Set\n$$\\begin{aligned}\nd(C)&=\\min_{c\\in C\\setminus\\{0\\}}\\operatorname{wt}(c),\\\\\nd_{\\max}&=\\max_C d(C).\n\\end{aligned}$$\nThe target concerns this maximum over all such linear codes. Each reported interval has a construction at its lower endpoint and an upper bound at its upper endpoint; an exact answer needs a construction and matching exclusion bound.",
+        "references": [
+          {
+            "label": "Albrecht et al., Block Ciphers — Focus on the Linear Layer (feat. PRIDE)",
+            "url": "https://eprint.iacr.org/2014/453",
+            "edition": "ePrint 2014/453, inspected 35-page full version; CRYPTO 2014",
+            "locator": "Section 2, pp. 5–6; Section 4, p. 10; Appendix E, p. 30"
+          }
+        ]
+      },
+      {
+        "id": "eight-historical-distance-intervals",
+        "kind": "definition",
+        "title": "Eight Finite Instances in the Source Table",
+        "body": "Appendix E gives the following unresolved intervals in the inspected 2014 edition:\n\n- Over $\\mathbb F_4$: $n=11$ gives $8$–$9$, and $n=16$ gives $11$–$12$.\n- Over $\\mathbb F_8$: $n=11,12,13$ give $9$–$10$, $10$–$11$, $10$–$12$ respectively.\n- Over $\\mathbb F_8$: $n=14,15,16$ give $11$–$13$, $11$–$14$, $12$–$15$ respectively.\n\nThe numbers refer to code length $2n$ and dimension $n$, not to an $n$-bit block. The table supplies historical bounds; its reproduction here does not assert that a new code-table or provenance audit has been performed.",
+        "references": [
+          {
+            "label": "Albrecht et al., Block Ciphers — Focus on the Linear Layer (feat. PRIDE)",
+            "url": "https://eprint.iacr.org/2014/453",
+            "edition": "ePrint 2014/453, inspected 35-page full version; CRYPTO 2014",
+            "locator": "Appendix E, p. 30; Section 4, discussion of code tables"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "linear-layer-branch-numbers",
+        "kind": "definition",
+        "title": "Code Distance and the Two Branch Numbers",
+        "body": "For an invertible binary linear layer $L$ acting on $n$ words of $b$ bits, let $\\operatorname{wt}_b$ count active words. Its differential and linear branch numbers are\n$$\\begin{aligned}\nB_d(L)&=\\min_{x\\ne0}\\bigl(\\operatorname{wt}_b(x)\\\\\n&\\qquad+\\operatorname{wt}_b(Lx)\\bigr),\\\\\nB_l(L)&=\\min_{x\\ne0}\\bigl(\\operatorname{wt}_b(x)\\\\\n&\\qquad+\\operatorname{wt}_b(L^\\top x)\\bigr).\n\\end{aligned}$$\nThe transpose is taken in the binary coordinates used for the standard inner product. The graph code $C_L=\\{(x,Lx)\\}$ has distance $B_d(L)$; its dual has distance $B_l(L)$. These distances need not be equal. A general code-distance optimum therefore does not alone exhibit an invertible layer with both branch numbers optimal. The source also permits additive binary codes on $b$-bit symbols, whereas the eight-instance question specifically restricts to $\\mathbb F_{2^b}$-linear codes.",
+        "references": [
+          {
+            "label": "Albrecht et al., Block Ciphers — Focus on the Linear Layer (feat. PRIDE)",
+            "url": "https://eprint.iacr.org/2014/453",
+            "edition": "ePrint 2014/453, inspected 35-page full version; CRYPTO 2014",
+            "locator": "Section 2, branch numbers and the graph/dual-code construction, pp. 5–6"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each of the eight pairs $(b,n)\\in\\{(2,11),(2,16),(3,11),(3,12),(3,13),(3,14),(3,15),(3,16)\\}$, determine the exact maximum Hamming minimum distance $d_{\\max}([2n,n]_{\\mathbb F_{2^b}})$. Equivalently, collapse the source intervals $8\\text{--}9$, $11\\text{--}12$, $9\\text{--}10$, $10\\text{--}11$, $10\\text{--}12$, $11\\text{--}13$, $11\\text{--}14$, and $12\\text{--}15$ to their exact integer optima by giving matching constructions and upper bounds. These distances determine attainable linear and differential branch-number bounds for the corresponding SPN linear layers."

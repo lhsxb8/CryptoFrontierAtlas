@@ -1,0 +1,7 @@
+{
+  "id": "apn",
+  "kind": "definition",
+  "title": "Almost Perfect Nonlinearity (APN)",
+  "body": "A function $F:\\mathbb F_{2^n}\\to\\mathbb F_{2^n}$ is APN if, for every nonzero input difference $u$ and every output difference $v$, the equation $$F(x+u)+F(x)=v$$ has at most two solutions $x$. Addition is field addition, equivalently bitwise XOR in binary coordinates. This is a property of a function, not a claim about the security of a complete cipher.",
+  "references": [{"label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions", "url": "https://doi.org/10.1109/TIT.2022.3186899", "edition": "IEEE TIT 68(11), 2022", "locator": "Section II, p. 7530"}]
+}

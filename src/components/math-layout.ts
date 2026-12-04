@@ -3,7 +3,9 @@
  * a long parenthesized sum; \left...\right would make the entire sum one box.
  */
 export function readableMath(latex: string): string {
-  if (/\\(?:begin|tag)\b/.test(latex)) return latex;
+  // A \middle delimiter requires its enclosing \left...\right pair.
+  // Keep such expressions atomic rather than changing their delimiter grammar.
+  if (/\\(?:begin|tag|middle)\b/.test(latex)) return latex;
   const pairs = new Set<number>();
   const stack: RegExpExecArray[] = [];
   for (const match of latex.matchAll(/\\(left|right)\s*(\\[A-Za-z]+|\\.|[^\s])/g)) {

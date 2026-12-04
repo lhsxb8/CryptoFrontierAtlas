@@ -2,11 +2,11 @@
   "schema_version": "0.2.0",
   "id": "li-kaleyski-theorem-1-singly-even-permutation",
   "group_id": "li-kaleyski-trivariate-apn-open-questions",
-  "title": "Singly-even permutation equivalence in the Li-Kaleyski Theorem 1 family",
-  "summary": "Determine whether a member of the fixed Li-Kaleyski Theorem 1 APN family can be CCZ-equivalent to a permutation in a singly-even dimension.",
+  "title": "Singly-even permutation equivalence in the first Li–Kaleyski family",
+  "summary": "Determine whether the first Li–Kaleyski APN family contains a member CCZ-equivalent to a permutation in a singly-even dimension.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $q=2^i$, let $F^{(1)}_{i,m}:\\mathbb F_{2^m}^3\\to\\mathbb F_{2^m}^3$ be $F^{(1)}_{i,m}(x,y,z)=(x^{q+1}+x^qz+yz^q,\\ x^qz+y^{q+1},\\ xy^q+y^qz+z^{q+1})$, with the admissibility and APN hypotheses of source Theorem 1 and $\\gcd(i,m)=1$. Decide whether there exist admissible $i,m$ with $3m\\equiv2\\pmod4$ such that $F^{(1)}_{i,m}$ is CCZ-equivalent to a permutation. Exhibit an explicit equivalence and permutation, or prove that none exists."
+    "body": "Does there exist an admissible first-family member $F^{(1)}_{i,m}$ satisfying all the root exclusions above and $3m\\equiv2\\pmod4$ whose CCZ class contains a permutation of $K^3$? Exhibit the admissible parameters, a permutation and an explicit CCZ equivalence, or prove that no such member exists."
   },
   "scope": {
     "domain": "CCZ-equivalence to permutations within the fixed Theorem 1 trivariate APN family",
@@ -76,5 +76,55 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "trivariate-family-one",
+        "kind": "construction",
+        "title": "First Trivariate Family",
+        "body": "Let $i,m$ be positive integers with $\\gcd(i,m)=1$, put $q=2^i$, and set $K=\\mathbb F_{2^m}$ and $V=K^3\\cong\\mathbb F_2^{3m}$. Define $F^{(1)}_{i,m}=(f_1,f_2,f_3)$ by\n$$\\begin{aligned}\nf_1(x,y,z)&=x^{q+1}+x^qz+yz^q,\\\\\nf_2(x,y,z)&=x^qz+y^{q+1},\\\\\nf_3(x,y,z)&=xy^q+y^qz+z^{q+1}.\n\\end{aligned}$$\nThe APN family used here also requires all the root exclusions stated below. The symbol $q$ specifies the Frobenius exponent; the coordinate field is $K$, not generally $\\mathbb F_q$.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 1, p. 1440"
+          }
+        ]
+      },
+      {
+        "id": "first-family-admissibility",
+        "kind": "theorem",
+        "title": "First-Family Root Exclusions",
+        "body": "Each of the following three polynomials must have no root in $K$:\n$$\\begin{aligned}\nA_1(X)&=X^{q^2+q+1}+X+1,\\\\\nA_2(X)&=X^{q^2+q+1}+X^{q^2}+1,\\\\\nA_3(X)&=X^{q^2+q+1}+X^{q^2+1}\\\\\n&\\quad+X^{q+1}+X+1.\n\\end{aligned}$$\nIn addition, the polynomial\n$$\\begin{aligned}\nP_6(X,Y)&=X^{q^2+q+1}+XY^{q^2+q}+XY^q\\\\\n&\\quad+X^{q^2+q}+X^qY^{q^2}+X^{q^2}Y\\\\\n&\\quad+Y^{q^2+q+1}+Y^{q^2+q}\\\\\n&\\quad+Y^{q^2}+Y^q+1.\n\\end{aligned}$$\nmust have no zero $(X,Y)\\in K^2$. Here $K^2$ is the Cartesian square, not a field extension. With these conditions, the source proves differential uniformity $2^{\\gcd(i,m)}$; for the imposed $\\gcd(i,m)=1$, the function is APN. The conjectured criterion $\\gcd(m,7)=1$ does not replace the bivariate root exclusion.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 1, p. 1440; Proposition 4 and Conjecture 6, pp. 1444–1445"
+          }
+        ]
+      },
+      {
+        "id": "singly-even-target",
+        "kind": "definition",
+        "title": "Singly-Even Dimensions and the Target",
+        "body": "The input dimension is $n=3m$. Singly even means\n$$3m\\equiv2\\pmod4,$$\nequivalently $m\\equiv2\\pmod4$. The question asks whether at least one admissible member has a CCZ-equivalent permutation of $V$. The displayed $F^{(1)}_{i,m}$ need not itself be a permutation. A witness must specify the admissible parameters, the target permutation, and the affine graph equivalence over $\\mathbb F_2$.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Remark 8, p. 1445"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence"
+    ]
   }
 }

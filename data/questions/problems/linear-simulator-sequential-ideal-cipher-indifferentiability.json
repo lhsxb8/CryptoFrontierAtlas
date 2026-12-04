@@ -102,5 +102,37 @@
     "related": [],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "sequential-ideal-cipher-experiment",
+        "kind": "definition",
+        "title": "Sequential Ideal-Cipher Experiment",
+        "body": "A block-cipher construction $C^F$ uses a fixed ideal primitive $F$ in a black-box way, such as a random oracle or a fixed tuple of public random permutations. Compare the real pair $(C^F,F)$ with the ideal pair $(E,S^E)$, where $E$ is an ideal cipher: each key selects an independent uniform $n$-bit permutation. The simulator $S$ answers the primitive interface using oracle access to $E$. There must be one simulator that works for every distinguisher.\nThe distinguisher first queries only the primitive or simulator interface. After its first construction or ideal-cipher query, it may never return to the primitive interface. Within these phases queries are adaptive; cipher and permutation interfaces permit both directions. The distinguishing error is the absolute difference of the two acceptance probabilities.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 4.2, Definition 4 and Figure 5, pp. 17–18"
+          }
+        ]
+      },
+      {
+        "id": "sequential-query-cost",
+        "kind": "definition",
+        "title": "Total Query Cost and Simulator Cost",
+        "body": "The budget $q$ counts all calls to the real primitive, including those made internally by the construction. If a cipher call uses at most $c$ primitive queries and the distinguisher makes $q_e$ cipher queries and $q_f$ direct primitive queries, its total cost is at most\n$$q_f+cq_e.$$\nThe separate quantity $\\sigma$ counts the simulator's queries to the ideal cipher. The target is one construction and universal simulator with $\\sigma=O(q)$ and error $\\varepsilon=O(q/2^n)$ against every sequential distinguisher of total cost at most $q$. Distinguisher computation is unrestricted.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 4.2, Definition 4, p. 17"
+          }
+        ]
+      }
+    ]
   }
 }

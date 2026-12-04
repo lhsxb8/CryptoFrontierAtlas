@@ -4,9 +4,41 @@
   "group_id": "pasalic-kudin-polujan-pott-vectorial-bent-negabent",
   "title": "Vectorial bent-negabent functions entirely outside MM-sharp",
   "summary": "Determine whether a vectorial bent-negabent function can have every nonzero component outside the completed Maiorana--McFarland class.",
+  "context": {
+    "setup": [
+      {
+        "id": "bent-negabent-components",
+        "kind": "definition",
+        "title": "Bent-Negabent Components in Fixed Coordinates",
+        "body": "Work in $\\mathbb F_2^{2m}$ with its specified binary coordinates. For a Boolean $h$, define\n$$\\begin{aligned}\nW_h(u)&=\\sum_x(-1)^{h(x)+u\\cdot x},\\\\\nN_h(u)&=\\sum_x(-1)^{h(x)+u\\cdot x}i^{\\operatorname{wt}(x)}.\n\\end{aligned}$$\nHere $i^2=-1$, $\\operatorname{wt}(x)$ is Hamming weight, and both sums run over all inputs. The function is bent-negabent when both magnitudes equal $2^m$ for every $u$. A map $F$ with $k$ output bits is vectorial bent-negabent when this holds for every component $F_\\lambda(x)=\\lambda\\cdot F(x)$ with $\\lambda\\ne0$. Such maps satisfy $k\\le m-1$. Unlike bentness alone, the negabent property is not preserved by every invertible linear change of input coordinates.",
+        "references": [
+          {
+            "label": "Pasalic–Kudin–Polujan–Pott, Vectorial Bent-Negabent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3226571",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Section II and Section II-A, pp. 2703–2704; Definition III.1 and Proposition III.2, p. 2705; Remark III.1, p. 2704"
+          }
+        ]
+      },
+      {
+        "id": "strongly-outside-mm",
+        "kind": "definition",
+        "title": "Excluding Every Component From the Completed MM Class",
+        "body": "For $x,y\\in\\mathbb F_2^m$, the Maiorana–McFarland class consists of\n$$h(x,y)=x\\cdot\\pi(y)+\\rho(y),$$\nwhere $\\pi$ is a permutation and $\\rho$ any Boolean function. Its completion $\\mathcal{MM}^{\\#}$ contains all functions obtained by an invertible affine change of the $2m$ input coordinates and addition of an affine Boolean function. A vectorial map is strongly outside this class if every nonzero component is outside it; one excluded component proves only the weaker property. For this vectorial question, $2\\le k\\le m-1$, hence $m\\ge3$.",
+        "references": [
+          {
+            "label": "Pasalic–Kudin–Polujan–Pott, Vectorial Bent-Negabent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3226571",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Section II, Definition II.1, p. 2703; Definition II.2, p. 2704; Proposition III.2, p. 2705; conclusion, pp. 2711–2712"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Does there exist an admissible pair $(m,k)$ and a vectorial bent-negabent function $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^k$ such that, for every $0\\ne\\lambda\\in\\mathbb F_2^k$, the Boolean component $F_\\lambda(x)=\\lambda\\cdot F(x)$ lies outside the completed Maiorana--McFarland class $\\mathcal{MM}^{\\#}$? Construct and verify one such $F$, or prove nonexistence."
+    "body": "Do there exist integers $m\\ge3$ and $2\\le k\\le m-1$, and a vectorial bent-negabent map $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^k$, such that every nonzero component $F_\\lambda$ lies outside $\\mathcal{MM}^{\\#}$? One example must satisfy both requirements for all $2^k-1$ nonzero masks simultaneously; otherwise prove nonexistence throughout this range."
   },
   "scope": {
     "domain": "Vectorial bent-negabent Boolean functions and completed-class exclusion",

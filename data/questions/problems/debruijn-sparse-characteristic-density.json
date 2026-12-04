@@ -4,9 +4,41 @@
   "group_id": "li-lin-partial-cycle-debruijn-search",
   "title": "Density of sparse de Bruijn characteristic functions",
   "summary": "Determine the density of de Bruijn generators among characteristic functions having a uniform per-degree cap on their algebraic-normal-form terms.",
+  "context": {
+    "setup": [
+      {
+        "id": "debruijn-register",
+        "kind": "definition",
+        "title": "Characteristic Functions and Full Cycles",
+        "body": "An order-$n$ characteristic function has the form\n$$\\begin{aligned}\nf(x_0,\\ldots,x_n)&=x_0+x_n\\\\\n&\\quad+g(x_1,\\ldots,x_{n-1}).\n\\end{aligned}$$\nThe register shifts out its first bit $s_0$ and appends $s_0+g(s_1,\\ldots,s_{n-1})$. A de Bruijn generator is one for which all $2^n$ states form a single cycle. Its output has least period $2^n$ and contains each binary word of length $n$ once per period. Sums are modulo two; the order counts register cells, not the $n+1$ arguments of $f$.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section II-B–C, pp. 599–600"
+          }
+        ]
+      },
+      {
+        "id": "sparse-degree-cap",
+        "kind": "definition",
+        "title": "A Separate Monomial Budget at Every Degree",
+        "body": "Fix a nonnegative integer $k$. Let $\\alpha_d$ be the coefficient vector for the degree-$d$ monomials in the ANF of $g$. The sparse set $\\mathcal S_{n,k}$ contains exactly those characteristic functions satisfying\n$$\\operatorname{wt}(\\alpha_d)\\le k\\quad(0\\le d\\le n-1).$$\nThe same cap is imposed separately at every degree, including the constant term. It is not a cap of $k$ on the total number of monomials. The density counts distinct characteristic functions, not initial states or cyclic shifts of output sequences.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section VII, sparse search-space discussion, p. 607"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For admissible $n$ and $k$, let $\\mathcal S_{n,k}$ contain the Boolean functions $$f(x_0,\\ldots,x_n)=x_0+g(x_1,\\ldots,x_{n-1})+x_n$$ for which the algebraic normal form of $g$ has at most $k$ monomials of each degree. Determine, exactly or with a complete asymptotic characterization, the density $$\\frac{|\\{f\\in\\mathcal S_{n,k}:f\\text{ generates a de Bruijn sequence}\\}|}{|\\mathcal S_{n,k}|}.$$"
+    "body": "Let $N_{n,k}$ be the number of functions in $\\mathcal S_{n,k}$ whose state graph is a single cycle of length $2^n$. Determine, exactly or with a complete asymptotic characterization, the density\n$$\\rho_{n,k}=\\frac{N_{n,k}}{|\\mathcal S_{n,k}|}$$\nover the admissible orders $n$ and per-degree caps $k$."
   },
   "scope": {
     "domain": "Sparse Boolean characteristic functions of binary de Bruijn sequences",

@@ -4,9 +4,41 @@
   "group_id": "wu-feng-li-helleseth-exceptional-cyclotomic-conjecture",
   "title": "Exceptional cyclotomic cardinality bound for complete permutation exponents",
   "summary": "Determine whether the exceptional cyclotomic subset in the Wu--Feng--Li--Helleseth construction always has cardinality below $p^t-2$.",
+  "context": {
+    "setup": [
+      {
+        "id": "cyclotomic-field-parameters",
+        "kind": "definition",
+        "title": "Standing Prime and Extension-Field Hypotheses",
+        "body": "Let $p$ be prime and $r+1$ an odd prime. The source assumes that $p$ has multiplicative order $r$ modulo $r+1$: equivalently, $r/2$ is the least positive exponent giving $p^{r/2}\\equiv-1\\pmod{r+1}$. The congruence alone is not the full assumption. Set\n$$k=\\frac{p^r-1}{r+1}.$$\nTake an odd prime $t$ with $\\gcd(t,r)=1$, an integer $m$ with $\\gcd(m,r+1)=1$, and $1\\le l\\le r$, subject to\n$$ktlm\\equiv-2\\pmod{r+1}.$$\nChoose a primitive $(r+1)$-st root $\\omega\\in\\mathbb F_{p^r}$. The fields $\\mathbb F_{p^r}$ and $\\mathbb F_{p^t}$ are viewed inside $\\mathbb F_{p^{rt}}$. Here $r$, $t$, and $m$ have different roles; $m$ is not the extension degree defining the set below.",
+        "references": [
+          {
+            "label": "Wu et al., New Results on the −1 Conjecture on Cross-Correlation of m-Sequences",
+            "url": "https://doi.org/10.1109/TIT.2023.3238994",
+            "edition": "IEEE Transactions on Information Theory 69(6), June 2023; inspected journal edition",
+            "locator": "Section III, standing notation, p. 4037; Conjecture 2, p. 4041"
+          }
+        ]
+      },
+      {
+        "id": "exceptional-cyclotomic-set",
+        "kind": "definition",
+        "title": "The Exceptional Class Must Not Contain Every Allowed Element",
+        "body": "For an index $i$ modulo $r+1$, define\n$$\\begin{aligned}\nE&=(p^{rt}-1)/(r+1),\\\\\nC_i&=\\{a\\in\\mathbb F_{p^t}^*\\setminus\\{-1\\}:\\\\\n&\\hspace{3em}(a+\\omega)^E=\\omega^i\\}.\n\\end{aligned}$$\nThe exponentiation is performed in $\\mathbb F_{p^{rt}}$. In the exceptional index $i_0=-(lm)^{-1}$, inversion is modulo $r+1$, not inversion in a finite field. It exists by the stated coprimality and range conditions.\n\nThere are $p^t-2$ allowed elements $a$. Thus $|C_{i_0}|<p^t-2$ asks for at least one allowed element outside this class for every admissible parameter tuple; it does not ask that the exceptional class be empty.",
+        "references": [
+          {
+            "label": "Wu et al., New Results on the −1 Conjecture on Cross-Correlation of m-Sequences",
+            "url": "https://doi.org/10.1109/TIT.2023.3238994",
+            "edition": "IEEE Transactions on Information Theory 69(6), June 2023; inspected journal edition",
+            "locator": "Section III, definition of the sets; Section IV, Conjectures 2–3, pp. 4041–4042"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Under the source hypotheses, let $r+1$ be an odd prime with $p^{r/2}\\equiv-1\\pmod{r+1}$, let $p^r=k(r+1)+1$, let $t$ be an odd prime with $\\gcd(t,r)=1$, let $\\gcd(m,r+1)=1$, $1\\le l\\le r$, and assume $ktlm\\equiv-2\\pmod{r+1}$. For the source cyclotomic subset $C_{-(lm)^{-1}}\\subseteq\\mathbb F_{p^t}^{*}\\setminus\\{-1\\}$, prove $|C_{-(lm)^{-1}}|<p^t-2$ for every admissible tuple, equivalently prove the source irreducible-polynomial formulation, or give a counterexample."
+    "body": "Under all the standing hypotheses above, prove\n$$|C_{-(lm)^{-1}}|<p^t-2$$\nfor every admissible tuple $(p,r,t,m,l)$, or give an admissible counterexample. The set, its ambient fields, and the inverse-index convention are defined above."
   },
   "scope": {
     "domain": "Cyclotomic subsets and irreducible-polynomial criteria underlying m-sequence cross-correlation",

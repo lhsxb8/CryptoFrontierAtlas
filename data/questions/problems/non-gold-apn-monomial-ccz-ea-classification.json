@@ -4,6 +4,44 @@
   "group_id": "budaghyan-calderini-villa-ccz-ea-conjecture",
   "title": "CCZ classes of non-Gold APN monomials",
   "summary": "Classify every function CCZ-equivalent to a non-Gold APN monomial by the EA classes of the monomial and, when defined, its inverse.",
+  "context": {
+    "setup": [
+      {
+        "id": "apn-power-and-graph-equivalence",
+        "kind": "definition",
+        "title": "APN Powers and Affine Equivalence of Graphs",
+        "body": "A power map is $F(x)=x^d$ on $\\mathbb F_{2^n}$ with positive integer $d$, so $F(0)=0$. Exponents on nonzero inputs are read modulo $2^n-1$. It is APN if, for every $a\\ne0$ and every $b$, the equation $F(x+a)+F(x)=b$ has at most two solutions.\n\nThe graph is $\\Gamma_F=\\{(x,F(x)):x\\in\\mathbb F_{2^n}\\}$. Maps $F,G$ are CCZ-equivalent if an affine permutation of the binary vector space $\\mathbb F_{2^n}\\times\\mathbb F_{2^n}$ sends $\\Gamma_F$ to $\\Gamma_G$. This transformation may mix input and output coordinates. EA-equivalence instead has the form $G=A_1\\circ F\\circ A_2+A_3$, with $A_1,A_2$ affine permutations and $A_3$ affine over $\\mathbb F_2$. Every EA-equivalence is a CCZ-equivalence; the reverse is not automatic.",
+        "references": [
+          {
+            "label": "Kölsch, On CCZ-Equivalence of the Inverse Function",
+            "url": "https://doi.org/10.1109/TIT.2021.3065068",
+            "edition": "IEEE Transactions on Information Theory 67(7), July 2021, pp. 4856–4862",
+            "locator": "Section I, Definitions 1–2 and graph discussion, p. 4856"
+          },
+          {
+            "label": "Budaghyan et al., On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, differential uniformity, power exponents and equivalences, pp. 3390–3391"
+          }
+        ]
+      },
+      {
+        "id": "non-gold-ccz-class-target",
+        "kind": "definition",
+        "title": "At Most the Map and Its Compositional Inverse",
+        "body": "The excluded Gold family has representatives $x^{2^i+1}$ with $\\gcd(i,n)=1$. For a non-Gold APN monomial $F$, the question asks whether every map $G$ in its CCZ-class belongs to the EA-class of $F$, or to the EA-class of $F^{-1}$ when $F$ is a permutation. The inverse here is compositional, not the pointwise reciprocal $1/F(x)$.\n\nThe two EA-classes can coincide, so the claim is “at most two,” not “exactly two.” A non-permutation has no inverse branch. The source also distinguishes this conjecture from the stronger nonexistence of permutations $L_1(F(x))+L_2(x)$ with nonzero linear maps: disproving that stronger statement would not itself disprove the CCZ-class conjecture.",
+        "references": [
+          {
+            "label": "Kölsch, On CCZ-Equivalence of the Inverse Function",
+            "url": "https://doi.org/10.1109/TIT.2021.3065068",
+            "edition": "IEEE Transactions on Information Theory 67(7), July 2021, pp. 4856–4862",
+            "locator": "Section I, Conjecture 1 and surrounding discussion, pp. 4856–4857; conclusion, pp. 4861–4862"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $F(x)=x^d$ be a non-Gold APN monomial on $\\mathbb F_{2^n}$. Is every function $G$ that is CCZ-equivalent to $F$ EA-equivalent either to $F$ or, when $F$ is a permutation, to $F^{-1}$? Equivalently, prove the proposed equality of classes throughout the stated scope, or exhibit a CCZ-equivalent $G$ outside both EA classes."

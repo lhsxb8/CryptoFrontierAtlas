@@ -4,6 +4,38 @@
   "group_id": "derbez-euler-expanded-equivalence",
   "title": "Expanded-equivalence classes of type-II Generalised Feistel Networks",
   "summary": "Determine the number and sizes of expanded-equivalence classes when all branch permutations of a type-II GFN are allowed.",
+  "context": {
+    "setup": [
+      {
+        "id": "oriented-pair-relabelling",
+        "kind": "definition",
+        "title": "Relabel Whole Ordered Feistel Pairs",
+        "body": "The positions are $\\Omega=\\{0,\\ldots,2k-1\\}$, grouped into ordered pairs $(2i,2i+1)$. A pair relabelling induced by $a\\in S_k$ is\n$$\\begin{aligned}A(2i)&=2a(i),\\\\ A(2i+1)&=2a(i)+1.\\end{aligned}$$\nWrite $H=\\{A:a\\in S_k\\}$. It permutes pairs without swapping the two positions inside a pair. This source's type-II Feistel convention updates each odd branch using the even branch; a general branch permutation follows. The question allows every $P,Q\\in S_{2k}$, not only those swapping parity.",
+        "references": [
+          {
+            "label": "Derbez--Euler, Equivalence of Generalised Feistel Networks",
+            "url": "https://doi.org/10.46586/tosc.v2024.i1.412-440",
+            "edition": "ToSC 2024(1), pp. 412–440; inspected primary text",
+            "locator": "Section 2, pair-permutation group, pp. 415–416; Definition 3, p. 418"
+          }
+        ]
+      },
+      {
+        "id": "round-dependent-relabellings",
+        "kind": "definition",
+        "title": "One Initial Relabelling, Compatible at Every Round",
+        "body": "Expanded equivalence asks for one $A\\in H$ such that\n$$A_j=Q^jAP^{-j}\\in H$$\nfor every $j\\ge1$.\nComposition acts right to left. The initial $A$ must work for all rounds, while the resulting $A_j$ may vary with $j$. The property is finitely checkable over a common period of $P$ and $Q$. Ordinary pair conjugacy $Q=APA^{-1}$ is only a special case. On the parity-swapping subclass, the source proves $k!$ classes each of size $k!$; the question requests the class count and sizes on all of $S_{2k}$.",
+        "references": [
+          {
+            "label": "Derbez--Euler, Equivalence of Generalised Feistel Networks",
+            "url": "https://doi.org/10.46586/tosc.v2024.i1.412-440",
+            "edition": "ToSC 2024(1), pp. 412–440; inspected primary text",
+            "locator": "Definition 3, p. 418; Theorem 1, p. 423; conclusion, p. 433"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For branch permutations $P,Q\\in S_{2k}$, define expanded equivalence by the existence of a pair relabelling $A$ such that $Q^nAP^{-n}$ is a pair relabelling for every positive integer $n$. Determine the number and cardinality of equivalence classes when $P,Q$ range over all $S_{2k}$."

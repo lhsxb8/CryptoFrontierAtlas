@@ -4,6 +4,38 @@
   "group_id": "brian-noisy-leakage-simulation-open-questions",
   "title": "Dense or bounded simulation of hard-to-invert leakage",
   "summary": "Determine whether Dodis--Kalai--Lovett hard-to-invert leakage is dense leakage or can otherwise be simulated from bounded leakage with good parameters.",
+  "context": {
+    "definitions": [
+      {
+        "id": "dense-and-bounded-leakage",
+        "kind": "definition",
+        "title": "Density Is a Distributional Condition",
+        "body": "Let $X$ be a secret random variable and $Z=f(X)$ its possibly randomized leakage. A distribution $P$ is $(\\gamma,\\delta)$-dense in $Q$ if a set $S$ has both $P(S),Q(S)\\ge1-\\gamma$ and\n$$P(z)\\le Q(z)/\\delta\\quad(z\\in S),$$\nwhere $0<\\delta\\le1$. The leakage is $(p,\\gamma,\\delta)$-dense if, outside a set of secrets of probability at most $p$, the conditional law of $Z$ given each secret is $(\\gamma,\\delta)$-dense in the marginal law of $Z$. The good set $S$ may depend on that secret.\n\nAn $\\ell$-bounded leakage function instead outputs at most $\\ell$ bits. Simulation means reproducing the joint distribution of the secret and its leakage, within statistical error $\\varepsilon$, using one bounded-leakage query. The source allows a possibly inefficient simulator that knows the secret's distribution and the leakage function. It does not equate distributional density with computational difficulty of inversion.",
+        "references": [
+          {
+            "label": "Brian et al., The Mother of All Leakages",
+            "url": "https://doi.org/10.1109/TIT.2022.3193848",
+            "edition": "IEEE Transactions on Information Theory 68(12), December 2022; journal version",
+            "locator": "Section III, Definitions 2–3; Section IV, Definitions 4, 10–11 and Remark 2, pp. 8204–8207"
+          }
+        ]
+      },
+      {
+        "id": "hard-to-invert-antecedent-boundary",
+        "kind": "definition",
+        "title": "The Auxiliary-Input Family Must Stay Source-Specific",
+        "body": "The journal paper asks whether the hard-to-invert family of Dodis–Kalai–Lovett, cited as reference [62], is covered by dense leakage or directly by a useful bounded-leakage simulation. It does not restate that family's full security experiment in this question.\n\nHard-to-invert is a computational restriction involving an inversion task, an adversary class and a success bound; it is not defined just by long output, noise or entropy loss. The precise cited auxiliary-input experiment and its parameters remain necessary for this target. The density and simulation definitions above explain the requested conclusion but do not replace that antecedent. A negative answer must address both routes, not only failure of one density estimate.",
+        "references": [
+          {
+            "label": "Brian et al., The Mother of All Leakages",
+            "url": "https://doi.org/10.1109/TIT.2022.3193848",
+            "edition": "IEEE Transactions on Information Theory 68(12), December 2022; journal version",
+            "locator": "Section VII, first open question, p. 8217; reference [62]; Section IV-D, Definition 11"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\mathcal F_{\\mathrm{HTI}}$ be the hard-to-invert auxiliary-input leakage family of Dodis, Kalai, and Lovett cited by the source. Prove either that $\\mathcal F_{\\mathrm{HTI}}$ is contained in the source's dense-leakage class, or that every leakage in $\\mathcal F_{\\mathrm{HTI}}$ admits the source's bounded-leakage simulation with quantitatively good leakage length and statistical error. Otherwise, establish an obstruction to both alternatives."

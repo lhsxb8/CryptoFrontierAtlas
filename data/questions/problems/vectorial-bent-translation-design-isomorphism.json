@@ -4,6 +4,52 @@
   "group_id": "polujan-pott-bent-translation-designs",
   "title": "EA-inequivalent vectorial bent functions with isomorphic translation designs",
   "summary": "Determine whether two EA-inequivalent vectorial bent functions can induce isomorphic translation designs.",
+  "context": {
+    "setup": [
+      {
+        "id": "bent-components",
+        "kind": "definition",
+        "title": "Bent Boolean and Vectorial Functions",
+        "body": "For a Boolean function $f$ on $\\mathbb F_2^n$, let\n$$W_f(a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{f(x)+a\\cdot x}.$$\nIt is bent if $|W_f(a)|=2^{n/2}$ for every $a$. A map $F:\\mathbb F_2^n\\to\\mathbb F_2^m$ is vectorial bent if each nonzero component $x\\mapsto b\\cdot F(x)$ is bent. Here $n$ is even and $m\\le n/2$.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Section I-A, Definition I.1 and Remark I.2, pp. 1028–1029"
+          }
+        ]
+      },
+      {
+        "id": "graph-development",
+        "kind": "construction",
+        "title": "Translation Design of a Function Graph",
+        "body": "For $F:\\mathbb F_2^n\\to\\mathbb F_2^m$, let\n$$G_F=\\{(x,F(x)):x\\in\\mathbb F_2^n\\}.$$\nThe design $\\operatorname{dev}(G_F)$ has point set $\\mathbb F_2^n\\times\\mathbb F_2^m$. Its blocks are all translates $G_F+(a,b)$ in this product space. Two such designs are isomorphic when bijections of points and of blocks preserve incidence. The bijections need not preserve the displayed input/output coordinates. This graph development differs from the support development $\\operatorname{dev}(D_f)$ used for a Boolean function.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Definition III.1 and Definition III.5, p. 1030"
+          }
+        ]
+      },
+      {
+        "id": "extended-affine-equivalence",
+        "kind": "definition",
+        "title": "Extended-Affine Equivalence",
+        "body": "Two maps from $\\mathbb F_2^n$ to $\\mathbb F_2^m$ are EA-equivalent if\n$$F'=A_1\\circ F\\circ A_2+A_3,$$\nwhere $A_1$ is an invertible linear output map, $A_2$ an invertible affine input map, and $A_3$ an affine map from input to output. For Boolean functions, $A_1$ is the identity. An incidence-design isomorphism is more general than a prescribed affine change of these coordinates.",
+        "references": [
+          {
+            "label": "Polujan–Pott, Design-Theoretic Aspects of Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3040754",
+            "edition": "IEEE TIT 67(2), February 2021",
+            "locator": "Section I-A, p. 1029"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Determine whether there exist an even integer $n\\ge 8$, an integer $m$ with $2\\le m\\le n/2$, and vectorial bent functions $F,F':\\mathbb F_2^n\\to\\mathbb F_2^m$ such that $F$ and $F'$ are not EA-equivalent but their translation designs are isomorphic: $\\operatorname{dev}(G_F)\\cong\\operatorname{dev}(G_{F'})$. A positive answer requires one verified pair; a negative answer must prove nonexistence throughout the stated parameter range."

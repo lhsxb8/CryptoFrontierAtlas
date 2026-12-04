@@ -31,6 +31,13 @@ validation invalidates the served module and sends generic browser errors, while
 the local terminal retains diagnostics.
 
 Question records, their manifest and taxonomy live in `data/questions/`.
+Optional per-question reading context and a shared concept registry use
+`schemas/questions/context.schema.json`. `lib/node/question-context.cjs` checks
+source references, concept links and explicit field-publication permissions in
+data checks and the build adapter. The browser imports the same public JSON and
+renders essential setup before the statement, with one folded notation panel.
+Definition edits contribute to the public data revision, not to research status
+or paper/result counts. Question-schema edits invalidate both build adapters.
 Public primitive definitions live in `data/primitives/`, with their own contract
 under `schemas/primitives/`. The catalog build adapter validates them independently
 of analysis availability. Public catalog instances carry type-specific parameters;

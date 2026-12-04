@@ -127,5 +127,26 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "even-dimensional-apn-permutation",
+        "kind": "definition",
+        "title": "APN Permutations in Even Dimension",
+        "body": "Let $m>3$ be an integer and let $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^{2m}$ be a bijection. It is almost perfect nonlinear (APN) when\n$$\\#\\{x:F(x+a)+F(x)=b\\}\\le2$$\nfor every nonzero $a\\in\\mathbb F_2^{2m}$ and every $b\\in\\mathbb F_2^{2m}$. In characteristic two, solutions come in pairs $x,x+a$, so the counts are $0$ or $2$. The question allows arbitrary algebraic degree; it is not restricted to the quadratic functions studied elsewhere in the source.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definition I.1, p. 1; Section V-A, discussion of APN permutations, p. 13"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn"
+    ]
   }
 }

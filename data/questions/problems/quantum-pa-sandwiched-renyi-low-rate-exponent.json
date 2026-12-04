@@ -6,7 +6,7 @@
   "summary": "Determine the exact low-rate privacy-amplification exponent for sandwiched-Renyi orders strictly between one and two.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $s\\in(0,1]$ and let $\\widetilde D_{1+s}$ denote the sandwiched-Renyi divergence used by the source. For an admissible cq source $\\rho_{XE}$ and hash rate $R<R_{\\mathrm{critical}}$, determine the exact optimal exponent of $$\\widetilde D_{1+s}\\!\\left(\\rho_{Z_nE^n}^{f_n}\\middle\\|\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}\\right)$$ under the source hashing model. Establish matching bounds for every $s\\in(0,1]$ and every source-admissible low rate."
+    "body": "Let $s\\in(0,1]$ and let $\\widetilde D_{1+s}$ denote the sandwiched Rényi divergence defined above. For a classical–quantum source $\\rho_{XE}$ and hash rate $R<R_{\\mathrm{critical}}$, determine the exact optimal exponent of $$\\widetilde D_{1+s}\\!\\left(\\rho_{Z_nE^n}^{f_n}\\middle\\|\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}\\right)$$ under the hashing model defined above. Establish matching bounds for every $s\\in(0,1]$ and every low rate."
   },
   "scope": {
     "domain": "Quantum privacy amplification under sandwiched-Renyi divergence in the low-rate regime",
@@ -94,5 +94,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "cq-hashing-experiment",
+        "kind": "construction",
+        "title": "Hashing a Classical–Quantum Source",
+        "body": "Let $X$ be a finite classical alphabet and $E$ a finite-dimensional quantum system. The source is\n$$\\rho_{XE}=\\sum_{x\\in X}p_x|x\\rangle\\langle x|\\otimes\\rho_E^x,$$\nwith $p_x\\ge0$, $\\sum_xp_x=1$, and density operators $\\rho_E^x$. Its marginal is $\\rho_E=\\sum_xp_x\\rho_E^x$. For $n$ independent copies, a deterministic map $f_n:X^n\\to Z_n$ gives\n$$\\rho_{Z_nE^n}^{f_n}=\\sum_{x^n}p_{x^n}|f_n(x^n)\\rangle\\langle f_n(x^n)|\\otimes\\rho_{E^n}^{x^n},$$\nwhere $p_{x^n}=\\prod_{j=1}^np_{x_j}$ and $\\rho_{E^n}^{x^n}=\\bigotimes_{j=1}^n\\rho_E^{x_j}$. The ideal output is $\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}$, with $\\tau_{Z_n}=I_{Z_n}/|Z_n|$. The fixed-rate convention uses $|Z_n|=2^{nR}$ and $\\mathcal F_n(R)=\\{f_n:X^n\\to Z_n\\}$. Optimal insecurity minimizes over all these maps, not only over two-universal hash families. All logarithms are base two, with $-\\log_2 0=+\\infty$ for a vanishing insecurity.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-A, p. 1681; Section IV, Eq. (19) and Theorem 2, pp. 1684–1685"
+          }
+        ]
+      },
+      {
+        "id": "quantum-divergence-critical-rate",
+        "kind": "definition",
+        "title": "Sandwiched Rényi Entropy and the Critical Rate",
+        "body": "For $\\alpha>1$, define\n$$\\begin{aligned}\nQ_\\alpha(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[\\left(\\sigma^{(1-\\alpha)/(2\\alpha)}\\rho\\,\\sigma^{(1-\\alpha)/(2\\alpha)}\\right)^\\alpha\\right],\\\\\n\\widetilde D_\\alpha(\\rho\\Vert\\sigma)&=\\frac{\\log_2 Q_\\alpha(\\rho\\Vert\\sigma)}{\\alpha-1}.\n\\end{aligned}$$\nNegative powers are taken on the support of $\\sigma$; the divergence is $+\\infty$ if $\\operatorname{supp}\\rho\\not\\subseteq\\operatorname{supp}\\sigma$. The conditional entropy keeps the actual marginal $\\rho_E$ fixed:\n$$\\begin{aligned}\nH_\\alpha(X|E)_\\rho&=-\\widetilde D_\\alpha(\\rho_{XE}\\Vert I_X\\otimes\\rho_E),\\\\\nR_{\\mathrm{critical}}&=\\left.\\frac{d}{du}\\bigl(uH_{1+u}(X|E)_\\rho\\bigr)\\right|_{u=1}.\n\\end{aligned}$$\nThere is no optimization over a replacement marginal. The low-rate region is $0\\le R<R_{\\mathrm{critical}}$ for this particular source.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-B, Definition 1 and Eqs. (4)–(5), p. 1682"
+          }
+        ]
+      },
+      {
+        "id": "renyi-insecurity",
+        "kind": "definition",
+        "title": "Rényi Security Exponent",
+        "body": "Fix $s\\in(0,1]$, so that the divergence order is $\\alpha=1+s$. Minimize $\\widetilde D_{1+s}(\\rho_{Z_nE^n}^{f_n}\\Vert\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n})$ over $f_n\\in\\mathcal F_n(R)$, obtaining $d_{s,n}(R)$. The target is its asymptotic decay rate $-n^{-1}\\log_2d_{s,n}(R)$, not the equivocation rate $n^{-1}d_{s,n}(R)$. The original question includes $s=1$; the remaining cases below distinguish later progress at that endpoint.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section V, Theorems 4–5 and Eqs. (45)–(46), p. 1688"
+          }
+        ]
+      }
+    ]
   }
 }

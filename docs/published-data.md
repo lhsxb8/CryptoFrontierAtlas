@@ -51,6 +51,14 @@ the original statement, parameters, resources, success events and review status.
 Neither an annotation nor a short display title grants permission to publish a
 new nested field or changes a result's scientific comparison semantics.
 
+The same field policy separately declares `question-context` and
+`question-concept` documents. These are public authored question data, not part
+of the generated analysis snapshot. Their independent validator checks context
+and all reachable reference fields even when the raw analysis corpus is absent.
+New optional fields without classifications block data checks, builds and the
+publication-policy check even before any record uses them. Context references
+are reading aids; they do not become result evidence or counted research papers.
+
 Before adding a field, classify its path in the publication policy:
 
 - `public`: retain the value. Public objects require classifications for their

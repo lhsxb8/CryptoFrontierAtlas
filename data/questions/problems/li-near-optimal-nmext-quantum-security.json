@@ -4,6 +4,38 @@
   "group_id": "aggarwal-boddu-jain-obremski-qma-open-questions",
   "title": "Quantum security of Li's 2012, 2017, and 2019 near-optimal non-malleable extractors",
   "summary": "Determine whether the three near-optimal classical non-malleable extractors of Li cited by the source remain secure against quantum side information.",
+  "context": {
+    "definitions": [
+      {
+        "id": "quantum-seed-tampering",
+        "kind": "construction",
+        "title": "A Weak Seed Tampered Using Quantum Side Information",
+        "body": "The initial state factors as $\\rho_{XM}\\otimes\\rho_Y$, where $X,Y$ are classical, $H_{\\min}(X|M)\\ge k_1$ and $H_{\\min}(Y)\\ge k_2$. Conditional min-entropy is defined by\n$$H_{\\min}(X|M)=-\\log_2\\inf\\lambda,$$\nwhere the infimum is over $\\lambda$ and density operators $\\sigma_M$ satisfying $\\rho_{XM}\\le\\lambda I_X\\otimes\\sigma_M$. A safe isometry on $YM$ retains the original seed and outputs a classical $Y'$ and residual quantum register $M'$, with $\\Pr[Y'\\ne Y]=1$. A uniform independent seed is the usual seeded special case.",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain--Obremski, Quantum Measurement Adversary",
+            "url": "https://doi.org/10.1109/TIT.2023.3313149",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Definitions 6–8, pp. 320–321; conditional min-entropy notation"
+          }
+        ]
+      },
+      {
+        "id": "tampered-output-conditioning",
+        "kind": "definition",
+        "title": "Uniformity Even Given the Tampered Output",
+        "body": "For $Z=\\operatorname{nmExt}(X,Y)$ and $Z'=\\operatorname{nmExt}(X,Y')$, put $R=Z'YY'M'$. The desired test is\n$$\\|\\rho_{ZR}-U_m\\otimes\\rho_R\\|_1\\le\\varepsilon.$$\nThe output must remain uniform jointly with the changed output, both seeds and quantum side information. Each of the three named Li constructions has its own parameter regime; their exact constructions remain to be supplied from the cited originals. The source's proved inner-product example is a different construction from the near-optimal Appendix B construction.",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain--Obremski, Quantum Measurement Adversary",
+            "url": "https://doi.org/10.1109/TIT.2023.3313149",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Definition 8 and Theorem 3, p. 321; Section VI-C, open question 3, p. 334"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each of Li's exact near-optimal constructions cited by the source as [5] (the 2012 Appendix B construction), [39] (the 2019 partially optimal construction), and [60] (the 2017 improved construction), prove the required non-malleability and output-uniformity trace-distance guarantee against every admissible quantum side-information state and seed tampering throughout that construction's entropy, seed-length, output-length, and error regime, or give a valid counterexample. Theorem 3 of the source proves a different one-output inner-product construction from Li [5], not the near-optimal Appendix B construction included here."

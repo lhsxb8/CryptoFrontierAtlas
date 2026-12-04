@@ -4,6 +4,38 @@
   "group_id": "coron-higher-order-masking-lookup-tables",
   "title": "Adaptive probing with mixed key and non-key share counts",
   "summary": "Determine whether adaptive stateful masking can use 2t+1 key shares but only t+1 shares for every non-key variable.",
+  "context": {
+    "definitions": [
+      {
+        "id": "mixed-share-interface",
+        "kind": "definition",
+        "title": "Different Share Counts for Persistent and Working Values",
+        "body": "A Boolean sharing of $x$ into $s$ words satisfies $x=x_1\\oplus\\cdots\\oplus x_s$; choose $s-1$ shares independently and uniformly and determine the last. The target uses $s=2t+1$ for persistent key variables and $s=t+1$ for temporary non-key values. Lookup evaluation must turn a sharing of $x$ into a sharing of $S(x)$, and share-count conversions and refresh operations must preserve the required leakage security.",
+        "references": [
+          {
+            "label": "Coron, Higher Order Masking of Look-up Tables, mixed-share conjecture",
+            "url": "https://eprint.iacr.org/2013/700",
+            "edition": "IACR ePrint 2013/700; inspected full version; inspected primary text",
+            "locator": "Introduction, footnote 6, PDF p. 6; Section II, sharing and software probing models"
+          }
+        ]
+      },
+      {
+        "id": "adaptive-cross-execution-leakage",
+        "kind": "definition",
+        "title": "Simulate the Whole Repeated-Execution Leakage",
+        "body": "In each cipher invocation the attacker reads at most $t$ intermediate variables and may move the probe positions adaptively between invocations. Security asks for perfect simulation of the resulting joint leakage from public input/output, without the secret key. Both initial and final key-share refresh matter. With an unchanged boundary sharing, probes at the end of one invocation and start of the next can reveal $2t$ key shares; this motivates $2t+1$ persistent shares. Uniformity of one temporary sharing, or security of an isolated S-box gadget, does not prove this stateful composition. The exact table-recomputation and conversion procedures remain part of the source-specific implementation target.",
+        "references": [
+          {
+            "label": "Coron, Higher Order Masking of Look-up Tables, mixed-share conjecture",
+            "url": "https://eprint.iacr.org/2013/700",
+            "edition": "IACR ePrint 2013/700; inspected full version; inspected primary text",
+            "locator": "Full block-cipher model and boundary argument, PDF p. 6; Section II, PDF pp. 7–8"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the source's randomized table-recomputation implementation of a full block cipher, let the adversary place at most $t$ probes in each execution and move probe positions adaptively between executions. Is perfect simulation security achievable with $2t+1$ shares for the persistent secret-key variables and $t+1$ shares for all non-key variables, including lookup-table inputs, outputs, encoding, decoding, and refresh state, for every masking order $t$? A complete result must either construct and prove this exact mixed-share interface secure or exhibit a compatible adaptive probing attack."

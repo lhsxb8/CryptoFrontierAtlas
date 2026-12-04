@@ -4,6 +4,38 @@
   "group_id": "fuller-reyzin-smith-fuzzy-extractor-open-questions",
   "title": "Conditional-testing derivation of fuzzy-extractor impossibility bounds",
   "summary": "Determine whether conditional independence testing can recover the unknown-distribution fuzzy-extractor impossibility guarantees of two source theorems.",
+  "context": {
+    "definitions": [
+      {
+        "id": "fuzzy-extractor-family",
+        "kind": "definition",
+        "title": "One Extractor for an Entire Family of Noisy Sources",
+        "body": "A fuzzy extractor has $\\operatorname{Gen}(w)=(K,P)$ and $\\operatorname{Rep}(w',P)$, where $K$ is a $\\kappa$-bit secret and $P$ is public helper data. For every pair at distance at most $t$, reproduction succeeds with probability at least $1-\\delta$; $w'$ is selected before the helper is revealed. For every source $W$ in the admitted distribution family, security requires\n$$d_{\\rm TV}((K,P),(U_\\kappa,P))\\le\\varepsilon.$$\nThe same algorithms handle every family member. In the unknown-distribution setting, the adversary may know which distribution generated $W$; this knowledge is represented by $Z$ in the joint model $(W,W',Z)$.",
+        "references": [
+          {
+            "label": "Fuller--Reyzin--Smith, fuzzy extractor possibility",
+            "url": "https://doi.org/10.1109/TIT.2020.2984751",
+            "edition": "TIT 66(8), August 2020; inspected primary text",
+            "locator": "Definition 2.3, p. 5286; discussion of distribution uncertainty, pp. 5284–5285"
+          }
+        ]
+      },
+      {
+        "id": "testing-converse-targets",
+        "kind": "definition",
+        "title": "Re-derive Existing Impossibility Bounds by Testing",
+        "body": "Theorem 5.1 constructs high-fuzzy-entropy families for which perfect reproduction ($\\delta=0$) and $\\kappa\\ge3$ force $\\varepsilon>1/4$. Theorem 6.1 gives a different entropy/noise regime where $\\delta\\le1/25$ and any positive output length force $\\varepsilon>1/25$. The open task is to obtain these guarantees using the conditional-independence-testing converse for secret-key agreement. Those impossibility results are already proved in the paper. Their full source-family constructions, entropy/noise inequalities and the antecedent's testing optimization remain necessary for a complete theorem-level formulation.",
+        "references": [
+          {
+            "label": "Fuller--Reyzin--Smith, fuzzy extractor possibility",
+            "url": "https://doi.org/10.1109/TIT.2020.2984751",
+            "edition": "TIT 66(8), August 2020; inspected primary text",
+            "locator": "Open testing question, p. 5285; Theorems 5.1 and 6.1, pp. 5289, 5292"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the unknown-distribution fuzzy-extractor model and the source-defined joint variables $(W,W',Z)$, use the cited conditional independence testing upper-bound framework to derive analogues of the impossibility guarantees in Theorems 5.1 and 6.1 throughout their parameter regimes, or prove an obstruction showing that this framework cannot establish those guarantees."

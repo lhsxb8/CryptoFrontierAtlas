@@ -4,6 +4,38 @@
   "group_id": "pride-linear-layer-open-problems",
   "title": "Optimal AVR cycle count for a PRIDE linear layer",
   "summary": "Decide whether a PRIDE-compatible 64-bit linear layer can beat the source's 36-cycle AVR implementation benchmark.",
+  "context": {
+    "definitions": [
+      {
+        "id": "linear-layer-branch-numbers",
+        "kind": "definition",
+        "title": "Code Distance and the Two Branch Numbers",
+        "body": "For an invertible binary linear layer $L$ acting on $n$ words of $b$ bits, let $\\operatorname{wt}_b$ count active words. Its differential and linear branch numbers are\n$$\\begin{aligned}\nB_d(L)&=\\min_{x\\ne0}\\bigl(\\operatorname{wt}_b(x)\\\\\n&\\qquad+\\operatorname{wt}_b(Lx)\\bigr),\\\\\nB_l(L)&=\\min_{x\\ne0}\\bigl(\\operatorname{wt}_b(x)\\\\\n&\\qquad+\\operatorname{wt}_b(L^\\top x)\\bigr).\n\\end{aligned}$$\nThe transpose is taken in the binary coordinates used for the standard inner product. The graph code $C_L=\\{(x,Lx)\\}$ has distance $B_d(L)$; its dual has distance $B_l(L)$. These distances need not be equal. A general code-distance optimum therefore does not alone exhibit an invertible layer with both branch numbers optimal. The source also permits additive binary codes on $b$-bit symbols, whereas the eight-instance question specifically restricts to $\\mathbb F_{2^b}$-linear codes.",
+        "references": [
+          {
+            "label": "Albrecht et al., Block Ciphers — Focus on the Linear Layer (feat. PRIDE)",
+            "url": "https://eprint.iacr.org/2014/453",
+            "edition": "ePrint 2014/453, inspected 35-page full version; CRYPTO 2014",
+            "locator": "Section 2, branch numbers and the graph/dual-code construction, pp. 5–6"
+          }
+        ]
+      },
+      {
+        "id": "pride-dependency-and-avr-benchmark",
+        "kind": "definition",
+        "title": "What the 36-Cycle Benchmark Measures",
+        "body": "PRIDE uses a 64-bit linear layer across sixteen 4-bit words, with linear and differential branch numbers four. Full dependency means every input word can influence every output word: all $16\\times16$ blocks of the layer's word-level support are nonzero. This property must be checked for the inverse separately when required.\n\nThe source restricts its search to four interleaved $16\\times16$ binary layers. Each small layer uses two 8-bit state registers $X,Y$ and four temporary registers $T_0,\\ldots,T_3$. The searched instructions are CLC, EOR, MOV, MOVW, CLR, SWAP, ASR, ROR, ROL, LSR and LSL. Its forward costs are $7,11,11,7$ cycles, summing to 36.\n\nThis defines the published search and benchmark, not a complete global machine model for every non-interleaved 64-bit program. Extending its register allocation, input/output placement and temporary-register conventions outside that search requires a separate model specification. The question's global lower-bound alternative must not be inferred from optimality within the restricted search.",
+        "references": [
+          {
+            "label": "Albrecht et al., Block Ciphers — Focus on the Linear Layer (feat. PRIDE)",
+            "url": "https://eprint.iacr.org/2014/453",
+            "edition": "ePrint 2014/453, inspected 35-page full version; CRYPTO 2014",
+            "locator": "Section 3.3, pp. 8–9; Sections 5.1–5.2, pp. 12–13; Section 6, p. 17; Appendix H"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "In the Section 5.1 AVR instruction and register model of the PRIDE source, consider every 64-bit binary linear layer satisfying the source's linear- and differential-branch-number-four and full-dependency requirements. Determine the exact minimum cycle count. In particular, construct a conforming implementation using at most 35 cycles, or prove that every conforming implementation requires at least 36 cycles; the source's restricted interleaving construction supplies a 36-cycle implementation."

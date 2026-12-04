@@ -4,6 +4,38 @@
   "group_id": "yang-guo-johansson-lentmaier-goldreich-prg",
   "title": "Universal inversion below the local-function stretch exponent",
   "summary": "Decide whether every fixed local predicate admits efficient inversion below Applebaum's stated output-length exponent.",
+  "context": {
+    "definitions": [
+      {
+        "id": "random-local-function",
+        "kind": "construction",
+        "title": "A Public Local Graph and a Hidden Uniform Seed",
+        "body": "Fix a Boolean predicate $P:\\{0,1\\}^d\\to\\{0,1\\}$. Independently choose $m$ ordered lists $\\sigma_i$ of $d$ distinct positions from $\\{1,\\ldots,n\\}$ and publish $G=(\\sigma_i)_{i=1}^m$. For a uniform seed $x$, define\n$$F_{P,G}(x)_i=P(x_{\\sigma_i(1)},\\ldots,x_{\\sigma_i(d)}).$$\nThe inverter receives $G$ and $F_{P,G}(x)$. A successful inversion produces any preimage with that output; uniqueness of the original seed is not required. The output length is written $m=n^s$, where $s$ is the stretch exponent.",
+        "references": [
+          {
+            "label": "Yang–Guo–Johansson–Lentmaier, Revisiting the Concrete Security of Goldreich’s Pseudorandom Generator",
+            "url": "https://doi.org/10.1109/TIT.2021.3128315",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section I, pp. 1329–1330; Section V, p. 1350"
+          }
+        ]
+      },
+      {
+        "id": "universal-predicate-quantifier",
+        "kind": "definition",
+        "title": "Every Local Predicate, Not Just the Tested Families",
+        "body": "The quoted universal-inversion target uses\n$$s=\\tfrac12\\lfloor2d/3\\rfloor-\\epsilon,\\qquad\\epsilon>0.$$\nThe floor applies before multiplication by $1/2$. A motivating family is\n$$P(x)=\\bigoplus_{j=1}^k x_j\\ \\oplus\\prod_{j=k+1}^{k+q}x_j,$$\nwith $d=k+q$ and the challenge choice $k=2q$. Efficient attacks for selected predicates do not establish the assertion for every $P$. The quoted paragraph does not restate all success-probability and parameter-quantifier conventions of Applebaum's survey; those remain to be pinned from that antecedent.",
+        "references": [
+          {
+            "label": "Yang–Guo–Johansson–Lentmaier, Revisiting the Concrete Security of Goldreich’s Pseudorandom Generator",
+            "url": "https://doi.org/10.1109/TIT.2021.3128315",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section V-A, p. 1350"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every fixed $d$-local Boolean predicate $P$, does there exist a constant $\\varepsilon>0$ and an efficient algorithm that inverts a random member of the Goldreich collection $F_{P,n,m}$ with nonnegligible success when $$m=n^{\\lfloor 2d/3\\rfloor/2-\\varepsilon}?$$ Give such an inverter uniformly for every fixed $P$, or prove an admissible predicate family prevents efficient inversion in the stated model."

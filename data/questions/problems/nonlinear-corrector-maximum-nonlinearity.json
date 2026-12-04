@@ -6,7 +6,7 @@
   "summary": "Determine the exact maximum nonlinearity of an $(n,m,t)$-corrector for every admissible parameter tuple.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every admissible $(n,m,t)$, let $N_{\\max}(n,m,t)$ be the largest nonlinearity of an $(n,m,t)$-corrector under the source bias-valuation definition. Determine $N_{\\max}(n,m,t)$ by proving a tight upper bound and constructing correctors attaining it for every admissible tuple."
+    "body": "For every parameter tuple $(n,m,t)$ for which an $(n,m,t)$-corrector exists, let $N_{\\max}(n,m,t)$ be the largest value of $\\operatorname{NL}(F)$ among all such correctors in the common-bias model above. Determine $N_{\\max}(n,m,t)$ by proving a tight upper bound and constructing correctors attaining it for every feasible tuple."
   },
   "scope": {
     "domain": "Nonlinear post-processing correctors for true random-number generators with cryptographic nonlinearity objectives",
@@ -76,5 +76,37 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "corrector-bias-model",
+        "kind": "definition",
+        "title": "Correctors and Correction Order",
+        "body": "Let $n,m$ be positive integers and $t\\ge0$ an integer. Take $F:\\mathbb F_2^n\\to\\mathbb F_2^m$. Input bits are independent, with $\\Pr[X_i=0]=1/2+e$ and $\\Pr[X_i=1]=1/2-e$ for a common bias $e$. For a Boolean component $f$, put\n$$\\Delta_f(e)=\\tfrac12\\bigl(\\Pr[f(X)=0]-\\Pr[f(X)=1]\\bigr).$$\nA balanced $f$ is a $t$-corrector when every coefficient of $e^j$ for $0\\le j\\le t$ in this polynomial vanishes. A vectorial map is an $(n,m,t)$-corrector when each $c\\cdot F$, $c\\in\\mathbb F_2^m\\setminus\\{0\\}$, is a $t$-corrector. Equivalently, every such component satisfies\n$$\\sum_{\\substack{a\\in\\mathbb F_2^n\\\\\\operatorname{wt}(a)=j}}W_{c\\cdot F}(a)=0\\qquad(0\\le j\\le t).$$\nThis permits cancellation within each weight layer. Requiring every individual Walsh coefficient in those layers to vanish is the stronger resiliency condition.",
+        "references": [
+          {
+            "label": "Zhang, Analysis and Construction of Nonlinear Correctors Used in True Random Number Generators",
+            "url": "https://doi.org/10.1109/TIT.2023.3241899",
+            "edition": "IEEE TIT 69(10), 2023",
+            "locator": "Section II-A, Definition 1 and Lemma 3; Section II-B, Lemma 5, pp. 6672–6673"
+          }
+        ]
+      },
+      {
+        "id": "vectorial-nonlinearity",
+        "kind": "definition",
+        "title": "Nonlinearity of a Vectorial Function",
+        "body": "For each nonzero $c\\in\\mathbb F_2^m$, the component $c\\cdot F$ is Boolean. Define\n$$\\begin{aligned}\nW_{c\\cdot F}(a)&=\\sum_{x\\in\\mathbb F_2^n}(-1)^{c\\cdot F(x)+a\\cdot x},\\\\\n\\operatorname{NL}(F)&=2^{n-1}-\\tfrac12\\max_{\\substack{c\\ne0\\\\a\\in\\mathbb F_2^n}}|W_{c\\cdot F}(a)|.\n\\end{aligned}$$\nEquivalently, minimize the Hamming distance of any nonzero component to any affine Boolean function. A nonlinear vectorial map is one that is not affine; this does not require every component to be nonlinear.",
+        "references": [
+          {
+            "label": "Zhang, Analysis and Construction of Nonlinear Correctors Used in True Random Number Generators",
+            "url": "https://doi.org/10.1109/TIT.2023.3241899",
+            "edition": "IEEE TIT 69(10), 2023",
+            "locator": "Section II-A–B, Eqs. (2), (4)–(5), p. 6673"
+          }
+        ]
+      }
+    ]
   }
 }

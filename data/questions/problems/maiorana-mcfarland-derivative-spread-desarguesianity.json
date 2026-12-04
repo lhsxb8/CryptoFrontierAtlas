@@ -4,9 +4,55 @@
   "group_id": "anbar-kalayci-meidl-derivative-spreads",
   "title": "Desarguesianity of Maiorana-McFarland derivative spreads",
   "summary": "Decide whether every derivative-kernel spread arising from the source Maiorana-McFarland family is Desarguesian.",
+  "context": {
+    "setup": [
+      {
+        "id": "trace-bent-family",
+        "kind": "construction",
+        "title": "A Quadratic Relative-Trace Family",
+        "body": "Let $m\\ge1$, $E=\\mathbb F_{2^{2m}}$ and $K=\\mathbb F_{2^m}$. Write $T(z)=z+z^{2^m}$ for the relative trace from $E$ to $K$. Choose an integer $r\\ge0$, a coefficient $\\gamma\\in E\\setminus K$, and a linearized polynomial $\\Lambda\\in K[X]$ whose restriction to $K$ is a permutation. A linearized polynomial is a sum of terms $c_jX^{2^j}$; the same polynomial is evaluated on $E$. Set\n$$F(x)=T\\bigl(\\gamma x^{2^r}T(\\Lambda(x))\\bigr).$$\nThis is the paper's $F_{r,\\Lambda,\\gamma}:E\\to K$, with $F(0)=0$. Every nonzero Boolean component of $F$ is bent. No coprimality condition on $r$ is needed for this family; later differential-uniformity results impose additional restrictions.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II-A, Theorem 1, p. 4893"
+          }
+        ]
+      },
+      {
+        "id": "linearized-derivative",
+        "kind": "definition",
+        "title": "Linear Part of a Quadratic Derivative",
+        "body": "The ordinary derivative is $D_aF(x)=F(x+a)+F(x)$. For quadratic $F$ it is generally affine. Its linear part is\n$$\\begin{aligned}\nL_a(x)&=D_aF(x)+D_aF(0)\\\\\n&=F(x+a)+F(x)\\\\\n&\\quad+F(a)+F(0).\n\\end{aligned}$$\nThe source studies kernels of this linear map. For its trace family $F(0)=0$, it writes the adjusted derivative as $F(x+a)+F(x)+F(a)$. The zero fibre of the ordinary derivative need not be a linear subspace. For general quadratic functions, the displayed $F(0)$ term makes the normalization explicit.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Introduction, pp. 4891–4892; Section II-B, Theorem 2, p. 4894"
+          }
+        ]
+      },
+      {
+        "id": "spread-and-desarguesianity",
+        "kind": "definition",
+        "title": "Spreads and Desarguesian Spreads",
+        "body": "An $m$-spread of the binary vector space $E$ is a collection of $m$-dimensional linear subspaces whose nonzero vectors partition $E\\setminus\\{0\\}$. It has $2^m+1$ distinct members. Repeated derivative directions yielding the same subspace contribute only one member. The standard Desarguesian spread is\n$$\\{cK:c\\in E\\setminus\\{0\\}\\},$$\nwith repeated subspaces removed. A spread is Desarguesian if an invertible binary linear change of coordinates carries it to this standard spread.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II-B, Lemma 2 and discussion after Theorem 2, p. 4894; Section IV, p. 4900"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every admissible member of the source family $$F_{r,\\Lambda,\\gamma}(x)=\\operatorname{Tr}_m^{2m}\\!\\left(\\gamma x^{2^r}\\operatorname{Tr}_m^{2m}(\\Lambda(x))\\right),$$ is the spread formed by the kernels of $D_aF_{r,\\Lambda,\\gamma}$ for nonzero $a$ Desarguesian? Prove this for the full family, or construct and verify one non-Desarguesian member."
+    "body": "For every relative-trace function $F_{r,\\Lambda,\\gamma}$ defined above, is the spread of distinct subspaces $\\ker(L_a)$, for $a\\in E\\setminus\\{0\\}$, Desarguesian? Prove this throughout the stated family, or exhibit and verify a non-Desarguesian member."
   },
   "scope": {
     "domain": "Derivative-kernel spreads of the source Maiorana-McFarland vectorial bent family",

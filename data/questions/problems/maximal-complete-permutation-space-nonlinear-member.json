@@ -4,9 +4,57 @@
   "group_id": "pasalic-kudin-polujan-pott-vectorial-bent-negabent",
   "title": "Maximal complete-permutation spaces with a nonlinear member",
   "summary": "Determine whether a maximum-dimensional binary vector space of complete permutations can contain a nonlinear permutation.",
+  "context": {
+    "setup": [
+      {
+        "id": "complete-permutation-space",
+        "kind": "definition",
+        "title": "A Vector Space of Complete Permutations",
+        "body": "A map $\\pi:\\mathbb F_2^m\\to\\mathbb F_2^m$ is complete if both $\\pi$ and $\\pi+\\mathrm{id}$ are permutations. Addition of maps is pointwise XOR. For a basis $\\pi_1,\\ldots,\\pi_{m-1}$ of $V$, every nonzero binary linear combination\n$$\\pi_\\lambda=\\sum_{j=1}^{m-1}\\lambda_j\\pi_j$$\nmust be complete, not merely each basis map. The zero map belongs to $V$ but is excluded from the completeness requirement. Nonlinearity here means algebraic degree greater than one in the coordinate algebraic normal forms.",
+        "references": [
+          {
+            "label": "Pasalic–Kudin–Polujan–Pott, Vectorial Bent-Negabent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3226571",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Section III, p. 2704; Theorem III.1, p. 2705; Open Problem IV.1, p. 2710"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "bent-negabent-components",
+        "kind": "definition",
+        "title": "Bent-Negabent Components in Fixed Coordinates",
+        "body": "Work in $\\mathbb F_2^{2m}$ with its specified binary coordinates. For a Boolean $h$, define\n$$\\begin{aligned}\nW_h(u)&=\\sum_x(-1)^{h(x)+u\\cdot x},\\\\\nN_h(u)&=\\sum_x(-1)^{h(x)+u\\cdot x}i^{\\operatorname{wt}(x)}.\n\\end{aligned}$$\nHere $i^2=-1$, $\\operatorname{wt}(x)$ is Hamming weight, and both sums run over all inputs. The function is bent-negabent when both magnitudes equal $2^m$ for every $u$. A map $F$ with $k$ output bits is vectorial bent-negabent when this holds for every component $F_\\lambda(x)=\\lambda\\cdot F(x)$ with $\\lambda\\ne0$. Such maps satisfy $k\\le m-1$. Unlike bentness alone, the negabent property is not preserved by every invertible linear change of input coordinates.",
+        "references": [
+          {
+            "label": "Pasalic–Kudin–Polujan–Pott, Vectorial Bent-Negabent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3226571",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Section II and Section II-A, pp. 2703–2704; Definition III.1 and Proposition III.2, p. 2705; Remark III.1, p. 2704"
+          }
+        ]
+      },
+      {
+        "id": "complete-space-construction",
+        "kind": "construction",
+        "title": "From Complete Permutations to Bent-Negabent Functions",
+        "body": "Given a basis of complete permutations as above, define $f_j(x,y)=x\\cdot\\pi_j(y)$ on $\\mathbb F_2^m\\times\\mathbb F_2^m$. Write $\\nu(x,y)=x\\cdot y$ and $s_2(z)=\\sum_{a<b}z_az_b$. Choose one invertible affine map $A$ for which $\\nu(Az)+s_2(z)$ is affine. Then\n$$G_j(z)=f_j(Az)$$\nare coordinates of a vectorial bent-negabent map of output dimension $m-1$. A nonlinear member of $V$ yields a nonquadratic component. This is the paper's construction from complete permutations; arbitrary maximum-output bent-negabent maps need not arise in this form.",
+        "references": [
+          {
+            "label": "Pasalic–Kudin–Polujan–Pott, Vectorial Bent-Negabent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3226571",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Lemma III.1, p. 2704; Theorem III.1 and Remark III.2, p. 2705; Open Problem IV.1, p. 2710"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Does there exist an admissible integer $m$ and an $(m-1)$-dimensional $\\mathbb F_2$-vector space $V$ of mappings on $\\mathbb F_2^m$ such that every nonzero $\\pi\\in V$ is a complete permutation and at least one $\\pi\\in V$ has algebraic degree greater than one? Construct such a space, equivalently a nonquadratic vectorial bent-negabent function $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^{m-1}$ of maximum output dimension, or prove that no such space exists."
+    "body": "Does there exist an integer $m\\ge2$ and an $(m-1)$-dimensional binary vector space $V$ of maps on $\\mathbb F_2^m$ such that every nonzero member is complete and at least one has algebraic degree greater than one? Construct such a space, or prove that none exists. Through the construction described in Definitions & Notation, such a space would yield a nonquadratic vectorial bent-negabent map with the maximum output dimension $m-1$."
   },
   "scope": {
     "domain": "Vector spaces of complete permutations and maximum-output vectorial bent-negabent functions",

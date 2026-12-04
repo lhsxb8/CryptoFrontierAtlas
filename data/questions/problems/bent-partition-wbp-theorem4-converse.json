@@ -4,9 +4,75 @@
   "group_id": "bent-partition-structure",
   "title": "Necessity of the WBP common-dual condition",
   "summary": "For odd-prime vectorial bent functions, decide whether WBP preimage partitions force the common-sign and common-dual-term condition of Theorem 4.",
+  "context": {
+    "setup": [
+      {
+        "id": "bentness-and-balanced-cell-labels",
+        "kind": "definition",
+        "title": "Bentness and the Depth of a Partition",
+        "body": "For a prime $p$, put $V_n=\\mathbb F_p^n$ and $\\zeta_p=e^{2\\pi i/p}$. Fix a nondegenerate inner product and define\n$$W_f(a)=\\sum_{x\\in V_n}\\zeta_p^{f(x)-\\langle a,x\\rangle}.$$\nA scalar map $f:V_n\\to\\mathbb F_p$ is bent when $|W_f(a)|=p^{n/2}$ for every $a$. A partition $\\Gamma=\\{A_1,\\ldots,A_K\\}$ into nonempty cells, with $p\\mid K$, is a bent partition if every assignment of labels in $\\mathbb F_p$ that uses each label on exactly $K/p$ cells produces a bent function constant on those cells.\n\nDepth $K$ counts cells. The balancing is over cells, not their numbers of points. The definition used in the 2025 preprint assumes positive even $n$. The recorded depth question also retains the ternary depth-three exception: for $p=K=3$, odd-dimensional ternary bent functions can supply such fiber partitions. In that exception the prime-power property already holds because $K=3$.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu, Further results on bent partitions",
+            "url": "https://arxiv.org/abs/2509.16911v1",
+            "edition": "arXiv:2509.16911v1, September 21, 2025; manuscript footer September 23, 2025",
+            "locator": "Section II-A, pp. 2–4; Section II-B, p. 4"
+          },
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partitions and LP-Packings",
+            "url": "https://doi.org/10.1109/TIT.2024.3359260",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5365–5375",
+            "locator": "Section III, Theorem 3(i), pp. 5368–5369: odd-dimensional ternary fiber partitions"
+          }
+        ]
+      },
+      {
+        "id": "weakly-regular-bent-partition",
+        "kind": "definition",
+        "title": "A Common Walsh Sign across All Labelings",
+        "body": "For even $n$, a bent function is weakly regular if there are one constant sign $\\varepsilon_f\\in\\{1,-1\\}$ and a scalar dual $f^*:V_n\\to\\mathbb F_p$ with\n$$W_f(a)=\\varepsilon_f p^{n/2}\\zeta_p^{f^*(a)}\\quad(a\\in V_n).$$\nSign $+1$ is regular; sign $-1$ is weakly regular but nonregular. A partition belongs to WBP when every balanced cell labeling generates a weakly regular bent function with the same sign $\\varepsilon$, independent of the labeling. This is stronger than checking only the linear components of one labeling. Every binary bent partition belongs to WBP.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu, Further results on bent partitions",
+            "url": "https://arxiv.org/abs/2509.16911v1",
+            "edition": "arXiv:2509.16911v1, September 21, 2025; manuscript footer September 23, 2025",
+            "locator": "Section II-A, p. 3; Section II-B, p. 4, definition of WBP and Theorem 1"
+          }
+        ]
+      },
+      {
+        "id": "vectorial-fibers-and-shared-dual-term",
+        "kind": "definition",
+        "title": "Fibers and One Shared Dual Offset",
+        "body": "Let $p$ be odd, $n$ even and $2\\le m\\le n/2$. For $F:V_n\\to\\mathbb F_p^m$ and $c\\ne0$, its component is $F_c(x)=\\langle c,F(x)\\rangle$. It is vectorial bent if all these components are bent. Its fiber partition is\n$$\\Gamma_F=\\{F^{-1}(i):i\\in\\mathbb F_p^m\\}.$$\nAssume $\\Gamma_F\\in\\mathrm{WBP}$ and that all nonzero components are regular or all are weakly regular but nonregular. Their duals $(F_c)^*$ use the preceding common-sign convention.\n\nThe desired representation uses one map $G:V_n\\to\\mathbb F_p^m$ and one scalar map $h:V_n\\to\\mathbb F_p$ for the whole family:\n$$ (F_c)^*(x)=\\langle c,G(x)\\rangle+h(x).$$\nBoth maps must work simultaneously for every nonzero $c$ and every $x$. There is no requirement that $h$ vanish or that $G$ be prescribed in advance.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu, Further results on bent partitions",
+            "url": "https://arxiv.org/abs/2509.16911v1",
+            "edition": "arXiv:2509.16911v1, September 21, 2025; manuscript footer September 23, 2025",
+            "locator": "Section II-A, p. 4; Theorem 4, equation (29), p. 19; Remark 2, p. 20"
+          }
+        ]
+      },
+      {
+        "id": "shared-dual-term-sufficiency",
+        "kind": "proposition",
+        "title": "A Shared Dual Offset Produces WBP Fibers",
+        "body": "For a vectorial bent map in the parameter range just specified, suppose every nonzero component has one common Walsh sign and its dual admits the displayed representation with a common $G,h$. Then the fiber partition belongs to WBP.\n\nThis is the proved sufficient direction. The question asks for the converse in the odd-characteristic vectorial case $m\\ge2$, with the common-component-sign hypothesis retained. The binary case and the odd-characteristic scalar case are already covered by the source's separate necessity results.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu, Further results on bent partitions",
+            "url": "https://arxiv.org/abs/2509.16911v1",
+            "edition": "arXiv:2509.16911v1, September 21, 2025; manuscript footer September 23, 2025",
+            "locator": "Theorem 4, p. 19; Remark 2, p. 20"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $p$ be odd, $n$ be even, $2\\le m\\le n/2$, and $F:V_n^{(p)}\\to V_m^{(p)}$ be vectorial bent. For $c\\ne0$, write $F_c(x)=\\langle c,F(x)\\rangle$. Assume the nonzero components are all regular or all weakly regular but nonregular, and the preimage partition of $F$ belongs to WBP. Must there be one sign $\\varepsilon$ and functions $G:V_n^{(p)}\\to V_m^{(p)}$ and $h:V_n^{(p)}\\to\\mathbb F_p$ such that every $F_c$ has sign $\\varepsilon$ and $(F_c)^*(x)=\\langle c,G(x)\\rangle+h(x)$ for all $c\\ne0$ and all $x$?"
+    "body": "For every vectorial bent $F$ with the odd-prime parameters and common-component-sign assumptions above, suppose its fiber partition belongs to WBP. Must there exist one map $G:V_n\\to\\mathbb F_p^m$ and one map $h:V_n\\to\\mathbb F_p$ such that\n$$ (F_c)^*(x)=\\langle c,G(x)\\rangle+h(x)$$\nsimultaneously for all $c\\ne0$ and all $x\\in V_n$? This asks for the necessary direction of the shared-dual-offset criterion, without assuming $h=0$."
   },
   "scope": {
     "domain": "Vectorial bent functions and weakly regular bent preimage partitions",

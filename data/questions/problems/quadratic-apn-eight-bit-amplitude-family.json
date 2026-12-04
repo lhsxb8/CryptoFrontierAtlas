@@ -6,7 +6,7 @@
   "summary": "Decide existence independently for twelve specified amplitude distributions of eight-bit quadratic APN functions.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every $i\\in\\{1,\\ldots,12\\}$, determine whether there exists a quadratic APN function $F:\\mathbb F_2^8\\to\\mathbb F_2^8$ with amplitude distribution $[0^{238-4i},2^{5i},4^{17-i}]$ in the notation of Definition I.3. The twelve targets are $[0^{234},2^5,4^{16}]$, $[0^{230},2^{10},4^{15}]$, $[0^{226},2^{15},4^{14}]$, $[0^{222},2^{20},4^{13}]$, $[0^{218},2^{25},4^{12}]$, $[0^{214},2^{30},4^{11}]$, $[0^{210},2^{35},4^{10}]$, $[0^{206},2^{40},4^9]$, $[0^{202},2^{45},4^8]$, $[0^{198},2^{50},4^7]$, $[0^{194},2^{55},4^6]$, and $[0^{190},2^{60},4^5]$."
+    "body": "For each $i\\in\\{1,\\ldots,12\\}$, does there exist a quadratic APN function $F:\\mathbb F_2^8\\to\\mathbb F_2^8$ with amplitude distribution\n$$[0^{238-4i},2^{5i},4^{17-i}]?$$\nGive a construction or a nonexistence proof for each of the twelve targets."
   },
   "scope": {
     "domain": "Eight-bit quadratic APN functions and amplitude distributions",
@@ -77,5 +77,56 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "quadratic-apn-functions",
+        "kind": "definition",
+        "title": "Quadratic APN Functions",
+        "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$. For $a\\ne0$, its derivative is\n$$D_aF(x)=F(x+a)+F(x).$$\nThe function is almost perfect nonlinear (APN) when, for every $a\\ne0$ and every $b$, the equation $D_aF(x)=b$ has at most two solutions. A Boolean component is $F_b(x)=b\\cdot F(x)$ for $b\\in\\mathbb F_2^n$. In this source, quadratic means that every component has algebraic degree at most two: its unique square-free polynomial over $\\mathbb F_2$ contains only constant, linear and quadratic terms. It does not mean that $F$ must be a permutation.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definition I.1 and quadratic-function convention, p. 1"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-component-amplitudes",
+        "kind": "definition",
+        "title": "Component Amplitudes and Their Distribution",
+        "body": "For a quadratic $F:\\mathbb F_2^n\\to\\mathbb F_2^m$, define\n$$W_F(b,a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{b\\cdot F(x)+a\\cdot x}.$$\nFor each nonzero $b$, the nonzero magnitudes of $W_F(b,a)$, as $a$ varies, have one value $2^{(n+i)/2}$ for some $0\\le i\\le n$. This value is the component's amplitude. If $k_i$ components have this amplitude, write\n$$[0^{k_0},1^{k_1},\\ldots,n^{k_n}],\\qquad\\sum_i k_i=2^m-1.$$\nThe entries $i$ are amplitude indices, not Walsh magnitudes; superscripts count components. The trivial component $b=0$ is excluded. Each component of index $i$ has $2^{n-i}$ nonzero Walsh coefficients and $2^n-2^{n-i}$ zero coefficients. Thus these counts determine the extended Walsh spectrum (the multiset of absolute Walsh values). For even $n$, index $0$ means bent: every coefficient has magnitude $2^{n/2}$.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definitions I.2–I.3, pp. 1–2"
+          }
+        ]
+      },
+      {
+        "id": "eight-bit-amplitude-targets",
+        "kind": "definition",
+        "title": "The Twelve Eight-Bit Targets",
+        "body": "Set $n=m=8$. For $1\\le i\\le12$, the target distribution\n$$[0^{238-4i},2^{5i},4^{17-i}]$$\nrequires $238-4i$ components of amplitude $16$, $5i$ of amplitude $32$, and $17-i$ of amplitude $64$. The three counts add to $255=2^8-1$. Each value of $i$ is a separate existence question; satisfying the necessary counting constraints does not supply a function.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Theorem IV.5, p. 12; Open Problem VI.1, p. 13"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "walsh-transform",
+      "bent-functions"
+    ]
   }
 }

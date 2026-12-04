@@ -109,5 +109,37 @@
     "related": [],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "iterated-even-mansour",
+        "kind": "construction",
+        "title": "Iterated Even–Mansour with a Master-Key Schedule",
+        "body": "Let $N=2^n$, let $P_1,\\ldots,P_r$ be independent uniform permutations of $\\{0,1\\}^n$, and let the secret master key $k$ be uniform in $\\{0,1\\}^{\\kappa}$. A public schedule consists of maps $\\gamma_i:\\{0,1\\}^{\\kappa}\\to\\{0,1\\}^n$ for $0\\le i\\le r$. Encryption is the recurrence\n$$\\begin{aligned}\nx_0&=x\\oplus\\gamma_0(k),\\\\\nx_i&=P_i(x_{i-1})\\oplus\\gamma_i(k)\\quad(1\\le i\\le r),\\\\\nE_k^P(x)&=x_r.\n\\end{aligned}$$\nThe question specifies the key length and restrictions on the schedule. In particular, long-key schedules are not permutations of the master-key space onto the smaller block space. Here $\\kappa>n$; the number of rounds and schedule are part of the construction sought.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, pp. 6–7; long-key questions, p. 6"
+          }
+        ]
+      },
+      {
+        "id": "full-xor-related-key-experiment",
+        "kind": "definition",
+        "title": "Full XOR-Related-Key Experiment",
+        "body": "The adversary adaptively queries $E_{k\\oplus\\Delta}^P(x)$ or its inverse for any offset $\\Delta\\in\\{0,1\\}^{\\kappa}$, and can query every $P_i$ in both directions. In the ideal experiment, each distinct offset selects an independent uniform permutation, independent also of the public $P_i$. The advantage is the absolute difference between the two acceptance probabilities, maximized over computationally unbounded adversaries. Write $q_e$ for the total number of related-key queries and $q_p$ for the queries to each individual $P_i$; $q_p$ is not the sum over all primitives. Full XOR access permits all offsets of the complete master key, not just offsets of selected subkeys. Beyond-birthday security means a vanishing distinguishing bound in a query range extending beyond the $N^{1/2}=2^{n/2}$ scale.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, Related-Key Oracle; Section 3.1, pp. 7–8"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -5,3 +5,36 @@
 .problem-explorer .question-analysis-link > span > span { color: #9bb6b2; font-size: 11px; line-height: 1.5; }
 .problem-explorer .question-analysis-link > svg { flex-shrink: 0; }
 .problem-explorer .question-analysis-link:hover strong { color: #e1fbf2; text-decoration: underline; text-underline-offset: 3px; }
+
+.question-reading-block { min-width: 0; margin-top: 18px; }
+.question-reading-block + .question-reading-block { margin-top: 24px; }
+.question-reading-block h3 { margin: 0 0 8px; color: #cee3db; font-size: 13px; font-weight: 600; line-height: 1.6; }
+.question-reading-body { min-width: 0; color: #bed0ca; font-size: 14px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.question-reading-body .katex { font-size: 1.05em; }
+.question-math-block { border-left: 2px solid #47655d; padding: 2px 0 2px 18px; }
+.question-math-block h3 { font-family: var(--font-heading); font-size: 17px; font-weight: 600; line-height: 1.5; }
+.question-block-kind { color: #9cb9af; }
+/* Inline math remains text, not an independently scrolling rectangle. */
+.problem-explorer .math-inline { display: inline; overflow: visible; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.problem-explorer .formula-block { overflow: visible; }
+/* One horizontal fallback per display equation; reserve room for tall glyphs. */
+.problem-explorer .math-display { padding: .4em 2px; margin: 10px 0; overflow-x: auto; overflow-y: hidden; }
+.problem-explorer .math-display .katex-display { margin: 0; }
+.question-reading-references { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px 16px; color: #8ca8a0; font-size: 10px; line-height: 1.6; }
+.question-reading-references > span { min-width: 0; }
+.question-reading-references a { color: #8fbeb0; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.question-reading-references a:hover { color: #d9f4e8; }
+.question-definitions { margin-top: 20px; }
+.question-definitions > summary { min-height: 40px; }
+.question-definitions[open] > summary { margin-bottom: 16px; }
+.question-definitions .question-reading-block { padding-top: 16px; border-top: 1px solid var(--detail-line); }
+.question-definitions .question-math-block { padding-top: 2px; border-top: 0; }
+.question-notation ul { padding-left: 17px; margin: 0; }
+.question-notation li + li { margin-top: 6px; }
+.question-examples { margin-top: 24px; }
+@media (max-width: 600px) {
+  .question-reading-body { font-size: 13px; }
+  .question-math-block { padding-left: 12px; }
+  .question-math-block h3 { font-size: 16px; }
+  .question-reading-references { font-size: 10px; }
+}

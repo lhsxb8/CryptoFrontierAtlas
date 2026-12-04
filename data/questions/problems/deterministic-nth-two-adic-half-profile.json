@@ -4,6 +4,38 @@
   "group_id": "chen-nth-two-adic-conjecture",
   "title": "Half-length Nth 2-adic complexity for nine deterministic sequences",
   "summary": "Prove the half-length asymptotic Nth 2-adic complexity profile for four Thue-Morse samples, four Rudin-Shapiro samples, and the Zeckendorf digit-sum sequence.",
+  "context": {
+    "setup": [
+      {
+        "id": "finite-prefix-two-adic-height",
+        "kind": "definition",
+        "title": "The Rational Height of a Binary Prefix",
+        "body": "For $S=(s_i)_{i\\ge0}$, write $A_N=\\sum_{i=0}^{N-1}s_i2^i$. Define\n$$\\begin{aligned}\nH_N&=\\min_{a,q}\\max(|a|,q),\\\\\n\\Phi_2(S,N)&=\\log_2H_N.\n\\end{aligned}$$\nThe minimum ranges over $a\\in\\mathbb Z$ and positive odd $q$ satisfying $qA_N\\equiv a\\pmod{2^N}$. Both numerator and odd denominator count toward the height. This is a finite-prefix complexity; it is not the logarithm of a periodic sequence's connection integer alone.",
+        "references": [
+          {
+            "label": "Chen--Chen--Obrovsky--Winterhof, deterministic Nth 2-adic conjecture",
+            "url": "https://arxiv.org/abs/2309.12769",
+            "edition": "TIT 70(8), August 2024; inspected primary text",
+            "locator": "Section I, finite-prefix 2-adic complexity, p. 6061"
+          }
+        ]
+      },
+      {
+        "id": "nine-fixed-binary-sequences",
+        "kind": "construction",
+        "title": "Eight Power Subsequences and One Fibonacci-Digit Sequence",
+        "body": "Let $T_j$ be the parity of the number of ones in the binary expansion of $j$. Let $R_j$ be the parity of its occurrences of the adjacent pattern $11$, counting overlaps. The first eight sequences are\n$$\\begin{gathered}(T_{j^d})_{j\\ge0},\\quad(R_{j^d})_{j\\ge0},\\\\ d\\in\\{1,2,3,4\\}.\\end{gathered}$$\nFor the ninth, use $F_0=0,F_1=1,F_{i+2}=F_{i+1}+F_i$. Write the unique Zeckendorf expansion $j=\\sum_{i\\ge0}e_iF_{i+2}$ with $e_i\\in\\{0,1\\}$ and $e_ie_{i+1}=0$, and output $\\sum_i e_i\\bmod2$. The conjecture is the half-slope estimate for these nine fixed sequences, with constants allowed to depend on the instance.",
+        "references": [
+          {
+            "label": "Chen--Chen--Obrovsky--Winterhof, deterministic Nth 2-adic conjecture",
+            "url": "https://arxiv.org/abs/2309.12769",
+            "edition": "TIT 70(8), August 2024; inspected primary text",
+            "locator": "Section II, deterministic examples and empirical conjecture, p. 6062"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each sequence $S$ in the following nine-instance set: Thue-Morse sampled along $X,X^2,X^3,X^4$; Rudin-Shapiro sampled along $X,X^2,X^3,X^4$; and the binary Zeckendorf digit-sum sequence, prove that there exist constants $C_S,N_S>0$ such that $|\\Phi_2(S,N)-N/2|\\le C_S\\log N$ for every $N\\ge N_S$, or refute this bound for that instance. Settle all nine instances."

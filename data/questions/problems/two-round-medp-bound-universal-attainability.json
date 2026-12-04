@@ -6,7 +6,7 @@
   "summary": "Decide whether every admissible S-box and width admits a field-linear MDS diffusion layer attaining the source upper bound on two-round MEDP.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every permutation $S$ of $\\mathbb F_{2^m}$ and every admissible width $t$, does there exist an $\\mathbb F_{2^m}$-linear MDS matrix $M$ such that $\\operatorname{MEDP}_2(S,M)=2^{-m(t+1)}\\max_{\\mu} B(\\mu)$, with $B$ as defined in the source? Construct such an $M$ for every pair $(S,t)$, characterize all admitting pairs, or give a counterexample."
+    "body": "For every permutation $S:K\\to K$ and every admissible width $t$, does there exist a $K$-linear MDS matrix $M$ attaining\n$$\\operatorname{MEDP}_2(S,M)=2^{-m(t+1)}\\max_{\\mu\\in K}B(\\mu)?$$\nConstruct such a layer for every pair $(S,t)$, characterize all pairs for which it exists, or give a counterexample."
   },
   "scope": {
     "domain": "Two-round expected differential probability of AES-like substitution-permutation networks.",
@@ -91,5 +91,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "field-linear-spn",
+        "kind": "construction",
+        "title": "Field-Linear Substitution–Permutation Network",
+        "body": "Let $K=\\mathbb F_{2^m}$, with $m,t\\ge1$, and let $S:K\\to K$ be a permutation. On a state of $t$ words, $\\mathcal S$ applies $S$ to every word; $M:K^t\\to K^t$ is an invertible $K$-linear diffusion layer. A round applies $\\mathcal S$, then $M$, with XOR round-key additions between rounds. The probability model averages uniformly over independent round keys. For two rounds, outer key additions and the last invertible linear layer do not change the maxima, so the relevant map is\n$$E_k=\\mathcal S\\circ\\operatorname{Add}_k\\circ M\\circ\\mathcal S.$$\nHere $\\operatorname{Add}_k(x)=x+k$ and $k$ is uniform in $K^t$. Write $\\operatorname{wt}(v)$ for the number of nonzero words of $v$. The layer is MDS when\n$$\\min_{v\\ne0}\\bigl(\\operatorname{wt}(v)+\\operatorname{wt}(Mv)\\bigr)=t+1.$$\nAn admissible width is a positive $t$ for which such a matrix exists over $K$. Both its differential and linear branch numbers then equal $d=t+1$.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2, Definitions 1–6 and Figure 1, pp. 3–8"
+          }
+        ]
+      },
+      {
+        "id": "maximum-expected-differential-probability",
+        "kind": "definition",
+        "title": "Maximum Expected Differential Probability",
+        "body": "For the $r$-round encryption permutation $E_k$, let $X$ be uniform on the $mt$-bit state and independent of the round keys $k$. Define\n$$\\begin{aligned}\n&\\operatorname{EDP}_r(a,b)=\\\\\n&\\quad\\mathbb E_k\\Pr_X[E_k(X+a)+E_k(X)=b],\\\\\n&\\operatorname{MEDP}_r=\\max_{a\\ne0,\\ b}\\operatorname{EDP}_r(a,b).\n\\end{aligned}$$\nThis is the full differential probability averaged over keys, not the probability of one differential characteristic and not the worst value over individual keys.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.1, Definition 2, pp. 4–5"
+          }
+        ]
+      },
+      {
+        "id": "two-round-differential-bound",
+        "kind": "proposition",
+        "title": "Two-Round Differential Bound",
+        "body": "For $\\alpha,\\beta\\in K$, define the differential count\n$$\\delta(\\alpha,\\beta)=\\#\\{x\\in K:S(x+\\alpha)+S(x)=\\beta\\}.$$\nWith $K^*=K\\setminus\\{0\\}$, $d=t+1$, $\\mu\\in K$ and $1\\le u<d$, put\n$$\\begin{aligned}\n&B_u(\\mu)=\\\\\n&\\quad\\max_{\\alpha,\\beta,\\lambda\\in K^*}\n \\sum_{\\gamma\\in K^*}\n \\delta(\\alpha,\\gamma)^u\\,\\delta(\\gamma\\lambda+\\mu,\\beta)^{d-u},\\\\\n&B(\\mu)=\\max_{1\\le u<d}B_u(\\mu).\n\\end{aligned}$$\nEvery field-linear MDS layer in the model above satisfies\n$$\\operatorname{MEDP}_2(S,M)\\le 2^{-md}\\max_{\\mu\\in K}B(\\mu).$$\nThe question is whether a layer can attain this bound for each $S$ and admissible width, not whether the bound holds.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 3.1, Theorem 2, Eq. (2), p. 9"
+          }
+        ]
+      }
+    ]
   }
 }

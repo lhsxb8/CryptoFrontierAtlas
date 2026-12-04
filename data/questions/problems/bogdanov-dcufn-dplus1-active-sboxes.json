@@ -4,6 +4,38 @@
   "group_id": "bogdanov-dcufn-active-sboxes",
   "title": "The d+1-round dCUFN-SP active-S-box conjecture",
   "summary": "Determine whether every d+1-round window of a d-branch contracting unbalanced Feistel network satisfies the conjectured lower bound on differentially active S-boxes.",
+  "context": {
+    "setup": [
+      {
+        "id": "contracting-sp-feistel",
+        "kind": "construction",
+        "title": "Many Input Branches Contract to One Output Branch",
+        "body": "Let $d>2$, $m\\ge2$ and $K=\\mathbb F_{2^s}$ with $s>2$. Each of the $d$ state branches is in $K^m$. Round $i$ maps\n$$\\begin{aligned}\n&(x_{i-1},x_i,\\ldots,x_{i+d-2})\\\\\n&\\quad\\mapsto(x_i,\\ldots,x_{i+d-1}),\\\\\nX_i&=(x_i,\\ldots,x_{i+d-2}),\\\\\nx_{i+d-1}&=x_{i-1}+F_i(X_i;k_i),\\\\\nF_i(X;k_i)&=M_i\\,\\gamma_i(X+k_i).\n\\end{aligned}$$\nHere $\\gamma_i$ applies $(d-1)m$ bijective $s$-bit S-boxes in parallel, and $M_i$ is an $m\\times(d-1)m$ matrix over $K$. Addition is XOR. The nonlinear layer preserves its input size; the linear layer contracts $d-1$ branches into one.",
+        "references": [
+          {
+            "label": "Bogdanov, Analysis and Design of Block Cipher Constructions",
+            "url": "https://informatik.rub.de/wp-content/uploads/2021/11/thesis_andrey.pdf",
+            "edition": "Analysis and Design of Block Cipher Constructions, doctoral thesis; inspected primary text",
+            "locator": "Section 3.1, dCUFN round transformation, p. 38; Definition 9, pp. 40–41"
+          }
+        ]
+      },
+      {
+        "id": "optimal-diffusion-and-activity",
+        "kind": "definition",
+        "title": "Cell Branch Number and a Nonzero Differential Trail",
+        "body": "For a vector over $K$, let $w$ count its nonzero cells. A matrix $M$ with $m$ output cells is an optimal diffusion mapping (ODM) when\n$$\\min_{z\\ne0}\\{w(z)+w(Mz)\\}=m+1.$$\nThe cross-round restriction is that $[M_i\\mid M_{i+d}]$ is an ODM for every relevant $i$. A differentially active S-box receives a nonzero input difference in a nontrivial trail. Count every such occurrence across the round window. The thesis proves a $2(d+1)$-round bound for $d=3,4$ and conjectures the stronger $(d+1)$-round bound for all $d>2$ in its footnote. The latter is the target here.",
+        "references": [
+          {
+            "label": "Bogdanov, Analysis and Design of Block Cipher Constructions",
+            "url": "https://informatik.rub.de/wp-content/uploads/2021/11/thesis_andrey.pdf",
+            "edition": "Analysis and Design of Block Cipher Constructions, doctoral thesis; inspected primary text",
+            "locator": "Branch number and ODM, p. 37; Proposition 4 and footnote 2, p. 46"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For a d-branch dCUFN-SP with m cells per branch, determine whether every $d+1$ consecutive rounds contain at least $(d-1)(m+1)$ differentially active S-boxes under the source ODM restrictions."

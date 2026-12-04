@@ -4,6 +4,66 @@
   "group_id": "alkan-bent-partitions-lp-packing-open-questions",
   "title": "Lifted LP-packings outside generalized semifield spreads",
   "summary": "Determine whether a source-lifted elementary-abelian LP-packing can have provenance outside every generalized-semifield-spread construction.",
+  "context": {
+    "definitions": [
+      {
+        "id": "latin-square-partial-difference-sets",
+        "kind": "definition",
+        "title": "Latin Square Partial Difference Sets and Packings",
+        "body": "In an additive abelian group $G$, a regular partial difference set $D$ has $0\\notin D$ and $-D=D$. For each nonzero $a\\in G$, let $N_D(a)$ count ordered pairs $(x,y)\\in D^2$ with $x-y=a$. A Latin square type $(h,c)$ set satisfies\n$$|G|=h^2,\\qquad |D|=c(h-1).$$\nIts pair counts are\n$$N_D(a)=\\begin{cases}\nh+c^2-3c,&a\\in D,\\\\\nc^2-c,&a\\notin D.\n\\end{cases}$$\nA $(c,t)$ LP-packing consists of $t$ disjoint regular Latin square type $(tc,c)$ sets whose union is $G\\setminus U$, where $|G|=t^2c^2$ and $U$ is a subgroup of size $tc$. An elementary abelian $p$-group is an additive vector space over $\\mathbb F_p$.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partitions and LP-Packings",
+            "url": "https://doi.org/10.1109/TIT.2024.3359260",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5365–5375",
+            "locator": "Section II, Definitions 2–3, p. 5367"
+          }
+        ]
+      },
+      {
+        "id": "semifields-and-trace-grouped-cells",
+        "kind": "construction",
+        "title": "Semifield Inputs and Generalized Spreads",
+        "body": "On the additive group of $\\mathbb F_{p^m}$, a presemifield multiplication $\\circ$ distributes over addition on both sides and has no zero divisors. A semifield additionally has a two-sided multiplicative identity. Its dual multiplication $\\star$ is specified by\n$$\\operatorname{Tr}_1^m(b(x\\circ y))=\\operatorname{Tr}_1^m(x(b\\star y)).$$\nChoose $k\\mid m$, set $e=p^k+p-1$, require $\\gcd(e,p^m-1)=1$, and let $ed\\equiv1\\pmod{p^m-1}$. The source requires the dual semifield to be right-$\\mathbb F_{p^k}$-linear:\n$$x\\star(cy)=c(x\\star y)\\quad(c\\in\\mathbb F_{p^k}).$$\nDefine cells from\n$$\\begin{aligned}\nU_s&=\\{(x,s\\circ x^e):x\\in\\mathbb F_{p^m}\\},\\\\\nV_s&=\\{(s\\circ x^d,x):x\\in\\mathbb F_{p^m}\\}.\n\\end{aligned}$$\nFor each $\\gamma\\in\\mathbb F_{p^k}$, unite the punctured sets $U_s\\setminus\\{(0,0)\\}$ over all $s$ with $\\operatorname{Tr}_k^m(s)=\\gamma$, and adjoin the vertical subspace as a separate cell. The parallel construction uses $V_s$ and the horizontal subspace. Here $\\operatorname{Tr}_k^m(s)=\\sum_{j=0}^{m/k-1}s^{p^{kj}}$.\n\nThese are the source's generalized semifield spreads. Using field multiplication gives generalized Desarguesian spreads; taking $k=m$ recovers ordinary semifield spreads. The required linearity is a property of the dual multiplication, not an interchangeable assumption on $\\circ$.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partitions and LP-Packings",
+            "url": "https://doi.org/10.1109/TIT.2024.3359260",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5365–5375",
+            "locator": "Section II, semifield and dual definitions, equations (4)–(5), Proposition 1, pp. 5366–5367"
+          }
+        ]
+      },
+      {
+        "id": "character-sum-lp-partition",
+        "kind": "definition",
+        "title": "The Character Test for an LP-Partition",
+        "body": "Let $t>1,c>0$ be integers, let $G$ be abelian of order $t^2c^2$, and choose subgroups $H\\le V\\le G$ with $|V|=tc^2$. A $(c,t)$ LP-partition of $G\\setminus V$ relative to $H$ consists of $t$ disjoint sets $R_i$ of size $(t-1)c^2$ covering $G\\setminus V$.\n\nA character $\\chi:G\\to\\mathbb C^\\times$ is a homomorphism; write $\\chi(R)=\\sum_{x\\in R}\\chi(x)$ and $U^\\perp=\\{\\chi:\\chi(u)=1\\text{ for all }u\\in U\\}$. Put $\\mathcal C_\\chi=\\{\\chi(R_i):1\\le i\\le t\\}$, as a multiset. Every nonprincipal character must pass these three cases.\n\nFor $\\chi\\in V^\\perp$:\n$$\\mathcal C_\\chi=\\{-c^2\\}^{[t]}.$$\nFor $\\chi\\in H^\\perp\\setminus V^\\perp$:\n$$\\mathcal C_\\chi=\\{0\\}^{[t]}.$$\nFor $\\chi\\notin H^\\perp$:\n$$\\mathcal C_\\chi=\\{(t-1)c\\}\\cup\\{-c\\}^{[t-1]}.$$\nThe superscript $[j]$ means $j$ repetitions. Matching only set sizes is insufficient: every nonprincipal character must satisfy the appropriate case. An LP-partition is the input object used by the lifting method, not another name for an LP-packing.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partitions and LP-Packings",
+            "url": "https://doi.org/10.1109/TIT.2024.3359260",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5365–5375",
+            "locator": "Section IV, Definition 4 and equation (6), pp. 5369–5370"
+          }
+        ]
+      },
+      {
+        "id": "lp-lifting-scope-and-requirements",
+        "kind": "definition",
+        "title": "What the Lifting Step Must Preserve",
+        "body": "The source's lifting method builds larger-group LP-partitions and then LP-packings using compatible subgroup data. Its packing step takes $t=p^k$, a group of size $t^4c^2$ and nested subgroups\n$$\\begin{gathered}\nH\\le U\\le V\\le G,\\\\\n|H|=t,\\quad |U|=t^2c,\\quad |V|=t^3c^2.\n\\end{gathered}$$\nA $(tc,t)$ LP-partition of $G\\setminus V$ relative to $H$, together with a $(c,t)$ LP-packing in $V/H$ relative to $U/H$, yields a $(tc,t)$ LP-packing in $G$ relative to $U$.\n\nThe preceding recursive LP-partition step uses compatible spreads in a subgroup and a quotient. Its constructive proof is referred to Jedwab–Li, Section 4, rather than reproduced in this source. The definitions here explain the inputs and character tests, but do not enumerate every lifting choice or the full equivalence convention needed for the provenance question. They are supplemental, not a complete replacement for that construction.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partitions and LP-Packings",
+            "url": "https://doi.org/10.1109/TIT.2024.3359260",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5365–5375",
+            "locator": "Section IV, Propositions 4–5 and following reference to constructive proofs, p. 5370; concluding lifting questions, p. 5375"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\mathcal P$ be an LP-packing in an elementary abelian group obtained by the lifting procedure of the source. Does there exist such a $\\mathcal P$ that cannot be obtained from any generalized semifield spread? A positive answer requires a constructed lifted packing together with a proof excluding every generalized-semifield-spread origin; a negative answer requires a proof that every source-lifted elementary-abelian LP-packing is obtainable from one."

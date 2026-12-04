@@ -4,6 +4,38 @@
   "group_id": "pasalic-msubspace-open-problems",
   "title": "Maximum number of maximal M-subspaces at fixed bent degree",
   "summary": "For each admissible fixed degree greater than two, determine the largest number of maximal M-subspaces a bent function can have and characterize all extremizers.",
+  "context": {
+    "setup": [
+      {
+        "id": "maiorana-mcfarland-counting-family",
+        "kind": "construction",
+        "title": "The Maiorana–McFarland Family Being Counted",
+        "body": "Let $n=2m$ and write inputs as $(x,y)\\in\\mathbb F_2^m\\times\\mathbb F_2^m$. The source class $\\mathcal M$ consists of\n$$f(x,y)=x\\cdot\\pi(y)+h(y),$$\nwhere $\\pi$ is a permutation of $\\mathbb F_2^m$, $h:\\mathbb F_2^m\\to\\mathbb F_2$ is arbitrary, and arithmetic is over $\\mathbb F_2$. For $z=(x,y)$, define\n$$W_f(u)=\\sum_{z\\in\\mathbb F_2^{2m}}(-1)^{f(z)+u\\cdot z}.$$\nAll these functions are bent: $|W_f(u)|=2^m$ for every $u$.\n\nThe degree is the largest size of a monomial in the multilinear ANF. The question fixes it to $d$, with $3\\le d\\le m$. The displayed family is $\\mathcal M$, not all bent functions; its extended-affine closure is separately denoted $\\mathcal M^\\#$ in the source.",
+        "references": [
+          {
+            "label": "Pasalic–Polujan–Kudin–Zhang, Design and Analysis of Bent Functions Using M-Subspaces",
+            "url": "https://doi.org/10.1109/TIT.2024.3352824",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024, pp. 4464–4477",
+            "locator": "Section I-A, pp. 4465–4466: ANF, bentness, Maiorana–McFarland class and Definition 1; Section VI(1), p. 4476"
+          }
+        ]
+      },
+      {
+        "id": "maximal-dimension-m-subspaces",
+        "kind": "definition",
+        "title": "Counting Subspaces of Dimension n/2",
+        "body": "For a binary function, write $D_af(x)=f(x+a)+f(x)$. A linear subspace $U\\le\\mathbb F_2^n$ is an M-subspace of $f$ when\n$$\\begin{gathered}\nD_aD_bf(x)=\\\\\nf(x)+f(x+a)+f(x+b)\\\\\n+f(x+a+b)=0.\n\\end{gathered}$$\nfor every $a,b\\in U$ and every input $x$. Denote by $\\mathcal{MS}_r(f)$ the collection of all such $r$-dimensional subspaces. Count subspaces themselves, not their bases or affine translates.\n\nFor a bent function no M-subspace has dimension greater than $n/2$. Every displayed Maiorana–McFarland function has the canonical member $\\mathbb F_2^m\\times\\{0\\}$, but it can have others. Here “maximal” means dimension $m=n/2$, not merely maximal under inclusion.",
+        "references": [
+          {
+            "label": "Pasalic–Polujan–Kudin–Zhang, Design and Analysis of Bent Functions Using M-Subspaces",
+            "url": "https://doi.org/10.1109/TIT.2024.3352824",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024, pp. 4464–4477",
+            "locator": "Section I-A, Lemma 2, Definition 3 and the canonical-subspace discussion, p. 4466"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every even $n$ and every degree $d$ with $3\\le d\\le n/2$, determine $\\max\\{|\\mathcal{MS}_{n/2}(f)|:f\\in\\mathcal M,\\deg(f)=d\\}$ and characterize all degree-$d$ bent functions attaining this maximum."

@@ -4,9 +4,41 @@
   "group_id": "beierle-leander-quadratic-apn-instances",
   "title": "Maximum-linearity quadratic APN functions beyond dimension eight",
   "summary": "Decide whether a quadratic APN function can attain linearity $2^{n-1}$ in any even dimension greater than eight.",
+  "context": {
+    "setup": [
+      {
+        "id": "apn-map",
+        "kind": "definition",
+        "title": "APN Maps and Quadratic Degree",
+        "body": "Work in $V=\\mathbb F_2^n$, with addition given by coordinatewise XOR. A map $F:V\\to V$ is APN if, for every $a\\ne0$ and every $b\\in V$, the equation\n$$F(x+a)+F(x)=b$$\nhas at most two solutions $x$. Its algebraic degree is the largest degree of a monomial appearing in any coordinate's binary algebraic normal form. A quadratic map has degree two. An APN permutation must also be bijective.",
+        "references": [
+          {
+            "label": "Beierle–Leander, New Instances of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120698",
+            "edition": "IEEE TIT 68(1), January 2022",
+            "locator": "Definition 1, p. 670; Section II-A, p. 672"
+          }
+        ]
+      },
+      {
+        "id": "maximum-component-linearity",
+        "kind": "definition",
+        "title": "Linearity Is a Walsh Magnitude",
+        "body": "For input mask $a$ and nonzero output mask $b$, define\n$$W_F(a,b)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{a\\cdot x+b\\cdot F(x)}.$$\nThe linearity $\\operatorname{Lin}(F)$ is the largest $|W_F(a,b)|$ over these masks. The target $2^{n-1}$ is a large correlation: its corresponding nonlinearity is $2^{n-2}$. Here “maximum-linearity” does not mean maximum resistance to linear approximation. The paper supplies dimension-eight examples; this question asks for an even $n>8$.",
+        "references": [
+          {
+            "label": "Beierle–Leander, New Instances of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120698",
+            "edition": "IEEE TIT 68(1), January 2022",
+            "locator": "Section II-A, p. 672; spectrum W5, Section IV-B, p. 676; conclusion, p. 677"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Does there exist an even integer $n>8$ and a quadratic APN function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ such that $$\\operatorname{Lin}(F)=\\max_{a\\in\\mathbb F_2^n,\\ b\\in\\mathbb F_2^n\\setminus\\{0\\}}|W_F(a,b)|=2^{n-1}?$$ Construct one such pair $(n,F)$, or prove that no such function exists in any even dimension $n>8$."
+    "body": "Does there exist an even integer $n>8$ and a quadratic APN map $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ with\n$$\\operatorname{Lin}(F)=2^{n-1}?$$\nConstruct such a pair $(n,F)$, or prove nonexistence throughout this range."
   },
   "scope": {
     "domain": "Quadratic APN vectorial Boolean functions in even dimensions",

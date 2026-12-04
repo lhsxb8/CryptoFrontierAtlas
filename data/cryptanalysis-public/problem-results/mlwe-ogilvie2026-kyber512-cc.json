@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-ogilvie2026-kyber512-cc",
+  "title": "Kyber512 / ML-KEM-512 Rotational Dual-Hybrid Estimate (CC)",
+  "method": "rotational-coded-dual-hybrid",
+  "result_kind": "algorithm",
+  "goal": "recover_lwe_secret",
+  "statement": "The corrected full version (a) reports a 139.0-bit model-cost estimate for RotDualHybrid (Algorithms 6–7) on the Kyber512/ML-KEM-512 assumption under CC (Classical circuit cost). Table 2 gives 139.5 bits for its prior-work comparator: 0.5 bits total improvement, of which 0.5 bits are attributed to module structure. The prior-work column is comparison context, not a separately audited attack record.",
+  "presentation": {
+    "title": "Kyber512 · CC",
+    "conditions": [
+      "Kyber512/ML-KEM-512; Classical circuit cost, with the full Appendix E.1 tuning assignment.",
+      "Heuristic model; secret-recovery failure $\\mu$ remains unquantified and its solver cost is assumed negligible."
+    ],
+    "guarantee": "Estimated per-run cost, not measured runtime or unit-success work. Structure-only contribution: 0.5 bits; total improvement: 0.5 bits.",
+    "evidence": [
+      {
+        "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+        "locator": "Corrected full version (a), PDF/printed p. 30, Section 5.2 and correction acknowledgment; p. 31, Table 2; p. 47, Appendix E.1, Tables 4–5. PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "The named Kyber512/ML-KEM-512 Module-LWE assumption of Section 5.2, with scalar secret dimension 512. Secret/error distributions and modulus are those of this named parameter set. The table-native scalar sample count is an estimator parameter, not a reported count of MLWE ring samples.",
+    "parameters": [
+      {
+        "name": "scheme",
+        "meaning": "Named MLWE assumption",
+        "domain": "Fixed Kyber512/ML-KEM-512 parameter set of Section 5.2; not a complete KEM attack.",
+        "value": "Kyber512"
+      },
+      {
+        "name": "cost_model",
+        "meaning": "Classical lattice cost model",
+        "domain": "One of C0 (Core-SVP), CC (classical circuit cost), CN (classical query model).",
+        "value": "CC"
+      },
+      {
+        "name": "m_table",
+        "meaning": "Table 4 m, the scalar sample-count parameter of the inherited LWE cost estimator. It must not be confused with Algorithm 6's m counting ring samples before coefficient expansion. The table does not separately give a new MLWE ring-sample count or prove every scalar subset compatible with all rotations.",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 473
+      },
+      {
+        "name": "beta_bkz",
+        "meaning": "BKZ block size",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 381
+      },
+      {
+        "name": "beta_sieve",
+        "meaning": "Sieving block size",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 385
+      },
+      {
+        "name": "n_enu",
+        "meaning": "Number of secret coefficient positions guessed zero",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 7
+      },
+      {
+        "name": "n_fft",
+        "meaning": "Number of remaining secret coefficient positions handled by coded/FFT part",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 48
+      },
+      {
+        "name": "k_fft",
+        "meaning": "Code dimension, also exponent of the q^k_fft candidate union-bound factor",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 9
+      },
+      {
+        "name": "n_lat",
+        "meaning": "Number of secret coefficients retained in lattice part; n_enu+n_fft+n_lat equals the named scheme's scalar secret dimension",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 457
+      },
+      {
+        "name": "d_lat",
+        "meaning": "Noninteger lattice-vector norm/radius model parameter as printed; not a lattice dimension",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 2803.65
+      },
+      {
+        "name": "mu_lsc",
+        "meaning": "Printed mean decoding-norm model statistic; not the recovery-stage failure probability mu",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 1295.17
+      },
+      {
+        "name": "sigma_lsc",
+        "meaning": "Printed standard deviation of decoding norm",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 40.89
+      },
+      {
+        "name": "log2_N_table",
+        "meaning": "Logarithm of the sampled short-vector list size N; distinct from the coefficient dimension N=nk in the general MLWE notation",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 79.89
+      },
+      {
+        "name": "log2_T_threshold",
+        "meaning": "Logarithm of FFT score threshold T; not runtime",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 43.35
+      },
+      {
+        "name": "log2_P_wrong",
+        "meaning": "Logarithm of conditional wrong-candidate threshold-crossing probability",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": -157.65
+      },
+      {
+        "name": "log2_R",
+        "meaning": "Logarithm of the number of trials, printed rounded; do not make an exact integer trial count by rounding 2^log2_R",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 11.77
+      },
+      {
+        "name": "log2_T_sample",
+        "meaning": "Logarithm of initial short-vector-generation model cost",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 138.81
+      },
+      {
+        "name": "log2_N_T_dec",
+        "meaning": "Logarithm of per-trial aggregate decoding cost N T_dec",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 117.29
+      },
+      {
+        "name": "log2_T_fft",
+        "meaning": "Logarithm of per-trial FFT cost",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 124
+      },
+      {
+        "name": "eta",
+        "meaning": "Rounded rotational zero-pattern hit probability",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": 0.6
+      },
+      {
+        "name": "log2_epsilon",
+        "meaning": "Logarithm of the false-positive union-bound term",
+        "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained.",
+        "value": -48.89
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "randomized",
+    "basis": "heuristic",
+    "input_access": "public_samples",
+    "assumptions": [
+      "The classical cost_model parameter selects C0 Core-SVP, CC classical circuit cost or CN classical query cost. All use the BDGL16 sieve model; the three units are not interchangeable.",
+      "Use the source Gaussian/decoding and conditional-independence heuristics, with the complete coupled Tables 4–5 assignment. No attack or estimator code is independently reproduced.",
+      "Lemma 20 treats coefficient-isometry application and the additional SubLWESolver stage as negligible runtime; the latter has conditional failure probability mu, not numerically given for these rows."
+    ],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{139.0}$",
+      "unit": "paper-cc-classical-circuit-model-cost",
+      "log2": 139,
+      "qualifier": "estimate",
+      "note": "Lemma 20 cost $T_{\\mathrm{sample}}+R(NT_{\\mathrm{dec}}+T_{\\mathrm{FFT}})$: shared setup plus $R$ trials, in CC. Rounded author model estimate, not normalized by whole-recovery success and not universal bit operations."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "A full memory cost is not reported. Table 4 list size N alone does not determine storage, representation or FFT workspace."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "recover-complete-sampled-module-lwe-secret",
+    "value": null,
+    "expression": "$P_{\\mathrm{rec}}\\ge\\eta P_{\\mathrm{good}}(1-\\mu)-\\epsilon$",
+    "basis": "author_model",
+    "description": "Lemma 23's conditional model bound, with $\\epsilon=Rq^{k_{\\mathrm{fft}}}P_{\\mathrm{wrong}}$. The subsequent secret-recovery stage failure $\\mu$ is not numerically quantified; it is not the unrelated Table 4 statistic $\\mu_{\\mathrm{lsc}}$. Thus $0.3$, $\\eta$ and $P_{\\mathrm{good}}$ are not full-recovery probabilities.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "The symbolic conditional primary-event bound and the component accounting in PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5. Numerical complete-recovery success is not supplied."
+    },
+    "components": [
+      {
+        "metric": "at-least-one-rotational-zero-pattern-hit",
+        "value": 0.6,
+        "expression": "$\\eta\\approx 0.6$",
+        "basis": "author_model",
+        "description": "Rounded Table 5 hit estimate under the conditional-independence heuristic, before acceptance and secret reconstruction."
+      },
+      {
+        "metric": "conditional-correct-candidate-acceptance",
+        "value": 0.5,
+        "expression": "$P_{\\mathrm{good}}\\approx1/2$",
+        "basis": "author_model",
+        "description": "True-positive threshold acceptance conditional on a correct zero-pattern guess; not the complete attack success."
+      },
+      {
+        "metric": "conditional-wrong-candidate-threshold-crossing",
+        "value": null,
+        "expression": "$P_{\\mathrm{wrong}}\\approx2^{-157.65}$",
+        "basis": "author_model",
+        "description": "Model probability for a wrong candidate, retaining the printed Table 5 logarithm."
+      },
+      {
+        "metric": "false-positive-union-bound-term",
+        "value": null,
+        "expression": "$\\epsilon=Rq^{k_{\\mathrm{fft}}}P_{\\mathrm{wrong}}\\approx2^{-48.89}$",
+        "basis": "author_model",
+        "description": "Rounded Table 5 union-bound term to subtract from the correct-recovery expression."
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+      "locator": "Corrected full version (a), PDF/printed p. 30, Section 5.2 and correction acknowledgment; p. 31, Table 2; p. 47, Appendix E.1, Tables 4–5.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources"
+      ],
+      "interpretation": "Current corrected table values; all Table 4–5 parameters are bound to this same named instance and model. The combined cost sum was checked arithmetically, not reproduced as an attack."
+    },
+    {
+      "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+      "locator": "PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5.",
+      "fields": [
+        "/success",
+        "/success/review",
+        "/success/components"
+      ],
+      "interpretation": "The verified item is the conditional symbolic success statement and distinct component events, not a numeric whole-attack probability."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "A heuristic algorithm-cost estimate on an underlying MLWE assumption; neither an implemented break of ML-KEM nor a claim about its full chosen-ciphertext security.",
+    "The total gap includes optimizing the trial-count search; it must not be attributed wholly to ring structure.",
+    "The exact numerical recovery-stage failure, complete memory bound and physical runtime are not reported. Scalar estimator sample counts are not ring-sample counts.",
+    "The current edition corrects an earlier Kyber estimate. The companion manuscript and merged conference publication are not extra papers for coverage counting."
+  ],
+  "related_result_ids": [
+    "mlwe-anthropic2026-theorem-9-1",
+    "mlwe-youmans2026-theorem-8"
+  ]
+}

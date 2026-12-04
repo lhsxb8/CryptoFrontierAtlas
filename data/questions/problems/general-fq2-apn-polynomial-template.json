@@ -4,9 +4,44 @@
   "group_id": "li-zhou-li-qu-quadratic-apn",
   "title": "Infinite APN families from the general quadratic Fq2 template",
   "summary": "Determine whether the source-defined quadratic polynomial forms over a quadratic field extension yield a new infinite APN family.",
+  "context": {
+    "setup": [
+      {
+        "id": "quadratic-field-model",
+        "kind": "definition",
+        "title": "Quadratic Maps on a Quadratic Field Extension",
+        "body": "Let $q=2^m$ and $E=\\mathbb F_{q^2}$. The letters $A,B,\\ldots$ in each template denote field coefficients in $E$, not independent variables. Quadratic means algebraic degree at most two in binary coordinates: a monomial with exponent $2^i+2^j$ is quadratic or reduces to a linear term. APN requires $P(z+a)+P(z)=b$ to have at most two solutions for every $a\\ne0$ and every $b$ in $E$.",
+        "references": [
+          {
+            "label": "Li–Zhou–Li–Qu, Two New Families of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3157810",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Introduction and Definition 1, p. 4761; Section II, p. 4763; conclusion, pp. 4768–4769"
+          }
+        ]
+      },
+      {
+        "id": "two-apn-templates",
+        "kind": "construction",
+        "title": "The Two Polynomial Templates",
+        "body": "The narrower template is\n$$\\begin{aligned}\nh(z)={}&z^3+Az^{3q}\\\\\n&+Bz^{2q+1}+Cz^{q+2}\\\\\n&+Dz^5+Ez^{5q}\\\\\n&+Fz^{4q+1}+Gz^{q+4}\\\\\n&+Hz^{q+1}+Iz^{2(q+1)}.\n\\end{aligned}$$\nTo write the general template compactly, define\n$$\\begin{aligned}\nP_0(z)={}&Az^2+Bz^4+Cz^q\\\\\n&+Dz^{2q}+Ez^{4q},\\\\\nP_1(z)={}&Gz^4+Hz^q\\\\\n&+Iz^{2q}+Jz^{4q},\\\\\nP_2(z)={}&Kz^q+Lz^{2q}\\\\\n&+Mz^{4q},\\\\\nP_3(z)={}&Nz^{2q}+Pz^{4q}.\n\\end{aligned}$$\nThen the second template is exactly\n$$\\begin{aligned}\nf(z)={}&zP_0(z)+z^2P_1(z)\\\\\n&+z^4P_2(z)+z^qP_3(z)\\\\\n&+Qz^{6q}.\n\\end{aligned}$$\nThe coefficient letter $P$ in $P_3$ is distinct from the auxiliary polynomial names $P_j$. Coefficients are chosen separately for the two templates and may depend on $m$.",
+        "references": [
+          {
+            "label": "Li–Zhou–Li–Qu, Two New Families of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3157810",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Section V, Conclusion and Further Work, pp. 4768–4769"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "ccz-equivalence"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $q=2^m$, consider over $\\mathbb F_{q^2}$ the narrower source form $$z^3+Az^{3q}+Bz^{2q+1}+Cz^{q+2}+Dz^5+Ez^{5q}+Fz^{4q+1}+Gz^{q+4}+Hz^{q+1}+Iz^{2(q+1)}$$ and the more general template $$\\begin{aligned}f(z)={}&z(Az^2+Bz^4+Cz^q+Dz^{2q}+Ez^{4q})\\\\&+z^2(Gz^4+Hz^q+Iz^{2q}+Jz^{4q})\\\\&+z^4(Kz^q+Lz^{2q}+Mz^{4q})\\\\&+z^q(Nz^{2q}+Pz^{4q})+Qz^{6q}.\\end{aligned}$$ Does either form produce a new infinite family of APN functions beyond the known families? Exhibit one coefficient choice valid for infinitely many admissible $m$ and prove its APN property and newness, or prove that no new infinite family occurs anywhere in the displayed forms."
+    "body": "Does either displayed template produce a new infinite APN family beyond the known families? Give coefficient choices for infinitely many admissible $m$, prove APN for the whole claimed range, and establish newness under the source's CCZ-equivalence convention. Alternatively, prove that no new infinite family occurs in either template. Finite experiments or a construction conditional on an unproved conjecture do not supply the requested unconditional family."
   },
   "scope": {
     "domain": "Quadratic APN polynomial templates over $\\mathbb F_{q^2}$",

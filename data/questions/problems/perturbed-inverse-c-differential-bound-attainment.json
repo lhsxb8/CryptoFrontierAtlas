@@ -4,6 +4,38 @@
   "group_id": "hasan-pal-stanica-permutation-polynomials",
   "title": "Attainment of perturbed-inverse c-differential bounds",
   "summary": "Determine whether both source bounds, eight and nine, are exact for the perturbed inverse function under their respective trace conditions.",
+  "context": {
+    "setup": [
+      {
+        "id": "totalized-perturbed-inverse",
+        "kind": "construction",
+        "title": "The Inverse Convention Also Defines the Value at One",
+        "body": "For $K=\\mathbb F_{2^n}$, let $I(0)=0$ and $I(x)=x^{-1}$ for $x\\ne0$. Write $\\operatorname{Tr}(z)=\\sum_{j=0}^{n-1}z^{2^j}$. The function in the question is the everywhere-defined map\n$$H(x)=I(x)+\\operatorname{Tr}\\bigl(x^2I(x+1)\\bigr).$$\nThe trace value is embedded in $K$ via $\\mathbb F_2$. In particular, $H(0)=0$ and $H(1)=1$; the rational notation in the statement has no undefined value at $x=1$. The source's bound is stated for positive integers $n$, not only even $n$.",
+        "references": [
+          {
+            "label": "Hasan–Pal–Stănică, The c-Differential Uniformity and Boomerang Uniformity of Two Classes of Permutation Polynomials",
+            "url": "https://doi.org/10.1109/TIT.2021.3123104",
+            "edition": "IEEE Transactions on Information Theory 68(1), January 2022; inspected journal edition",
+            "locator": "Section II, zero-inverse convention, p. 681; Section V, Theorem 9, p. 685"
+          }
+        ]
+      },
+      {
+        "id": "multiplicative-difference-maximum",
+        "kind": "definition",
+        "title": "Attainment Requires One Complete Differential Entry",
+        "body": "Fix $c\\in K\\setminus\\{0,1\\}$. Define\n$$\\begin{gathered}\n{}_c\\Delta_H(a,b)=\\#\\{x\\in K:\\\\\nH(x+a)+cH(x)=b\\},\\\\\n{}_c\\Delta_H=\\max_{a,b\\in K}{}_c\\Delta_H(a,b).\n\\end{gathered}$$\nThe maximum includes $a=0$ because $c\\ne1$. The source proves an upper bound of eight when both $\\operatorname{Tr}(c)$ and $\\operatorname{Tr}(I(c))$ equal one, and nine otherwise. To attain a branch, one needs $n,c,a,b$ in that branch with exactly that many roots. Separate upper bounds for subcases do not establish simultaneous attainment of their sum.",
+        "references": [
+          {
+            "label": "Hasan–Pal–Stănică, The c-Differential Uniformity and Boomerang Uniformity of Two Classes of Permutation Polynomials",
+            "url": "https://doi.org/10.1109/TIT.2021.3123104",
+            "edition": "IEEE Transactions on Information Theory 68(1), January 2022; inspected journal edition",
+            "locator": "Section I, c-DDT convention, p. 679; Theorem 9 and Remark 10, pp. 685–686"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $H(x)=x^{-1}+\\operatorname{Tr}(x^2/(x+1))$ on $\\mathbb F_{2^n}$ and let $c\\in\\mathbb F_{2^n}\\setminus\\{0,1\\}$. Determine whether the source bounds are attainable in both branches: $${}_c\\Delta_H\\le 8\\quad\\text{if }\\operatorname{Tr}(c)=\\operatorname{Tr}(1/c)=1,$$ and $${}_c\\Delta_H\\le 9$$ otherwise. Give parameters and differences attaining each exact maximum, or prove the corresponding sharp maximum is smaller."

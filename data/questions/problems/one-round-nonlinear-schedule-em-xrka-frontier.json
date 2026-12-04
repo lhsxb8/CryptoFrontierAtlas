@@ -6,7 +6,7 @@
   "summary": "Close the query-complexity gap for one-round Even--Mansour with low-differential-uniformity nonlinear key derivation under full XOR-related-key attacks.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $\\operatorname{EM}[n,1,\\gamma]$ with one public random permutation and key-derivation permutations $\\gamma_0,\\gamma_1$ of bounded differential uniformity, determine the adaptive bidirectional XOR-related-key security frontier throughout the unresolved Figure 4 region between Theorem 3 and the source-cited single-key attack, by proving matching security and attack bounds."
+    "body": "For the one-round construction above with bounded $\\delta(\\gamma_0)$ and $\\delta(\\gamma_1)$, determine the adaptive bidirectional full-XOR-related-key frontier in $(q_e,q_p)$. Close the gap between the displayed security bound and the compatible attack boundary $q_eq_p\\asymp2^n$ by proving matching security and attack bounds."
   },
   "scope": {
     "domain": "One-round Even--Mansour with nonlinear key derivation under adaptive bidirectional XOR-related-key attacks.",
@@ -75,5 +75,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "iterated-even-mansour",
+        "kind": "construction",
+        "title": "Iterated Even–Mansour with a Master-Key Schedule",
+        "body": "Let $N=2^n$, let $P_1,\\ldots,P_r$ be independent uniform permutations of $\\{0,1\\}^n$, and let the secret master key $k$ be uniform in $\\{0,1\\}^{\\kappa}$. A public schedule consists of maps $\\gamma_i:\\{0,1\\}^{\\kappa}\\to\\{0,1\\}^n$ for $0\\le i\\le r$. Encryption is the recurrence\n$$\\begin{aligned}\nx_0&=x\\oplus\\gamma_0(k),\\\\\nx_i&=P_i(x_{i-1})\\oplus\\gamma_i(k)\\quad(1\\le i\\le r),\\\\\nE_k^P(x)&=x_r.\n\\end{aligned}$$\nThe question specifies the key length and restrictions on the schedule. In particular, long-key schedules are not permutations of the master-key space onto the smaller block space.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, pp. 6–7; long-key questions, p. 6"
+          }
+        ]
+      },
+      {
+        "id": "full-xor-related-key-experiment",
+        "kind": "definition",
+        "title": "Full XOR-Related-Key Experiment",
+        "body": "The adversary adaptively queries $E_{k\\oplus\\Delta}^P(x)$ or its inverse for any offset $\\Delta\\in\\{0,1\\}^{\\kappa}$, and can query every $P_i$ in both directions. In the ideal experiment, each distinct offset selects an independent uniform permutation, independent also of the public $P_i$. The advantage is the absolute difference between the two acceptance probabilities, maximized over computationally unbounded adversaries. Write $q_e$ for the total number of related-key queries and $q_p$ for the queries to each individual $P_i$; $q_p$ is not the sum over all primitives. Full XOR access permits all offsets of the complete master key, not just offsets of selected subkeys. Beyond-birthday security means a vanishing distinguishing bound in a query range extending beyond the $N^{1/2}=2^{n/2}$ scale.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, Related-Key Oracle; Section 3.1, pp. 7–8"
+          }
+        ]
+      },
+      {
+        "id": "nonlinear-key-schedule-bound",
+        "kind": "proposition",
+        "title": "One-Round Bound for Low-Uniformity Schedules",
+        "body": "Here $\\kappa=n$, $r=1$, and $\\gamma_0,\\gamma_1$ are public permutations of $\\{0,1\\}^n$. Their differential uniformities are\n$$\\delta(\\gamma)=\\max_{a\\ne0,\\ b}\\#\\{x:\\gamma(x\\oplus a)\\oplus\\gamma(x)=b\\}.$$\nFor positive budgets $q_e,q_p$, the 2015 bound is\n$$\\operatorname{Adv}(q_e,q_p)\\le\n\\frac{2q_eq_p}{N}+\\frac{(\\delta(\\gamma_0)+\\delta(\\gamma_1))q_e^2}{2N}.$$\nThe source-cited single-key attack also applies here at $q_eq_p\\asymp N$. For bounded differential uniformities, the bound proves security when both $q_eq_p/N$ and $q_e^2/N$ tend to zero; the gap concerns larger $q_e$ below the attack boundary. These are the historical comparison boundaries of this question.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 3.3, Theorem 3 and tightness discussion, p. 15; Figure 4, p. 12"
+          }
+        ]
+      }
+    ]
   }
 }

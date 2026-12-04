@@ -4,9 +4,58 @@
   "group_id": "maximal-bent-component-structural-questions",
   "title": "Semifields represented by a Dembowski--Ostrom matrix-space family",
   "summary": "Determine which invertible-matrix spaces and non-isotopic semifields arise from the specified Dembowski--Ostrom polynomial family.",
+  "context": {
+    "definitions": [
+      {
+        "id": "quadratic-trace-family",
+        "kind": "construction",
+        "title": "The Quadratic Trace Family",
+        "body": "Let $n=2m$, $m\\ge1$, $r\\ge0$, and let $\\Lambda(X)=\\sum_j a_jX^{2^j}$ be a linearized polynomial with coefficients $a_j\\in\\mathbb F_{2^m}$ whose restriction to $\\mathbb F_{2^m}$ is a permutation. Evaluate the same polynomial on $\\mathbb F_{2^{2m}}$ and define\n$$\\begin{aligned}T(z)&=z+z^{2^m},\\\\F_{r,\\Lambda}(x)&=x^{2^r}T(\\Lambda(x)).\\end{aligned}$$\nHere $T$ is the relative trace to $\\mathbb F_{2^m}$. The Boolean component $\\operatorname{Tr}_{\\mathbb F_{2^{2m}}/\\mathbb F_2}(\\gamma F_{r,\\Lambda}(x))$ is bent exactly when $\\gamma\\notin\\mathbb F_{2^m}$. Thus the square function has $2^{2m}-2^m$ bent components.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Section III, p. 6177, Proposition 2 and Remark 3"
+          }
+        ]
+      },
+      {
+        "id": "matrix-space-construction",
+        "kind": "construction",
+        "title": "Multiplication Matrices and Polar Matrices",
+        "body": "Let $\\mathcal M$ be an $m$-dimensional binary vector space of $m\\times m$ matrices such that every nonzero member is invertible. For a basis $B_1,\\ldots,B_m$ and row vectors $x,y\\in\\mathbb F_2^m$, the coordinates\n$$g_i(x,y)=xB_i y^{\\mathsf T}$$\ndefine a vectorial bent map. The associated symmetric polar matrices are instead of size $2m\\times2m$:\n$$P_i=\\begin{pmatrix}0&B_i\\\\B_i^{\\mathsf T}&0\\end{pmatrix}.$$\nThe matrices $B_i$ need not be symmetric. The source connects the smaller matrix spaces to multiplication laws $x\\circ s=xA_s$, where $A_s\\in\\mathcal M$ is the matrix assigned to $s\\in\\mathbb F_2^m$ and $A_0=0$. It separately varies the non-bent complement in the larger polar-matrix construction.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Section IV, p. 6183, Remark 6 and Section IV-A"
+          }
+        ]
+      },
+      {
+        "id": "semifield-isotopy-and-boundary",
+        "kind": "definition",
+        "title": "Semifield Types and the Classification Boundary",
+        "body": "The source uses the following standard algebraic terminology, expanded here for the reader. A finite semifield has an abelian additive group, distributive multiplication, an identity, and unique left and right division by every nonzero element; multiplication need not be associative. Dropping the identity gives a presemifield. Two multiplication laws $\\circ$ and $\\star$ are isotopic when there are invertible additive maps $A,B,C$ such that\n$$A(x)\\star B(y)=C(x\\circ y)$$\nfor all $x,y$.\n\nThe source asks whether the different CCZ classes of its trace family arise only from different bent complements, or also from different matrix-space/semifield types. Its question does not fix a canonical association from each polynomial to such a multiplication space, or a complete equivalence convention for those spaces. The definitions here retain that distinction; the matrix construction alone is not a classification of the polynomial family.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Standard semifield/isotopy terminology expanded here; source matrix construction: Section IV, p. 6183, Remark 6; classification question: Question 4 and its preceding paragraph, p. 6185"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "ccz-equivalence"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $n=2m$ and consider the admissible Dembowski--Ostrom polynomials $$F_{r,\\Lambda}(x)=x^{2^r}\\operatorname{Tr}_m^n(\\Lambda(x))$$ from the source, where $\\Lambda$ is a linearized permutation satisfying its maximal-bent-component hypotheses. Determine whether this family represents more than one vector space of invertible symmetric matrices. If it does, classify all non-isotopic semifields represented by the resulting matrix spaces; otherwise prove uniqueness of the matrix-space type."
+    "body": "For $n=2m$, consider the trace family\n$$F_{r,\\Lambda}(x)=x^{2^r}\\operatorname{Tr}_m^{2m}(\\Lambda(x)),$$\nwhere $r\\ge0$ and $\\Lambda$ is a linearized polynomial over $\\mathbb F_{2^m}$ that permutes that subfield. Do the different CCZ classes come solely from CCZ-inequivalent bent complements, or do they also represent different invertible-matrix spaces and semifield types? Determine which non-isotopic semifields occur. The source leaves the polynomial-to-matrix association and matrix-space equivalence convention implicit; these must be specified to make a complete classification precise."
   },
   "scope": {
     "domain": "Dembowski--Ostrom polynomials, invertible symmetric-matrix spaces, and finite semifields",

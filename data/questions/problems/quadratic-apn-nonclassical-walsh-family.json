@@ -6,7 +6,7 @@
   "summary": "Construct an infinite family of quadratic APN functions in unbounded even dimensions whose Walsh spectra are non-classical.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Construct even dimensions $n_j\\to\\infty$ and quadratic APN functions $F_j:\\mathbb F_2^{n_j}\\to\\mathbb F_2^{n_j}$ such that every $F_j$ has a non-classical Walsh spectrum. Equivalently in the source's correspondence, the vector-space partition associated with every $F_j$ must not be a $2$-spread."
+    "body": "Construct positive even dimensions $n_j\\to\\infty$ and quadratic APN functions $F_j:\\mathbb F_2^{n_j}\\to\\mathbb F_2^{n_j}$ such that every $F_j$ has a non-classical Walsh spectrum as defined above. Equivalently, the associated partition of every $F_j$ must not be a $2$-spread."
   },
   "scope": {
     "domain": "Infinite families of quadratic APN functions and Walsh spectra",
@@ -95,5 +95,56 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "quadratic-apn-functions",
+        "kind": "definition",
+        "title": "Quadratic APN Functions",
+        "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$. For $a\\ne0$, its derivative is\n$$D_aF(x)=F(x+a)+F(x).$$\nThe function is almost perfect nonlinear (APN) when, for every $a\\ne0$ and every $b$, the equation $D_aF(x)=b$ has at most two solutions. A Boolean component is $F_b(x)=b\\cdot F(x)$ for $b\\in\\mathbb F_2^n$. In this source, quadratic means that every component has algebraic degree at most two: its unique square-free polynomial over $\\mathbb F_2$ contains only constant, linear and quadratic terms. It does not mean that $F$ must be a permutation.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definition I.1 and quadratic-function convention, p. 1"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-component-amplitudes",
+        "kind": "definition",
+        "title": "Component Amplitudes and Their Distribution",
+        "body": "For a quadratic $F:\\mathbb F_2^n\\to\\mathbb F_2^m$, define\n$$W_F(b,a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{b\\cdot F(x)+a\\cdot x}.$$\nFor each nonzero $b$, the nonzero magnitudes of $W_F(b,a)$, as $a$ varies, have one value $2^{(n+i)/2}$ for some $0\\le i\\le n$. This value is the component's amplitude. If $k_i$ components have this amplitude, write\n$$[0^{k_0},1^{k_1},\\ldots,n^{k_n}],\\qquad\\sum_i k_i=2^m-1.$$\nThe entries $i$ are amplitude indices, not Walsh magnitudes; superscripts count components. The trivial component $b=0$ is excluded. Each component of index $i$ has $2^{n-i}$ nonzero Walsh coefficients and $2^n-2^{n-i}$ zero coefficients. Thus these counts determine the extended Walsh spectrum (the multiset of absolute Walsh values). For even $n$, index $0$ means bent: every coefficient has magnitude $2^{n/2}$.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definitions I.2–I.3, pp. 1–2"
+          }
+        ]
+      },
+      {
+        "id": "classical-spectrum-and-partition",
+        "kind": "definition",
+        "title": "Classical Spectrum and the Associated Partition",
+        "body": "For even $n$, a quadratic APN function has a classical Walsh spectrum when its amplitude distribution is\n$$[0^{\\,2(2^n-1)/3},2^{\\,(2^n-1)/3}].$$\nThus it has $2(2^n-1)/3$ bent components and $(2^n-1)/3$ components of amplitude $2^{(n+2)/2}$. Any other distribution is non-classical.\nFor $b\\ne0$, put\n$$V_b=\\{a\\in\\mathbb F_2^n:D_aF_b\\text{ is constant}\\}.$$\nFor quadratic APN $F$, the positive-dimensional $V_b$ partition the nonzero vectors: each lies in exactly one of these subspaces. The amplitude of $F_b$ is $2^{(n+\\dim V_b)/2}$. A $2$-spread is such a partition with every member two-dimensional. Consequently, classical spectrum is equivalent to this partition being a $2$-spread.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Example I.4, p. 2; Section II, Definition II.2 and Theorems II.3–II.4, pp. 3–4; final open question, p. 14"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "walsh-transform",
+      "bent-functions"
+    ]
   }
 }

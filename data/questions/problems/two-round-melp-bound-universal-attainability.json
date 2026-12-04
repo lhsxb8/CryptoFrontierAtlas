@@ -6,7 +6,7 @@
   "summary": "Decide whether every admissible S-box and width admits a field-linear MDS diffusion layer attaining the source upper bound on two-round MELP.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every permutation $S$ of $\\mathbb F_{2^m}$ and every admissible width $t$, does there exist an $\\mathbb F_{2^m}$-linear MDS matrix $M$ such that $\\operatorname{MELP}_2(S,M)=2^{-2m(t+1)}\\max_{\\mu} B^{\\perp}(\\mu)$, with $B^{\\perp}$ as defined in the source? Construct such an $M$ for every pair $(S,t)$, characterize all admitting pairs, or give a counterexample."
+    "body": "For every permutation $S:K\\to K$ and every admissible width $t$, does there exist a $K$-linear MDS matrix $M$ attaining\n$$\\operatorname{MELP}_2(S,M)=2^{-2m(t+1)}\\max_{\\mu\\in K}B^\\perp(\\mu)?$$\nConstruct such a layer for every pair $(S,t)$, characterize all pairs for which it exists, or give a counterexample."
   },
   "scope": {
     "domain": "Two-round expected linear potential of AES-like substitution-permutation networks.",
@@ -76,5 +76,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "field-linear-spn",
+        "kind": "construction",
+        "title": "Field-Linear Substitution–Permutation Network",
+        "body": "Let $K=\\mathbb F_{2^m}$, with $m,t\\ge1$, and let $S:K\\to K$ be a permutation. On a state of $t$ words, $\\mathcal S$ applies $S$ to every word; $M:K^t\\to K^t$ is an invertible $K$-linear diffusion layer. A round applies $\\mathcal S$, then $M$, with XOR round-key additions between rounds. The probability model averages uniformly over independent round keys. For two rounds, outer key additions and the last invertible linear layer do not change the maxima, so the relevant map is\n$$E_k=\\mathcal S\\circ\\operatorname{Add}_k\\circ M\\circ\\mathcal S.$$\nHere $\\operatorname{Add}_k(x)=x+k$ and $k$ is uniform in $K^t$. Write $\\operatorname{wt}(v)$ for the number of nonzero words of $v$. The layer is MDS when\n$$\\min_{v\\ne0}\\bigl(\\operatorname{wt}(v)+\\operatorname{wt}(Mv)\\bigr)=t+1.$$\nAn admissible width is a positive $t$ for which such a matrix exists over $K$. Both its differential and linear branch numbers then equal $d=t+1$.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2, Definitions 1–6 and Figure 1, pp. 3–8"
+          }
+        ]
+      },
+      {
+        "id": "maximum-expected-linear-potential",
+        "kind": "definition",
+        "title": "Maximum Expected Linear Potential",
+        "body": "Use the ordinary binary dot product after fixing a basis for $K$. For the $r$-round permutation $E_k$, set\n$$\\begin{aligned}\nC_k(u,v)&=2^{-mt}\\sum_x(-1)^{u\\cdot x+v\\cdot E_k(x)},\\\\\n\\operatorname{ELP}_r(u,v)&=\\mathbb E_k[C_k(u,v)^2],\\\\\n\\operatorname{MELP}_r&=\\max_{u\\ne0,\\ v\\ne0}\\operatorname{ELP}_r(u,v).\n\\end{aligned}$$\nKeys are sampled as in the network above. The square is taken before averaging: this is a full linear-hull potential, not a single trail's squared correlation.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.1, Definition 3, p. 5"
+          }
+        ]
+      },
+      {
+        "id": "two-round-linear-bound",
+        "kind": "proposition",
+        "title": "Two-Round Linear Bound",
+        "body": "Let $\\operatorname{Tr}:K\\to\\mathbb F_2$ be the absolute trace, $\\operatorname{Tr}(z)=\\sum_{j=0}^{m-1}z^{2^j}$. Define the field Walsh transform\n$$W(\\alpha,\\beta)=\\sum_{x\\in K}(-1)^{\\operatorname{Tr}(\\alpha x+\\beta S(x))}.$$\nWith $K^*=K\\setminus\\{0\\}$, $d=t+1$, $\\mu\\in K$ and $1\\le u<d$, put\n$$\\begin{aligned}\n&B_u^\\perp(\\mu)=\\\\\n&\\max_{\\alpha,\\beta,\\lambda\\in K^*}\n \\sum_{\\gamma\\in K^*}\n W(\\alpha,\\gamma)^{2u}\\,W(\\gamma\\lambda+\\mu,\\beta)^{2(d-u)},\\\\\n&B^\\perp(\\mu)=\\max_{1\\le u<d}B_u^\\perp(\\mu).\n\\end{aligned}$$\nEvery field-linear MDS layer in the model above satisfies\n$$\\operatorname{MELP}_2(S,M)\\le 2^{-2md}\\max_{\\mu\\in K}B^\\perp(\\mu).$$\nThe trace pairing is the field representation of binary masks; changing basis relabels masks without changing the maximum.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.3, Proposition 1, p. 8; Section 3.1, Theorem 2, Eq. (3), p. 9"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -6,20 +6,57 @@
   "summary": "Determine whether every case-(iv) relative-trace APN function is CCZ-equivalent to the inverse-index $g$ family when $3$ does not divide $m$.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Assume $3\\nmid m$. For every source-admissible APN function $f$ in case (iv) of Theorem 2, prove $f\\sim_{\\mathrm{CCZ}}g_{(m-2)^{-1}\\bmod n}$, or exhibit an admissible counterexample."
+    "body": "For every instance of the relative-trace construction with the coefficients and indices specified above, prove$$f_{1,s,a,b,c}\\sim_{\\mathrm{CCZ}}g_s$$or exhibit admissible coefficients giving a counterexample."
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "relative-trace-family",
+        "title": "Relative-Trace Family · Case (iv)",
+        "body": "Work in $\\mathbb F_{2^n}$ with $n=2m$, $m$ odd, and $q=2^m$. Write $T(z)=\\operatorname{Tr}_m^n(z)=z+z^q$. For $a\\in\\mathbb F_{2^n}\\setminus\\mathbb F_q$ and $b,c\\in\\mathbb F_{2^n}^{*}$, set $$\\begin{aligned}\nf_{i,s,a,b,c}(x)&=aT(bx^{2^i+1})\\\\\n&\\quad+a^qT(cx^{2^s+1}).\n\\end{aligned}$$\nHere $3\\nmid m$, $i=1$, and $s$ is the positive residue satisfying $s(m-2)\\equiv1\\pmod n$. Require that $b$ is not a cube and $\\frac{c^{2^s-1}}{b^{2^{2s}}}\\in\\mathbb F_q^{*}.$ These are the case-(iv) restrictions.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "comparison-family",
+        "title": "Comparison Polynomial",
+        "body": "Choose $\\omega\\in\\mathbb F_4\\setminus\\{0,1\\}$ in the same field. The comparison family, with the source's auxiliary index fixed to zero, is $$\\begin{aligned}\ng_t(x)&=x^3+\\omega x^{2^t+1}\\\\\n&\\quad+\\omega^2x^{3q}+x^{q(2^t+1)}.\n\\end{aligned}$$ Frobenius indices are read modulo $n$. Use $t=s=(m-2)^{-1}\\bmod n$. The inverse is taken in the ring of indices modulo $n$; it is not the compositional inverse of $g$.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Eq. (1), p. 7528; notation before Remark 1, p. 7534"
+          }
+        ],
+        "kind": "definition"
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence",
+      "relative-trace"
+    ]
   },
   "scope": {
     "domain": "CCZ-equivalence classes of the source's relative-trace quadratic APN functions",
     "assumptions": [
       "$n=2m$ with $m$ odd and $q=2^m$",
       "$\\gcd(n,i)=1$",
-      "$f_{i,s,a,b,c}(x)=a\\operatorname{Tr}_m^n(bx^{2^i+1})+a^q\\operatorname{Tr}_m^n(cx^{2^s+1})$ is an APN instance in the indicated case of source Theorem 2"
+      "The coefficients and indices satisfy the restrictions in the displayed relative-trace construction."
     ],
     "parameters": [
-      "odd integer $m$",
-      "admissible index $i$",
-      "source-admissible coefficients $a,b,c$",
-      "case of Theorem 2"
+      "$m$: positive odd half-dimension with $3\\nmid m$; $n=2m$ and $q=2^m$.",
+      "$i=1$ and $s$: the inverse of $m-2$ modulo $n$.",
+      "$a,b,c$: coefficients in the displayed family and its case-(iv) domain.",
+      "$g_s$: the explicit comparison polynomial with $\\omega\\in\\mathbb F_4\\setminus\\{0,1\\}$."
     ],
     "unresolved_remainder": "The claimed family-wide CCZ equivalence for case (iv) remains unproved in the inspected literature."
   },

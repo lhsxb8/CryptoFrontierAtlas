@@ -4,6 +4,52 @@
   "group_id": "morris-rogaway-sometimes-recurse",
   "title": "Full-security oblivious shuffling in worst-case logarithmic time",
   "summary": "Construct a full-domain secure oblivious shuffle whose every card trajectory uses only logarithmically many one-bit PRF calls in the worst case.",
+  "context": {
+    "setup": [
+      {
+        "id": "oblivious-shuffle-and-full-security",
+        "kind": "definition",
+        "title": "Tracking One Card with Full Security",
+        "body": "For an integer $N\\ge1$, write $[N]=\\{0,\\ldots,N-1\\}$. An oblivious shuffle permits evaluation of the destination of one card from its starting position and the shared shuffle randomness, without following every other card. It thereby defines a keyed permutation of $[N]$.\n\nFull security allows all $q=N$ points to be queried. In the information-theoretic formulation, the distribution on complete permutations must be within total-variation distance $\\varepsilon$ of a uniform permutation. Here $\\varepsilon>0$ is a fixed statistical target. The primitive is a pseudorandom function (PRF) with a constant number of output bits; in the ideal experiment its outputs are random. The requested $\\Theta(\\log N)$ bound is a worst-case number of primitive calls per evaluated card, not an average over cards or keys.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Introduction, pp. 1–3; Section 4, goodness definitions, p. 7; Section 8, open question, p. 14"
+          }
+        ]
+      },
+      {
+        "id": "sometimes-recurse-construction",
+        "kind": "construction",
+        "title": "Shuffle, Split, and Recurse on One Side",
+        "body": "At current domain size $N>1$, a swap-or-not round uses a uniform round constant $K(i,N)\\in[N]$ and pairs a point $X$ with\n$$X'=K(i,N)-X\\pmod N.$$\nLet $\\widehat X=\\max(X,X')$. A shared random bit for this pair decides whether to swap $X$ and $X'$, ensuring a permutation. After $t_N$ rounds, recurse only if $X<p_N$, replacing $N$ by $p_N$; otherwise return $X$. The canonical construction fixes $p_N=\\lfloor N/2\\rfloor$, and $N=1$ terminates.\n\nThe initial size $N_0$ and the current recursive size $N$ are different parameters. The published construction reaches logarithmic expected cost at fixed error, while its worst case can traverse every recursive level.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Section 4, initial/generated domains and Figure 1, pp. 7–8; Theorem 4, p. 9"
+          }
+        ]
+      },
+      {
+        "id": "shuffle-round-count-and-error-budget",
+        "kind": "definition",
+        "title": "Round Counts Must Meet a Statistical Budget",
+        "body": "For every generated size $N>1$, put $q_N=\\lceil N/2\\rceil$. Choose error budgets $\\varepsilon_N>0$ whose sum over the recursive stages is at most the desired $\\varepsilon\\in(0,1)$. A sufficient single-domain round-count condition from the source is\n$$\\begin{aligned}\na_N&=\\frac{q_N+N}{2N},\\\\\n\\Delta_N(r)&=\\frac{2N^{3/2}}{r+2}\\,a_N^{r/2+1},\\\\\n\\Delta_N(t_N)&\\le\\varepsilon_N.\n\\end{aligned}$$\nThe bound controls inverse images of any $q_N$ distinct output positions relative to uniform sampling without replacement. The SR composition then sums the stage errors. Round counts are part of the parameters, not arbitrary defaults. For the concurrent-domain question these are the baseline per-domain calibrations; a joint security bound under shared constants is still required.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Equation (1), p. 5; Section 4, Theorem 3 and round-count discussion, pp. 7–9; Section 5, round-count strategies, p. 9"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every domain size $N$ and fixed target statistical distance $\\varepsilon\\in(0,1)$, construct an oblivious shuffle on $[N]$, equivalently an information-theoretic PRF-to-PRP conversion, that remains indistinguishable from a uniform permutation when the adversary queries all $q=N$ points and for which every card trajectory uses $\\Theta(\\log N)$ calls to a constant-output-length PRF in the worst case, or prove that no such construction exists in this model."

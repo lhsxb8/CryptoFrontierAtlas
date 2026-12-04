@@ -4,9 +4,55 @@
   "group_id": "self-orthogonal-vectorial-dual-bent-codes",
   "title": "Weight distributions for the residual H_b self-orthogonal codes",
   "summary": "Determine the exact weight distributions of the named Wang--Heng H_b code family in the cases left open by the source.",
+  "context": {
+    "setup": [
+      {
+        "id": "norm-trace-code",
+        "kind": "construction",
+        "title": "The Quadratic Norm-Trace Code",
+        "body": "Let $p$ be an odd prime, $m\\ge1$, $s\\ge4$ even, and $n=ms$. Choose $\\alpha\\in\\mathbb F_{p^{n/2}}^*$. Define $F:\\mathbb F_{p^n}\\to\\mathbb F_{p^m}$ by\n$$F(x)=\\operatorname{Tr}_m^{n/2}(\\alpha x^{p^{n/2}+1}).$$\nHere $x^{p^{n/2}+1}$ is the norm to $\\mathbb F_{p^{n/2}}$, and $\\operatorname{Tr}_m^{n/2}$ is the trace from that field to $\\mathbb F_{p^m}$. For a divisor $b$ of $p^m-1$ with $1\\le b<p^m-1$, put\n$$\\begin{aligned}\n&H_b=\\{z^b:z\\in\\mathbb F_{p^m}^*\\},\\\\\n&D=\\{x\\in\\mathbb F_{p^n}:F(x)\\in H_b\\}.\n\\end{aligned}$$\nUse fixed $\\mathbb F_{p^m}$ coordinates on $\\mathbb F_{p^n}$ and their dot product. The self-orthogonal code is\n$$\\begin{aligned}\n&c_{a,\\beta}=(a\\cdot x+\\beta)_{x\\in D},\\\\\n&C_{D_F,H_b}=\\{c_{a,\\beta}:a\\in\\mathbb F_{p^n},\\ \\beta\\in\\mathbb F_{p^m}\\}.\n\\end{aligned}$$\nThus the code alphabet is $\\mathbb F_{p^m}$, corresponding to $t=m$.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Eq. (1), p. 129; Eq. (10) and Remark 5, p. 141"
+          }
+        ]
+      },
+      {
+        "id": "residual-divisors",
+        "kind": "definition",
+        "title": "The Divisors Still in This Question",
+        "body": "Remove $b=1$ and $b=2$, and also remove a divisor $b>2$ whenever there are positive integers $j,j'$ with $m=2jj'$ and $b\\mid(p^j+1)$, where $j$ is the least positive integer satisfying that divisibility. Those cases already have weight distributions in the source. The target is the exact distribution for every remaining divisor, not the older assertion that all these codes have five weights.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Theorem 3(iii)–(iv), pp. 134–135; Remark 5, p. 141"
+          }
+        ]
+      },
+      {
+        "id": "weight-distribution",
+        "kind": "definition",
+        "title": "The Full Hamming-Weight Distribution",
+        "body": "For a code $C$ of length $N$, the Hamming weight $\\operatorname{wt}(c)$ is the number of nonzero coordinates of $c$. Set\n$$A_j=\\#\\{c\\in C:\\operatorname{wt}(c)=j\\}.$$\nThe requested distribution is $(A_0,A_1,\\ldots,A_N)$, including every occurring weight and its multiplicity. It is more information than the minimum distance or the number of distinct weights.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Section II.C, pp. 128–129"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F$ be the quadratic vectorial dual-bent function in Eq. (10) of the TIT source, let $t=m$, and let $H_b=\\{x^b:x\\in\\mathbb F_{p^m}^{*}\\}$ for $1\\le b<p^m-1$ with $b\\mid(p^m-1)$. For every residual divisor $b$ not covered by Theorem 3, determine the complete weight distribution of the self-orthogonal code $C_{D_F,H_b}$ from Wang--Heng, Theorem 23."
+    "body": "For every admissible quadratic norm-trace map $F$ and every residual divisor $b$ defined above, determine the full Hamming-weight distribution of $C_{D_F,H_b}$."
   },
   "scope": {
     "domain": "Self-orthogonal codes from the Wang--Heng vectorial dual-bent H_b defining sets",

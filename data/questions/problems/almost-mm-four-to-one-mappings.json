@@ -4,9 +4,60 @@
   "group_id": "almost-maiorana-mcfarland-bent-functions",
   "title": "Four-to-one mappings for almost Maiorana--McFarland bent functions",
   "summary": "For every admissible dimension, construct or rule out the four-to-one mappings required by the first Almost Maiorana--McFarland open problem.",
+  "context": {
+    "setup": [
+      {
+        "id": "four-point-fiber-bentness",
+        "kind": "proposition",
+        "title": "Bentness From Four-Point Affine Fibers",
+        "body": "Let $m\\ge4$, $\\phi:\\mathbb F_2^{m+1}\\to\\mathbb F_2^{m-1}$ and $h:\\mathbb F_2^{m+1}\\to\\mathbb F_2$. With $x\\in\\mathbb F_2^{m-1}$ and $y\\in\\mathbb F_2^{m+1}$, set\n$$f(x,y)=x\\cdot\\phi(y)+h(y).$$\nThis is the source's $GMM_{m+1}$ form in $2m$ variables. It is bent if and only if every fiber $\\phi^{-1}(a)$ is a two-dimensional affine flat and $h$ has odd weight on every fiber:\n$$\\sum_{y\\in\\phi^{-1}(a)}h(y)=1\\quad\\text{in }\\mathbb F_2.$$\nEach fiber therefore has exactly four elements, and these fibers partition the domain. Odd weight means one or three values of $h$ equal one on that fiber.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Theorem III.1, Eq. (III.1), p. 9701"
+          }
+        ]
+      },
+      {
+        "id": "proper-fiber-partition",
+        "kind": "definition",
+        "title": "Proper Fiber Partitions",
+        "body": "Write each affine fiber as $a_i+U_i$ with a two-dimensional direction space $U_i$. The partition is proper when\n$$\\bigcap_i U_i=\\{0\\}.$$\nIt is nontrivial when the fibers are not all cosets of one common two-dimensional subspace. A common nonzero direction forces the resulting bent function into $\\mathcal M^\\#$, but absence of such a direction does not by itself prove exclusion from that class.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Proposition IV.1, Definition IV.2, Corollary IV.4 and Example IV.5, pp. 9705–9706"
+          }
+        ]
+      },
+      {
+        "id": "nonzero-second-derivatives",
+        "kind": "proposition",
+        "title": "A Sufficient Exclusion Criterion",
+        "body": "Suppose $\\phi$ has the following property: for every pair of linearly independent $v,w\\in\\mathbb F_2^{m+1}$,\n$$D_vD_w\\phi\\not\\equiv0.$$\nThe derivative is taken componentwise. This means that at least one input has a nonzero output; it does not require nonzero output at every input. A bent $f$ of the affine-fiber form above is then outside $\\mathcal M^\\#$. A stronger sufficient test uses\n$$L(D_a\\phi_i)=\\{v:D_vD_a\\phi_i\\text{ is constant}\\}.$$\nFor a balanced vectorial $\\phi$, it suffices that, for every $a\\ne0$,\n$$\\bigcap_{i=1}^{m-1}L(D_a\\phi_i)=\\{0,a\\}.$$\nFour-to-one maps here are balanced, so this second test can be used in the question.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Definition V.1 and Theorem V.3, p. 9709; Theorem V.8, p. 9711"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions",
+      "boolean-derivative",
+      "completed-maiorana-mcfarland"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each $m\\ge 4$, specify a 4-to-1 mapping $\\phi:\\mathbb F_2^{m+1}\\to\\mathbb F_2^{m-1}$ satisfying the bentness condition of Theorem III.1 and the exclusion condition of Theorem V.3 or V.8, while its fibers induce a nontrivial proper partition. Alternatively, prove nonexistence for a parameter value."
+    "body": "For each $m\\ge4$, construct a four-to-one map $\\phi$ whose fibers form a nontrivial proper partition into affine two-flats and which satisfies the nonzero-second-derivative criterion above (possibly through the stronger sufficient test). Choose $h$ of odd weight on every fiber, giving a bent $f=x\\cdot\\phi(y)+h(y)$ outside $\\mathcal M^\\#$. Alternatively, prove nonexistence for a parameter value."
   },
   "scope": {
     "domain": "Four-to-one vectorial mappings and bent functions in the generalized Maiorana--McFarland class",

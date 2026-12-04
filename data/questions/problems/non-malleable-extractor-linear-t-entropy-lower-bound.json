@@ -4,6 +4,38 @@
   "group_id": "gur-shinkar-non-malleable-extractor-lower-bounds",
   "title": "Linear-t min-entropy lower bound for non-malleable extractors",
   "summary": "Determine whether security against t related seeds forces the conjectured min-entropy lower bound for every one-bit non-malleable extractor.",
+  "context": {
+    "setup": [
+      {
+        "id": "joint-tampering-experiment",
+        "kind": "definition",
+        "title": "Uniformity Conditioned on All Tampered Outputs",
+        "body": "Let $X\\in\\{0,1\\}^n$ have min-entropy $H_\\infty(X)=-\\log_2\\max_x\\Pr[X=x]\\ge k$. The seed $S$ is uniform on $d$ bits and independent of $X$. Each tampering map $A_i:\\{0,1\\}^d\\to\\{0,1\\}^d$ has no fixed point: $A_i(s)\\ne s$ for every $s$. Put\n$$\\begin{aligned}\nZ&=\\operatorname{nmExt}(X,S)\\in\\{0,1\\},\\\\\nZ_i&=\\operatorname{nmExt}(X,A_i(S)),\\\\\nR&=(Z_1,\\ldots,Z_t,S).\n\\end{aligned}$$\nFor every source and every such collection of maps, require $d_{\\rm TV}((Z,R),(U_1,R))\\le\\varepsilon$, with an independent uniform bit $U_1$. The changed seeds need not be pairwise distinct; each must differ from the original seed.",
+        "references": [
+          {
+            "label": "Gur--Shinkar, entropy lower bound for non-malleable extractors",
+            "url": "https://doi.org/10.1109/TIT.2019.2946896",
+            "edition": "TIT 66(5), May 2020; inspected primary text",
+            "locator": "Section II-C, Definitions II.2–II.3, p. 2907"
+          }
+        ]
+      },
+      {
+        "id": "additive-entropy-cost",
+        "kind": "definition",
+        "title": "An Additive Cost for Many Tamperings",
+        "body": "All logarithms are base two. The source proves, for sufficiently small absolute $\\varepsilon>0$ and $t\\le2^{d/2}$,\n$$\\begin{aligned}\nk\\ge{}&\\log d+2\\log(1/\\varepsilon)\\\\\n&-\\log\\log(1/\\varepsilon)+\\log t-C,\n\\end{aligned}$$\nwhere $C$ is absolute. The requested conjectural strengthening has an additive linear $t$ term together with the seed/error costs. Taking the maximum of separate lower bounds for those costs does not yield their sum. The theorem's stated parameter range is a historical benchmark, not a new assertion that every range of the conjecture has been settled.",
+        "references": [
+          {
+            "label": "Gur--Shinkar, entropy lower bound for non-malleable extractors",
+            "url": "https://doi.org/10.1109/TIT.2019.2946896",
+            "edition": "TIT 66(5), May 2020; inspected primary text",
+            "locator": "Theorem 1 and Section I-B(2), p. 2905"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\mathrm{nmExt}:\\{0,1\\}^n\\times\\{0,1\\}^d\\to\\{0,1\\}$ be a $(k,\\varepsilon)$-$t$-non-malleable extractor in the source model, with $\\varepsilon$ in the stated small-error regime. Prove that every such extractor satisfies $k\\ge \\log d+2\\log(1/\\varepsilon)+t-O(1)$, where the additive constant is absolute, or construct an admissible infinite family that violates the linear dependence on $t$."

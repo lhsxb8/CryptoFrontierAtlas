@@ -4,6 +4,52 @@
   "group_id": "beierle-leander-quadratic-apn-instances",
   "title": "Restriction-choice dependence of quadratic APN extension",
   "summary": "Decide whether fixed-subspace extendability can depend on the admissible quadratic APN restriction, including whether pruning EA-equivalent representatives is sound.",
+  "context": {
+    "definitions": [
+      {
+        "id": "apn-map",
+        "kind": "definition",
+        "title": "APN Maps and Quadratic Degree",
+        "body": "Work in $V=\\mathbb F_2^n$, with addition given by coordinatewise XOR. A map $F:V\\to V$ is APN if, for every $a\\ne0$ and every $b\\in V$, the equation\n$$F(x+a)+F(x)=b$$\nhas at most two solutions $x$. Its algebraic degree is the largest degree of a monomial appearing in any coordinate's binary algebraic normal form. A quadratic map has degree two. An APN permutation must also be bijective.",
+        "references": [
+          {
+            "label": "Beierle–Leander, New Instances of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120698",
+            "edition": "IEEE TIT 68(1), January 2022",
+            "locator": "Definition 1, p. 670; Section II-A, p. 672"
+          }
+        ]
+      },
+      {
+        "id": "fixed-space-restriction",
+        "kind": "definition",
+        "title": "Restriction to Equal-Dimensional Fixed Spaces",
+        "body": "Let $A,B$ be invertible binary linear maps on $V=\\mathbb F_2^n$. Their fixed spaces are $\\operatorname{Fix}(A)=\\{x:Ax=x\\}$ and $\\operatorname{Fix}(B)$, defined similarly. The source's restriction step assumes both have dimension $k$. Choose linear isomorphisms $\\pi_A:\\mathbb F_2^k\\to\\operatorname{Fix}(A)$ and $\\pi_B:\\mathbb F_2^k\\to\\operatorname{Fix}(B)$. The recorded restriction $G$ maps $\\operatorname{Fix}(A)$ to $\\operatorname{Fix}(B)$; its coordinate form on $k$ bits is\n$$g=\\pi_B^{-1}\\circ G\\circ\\pi_A.$$\nAn extension must satisfy\n$$\\begin{aligned}\nF\\circ A&=B\\circ F,\\\\\nF(\\pi_A(x))&=\\pi_B(g(x)).\n\\end{aligned}$$\nThe source's induced map $g$ is APN of degree at most two. The recorded question selects quadratic candidates, meaning degree exactly two in these coordinates. These ranges are not silently identified. A candidate is not assumed to have an extension.",
+        "references": [
+          {
+            "label": "Beierle–Leander, New Instances of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120698",
+            "edition": "IEEE TIT 68(1), January 2022",
+            "locator": "Section IV-B, p. 675"
+          }
+        ]
+      },
+      {
+        "id": "canonical-pairs-and-ea",
+        "kind": "definition",
+        "title": "Canonical Pairs and the Choice of Representative",
+        "body": "The search reduces $(B,A)$ to rational-canonical representatives, identifying pairs under simultaneous powers and separate matrix similarities. It considers equal prime orders, or one identity map and the other of prime order, then applies the source's exclusion tests. This reduction is separate from replacing the coordinate restriction $g$ by an EA-equivalent map\n$$g'=U\\circ g\\circ T+C,$$\nwhere $U,T$ are invertible affine maps on $\\mathbb F_2^k$ and $C$ is any affine map. The source explicitly leaves open whether one EA representative suffices. It also discusses different choices of $G$ leading to different extension outcomes. An exhaustive search for one chosen $G$ does not settle the other choices. The recorded term “admissible” is not defined as guaranteed extendability.",
+        "references": [
+          {
+            "label": "Beierle–Leander, New Instances of Quadratic APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3120698",
+            "edition": "IEEE TIT 68(1), January 2022",
+            "locator": "Section IV-A, Lemmas 1–3, p. 674; Section IV-B and deterministic-search caveat, pp. 675–676"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "In the source search framework, fix an admissible canonical linear-equivalence automorphism pair $(A,B)$ and fixed-space identifications. Can there be two admissible quadratic APN restrictions $G,G' :\\operatorname{Fix}(A)\\to\\operatorname{Fix}(B)$ such that exactly one extends to a quadratic APN function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ satisfying $F\\circ A=B\\circ F$? Exhibit such a tuple, or prove that extension existence is invariant under every admissible choice of $G$. In particular, settle whether pruning $G$ up to EA-equivalence preserves extendability."

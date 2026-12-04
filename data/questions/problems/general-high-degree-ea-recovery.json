@@ -4,6 +4,38 @@
   "group_id": "general-ea-equivalence-recovery",
   "title": "Fast EA-recovery beyond quadratic vectorial functions",
   "summary": "Find a general EA-equivalence recovery algorithm for degree-greater-than-two vectorial functions that improves asymptotically on generic code-equivalence recovery.",
+  "context": {
+    "setup": [
+      {
+        "id": "extended-affine-recovery-witness",
+        "kind": "definition",
+        "title": "The Affine Maps That Must Be Recovered",
+        "body": "For $F,G:\\mathbb F_2^n\\to\\mathbb F_2^m$, an EA-equivalence witness consists of affine maps\n$$\\begin{aligned}\nA(y)&=A_0y+a,\\\\\nB(x)&=B_0x+b,\\\\\nC(x)&=C_0x+c,\n\\end{aligned}$$\nwhere $A_0\\in\\mathrm{GL}(m,2)$, $B_0\\in\\mathrm{GL}(n,2)$, and $C_0$ is any $m\\times n$ binary matrix. The constants have their corresponding input/output dimensions. They must satisfy\n$$G(x)=A(F(B(x)))+C(x)$$\nfor every input $x$. Thus $A$ acts on outputs, $B$ on inputs, and $C$ need not be invertible. Recovering these maps is stronger than finding an invariant shared by $F$ and $G$, or merely partitioning a list of functions into candidate classes.",
+        "references": [
+          {
+            "label": "Canteaut–Couvreur–Perrin, Recovering or Testing Extended-Affine Equivalence",
+            "url": "https://doi.org/10.1109/TIT.2022.3166692",
+            "edition": "IEEE Transactions on Information Theory 68(9), September 2022, pp. 6187–6206",
+            "locator": "Section I, Definition 1 and Problems 1–2, p. 6187; types made explicit from the composition"
+          }
+        ]
+      },
+      {
+        "id": "high-degree-and-generic-baseline",
+        "kind": "definition",
+        "title": "A General Algorithm beyond Quadratic Functions",
+        "body": "The algebraic degree of a vectorial Boolean function is the maximum degree of its coordinate algebraic normal forms over $\\mathbb F_2$. The question requires both $\\deg F>2$ and $\\deg G>2$, with no even-dimension restriction. It seeks a correct recovery algorithm for arbitrary admissible pairs, not just quadratic APN functions or a family selected by a useful invariant.\n\nThe source's generic baseline reduces equivalence recovery to binary linear-code equivalence and can be expensive in both time and memory. Its displayed graph code directly represents CCZ-equivalence; the EA reduction uses a modified code construction. The target requires an explicit asymptotic comparison against the appropriate EA-recovery baseline, not merely a faster benchmark on a few small functions.",
+        "references": [
+          {
+            "label": "Canteaut–Couvreur–Perrin, Recovering or Testing Extended-Affine Equivalence",
+            "url": "https://doi.org/10.1109/TIT.2022.3166692",
+            "edition": "IEEE Transactions on Information Theory 68(9), September 2022, pp. 6187–6206",
+            "locator": "Section I-A, generic code-equivalence discussion, pp. 6188–6189; open higher-degree question, p. 6189; Section II, Definition 5"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For arbitrary dimensions $n,m$ and vectorial Boolean functions $F,G:\\mathbb F_2^n\\to\\mathbb F_2^m$ of algebraic degree greater than two, give an algorithm that, whenever they exist, recovers affine permutations $A,B$ and an affine function $C$ satisfying $$G=A\\circ F\\circ B+C.$$ Prove correctness for every admissible pair and an asymptotic complexity strictly below applying the generic code-equivalence recovery method to the associated codes."

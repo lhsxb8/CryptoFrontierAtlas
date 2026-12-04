@@ -2,11 +2,11 @@
   "schema_version": "0.2.0",
   "id": "mesnager-quadrinomial-trace-zero-injectivity",
   "group_id": "mesnager-yuan-zheng-conjecture12",
-  "title": "Trace-zero injectivity of the Conjecture 12 quadrinomial",
+  "title": "Trace-zero injectivity of the Mesnager–Yuan–Zheng quadrinomial",
   "summary": "Decide whether the Mesnager--Yuan--Zheng quadrinomial is injective on the absolute-trace-zero subset in every odd extension degree of its family.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each source-admissible positive integer $m$, put $n=2m+1$ and define $$F_m(x)=x+x^3+x^{2^{m+1}}+x^{2^{m+1}+2}$$ on $\\mathbb F_{2^n}$. Let $T_0=\\{x\\in\\mathbb F_{2^n}:\\operatorname{Tr}_{\\mathbb F_{2^n}/\\mathbb F_2}(x)=0\\}$. Prove that $F_m|_{T_0}$ is injective for every admissible $m$, or exhibit an admissible $m$ and distinct $x,y\\in T_0$ with $F_m(x)=F_m(y)$."
+    "body": "For every positive integer $m$, is the restriction $F_m|_{T_0}$ of the quadrinomial defined above injective? Prove this for all $m\\ge1$, or exhibit an $m$ and distinct $x,y\\in T_0$ with $F_m(x)=F_m(y)$."
   },
   "scope": {
     "domain": "Restrictions of finite-field vectorial functions used to construct cryptographic involutions and S-boxes",
@@ -76,5 +76,40 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "quadrinomial-family",
+        "kind": "construction",
+        "title": "The Quadrinomial and Trace-Zero Set",
+        "body": "Let $m\\ge1$ be an integer, set $n=2m+1$, and work in $K=\\mathbb F_{2^n}$. Define\n$$\\begin{aligned}\nF_m(x)&=x+x^3+x^{2^{m+1}}\\\\\n&\\quad+x^{2^{m+1}+2}.\n\\end{aligned}$$\nThe absolute trace and its zero set are\n$$\\begin{aligned}\n\\operatorname{Tr}(x)&=\\sum_{j=0}^{n-1}x^{2^j},\\\\\nT_0&=\\{x\\in K:\\operatorname{Tr}(x)=0\\}.\n\\end{aligned}$$\nThe parameter range here is every positive $m$, with no additional congruence condition. The last exponent is $2^{m+1}+2$.",
+        "references": [
+          {
+            "label": "Mesnager–Yuan–Zheng, More About the Corpus of Involutions From Two-to-One Mappings and Related Cryptographic S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2022.3211329",
+            "edition": "IEEE TIT 69(2), 2023",
+            "locator": "Section II, p. 1316; Conjecture 12, p. 1325"
+          }
+        ]
+      },
+      {
+        "id": "restricted-injectivity",
+        "kind": "definition",
+        "title": "Injectivity on the Specified Subset",
+        "body": "The required injectivity is the implication\n$$x,y\\in T_0,\\quad F_m(x)=F_m(y)\\quad\\Longrightarrow\\quad x=y.$$\nIt is quantified over every positive $m$. A counterexample must give one admissible $m$ and two distinct trace-zero inputs with the same image. Full-field two-to-one behavior alone is not this restricted injectivity statement.",
+        "references": [
+          {
+            "label": "Mesnager–Yuan–Zheng, More About the Corpus of Involutions From Two-to-One Mappings and Related Cryptographic S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2022.3211329",
+            "edition": "IEEE TIT 69(2), 2023",
+            "locator": "Conjecture 12, p. 1325"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "relative-trace"
+    ]
   }
 }

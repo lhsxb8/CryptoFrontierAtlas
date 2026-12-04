@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "problem_id": "svp",
+  "reviewed_on": "2026-12-01",
+  "records": [
+    "svp-dbbpw2026-lemma-4-7"
+  ],
+  "families": [
+    {
+      "id": "svp-dbbpw2026-lemma-4-7-family",
+      "title": "Fixed-Genus SVP Worst-to-Average Reduction",
+      "construction": "Under GRH, one average-case $\\gamma$-SVP oracle call within a fixed special genus yields a worst-case $p^2\\gamma$-SVP solution, with expected polynomial non-oracle overhead and success at least $\\beta-\\varepsilon$. The norm is relative to $\\lambda_1$, not to the determinant.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "d",
+          "meaning": "Cyclotomic field degree",
+          "domain": "$K=\\mathbb Q(\\zeta_M)$ is a cyclotomic CM field with $[K:\\mathbb Q]=d$."
+        },
+        {
+          "name": "r",
+          "meaning": "Fixed module rank",
+          "domain": "Fixed integer $r\\ge2$; integral positive-definite Hermitian $\\mathcal O_K$-lattice $\\Lambda$."
+        },
+        {
+          "name": "n",
+          "meaning": "Underlying integer lattice rank",
+          "domain": "$n=rd$."
+        },
+        {
+          "name": "detLambda",
+          "meaning": "Euclidean lattice covolume",
+          "domain": "$\\det_{\\mathbb Q}(\\Lambda)$ for the traced Hermitian norm."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Statistical-distance tolerance",
+          "domain": "$0<\\varepsilon<1$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Average-case oracle success",
+          "domain": "$0\\le\\beta\\le1$; the lower bound is positive when $\\beta>\\varepsilon$."
+        },
+        {
+          "name": "p",
+          "meaning": "Totally split walk prime",
+          "domain": "$p=\\operatorname{poly}(d)\\det_{\\mathbb Q}(\\Lambda)^{O_r(1)/n}(1/\\varepsilon)^{2/d}$, totally split and coprime to $2\\det_{\\mathbb Q}(\\Lambda)^2$; Algorithm 2 uses auxiliary $Q=1$."
+        },
+        {
+          "name": "gamma",
+          "meaning": "Oracle approximation factor",
+          "domain": "$\\gamma\\ge1$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "svp-dbbpw2026-lemma-4-7",
+          "values": {
+            "d": "d",
+            "r": "r",
+            "n": "rd",
+            "detLambda": "det_Q(Lambda)",
+            "epsilon": "epsilon",
+            "beta": "beta",
+            "p": "p",
+            "gamma": "gamma"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "deboer-bombar-page-vanwoerden2026-special-genera",
+          "locator": "PDF p. 10, Definition 2.10: inverse-automorphism mass distribution. PDF pp. 11-13, Section 2.5 and Definition 2.15: norm, covolume, finite representation and representative distribution. PDF pp. 17-19, Algorithm 2, Lemma 3.6 and Theorem 3.9: coupled p/epsilon/determinant dependence and expected prime selection. PDF p. 20, Section 4 conventions and Theorem 4.2: one oracle call and input-size complexity. PDF pp. 21-22, Theorem 4.2 table, Definition 4.5 and Lemma 4.7: squared approximation loss and output mapping. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}_r(\\text{input bits},\\log(1/\\varepsilon))$",
+            "unit": "oracle-reduction-steps"
+          },
+          "oracle_calls": {
+            "expression": "1",
+            "unit": "average-case-solver-calls"
+          }
+        },
+        "constraints": [
+          "$K=\\mathbb Q(\\zeta_M)$ is a cyclotomic CM field with $[K:\\mathbb Q]=d$.",
+          "Fixed integer $r\\ge2$; integral positive-definite Hermitian $\\mathcal O_K$-lattice $\\Lambda$.",
+          "$n=rd$.",
+          "$\\det_{\\mathbb Q}(\\Lambda)$ for the traced Hermitian norm.",
+          "$0<\\varepsilon<1$.",
+          "$0\\le\\beta\\le1$; the lower bound is positive when $\\beta>\\varepsilon$.",
+          "$p=\\operatorname{poly}(d)\\det_{\\mathbb Q}(\\Lambda)^{O_r(1)/n}(1/\\varepsilon)^{2/d}$, totally split and coprime to $2\\det_{\\mathbb Q}(\\Lambda)^2$; Algorithm 2 uses auxiliary $Q=1$.",
+          "$\\gamma\\ge1$.",
+          "GRH, used for expected-efficient totally split prime selection; module rank is fixed, and hidden constants depend on it.",
+          "The same special genus $G(\\Lambda)$ is preserved. Its mass distribution weights each isometry class inversely to $|\\operatorname{Aut}(\\Lambda')|$, not uniformly over classes.",
+          "The average-case oracle receives a representative from the efficiently randomized distribution $\\mathcal D(H(G))$ of Definition 2.15 and Remark 4.3. This is not an arbitrary or q-ary module-lattice distribution."
+        ],
+        "success": "$\\Pr[\\mathrm{success}]\\ge\\beta-\\varepsilon$",
+        "accounting": "Expected polynomial non-oracle overhead, including prime selection; excludes the runtime of the average-case solver. No separate memory bound for the complete selected reduction is stated. One oracle call, not an inverse-success amplified count."
+      }
+    }
+  ],
+  "standalone_result_ids": [],
+  "coverage": {
+    "search_cutoff": "2026-12-01",
+    "comparison_as_of": "2026-12-01",
+    "selection": "Selected source-checked ordinary problem configurations and explicitly directed oracle reductions, with their native norms, input distributions and guarantees.",
+    "source_ids": [
+      "deboer-bombar-page-vanwoerden2026-special-genera"
+    ],
+    "exhaustive": false,
+    "latest_or_best_known_claim": false,
+    "not_yet_covered": [
+      "Coverage is limited to the stated fixed-genus reduction. Hermite variants, other lattice outputs and a complete predecessor/forward-literature audit are not covered."
+    ],
+    "exclusions": []
+  }
+}

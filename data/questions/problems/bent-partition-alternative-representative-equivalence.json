@@ -4,9 +4,167 @@
   "group_id": "alkan-bent-partition-construction-questions",
   "title": "Representative dependence of three bent-partition constructions",
   "summary": "For each construction in Sections III-V, classify when alternative admissible vectorial representatives of the same fixed input partition data produce equivalent output bent partitions.",
+  "context": {
+    "setup": [
+      {
+        "id": "bentness-and-partition-labels",
+        "kind": "definition",
+        "title": "Bent Functions and Balanced Cell Labels",
+        "body": "Let $p$ be prime and $V_N=\\mathbb F_p^N$, with $N$ even and a fixed nondegenerate inner product. Put $\\zeta_p=e^{2\\pi i/p}$. A function $f:V_N\\to\\mathbb F_p$ is bent when\n$$\\begin{gathered}\nW_f(b)=\\sum_{x\\in V_N}\\zeta_p^{f(x)-\\langle b,x\\rangle},\\\\\n|W_f(b)|=p^{N/2}\\quad(b\\in V_N).\n\\end{gathered}$$\nA partition $\\Gamma=\\{A_1,\\ldots,A_K\\}$ is a bent partition of depth $K$ when every labeling $\\lambda:\\{1,\\ldots,K\\}\\to\\mathbb F_p$ that uses each label exactly $K/p$ times gives a bent function $f(x)=\\lambda(j)$ for $x\\in A_j$. Balance counts cells, not points: the resulting bent function need not be balanced on $V_N$.\n\nFor a normal bent partition $\\{U,A_1,\\ldots,A_K\\}$, $U$ is an $N/2$-dimensional subspace. Balance applies to the $K$ other cells; the value on $U$ is any one constant. A vectorial representative labels the $p^r$ cells bijectively by $\\mathbb F_{p^r}$, and, in the normal case, is also constant on $U$.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section I, p. 752; Section II-A, Definitions 1–2, p. 753; Section II-C, p. 755"
+          }
+        ]
+      },
+      {
+        "id": "component-duals-and-condition-a",
+        "kind": "definition",
+        "title": "Component Duals and Compatible Labels",
+        "body": "For $F:V_N\\to\\mathbb F_{p^r}$, its nonzero scalar components are $F_a(x)=\\operatorname{Tr}_1^r(aF(x))$, $a\\ne0$. The relative trace used below is\n$$\\operatorname{Tr}_s^k(z)=\\sum_{j=0}^{k/s-1}z^{p^{sj}},\\qquad s\\mid k.$$\n$F$ is vectorial bent if every $F_a$ is bent. It is vectorial dual-bent if their scalar duals, together with zero, form an $r$-dimensional vector space whose nonzero elements are bent. For even input dimension, a weakly regular component has\n$$W_{F_a}(b)=\\epsilon_a p^{N/2}\\zeta_p^{(F_a)^*(b)},$$\nwith $\\epsilon_a\\in\\{1,-1\\}$ independent of $b$. Sign $+1$ means regular; sign $-1$ means weakly regular but not regular.\n\nCondition A requires one common sign $\\epsilon$ for all nonzero components and a vectorial dual $F^*$ with $(F_a)^*=(F^*)_a$ for every $a\\ne0$. The source calls the common-sign cases Type I ($+1$) and Type II ($-1$). This is a condition on the chosen representative, not on arbitrary vectorial bent functions.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section I, pp. 752–753, equation (2); Section II-C, Definition 4 and Remark 1, p. 755"
+          }
+        ]
+      },
+      {
+        "id": "condition-a-fiber-partition",
+        "kind": "proposition",
+        "title": "Bent Partitions from Compatible Component Duals",
+        "body": "If $F:V_N\\to\\mathbb F_{p^r}$ satisfies Condition A, with $1\\le r\\le N/2$, its fibers\n$$\\begin{gathered}\nA_c=\\{x\\in V_N:F(x)=c\\},\\\\\n\\Gamma_F=\\{A_c:c\\in\\mathbb F_{p^r}\\}\n\\end{gathered}$$\nform a bent partition. Thus every balanced map $B:\\mathbb F_{p^r}\\to\\mathbb F_p$ generates the bent function $B\\circ F$.\n\nIf $F$ is constant $c_0$ on an $N/2$-dimensional subspace $U$, the normal partition has cells $U$, $A_{c_0}\\setminus U$, and $A_c$ for $c\\ne c_0$. Label the $p^r$ cells outside $U$ in a balanced way and assign an arbitrary constant on $U$. In particular, the exceptional fiber contains $U$ before the split; the split cells are not all full fibers.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section II-C, Proposition 1, p. 755; Propositions 3–4, p. 756; Section III, Theorem 1(ii), p. 758"
+          }
+        ]
+      },
+      {
+        "id": "affine-partition-equivalence",
+        "kind": "definition",
+        "title": "Affine Equivalence of Partitions",
+        "body": "Two partitions of the same $V_N$ are equivalent if one affine bijection maps their collections of cells onto one another. Thus there must be an invertible $\\mathbb F_p$-linear map $T$, a vector $a\\in V_N$, and a cell-index permutation $\\rho$ such that\n$$T(A_j)+a=\\widetilde A_{\\rho(j)}\\quad\\text{for every }j.$$\nFor a normal partition, include its distinguished subspace cell in the comparison. Relabeling the cells leaves the partition itself unchanged. This differs from extended-affine equivalence of functions, which also permits an affine function to be added to their output.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, On generalized spread bent partitions",
+            "url": "https://doi.org/10.1007/s12095-023-00670-2",
+            "edition": "Cryptography and Communications 15, December 2023, pp. 1217–1234",
+            "locator": "Section 1, pp. 1218–1219: function equivalence and bent-partition equivalence"
+          },
+          {
+            "label": "Anbar–Kalaycı–Meidl–Özbudak, Bent partitions and Maiorana-McFarland association schemes",
+            "url": "https://doi.org/10.1007/s12095-025-00801-x",
+            "edition": "Cryptography and Communications 17, 2025, pp. 1641–1657",
+            "locator": "Section 3, p. 1646: affine equivalence of arbitrary cell partitions"
+          },
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section VII, third and fourth questions, pp. 766–767"
+          }
+        ]
+      },
+      {
+        "id": "direct-sum-partition-construction",
+        "kind": "construction",
+        "title": "Direct Sum of Representatives",
+        "body": "Let $n,m$ be even and $1\\le k\\le\\min(n,m)/2$. Take Condition-A representatives $F:V_n\\to\\mathbb F_{p^k}$ and $G:V_m\\to\\mathbb F_{p^k}$. Their types may differ. Write $A_i=F^{-1}(i)$ and $B_i=G^{-1}(i)$. The output is\n$$\\begin{aligned}\nH(x,y)&=F(x)+G(y),\\\\\nC_j&=\\bigcup_{i\\in\\mathbb F_{p^k}}A_i\\times B_{j-i}.\n\\end{aligned}$$\nAll indices here use addition in the finite field. The function $H$ satisfies Condition A, with the product of the input signs, and $\\{C_j\\}$ is its bent partition. If $F$ and $G$ are constant on half-dimensional subspaces $U_1,U_2$, split $U_1\\times U_2$ from its containing fiber to obtain the normal output. This is the functional direct-sum construction in the source's Section III.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section III, Theorem 1, equations (6)–(7), p. 758"
+          }
+        ]
+      },
+      {
+        "id": "generalized-mm-partition-construction",
+        "kind": "construction",
+        "title": "Trace-Paired Family of Bent Functions",
+        "body": "Let $n$ be even, $1\\le k<n$, and $s\\mid k$. For each $z\\in\\mathbb F_{p^k}$ take $F^{(z)}:\\mathbb F_{p^n}\\to\\mathbb F_{p^s}$ satisfying Condition A, all of the same type. Choose a permutation $\\pi$ of $\\mathbb F_{p^k}$ with $\\pi(0)=0$. For every $z\\in\\mathbb F_{p^k}$ and $\\alpha\\in\\mathbb F_{p^s}^{\\times}$ require\n$$\\begin{gathered}\nF^{(\\alpha z)}=F^{(z)},\\\\\n\\pi^{-1}(z/\\alpha)=\\alpha\\pi^{-1}(z).\n\\end{gathered}$$\nOn $\\mathbb F_{p^n}\\times\\mathbb F_{p^k}\\times\\mathbb F_{p^k}$ define\n$$\\begin{aligned}\nH(x,y,z)&=F^{(z)}(x)\\\\\n&\\quad+\\operatorname{Tr}_s^k(y\\pi(z)).\n\\end{aligned}$$\nThen $H$ satisfies Condition A and its $p^s$ fibers form a bent partition. If $F^{(0)}$ vanishes on an $n/2$-dimensional subspace $U$, splitting $U\\times\\mathbb F_{p^k}\\times\\{0\\}$ gives a normal partition. This is the partition-producing case of the source's Section IV, not just the weaker assertion that $H$ is vectorial bent.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section IV, Theorem 3(iii) and (ii), p. 760; Corollary 3, p. 761"
+          }
+        ]
+      },
+      {
+        "id": "trace-selector-partition-construction",
+        "kind": "construction",
+        "title": "Two Trace Selectors",
+        "body": "Let $n$ be even, $s\\mid k$, and $1\\le s<k\\le m\\le n/2$. Take a Condition-A map $e:V_{2m}\\to\\mathbb F_{p^k}$ and Condition-A maps $F_i:V_n\\to\\mathbb F_{p^s}$ for all $i\\in\\mathbb F_{p^s}$. All $F_i$ have the same type; the type of $e$ may differ. Choose $\\alpha,\\beta\\in\\mathbb F_{p^k}$ linearly independent over $\\mathbb F_{p^s}$ and set\n$$\\begin{aligned}\n\\ell(y)&=\\operatorname{Tr}_s^k(\\alpha e(y)),\\\\\nt(y)&=\\operatorname{Tr}_s^k(\\beta e(y)),\\\\\nH(x,y)&=F_{\\ell(y)}(x)+t(y).\n\\end{aligned}$$\n$H:V_n\\times V_{2m}\\to\\mathbb F_{p^s}$ satisfies Condition A, so its fibers form the output partition. The two traces select a member of the family and an additive offset. This is the functional construction in Section V. The earlier version's term $T(\\ell(y))$, for an arbitrary map $T:\\mathbb F_{p^s}\\to\\mathbb F_{p^s}$, is absorbed by replacing $F_i$ with $F_i+T(i)$.\n\nFor a normal output, suppose $e$ is constant $e_0$ on an $m$-dimensional subspace $W$. Put $i_0=\\operatorname{Tr}_s^k(\\alpha e_0)$. If $F_{i_0}$ is constant $f_0$ on an $n/2$-dimensional subspace $U$, the displayed construction makes $H$ constant $f_0+\\operatorname{Tr}_s^k(\\beta e_0)$ on $U\\times W$. Split that subspace from its containing fiber.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section V, Proposition 7 and Remark 8; equation (13), Theorem 4 and proof, pp. 761–762; normal split obtained by substituting the two constant restrictions into (13)"
+          }
+        ]
+      },
+      {
+        "id": "grouped-selector-partitions",
+        "kind": "construction",
+        "title": "Partition Form of the Selector Construction",
+        "body": "Section V also gives a partition-level form. Let $n$ be even, $s\\mid k$, and $s<k\\le m$. Choose a depth-$p^k$ bent partition $\\Omega$ of $V_{2m}$ and, for each $j\\in\\mathbb F_{p^s}$, a depth-$p^s$ bent partition\n$$\\Gamma_j=\\{B^j_\\mu:\\mu\\in\\mathbb F_{p^s}\\}$$\nof $V_n$. All these partitions have the same type and satisfy Condition C: each cell is invariant under nonzero scalars in $\\mathbb F_p$, and all generated scalar bent functions have one common regularity type. In characteristic two the source additionally requires the cells to be of Latin square partial-difference-set type, with the origin treated separately in its containing cell.\n\nGroup the cells of $\\Omega$ into $p^{2s}$ sets $A^j_\\rho$, each a union of $p^{k-2s}$ original cells. The output cells are\n$$D_\\gamma=\\bigcup_{j,\\rho\\in\\mathbb F_{p^s}}B^j_{\\gamma-\\rho}\\times A^j_\\rho.$$\nThey form a bent partition. When comparing representatives of fixed input data, the grouping, trace maps and all other non-representative choices are held fixed.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section II-C, Definition 4 and Remark 2, p. 755; Section V, setup for Corollary 5 and its statement/proof, pp. 762–763"
+          }
+        ]
+      },
+      {
+        "id": "fixed-input-representative-comparison",
+        "kind": "definition",
+        "title": "What Is Fixed in the Comparison",
+        "body": "For the direct sum, fix the two input partitions and vary their admissible labels $F,\\widetilde F$ and $G,\\widetilde G$. Compare the cell collections of $F(x)+G(y)$ and $\\widetilde F(x)+\\widetilde G(y)$ by affine partition equivalence.\n\nFor the trace-paired construction, fix each input partition indexed by $z$, the field models, dimensions and $\\pi$; vary the representatives $F^{(z)}$ while retaining their common type and the required scaling identities. For the two-selector construction, fix the input partition for $e$, each input partition for $F_i$, the trace maps, $\\alpha,\\beta$, and any prescribed grouping; vary only admissible representatives. All normal-partition variants also keep their chosen subspaces as part of the input data.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section VII, representative question, pp. 766–767; Section III, Theorem 1; Section IV, Theorem 3; Section V, Theorem 4 and Corollary 5"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "latin-square-pds-and-lp-packing",
+        "kind": "definition",
+        "title": "Latin Square Partial Difference Sets and LP-Packings",
+        "body": "A regular $(v,\\kappa,\\lambda,\\mu)$ partial difference set $D$ in an additive abelian group $G$ of size $v$ has $0\\notin D$ and $-D=D$. Each nonzero $a\\in D$ has exactly $\\lambda$ ordered representations $a=x-y$ with $x,y\\in D$; each nonzero $a\\notin D$ has exactly $\\mu$. Its size is $\\kappa$. Latin square type $(h,c)$ means\n$$\\begin{aligned}\nv&=h^2,&\\kappa&=c(h-1),\\\\\n\\lambda&=h+c^2-3c,&\\mu&=c^2-c.\n\\end{aligned}$$\nA $(c,t)$ LP-packing consists of $t$ disjoint regular Latin square type $(tc,c)$ sets that partition $G\\setminus U$, where $|G|=(tc)^2$ and $U$ is a subgroup of size $tc$. A cell containing zero must have zero removed before it is called a regular partial difference set.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section II-B, Definition 3, pp. 754–755; Proposition 2 and Remark 2, p. 755"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each source construction $s\\in\\{\\mathrm{III},\\mathrm{IV},\\mathrm{V}\\}$, fix the input partition data and all non-representative parameters required by that construction. Compare two outputs obtained by choosing alternative admissible vectorial representatives of those fixed data. Give necessary and sufficient conditions for the two output bent partitions to be equivalent. In Section III this includes fixed $\\Gamma_1,\\Gamma_2$ and representatives $F,\\widetilde F$ of $\\Gamma_1$ and $G,\\widetilde G$ of $\\Gamma_2$, producing partitions from $F(x)+G(y)$ and $\\widetilde F(x)+\\widetilde G(y)$; Sections IV and V use their own construction-specific representative tuples."
+    "body": "For each of the direct-sum, trace-paired and two-selector partition constructions defined above, fix the input partitions and all non-representative construction parameters. Compare two outputs obtained from alternative admissible vectorial representatives of those fixed inputs. Determine necessary and sufficient conditions for the output partitions to be affinely equivalent. Include the corresponding normal-partition variants and, for the selector construction, its fixed-grouping partition form. Each construction is a separate instance of the classification question."
   },
   "scope": {
     "domain": "Equivalence of bent partitions produced by the source's Sections III-V constructions",

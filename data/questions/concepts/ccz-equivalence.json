@@ -1,0 +1,7 @@
+{
+  "id": "ccz-equivalence",
+  "kind": "definition",
+  "title": "CCZ Equivalence",
+  "body": "For $F,G:\\mathbb F_2^n\\to\\mathbb F_2^m$, form their graphs $\\Gamma_F=\\{(x,F(x)):x\\in\\mathbb F_2^n\\}$ and $\\Gamma_G$. They are CCZ-equivalent if an invertible affine map of the whole space $\\mathbb F_2^{n+m}$ sends $\\Gamma_F$ onto $\\Gamma_G$. The affine map may mix input and output coordinates; it is not restricted to separate changes of variables on the input and output. Finite-field presentations use the underlying binary vector spaces.",
+  "references": [{"label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions", "url": "https://doi.org/10.1109/TIT.2022.3186899", "edition": "IEEE TIT 68(11), 2022", "locator": "Section II, p. 7530"}]
+}

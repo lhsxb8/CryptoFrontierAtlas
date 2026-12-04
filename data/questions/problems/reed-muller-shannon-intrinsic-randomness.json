@@ -4,9 +4,54 @@
   "group_id": "pathegama-barg-linear-code-hashing-open-questions",
   "title": "Shannon intrinsic randomness from Reed-Muller hashing",
   "summary": "Prove that Reed-Muller parity-check hashing attains the Shannon intrinsic-randomness rate of every memoryless Bernoulli source.",
+  "context": {
+    "definitions": [
+      {
+        "id": "reed-muller-evaluation-code",
+        "kind": "construction",
+        "title": "Binary Reed–Muller Evaluation Codes",
+        "body": "For integers $\\ell\\ge1$ and $0\\le r\\le\\ell$, the code $\\operatorname{RM}(\\ell,r)$ consists of evaluation vectors of all binary polynomials in $\\ell$ variables of total degree at most $r$. Each polynomial is evaluated at every point of $\\mathbb F_2^\\ell$, in one fixed coordinate order.\n$$\\begin{aligned}n&=2^\\ell,\\\\k&=\\sum_{j=0}^r\\binom{\\ell}{j},\\\\m&=n-k.\\end{aligned}$$\nThus the code has length $n$, dimension $k$, and a full-rank parity-check matrix has $m$ rows. Increasing $r$ at fixed $\\ell$ gives nested code spaces. With code rate $R_n=k/n$, the syndrome-output rate is $m/n=1-R_n$. The symbol $\\ell$ here denotes the number of polynomial variables, separate from output length $m$.",
+        "references": [
+          {
+            "label": "Abbe–Sberlo–Shpilka–Ye, Reed-Muller Codes",
+            "url": "https://www.cs.tau.ac.il/~shpilka/publications/AMSS23.pdf",
+            "edition": "Author-hosted AMSS23 survey PDF",
+            "locator": "Section 2.1, Definition 1 and length/dimension formulas, p. 6; variable count renamed to ell"
+          }
+        ]
+      },
+      {
+        "id": "bernoulli-source-and-kl-target",
+        "kind": "definition",
+        "title": "Bernoulli Source and KL Extraction",
+        "body": "Fix $0<\\delta<1$. The length-$n$ input $Z^n$ consists of independent bits, each equal to $1$ with probability $\\delta$. Its entropy per bit is\n$$\\begin{aligned}h(\\delta)={}&-\\delta\\log_2\\delta\\\\&-(1-\\delta)\\log_2(1-\\delta).\\end{aligned}$$\nThe chosen Reed–Muller code and its parity-check matrix $H_n$ are deterministic. Set $m_n=\\operatorname{rank}(H_n)$ and let $P_n$ be the distribution of $H_nZ^n$. For a probability distribution $P$ on $m$ bits, write\n$$\\begin{aligned}\\mathcal H(P)&=-\\sum_yP(y)\\log_2P(y),\\\\D(P\\|U_m)&=m-\\mathcal H(P),\\end{aligned}$$\nwith $0\\log_2 0=0$ and $U_m$ uniform. The target is $D(P_n\\|U_{m_n})\\to0$ in bits, without dividing the divergence by $n$. The desired limiting output rates approach $h(\\delta)$ from below.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Section IV, Proposition 4 and Theorem 5, p. 5816; Section V, p. 5816"
+          }
+        ]
+      },
+      {
+        "id": "shannon-threshold-and-source-conventions",
+        "title": "Proved Threshold and Source Conventions",
+        "body": "Write $R=\\lim_n R_n$ for the limiting code rate and $\\widehat R=1-R$ for the limiting output rate. Theorem 5 proves KL extraction under the sufficient condition $R>(1-2\\delta)^2$. Its corresponding output-rate range is\n$$\\widehat R<1-(1-2\\delta)^2.$$\nThe conclusion asks for the Shannon range $\\widehat R<h(\\delta)$ and connects it to strong-secrecy coding with nested Reed–Muller codes.\n\nTwo printed conventions need care: Definition 2 takes a supremum over all extraction maps, and the paragraph after Theorem 5 reverses the output-rate inequality. The extraction target here follows Theorem 5 and the conclusion. A standalone wiretap equivalence also needs a specified legitimate channel, eavesdropper channel and encoding experiment; these are not defined by the concluding question.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Section IV, Definition 2, Theorem 5 and its following paragraph; Section V, p. 5816"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $Z^n$ consist of independent $\\operatorname{Bernoulli}(\\delta)$ bits. For every $\\delta\\in(0,1)$ and every output rate $\\widehat R<h(\\delta)$, construct a sequence of binary Reed-Muller codes $C_n$ with parity-check matrices $H_n$ and $n^{-1}\\operatorname{rank}(H_n)\\to\\widehat R$ such that $D(P_{H_nZ^n}\\|P_{U_{\\operatorname{rank}(H_n)}})\\to0$. Equivalently, prove that the associated nested Reed-Muller construction achieves the strong-secrecy capacity of the binary wiretap channel."
+    "body": "Fix $0<\\delta<1$ and a target output rate $0\\le\\widehat R<h(\\delta)$. Construct a sequence of binary Reed–Muller codes at growing lengths $n=2^\\ell$ with full-rank parity-check matrices $H_n$ such that, for independent Bernoulli($\\delta$) input bits,\n$$\\begin{aligned}m_n&=\\operatorname{rank}(H_n),\\\\m_n/n&\\longrightarrow\\widehat R,\\\\D(P_{H_nZ^n}\\|U_{m_n})&\\longrightarrow0.\\end{aligned}$$\nHere $h$ is binary entropy and $D$ is KL divergence in bits, as defined below. The source also poses the corresponding strong-secrecy capacity question for nested Reed–Muller wiretap coding; its standalone channel and encoding model remains to be specified."
   },
   "scope": {
     "domain": "Deterministic randomness extraction and strong-secrecy wiretap coding with Reed-Muller codes",

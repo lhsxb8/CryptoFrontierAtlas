@@ -4,6 +4,38 @@
   "group_id": "li-zhang-liu-icg-future-directions",
   "title": "Lattice recovery of an inversive congruential generator with an unknown coefficient",
   "summary": "Determine whether the source MIHNP lattice technique recovers an inversive congruential generator when coefficient $a$ or $b$ is unknown.",
+  "context": {
+    "definitions": [
+      {
+        "id": "inversive-generator-and-leaked-prefixes",
+        "kind": "construction",
+        "title": "An Inversive Recurrence with Truncated Outputs",
+        "body": "Let $p$ be prime and identify $\\mathbb F_p$ with residues $0,\\ldots,p-1$. For $a,b\\in\\mathbb F_p$, the inversive congruential generator (ICG) starts at a secret seed $v_0$ and iterates\n$$v_{i+1}=a\\,\\overline{v_i}+b\\pmod p,$$\nwhere $\\overline v=v^{-1}$ for $v\\ne0$ and $\\overline0=0$. The observed outputs are prefixes $\\operatorname{MSB}_\\delta(v_{i+1})$ from consecutive states, not complete states or independent hidden-number samples. The source treats a prefix as the retained leading part of a residue, so a state is represented by a known approximation plus a bounded unknown suffix.\n\nIts published lattice attack fixes both coefficients. In Section V it additionally works with a full-period generator, obtained when $x^2-bx-a$ is primitive over $\\mathbb F_p$, and handles the nonzero-state conditions in its reduction. Those restrictions and the method's heuristic algebraic-independence assumptions must be tracked when extending the attack.",
+        "references": [
+          {
+            "label": "Xu–Sarkar–Hu–Wang–Pan, Revisiting Modular Inversion Hidden Number Problem and Its Applications",
+            "url": "https://doi.org/10.1109/TIT.2023.3263485",
+            "edition": "IEEE Transactions on Information Theory 69(8), August 2023, pp. 5337–5356",
+            "locator": "Section I, Definition 2, p. 5338; Section V, Lemmas 14–15 and the small-root reduction, pp. 5346–5347; Conclusion, Future Direction 1, p. 5351"
+          }
+        ]
+      },
+      {
+        "id": "unknown-coefficient-recovery-cases",
+        "kind": "definition",
+        "title": "Two Different Missing-Coefficient Cases",
+        "body": "The question separates unknown $a$ with known $b$ from unknown $b$ with known $a$. The modulus, the consecutive leaked prefixes and which coefficient is public are part of the attack input. Recovering a seed or predicting future states must use the same compatible leakage convention as the known-coefficient analysis.\n\nIn either case the missing coefficient becomes an additional unknown in the modular equations, rather than a free input to the original lattice construction. A proposed extension must state the leaked-bit threshold, sample count, exceptional seeds/parameters, success probability, complexity and any retained heuristics. The source does not give a complete parameterized theorem for either missing-coefficient case; its known-coefficient success claims cannot be reused unchanged.",
+        "references": [
+          {
+            "label": "Xu–Sarkar–Hu–Wang–Pan, Revisiting Modular Inversion Hidden Number Problem and Its Applications",
+            "url": "https://doi.org/10.1109/TIT.2023.3263485",
+            "edition": "IEEE Transactions on Information Theory 69(8), August 2023, pp. 5337–5356",
+            "locator": "Section I, Definition 2 and contribution; Section V, ICG recovery; Conclusion, Future Direction 1, p. 5351"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the source leakage model and inversive congruential recurrence $v_{i+1}=a v_i^{-1}+b\\pmod p$, establish, separately for (i) unknown $a$ with known $b$ and (ii) unknown $b$ with known $a$, a polynomial-time lattice recovery attack with explicit leakage, sample, success-probability, and complexity bounds, or prove that the source technique cannot extend under those assumptions."

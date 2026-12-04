@@ -6,7 +6,7 @@
   "summary": "Give explicit EA or CCZ maps realizing every computationally detected equivalence between the Li-Kaleyski families and F1-F2 in dimension 15.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each $i\\in\\{1,2,3,4\\}$ at $m=5$ ($n=15$), pair the source Theorem 1 member at parameter $i$ with the Theorem 9 member at parameter $5-i$. For the corresponding member $G$ of family F1-F2, exhibit affine permutations $A,B$ and an affine map $L$ such that $G=A\\circ F\\circ B+L$, or give an equivalent explicit CCZ map on the graph. Verify all four paired instances."
+    "body": "For each $i\\in\\{1,2,3,4\\}$, pair $F^{(1)}_{i,5}$ with $F^{(9)}_{5-i,5}$ as above. Choose the corresponding binomial target $G_{s,u}$ from the defined F1–F2 family and exhibit affine permutations $A,B$ and an affine map $L$ realizing\n$$G=A\\circ F\\circ B+L,$$\nor an explicit CCZ map between the graphs. State the field identification and target parameters, and verify the equivalences for all four pairs."
   },
   "scope": {
     "domain": "Explicit EA and CCZ equivalence witnesses for the source's dimension-15 APN matches",
@@ -78,5 +78,69 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "dimension-fifteen-family-one",
+        "kind": "construction",
+        "title": "First Family at Dimension Fifteen",
+        "body": "Set $K=\\mathbb F_{32}$ and $V=K^3\\cong\\mathbb F_2^{15}$. For each $i\\in\\{1,2,3,4\\}$ put $q=2^i$ and define $F^{(1)}_{i,5}=(f_1,f_2,f_3)$ by\n$$\\begin{aligned}\nf_1&=x^{q+1}+x^qz+yz^q,\\\\\nf_2&=x^qz+y^{q+1},\\\\\nf_3&=xy^q+y^qz+z^{q+1}.\n\\end{aligned}$$\nThese are the four fixed source members in the question; no additional extension degrees are being requested.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 1, p. 1440; Section V-B and Table V, pp. 1449–1450"
+          }
+        ]
+      },
+      {
+        "id": "dimension-fifteen-family-nine",
+        "kind": "construction",
+        "title": "The Paired Second-Family Members",
+        "body": "Pair index $i$ from the first family with $j=5-i$ in the second. Put $r=2^j$ and define $F^{(9)}_{j,5}=(g_1,g_2,g_3)$ by\n$$\\begin{aligned}\ng_1&=x^{r+1}+xy^r+yz^r,\\\\\ng_2&=xy^r+z^{r+1},\\\\\ng_3&=x^rz+y^{r+1}+y^rz.\n\\end{aligned}$$\nThus the four pairs of indices are $(1,4),(2,3),(3,2),(4,1)$. The source reports these matches at dimension fifteen; the target is to give explicit equivalence maps, not to repeat a spectral or code-isomorphism test.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 9, p. 1445; Section V-B and Table V, pp. 1449–1450"
+          }
+        ]
+      },
+      {
+        "id": "f1-f2-binomial-target",
+        "kind": "construction",
+        "title": "The F1–F2 Binomial Target Set",
+        "body": "Work over $E=\\mathbb F_{2^{15}}$. Choose a primitive element $u\\in E^*$ and\n$$s\\in\\{1,2,4,7,8,11,13,14\\}.$$\nLet $a\\in\\{1,2\\}$ be the residue of $5s$ modulo $3$, and set $b=3-a$. The dimension-fifteen members of the source's Table II family F1–F2 are\n$$G_{s,u}(X)=X^{2^s+1}+u^{31}X^{2^{5a}+2^{5b+s}}.$$\nThis is the specialization $p=3$, $k=5$ of that table; Frobenius indices may be reduced modulo $15$. Choose and state an $\\mathbb F_2$-linear identification $J:V\\to E$ when writing witnesses on a common space. The target member $G_{s,u}$ is existentially chosen for each source pair. The source does not list a fixed correspondence from each $i$ to a specific $(s,u)$.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Table II, family F1–F2, p. 1438; Section V-B and Table V, p. 1450"
+          }
+        ]
+      },
+      {
+        "id": "explicit-equivalence-witness",
+        "kind": "definition",
+        "title": "What an Explicit Witness Must Supply",
+        "body": "After identifying both domains with $\\mathbb F_2^{15}$, an EA witness gives affine permutations $A,B$ and an affine map $L$ with\n$$G=A\\circ F\\circ B+L.$$\nAlternatively, give an affine permutation of $\\mathbb F_2^{30}$ mapping the graph $\\{(x,F(x))\\}$ onto $\\{(x,G(x))\\}$. All maps are affine over $\\mathbb F_2$; they need not be $\\mathbb F_{32}$-linear. The source's older table label F1–F2 is not the same notation as its two new trivariate examples $F_1,F_2$.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Section II, pp. 1437–1439; Section V-B, pp. 1449–1450"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence"
+    ]
   }
 }

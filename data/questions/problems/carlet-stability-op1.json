@@ -4,6 +4,52 @@
   "group_id": "carlet-stability",
   "title": "Lexicographic normal form for degree-stable Boolean functions",
   "summary": "Determine whether Boolean functions with no degree-drop hyperplane admit a canonical lexicographic normal form under affine changes of variables.",
+  "context": {
+    "setup": [
+      {
+        "id": "top-degree-support-and-equivalence",
+        "kind": "definition",
+        "title": "Top-Degree Support and Changes of Variables",
+        "body": "Write the ANF of a degree-$r$ Boolean function as\n$$\\begin{gathered}\nf(x)=f_r(x)+h(x),\\quad \\deg h<r,\\\\\nf_r(x)=\\bigoplus_{S\\in A}\\prod_{j\\in S}x_j,\\\\\nA\\subseteq\\binom{[n]}r.\n\\end{gathered}$$\nHere $[n]=\\{1,\\ldots,n\\}$, $\\binom{[n]}r$ is the collection of $r$-element subsets, and $\\operatorname{Var}(A)=\\bigcup_{S\\in A}S$ is the set of coordinates present in the top-degree part. Set replacement means\n$$S-t+i=(S\\setminus\\{t\\})\\cup\\{i\\}.$$\nThe source studies homogeneous representatives modulo lower-degree functions: $g\\sim_{r-1}f$ means $g(x)=f(Mx+b)+\\ell(x)$ for an invertible binary matrix $M$, $b\\in\\mathbb F_2^n$ and $\\deg\\ell<r$. This is the quotient-space convention used in the question, distinct from literal affine equivalence of the full functions. The support being tested is that of the transformed homogeneous representative $g$.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Section 2, pp. 4801–4802: ANF, Notation 1, Definition 1 and equivalence modulo RM(r−1,n); Section 3, p. 4803"
+          }
+        ]
+      },
+      {
+        "id": "degree-drop-hyperplane",
+        "kind": "definition",
+        "title": "Restriction to an Affine Hyperplane",
+        "body": "An affine hyperplane is\n$$H_{a,b}=\\{x\\in\\mathbb F_2^n:a\\cdot x=b\\},$$\nwhere $a\\ne0$ and $b\\in\\mathbb F_2$. Parameterize it affinely by $n-1$ free binary coordinates; the resulting function $f|_{H_{a,b}}$ has a well-defined algebraic degree independent of that parameterization. It is degree-dropping if this degree is less than $r=\\deg f$.\n\nHaving no degree-drop hyperplane means $\\deg(f|_{H_{a,b}})=r$ for every such $a,b$. The property depends only on $f_r$. In this source, $\\deg0=-\\infty$, so a zero restriction is degree-dropping for a nonzero degree-$r$ function.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Sections 2–3, pp. 4801–4803: degree convention, affine restrictions and Definition 4"
+          }
+        ]
+      },
+      {
+        "id": "exchange-exclusion-hyperplane-criterion",
+        "kind": "proposition",
+        "title": "A Sufficient Support Condition for Degree Stability",
+        "body": "Let $g$ be homogeneous of degree $r\\ge1$ with support $A$. Suppose that for each $i\\in\\operatorname{Var}(A)$ there is an $S\\in A$ such that\n$$\\begin{gathered}\ni\\notin S,\\\\\n(S\\setminus\\{t\\})\\cup\\{i\\}\\notin A\\\\\n\\text{for every }t\\in S.\n\\end{gathered}$$\nThen $g$ has no degree-drop hyperplane. Thus for each active coordinate there is a monomial omitting it whose one-coordinate replacements are all absent. The question asks whether every function with no degree-drop hyperplane can be put into this form under the stated quotient-space change of variables.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Section 4.2, Theorem 5, p. 4810; Open Problem 1, p. 4812"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Write the degree-$r$ top support of $f:\\mathbb F_2^n\\to\\mathbb F_2$ as $A\\subseteq\\binom{[n]}r$. A hyperplane is degree-dropping when the restriction of $f$ to it has degree below $r$. Assume no hyperplane is degree-dropping. Does an affine change of variables, modulo terms of degree below $r$, produce a support satisfying $\\forall i\\in\\operatorname{Var}(A),\\exists S\\in A$ with $i\\notin S$ and $S-t+i\\notin A$ for every $t\\in S$?"

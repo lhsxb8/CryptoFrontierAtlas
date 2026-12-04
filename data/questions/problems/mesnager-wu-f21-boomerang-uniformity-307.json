@@ -4,9 +4,41 @@
   "group_id": "mesnager-wu-f2u-threshold-conjectures",
   "title": "Boomerang uniformity two for F2,1 from q = 307",
   "summary": "Decide whether the Mesnager--Wu locally-APN binomial has boomerang uniformity two for every admissible field order from 307; a later preprint claims an infinite counterexample family in characteristic three.",
+  "context": {
+    "setup": [
+      {
+        "id": "character-binomial",
+        "kind": "definition",
+        "title": "Quadratic-Character Binomial",
+        "body": "Let $q=p^n$ be an odd prime power with $q\\equiv3\\pmod4$. The quadratic character $\\chi$ has value zero at zero, value $1$ on nonzero squares, and value $-1$ on nonsquares. It is also written $\\eta$ in the Mesnager–Wu notation. For $u\\in\\mathbb F_q$, define\n$$F_{r,u}(x)=x^r(1+u\\chi(x)),$$\nfor $x\\in\\mathbb F_q$, with $r=2$ and $u=1$. All arithmetic inside this expression is in $\\mathbb F_q$.",
+        "references": [
+          {
+            "label": "Mesnager–Wu, Differential and Boomerang Properties of Binomials",
+            "url": "https://doi.org/10.1109/TIT.2025.3550851",
+            "edition": "IEEE TIT 71(6), June 2025",
+            "locator": "Introduction, Eq. (2), pp. 4854–4855"
+          }
+        ]
+      },
+      {
+        "id": "generalized-boomerang-count",
+        "kind": "definition",
+        "title": "Boomerang Uniformity for an Arbitrary Map",
+        "body": "For nonzero $a,b\\in\\mathbb F_q$, let $\\beta_F(a,b)$ be the number of ordered pairs $(x,y)\\in\\mathbb F_q^2$ satisfying both\n$$\\begin{aligned}\n&F(x)-F(y)=b,\\\\\n&F(x+a)-F(y+a)=b.\n\\end{aligned}$$\nThe generalized boomerang uniformity is\n$$\\beta(F)=\\max_{a,b\\in\\mathbb F_q^*}\\beta_F(a,b).$$\nThis definition applies even when $F$ is not a permutation, and uses no inverse map.",
+        "references": [
+          {
+            "label": "Mesnager–Wu, Differential and Boomerang Properties of Binomials",
+            "url": "https://doi.org/10.1109/TIT.2025.3550851",
+            "edition": "IEEE TIT 71(6), June 2025",
+            "locator": "Introduction, generalized BCT definition, p. 4854; Remark 7, p. 4870"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $q=p^n\\ge 307$ be an odd prime power with $q\\equiv3\\pmod 4$, let $\\eta$ be the quadratic character of $\\mathbb F_q$, and define $F_{2,1}(x)=x^2(1+\\eta(x))$. Must the boomerang uniformity satisfy $\\beta(F_{2,1})=2$ for every such $q$? By affine equivalence, the corresponding statement for $F_{2,-1}$ has the same status."
+    "body": "For every odd prime power $q=p^n\\ge307$ with $q\\equiv3\\pmod4$, must $F_{2,1}(x)=x^2(1+\\chi(x))$ have $\\beta(F_{2,1})=2$ under the generalized definition above? The affine-equivalent function $F_{2,-1}$ has the corresponding statement. The recorded counterexample claim and its verification status remain in Progress and Remaining Cases."
   },
   "scope": {
     "domain": "Boomerang uniformity of odd-characteristic locally-APN binomials",

@@ -64,6 +64,18 @@ test('schema-approved optional fields block publication even before data uses th
   assert.equal(fingerprint(f.output), previous); assert.equal(fingerprint(f.directory), raw);
 });
 
+test('question-context schema additions also block export and independent public validation', t => {
+  const f = fixture(t); exportPublishedDataset(f.root);
+  const previous = fingerprint(f.output);
+  edit(join(f.root, 'schemas/questions/context.schema.json'), s => {s.properties.curator_message = {type: 'string'};});
+  assert.throws(() => exportPublishedDataset(f.root), /question-context\/curator_message: unclassified/);
+  assert.throws(() => validatePublishedDataset(f.root), /question-context\/curator_message: unclassified/);
+  assert.equal(fingerprint(f.output), previous);
+  edit(f.policy, p => p.documents['question-context'].internal.push('/curator_message'));
+  exportPublishedDataset(f.root);
+  assert.equal(fingerprint(f.output), previous, 'Question reading aids must not change the analysis snapshot');
+});
+
 test('an independently classified internal source field is omitted and a public one is retained', t => {
   const f = fixture(t);
   edit(f.sourceSchema, s => {s.properties.curator_message = {type: 'string'};});

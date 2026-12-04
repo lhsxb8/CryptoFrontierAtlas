@@ -2,11 +2,47 @@
   "schema_version": "0.2.0",
   "id": "remark-four-vectorial-bent-construction",
   "group_id": "bent-concatenation-m-subspace-open-problems",
-  "title": "Vectorial bent functions of the Remark 4 form",
-  "summary": "Construct theoretical vectorial bent functions built from a bent function and an affine transform as in Article 044's Remark 4.",
+  "title": "Vectorial bent pairs from affine transforms of a common function",
+  "summary": "Construct theoretical families of vectorial bent pairs (g, g composed with A), accounting for the source’s six-variable example.",
+  "context": {
+    "setup": [
+      {
+        "id": "vectorial-bent-pair",
+        "kind": "definition",
+        "title": "A Bent Pair Related by an Affine Permutation",
+        "body": "For even $n$, choose a bent Boolean function $g$ on $\\mathbb F_2^n$ and an affine permutation $A$ of that space. Put $h=g\\circ A$ and\n$$F(z)=(g(z),h(z)).$$\nThe nonzero Boolean components of this two-output map are $g,h,g+h$. A vectorial bent map requires all three to be bent. Since $g$ and $h$ already are bent, the additional condition is that $g+h$ is bent. The target concerns an explicit family of these linked pairs, including the six-variable class specified below.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Example 3 and Remark 4, pp. 4005–4006; Open Problem 1, p. 4006"
+          }
+        ]
+      },
+      {
+        "id": "six-variable-pair",
+        "kind": "construction",
+        "title": "The Six-Variable Reference Pair",
+        "body": "Take $x,y\\in\\mathbb F_2^3$ and $g(x,y)=x\\cdot\\pi(y)$, where\n$$\\begin{aligned}\n&\\pi_1(y)=y_1+y_2y_3+y_2+y_3,\\\\\n&\\pi_2(y)=y_1y_2+y_1y_3+y_2,\\\\\n&\\pi_3(y)=y_1y_2+y_3.\n\\end{aligned}$$\nIn the coordinate order $(x_1,x_2,x_3,y_1,y_2,y_3)$, let $A$ have coordinates\n$$\\begin{aligned}\n&A_1=x_1+x_3+y_1+1,\\\\\n&A_2=x_1+y_2+1,\\\\\n&A_3=x_1+x_3+y_1+y_2+y_3,\\\\\n&A_4=x_1+x_2+y_3+1,\\\\\n&A_5=x_1+x_2+y_1+y_2,\\\\\n&A_6=y_3.\n\\end{aligned}$$\nThe source identifies $(g,g\\circ A)$ as vectorial bent and associates it with the six-variable class discussed in its remark. This finite example motivates the family-construction question; it is not a general construction theorem.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Example 3, p. 4005; Remark 4, p. 4006"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions",
+      "walsh-transform"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $n$ be even, let $g:\\mathbb F_2^n\\to\\mathbb F_2$ be bent, and let $A$ be an affine permutation of $\\mathbb F_2^n$. Put $h=g\\circ A$ and $F=(g,h):\\mathbb F_2^n\\to\\mathbb F_2^2$. When $g+h$ is bent, $F$ is vectorial bent under the source convention. Construct explicit theoretical families of such $F$ (including the six-variable class exhibited in Remark 4), or prove that no admissible family exists under the stated form."
+    "body": "Construct explicit theoretical families of $F=(g,g\\circ A)$, with even input dimension, $g$ bent and $A$ an affine permutation, such that every nonzero component is bent. The requested family must account for the six-variable reference class above. Alternatively, prove that no admissible family exists under this form."
   },
   "scope": {
     "domain": "Vectorial bent functions obtained from affine transforms of bent Boolean functions",

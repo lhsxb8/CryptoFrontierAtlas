@@ -4,9 +4,27 @@
   "group_id": "odd-dimensional-boolean-nonlinearity",
   "title": "Maximum nonlinearity of Boolean functions in odd dimensions",
   "summary": "Determine the exact maximum nonlinearity of an n-variable Boolean function for every odd n at least 9; later resilient constructions improve lower bounds but do not settle the unrestricted extremal value.",
+  "context": {
+    "setup": [
+      {
+        "id": "boolean-nonlinearity-covering-radius",
+        "kind": "definition",
+        "title": "The Farthest Boolean Truth Table from the Affine Code",
+        "body": "Let $n\\ge9$ be odd and let $f:\\mathbb F_2^n\\to\\mathbb F_2$. For Boolean functions, $d_H(f,g)$ counts inputs where their values differ. The first-order Reed–Muller code $\\operatorname{RM}(1,n)$ consists of truth tables of all affine functions $x\\mapsto a\\cdot x+b$. Define\n$$\\begin{aligned}\n\\operatorname{NL}(f)&=\\min_{a\\in\\mathbb F_2^n,\\,b\\in\\mathbb F_2}d_H(f,a\\cdot x+b),\\\\\nW_f(a)&=\\sum_x(-1)^{f(x)+a\\cdot x},\\\\\n\\operatorname{NL}(f)&=2^{n-1}-\\tfrac12\\max_a|W_f(a)|.\n\\end{aligned}$$\nThe maximum of $\\operatorname{NL}(f)$ over all $f$ is the covering radius of this code. There is no balancedness or correlation-immunity restriction in the question. The source's resilient constructions give particular lower bounds, not a characterization of this unrestricted maximum.",
+        "references": [
+          {
+            "label": "Zhang, High-Meets-Low",
+            "url": "https://doi.org/10.1109/TIT.2019.2899397",
+            "edition": "IEEE Transactions on Information Theory 65(9), September 2019; inspected journal edition",
+            "locator": "Introduction, pp. 5856–5857; Section II, equation (1), p. 5857"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every odd integer $n >= 9$, determine $max_{f:F_2^n -> F_2} NL(f)$, where $NL(f)$ is the Hamming distance from the first-order Reed--Muller code. A complete answer requires matching upper bounds and attaining functions for every such $n$."
+    "body": "For every odd integer $n\\ge9$, determine\n$$\\max_{f:\\mathbb F_2^n\\to\\mathbb F_2}\\operatorname{NL}(f).$$\nA complete answer requires an attaining Boolean function and a matching upper bound for each such $n$."
   },
   "scope": {
     "domain": "Boolean-function nonlinearity and first-order Reed--Muller covering radius",

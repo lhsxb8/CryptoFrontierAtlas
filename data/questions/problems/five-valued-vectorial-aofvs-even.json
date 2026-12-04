@@ -4,6 +4,24 @@
   "group_id": "five-valued-spectra-open-problems",
   "title": "Vectorial AOFVS maps beyond the half-dimension range",
   "summary": "Settle pointwise existence of even-dimensional vectorial maps whose every nonzero component has the required five-valued AOFVS spectrum.",
+  "context": {
+    "setup": [
+      {
+        "id": "component-spectra",
+        "kind": "definition",
+        "title": "Component Functions and AOFVS Spectra",
+        "body": "For $F:\\mathbb F_2^n\\to\\mathbb F_2^m$ and $c\\ne0$, its component is the Boolean function $f_c(x)=c\\cdot F(x)$. Use the unnormalized Walsh transform\n$$W_{f_c}(a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{f_c(x)+a\\cdot x}.$$\nFor even $n$, the AOFVS requirement is\n$$W_{f_c}(a)\\in\\{0,\\pm2^{n/2},\\pm2^{n/2+1}\\}$$\nfor every nonzero component $c$ and every frequency $a$. The requirement is membership in this set; it does not additionally require every listed value to occur.",
+        "references": [
+          {
+            "label": "Zhang–Song–Pasalic, Five-Valued Spectra Constructions",
+            "url": "https://doi.org/10.1109/TIT.2026.3697107",
+            "edition": "IEEE TIT 72(7), July 2026",
+            "locator": "Section II, pp. 5218–5219; Open Problem 2, pp. 5222–5223"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every even $n\\ge4$ and every integer $m$ with $n/2+2\\le m\\le n$, determine whether there exists a map $F:\\mathbb F_2^n\\to\\mathbb F_2^m$ such that, for every $c\\in\\mathbb F_2^m\\setminus\\{0\\}$ and every $a\\in\\mathbb F_2^n$, the component Walsh value satisfies $W_{c\\cdot F}(a)\\in\\{0,\\pm2^{n/2},\\pm2^{n/2+1}\\}$."

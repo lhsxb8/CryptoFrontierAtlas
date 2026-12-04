@@ -6,20 +6,57 @@
   "summary": "Determine whether every case-(vi) relative-trace APN function is CCZ-equivalent to a Gold APN function.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every source-admissible APN function $f$ in case (vi) of Theorem 2, prove that there exists a Gold APN power function $G(x)=x^{2^j+1}$ with $f\\sim_{\\mathrm{CCZ}}G$, or exhibit an admissible $f$ outside all Gold CCZ classes."
+    "body": "For every instance $f$ of the relative-trace construction specified above, prove that there is an index $1\\le j<n$ with $\\gcd(j,n)=1$ such that$$f\\sim_{\\mathrm{CCZ}}G_j,$$or exhibit an admissible $f$ outside all Gold CCZ classes."
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "relative-trace-family",
+        "title": "Relative-Trace Family · Case (vi)",
+        "body": "Work in $\\mathbb F_{2^n}$ with $n=2m$, $m$ odd, and $q=2^m$. Write $T(z)=\\operatorname{Tr}_m^n(z)=z+z^q$. For $a\\in\\mathbb F_{2^n}\\setminus\\mathbb F_q$ and $b,c\\in\\mathbb F_{2^n}^{*}$, set $$\\begin{aligned}\nf_{i,s,a,b,c}(x)&=aT(bx^{2^i+1})\\\\\n&\\quad+a^qT(cx^{2^s+1}).\n\\end{aligned}$$\nUse $1\\le i\\le m$ with $\\gcd(i,n)=1$, set $s=n-i$, and require $c^{2^i}/b\\notin\\mathbb F_q.$ Unlike cases (ii)–(iv), case (vi) does not require $b$ to be a noncube.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "comparison-family",
+        "title": "Gold Comparison Family",
+        "body": "The target is membership in the Gold CCZ classes over the same field: $$G_j(x)=x^{2^j+1},$$where $1\\le j<n$ and $\\gcd(j,n)=1$. The sought index $j$ may depend on the instance. The question does not require $j=i$ or equality of the two displayed polynomials.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Table I, p. 7529; Remark 2(5), p. 7535"
+          }
+        ],
+        "kind": "definition"
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence",
+      "relative-trace"
+    ]
   },
   "scope": {
     "domain": "CCZ-equivalence classes of the source's relative-trace quadratic APN functions",
     "assumptions": [
       "$n=2m$ with $m$ odd and $q=2^m$",
       "$\\gcd(n,i)=1$",
-      "$f_{i,s,a,b,c}(x)=a\\operatorname{Tr}_m^n(bx^{2^i+1})+a^q\\operatorname{Tr}_m^n(cx^{2^s+1})$ is an APN instance in the indicated case of source Theorem 2"
+      "The coefficients and indices satisfy the restrictions in the displayed relative-trace construction."
     ],
     "parameters": [
-      "odd integer $m$",
-      "admissible index $i$",
-      "source-admissible coefficients $a,b,c$",
-      "case of Theorem 2"
+      "$m$: positive odd half-dimension; $n=2m$ and $q=2^m$.",
+      "$i$: index with $1\\le i\\le m$ and $\\gcd(i,n)=1$; $s=n-i$.",
+      "$a,b,c$: coefficients in the displayed family with $c^{2^i}/b\\notin\\mathbb F_q$.",
+      "$j$: an existentially chosen Gold exponent index, coprime to $n$."
     ],
     "unresolved_remainder": "The claimed containment of the complete case-(vi) family in the Gold CCZ classes remains unproved in the inspected literature."
   },

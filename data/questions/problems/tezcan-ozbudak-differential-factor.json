@@ -4,6 +4,38 @@
   "group_id": "tezcan-ozbudak-differential-factor",
   "title": "Differential factors and 0/4 DDT columns",
   "summary": "Clarify whether a 0/4 difference-distribution-table column is equivalent to a differential factor, distinguishing arbitrary S-box functions from permutation S-boxes.",
+  "context": {
+    "definitions": [
+      {
+        "id": "translation-of-output-difference-fibers",
+        "kind": "definition",
+        "title": "One Input Translation Preserves Every Pair in the Fiber",
+        "body": "Fix a nonzero output difference $\\mu\\in\\mathbb F_2^4$ and let\n$$R_\\mu=\\{(x,y):S(x)+S(y)=\\mu\\}.$$\nA differential factor is one nonzero $\\lambda$ such that simultaneous translation $(x,y)\\mapsto(x+\\lambda,y+\\lambda)$ preserves $R_\\mu$. The same $\\lambda$ must work for every pair, not a separately chosen translation for each pair. All additions are XOR. The source's conjecture asks for existence of at least one such nonzero factor; it does not claim every $\\lambda$ is a factor when the column condition holds.",
+        "references": [
+          {
+            "label": "Tezcan--Ozbudak, differential factors of S-boxes",
+            "url": "https://doi.org/10.1007/978-3-319-16363-5_5",
+            "edition": "LightSec 2014, LNCS 8898, published chapter (2015); inspected primary text",
+            "locator": "Section 3, differential-factor definition; Conjecture 1, p. 74"
+          }
+        ]
+      },
+      {
+        "id": "four-uniform-column-test",
+        "kind": "definition",
+        "title": "The Whole Column, with the Bijectivity Scope Kept Explicit",
+        "body": "Define $\\operatorname{DDT}_S(a,b)=\\#\\{x:S(x+a)+S(x)=b\\}$. Differential uniformity four means the maximum over $a\\ne0$ and all $b$ is exactly four. The column test requires $\\operatorname{DDT}_S(a,\\mu)\\in\\{0,4\\}$ for every $a$, not just one entry. For a permutation, the column sum is $16$, so this means exactly four entries equal four. That column-sum argument uses bijectivity. The source uses a general two-variable factor definition and separately states bijective variants; the retained with/without-bijectivity scope still needs reconciliation before a single theorem-level equivalence is asserted.",
+        "references": [
+          {
+            "label": "Tezcan--Ozbudak, differential factors of S-boxes",
+            "url": "https://doi.org/10.1007/978-3-319-16363-5_5",
+            "edition": "LightSec 2014, LNCS 8898, published chapter (2015); inspected primary text",
+            "locator": "Section 3.2, Conjecture 1, p. 74; Appendix A, bijective formulations"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $S:\\mathbb F_2^4\\to\\mathbb F_2^4$ have differential uniformity four and let $\\mu\\ne0$. A nonzero $\\lambda$ is a differential factor for $\\mu$ if $S(x)+S(y)=\\mu$ implies $S(x+\\lambda)+S(y+\\lambda)=\\mu$ for all $x,y$. With $\\operatorname{DDT}_S(a,b)=|\\{x:S(x+a)+S(x)=b\\}|$, determine whether this is equivalent to the $\\mu$-column containing only 0 and 4."

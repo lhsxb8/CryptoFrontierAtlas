@@ -4,6 +4,38 @@
   "group_id": "ozbudak-pelen-ternary-bent",
   "title": "GMMF membership of a fixed ternary bent function",
   "summary": "Determine whether a specific six-variable ternary non-weakly regular bent function belongs to the generalized Maiorana--McFarland class.",
+  "context": {
+    "definitions": [
+      {
+        "id": "ternary-trace-instance",
+        "kind": "definition",
+        "title": "The Ternary Function and Its Unspecified Field Generator",
+        "body": "The field $K=\\mathbb F_{3^6}$ is a six-dimensional vector space over $\\mathbb F_3$. Its absolute trace is\n$$\\operatorname{Tr}_1^6(z)=\\sum_{j=0}^{5}z^{3^j}.$$\nThe source's Example 4 uses $f(x)=\\operatorname{Tr}_1^6(\\lambda x^{20}+\\lambda^{41}x^{92})$ and says that $\\lambda$ is primitive, meaning it has multiplicative order $3^6-1$. It gives no defining polynomial or coordinate basis fixing that particular $\\lambda$ in the inspected article. The question retains its source-selected instance; this explanation does not replace it by a claim for all primitive elements.",
+        "references": [
+          {
+            "label": "Özbudak–Pelen, Two or Three Weight Linear Codes From Non-Weakly Regular Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3145337",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022; inspected journal edition",
+            "locator": "Example 4 and Remark 7, p. 3021"
+          }
+        ]
+      },
+      {
+        "id": "gmmf-construction-form",
+        "kind": "construction",
+        "title": "What a GMMF Representation Must Exhibit",
+        "body": "The source first discusses concatenating plateaued functions with disjoint Walsh supports, then specializes to partially bent functions. An illustrative nontrivial instance of its displayed GMMF form is\n$$F(x,y,z)=f^{(z)}(x)+z\\cdot y,$$\nwhere $s\\ge1$, $x\\in\\mathbb F_3^a$, $y,z\\in\\mathbb F_3^s$, and each $f^{(z)}:\\mathbb F_3^a\\to\\mathbb F_3$ is bent. Bent here means the complex Walsh sums\n$$W_h(v)=\\sum_x e^{2\\pi i(h(x)-v\\cdot x)/3}$$\nall have absolute value $3^{a/2}$. A six-variable representation must account for $a+2s=6$ and explicitly identify the coordinates of the fixed field function with those of the construction. Matching a derived code's weight distribution does not supply such a representation. The inspected membership question also does not specify a completed EA-class convention; that choice must not be silently added.",
+        "references": [
+          {
+            "label": "Özbudak–Pelen, Two or Three Weight Linear Codes From Non-Weakly Regular Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3145337",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022; inspected journal edition",
+            "locator": "Section III, GMMF class and equation (8), pp. 3016–3017; Remark 7, p. 3021"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\lambda$ denote the primitive element of $\\mathbb F_{3^6}$ selected in source Example 4, and let $$f(x)=\\operatorname{Tr}_1^6(\\lambda x^{20}+\\lambda^{41}x^{92}).$$ Does this fixed function $f$ belong to the generalized Maiorana--McFarland (GMMF) class under the source definition? Give an explicit GMMF representation of $f$, or prove that no such representation exists."

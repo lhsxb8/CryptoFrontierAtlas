@@ -4,9 +4,71 @@
   "group_id": "almost-maiorana-mcfarland-bent-functions",
   "title": "Classification of almost Maiorana--McFarland functions outside M sharp",
   "summary": "Characterize the admissible mapping and Boolean-function pairs that produce almost Maiorana--McFarland bent functions outside the completed class.",
+  "context": {
+    "setup": [
+      {
+        "id": "four-point-fiber-bentness",
+        "kind": "proposition",
+        "title": "Bentness From Four-Point Affine Fibers",
+        "body": "Let $m\\ge4$, $\\phi:\\mathbb F_2^{m+1}\\to\\mathbb F_2^{m-1}$ and $h:\\mathbb F_2^{m+1}\\to\\mathbb F_2$. With $x\\in\\mathbb F_2^{m-1}$ and $y\\in\\mathbb F_2^{m+1}$, set\n$$f(x,y)=x\\cdot\\phi(y)+h(y).$$\nThis is the source's $GMM_{m+1}$ form in $2m$ variables. It is bent if and only if every fiber $\\phi^{-1}(a)$ is a two-dimensional affine flat and $h$ has odd weight on every fiber:\n$$\\sum_{y\\in\\phi^{-1}(a)}h(y)=1\\quad\\text{in }\\mathbb F_2.$$\nEach fiber therefore has exactly four elements, and these fibers partition the domain. Odd weight means one or three values of $h$ equal one on that fiber.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Theorem III.1, Eq. (III.1), p. 9701"
+          }
+        ]
+      },
+      {
+        "id": "completed-mm-class",
+        "kind": "definition",
+        "title": "Completed Maiorana–McFarland Class",
+        "body": "In $2d$ variables, the Maiorana–McFarland class consists of\n$$g(x,y)=x\\cdot\\pi(y)+h(y),$$\nwhere $x,y\\in\\mathbb F_2^d$, $\\pi$ is a permutation, and $h$ is any Boolean function. Its completed class $\\mathcal M^\\#$ contains every $g\\circ A+\\ell$, where $A$ is an invertible affine map on all $2d$ coordinates and $\\ell$ is an affine Boolean function. This is extended-affine (EA) equivalence; the change of coordinates may mix the two halves.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Section II, Eq. (II.3), p. 9699"
+          }
+        ]
+      },
+      {
+        "id": "mapping-equivalence",
+        "kind": "definition",
+        "title": "Affine Equivalence of the Mappings",
+        "body": "The source compares mappings by\n$$\\phi'=A\\circ\\phi\\circ B,$$\nwhere $A$ is an affine permutation of $\\mathbb F_2^{m-1}$ and $B$ is an affine permutation of $\\mathbb F_2^{m+1}$. This is a relation on the mappings $\\phi$; the choice of $h$ remains part of the pair being classified. It is distinct from the completed-class definition, which allows EA transformations of the entire Boolean function on $2m$ variables.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Remark V.13 and Open Problem 2, p. 9712"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "proper-fiber-partition",
+        "kind": "definition",
+        "title": "Proper Fiber Partitions",
+        "body": "Write each affine fiber as $a_i+U_i$ with a two-dimensional direction space $U_i$. The partition is proper when\n$$\\bigcap_i U_i=\\{0\\}.$$\nIt is nontrivial when the fibers are not all cosets of one common two-dimensional subspace. A common nonzero direction forces the resulting bent function into $\\mathcal M^\\#$, but absence of such a direction does not by itself prove exclusion from that class.",
+        "references": [
+          {
+            "label": "Kudin et al., Almost Maiorana–McFarland Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3614379",
+            "edition": "IEEE TIT 71(12), December 2025",
+            "locator": "Proposition IV.1, Definition IV.2, Corollary IV.4 and Example IV.5, pp. 9705–9706"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For each $m\\ge 4$, characterize pairs $(\\phi,h)$ with $\\phi:\\mathbb F_2^{m+1}\\to\\mathbb F_2^{m-1}$ satisfying Theorem III.1 such that $f(x,y)=x\\cdot\\phi(y)+h(y)$ is bent and belongs to $GMM_{m+1}\\setminus\\mathcal M^{\\#}$. State the classification modulo the affine-equivalence convention used by the source."
+    "body": "For each $m\\ge4$, characterize exactly the pairs $(\\phi,h)$ satisfying the affine-fiber and odd-weight conditions above for which $f=x\\cdot\\phi(y)+h(y)$ lies outside $\\mathcal M^\\#$. Use the source's affine-equivalence convention $\\phi'=A\\circ\\phi\\circ B$ when organizing the mappings, and specify the admissible choices of $h$."
   },
   "scope": {
     "domain": "Almost Maiorana--McFarland bent functions and membership outside the completed Maiorana--McFarland class",

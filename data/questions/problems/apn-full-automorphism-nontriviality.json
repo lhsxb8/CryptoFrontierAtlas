@@ -4,9 +4,57 @@
   "group_id": "beierle-brinkmann-leander-apn-automorphisms",
   "title": "Nontrivial automorphisms of every APN function",
   "summary": "Determine whether every APN function has a nontrivial full graph automorphism group.",
+  "context": {
+    "setup": [
+      {
+        "id": "apn-map",
+        "kind": "definition",
+        "title": "APN Maps and Quadratic Degree",
+        "body": "Work in $V=\\mathbb F_2^n$, with addition given by coordinatewise XOR. A map $F:V\\to V$ is APN if, for every $a\\ne0$ and every $b\\in V$, the equation\n$$F(x+a)+F(x)=b$$\nhas at most two solutions $x$. Its algebraic degree is the largest degree of a monomial appearing in any coordinate's binary algebraic normal form. A quadratic map has degree two. An APN permutation must also be bijective.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Definition 1 and algebraic normal form, p. 4864"
+          }
+        ]
+      },
+      {
+        "id": "affine-graph-automorphisms",
+        "kind": "definition",
+        "title": "Affine Symmetries of a Function Graph",
+        "body": "For $F:V\\to V$, with $V=\\mathbb F_2^n$, its graph is\n$$\\Gamma_F=\\{(x,F(x)):x\\in V\\}.$$\nThe full group $\\operatorname{Aut}(F)$ consists of invertible affine maps $\\sigma$ of $V\\times V$ satisfying $\\sigma(\\Gamma_F)=\\Gamma_F$. These maps have the form $z\\mapsto Mz+t$ with $M$ invertible over $\\mathbb F_2$. They may mix input and output coordinates; arbitrary permutations of graph points are not included. Nontrivial means containing a map other than the identity.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, pp. 4864–4865"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "quadratic-graph-symmetries",
+        "kind": "proposition",
+        "title": "Quadratic Maps Already Have Affine Graph Symmetries",
+        "body": "If $F$ is quadratic, then $|\\operatorname{Aut}(F)|\\ge2^n$. For each $a\\in V$, the map\n$$\\begin{aligned}\n\\sigma_a(x,y)={}&(x+a,\\\\\n&y+D_aF(x))\n\\end{aligned}$$\nis an affine graph automorphism because $D_aF(x)=F(x+a)+F(x)$ is affine. For $a\\ne0$, it is nontrivial. These automorphisms can mix coordinates and translate the input; they do not by themselves give a nontrivial LE automorphism.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section III-A, Proposition 1 and proof, p. 4865"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every $n$ and every APN function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, is $$|\\operatorname{Aut}(F)|>1?$$ Prove universal nontriviality of the source-defined full graph automorphism group, or construct an APN function with a trivial automorphism group."
+    "body": "For every dimension $n$ and every APN map $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, must\n$$|\\operatorname{Aut}(F)|>1?$$\nProve that its graph has a nonidentity invertible affine symmetry, or construct an APN map with no such symmetry."
   },
   "scope": {
     "domain": "Full graph automorphism groups of APN vectorial Boolean functions",

@@ -4,6 +4,52 @@
   "group_id": "brian-noisy-leakage-simulation-open-questions",
   "title": "NC-BCP simulation under final-transcript min-entropy leakage",
   "summary": "Extend the NC-BCP bounded-communication simulation theorem from summed per-round leakage to min-entropy loss measured against the final transcript.",
+  "context": {
+    "setup": [
+      {
+        "id": "average-conditional-min-entropy",
+        "kind": "definition",
+        "title": "Guessing Probability after a Transcript",
+        "body": "For discrete variables $X,Y$, use base-two logarithms and\n$$\\begin{gathered}\nH_\\infty(X)=-\\log_2\\max_x\\Pr[X=x],\\\\\n\\widetilde H_\\infty(X\\mid Y)=-\\log_2 g(X\\mid Y),\\\\\ng(X\\mid Y)=\\\\\n\\mathbb E_y\\max_x\\Pr[X=x\\mid Y=y].\n\\end{gathered}$$\nThe conditional quantity averages the optimal guessing probability before taking the logarithm. It is neither the average of the conditional entropies nor a minimum over transcript values. In the final-transcript question, “worst case” ranges over the permitted subsets of parties while this conditioning remains average min-entropy.",
+        "references": [
+          {
+            "label": "Brian et al., The Mother of All Leakages",
+            "url": "https://doi.org/10.1109/TIT.2022.3193848",
+            "edition": "IEEE Transactions on Information Theory 68(12), December 2022; journal version",
+            "locator": "Section II-B.1, average min-entropy, p. 8204; Section VI-C, equation (16), p. 8215"
+          }
+        ]
+      },
+      {
+        "id": "bounded-collusion-and-final-transcript",
+        "kind": "definition",
+        "title": "Local Messages, One Global Leakage Budget",
+        "body": "There are $n$ parties, each with an input in a finite set $\\mathcal X$, and $r$ rounds. After seeing the transcript so far, the protocol chooses a subset $S_j$ of exactly $k<n$ parties and a function of their inputs; its output is appended to the transcript. A bounded-communication protocol has at most $\\ell$ transcript bits.\n\nThe published noisy model bounds each round function's loss of average min-entropy on a uniform input by $\\ell_j$, and sums these losses to at most $\\ell$. The proposed replacement bounds only the final transcript $\\tau=\\pi(U)$, for uniform $U$ on $\\mathcal X^n$:\n$$\\widetilde H_\\infty(U_S\\mid\\tau)\\ge H_\\infty(U_S)-\\ell.$$\nThis must hold for every subset $S\\subseteq\\{1,\\ldots,n\\}$ of size $k$. There is no bit-length restriction on $\\tau$ itself. The same local-message and adaptive subset-selection rules remain in force; only the leakage-budget condition changes.",
+        "references": [
+          {
+            "label": "Brian et al., The Mother of All Leakages",
+            "url": "https://doi.org/10.1109/TIT.2022.3193848",
+            "edition": "IEEE Transactions on Information Theory 68(12), December 2022; journal version",
+            "locator": "Section VI-C, Definitions 16 and 18 and equation (16), pp. 8214–8215; Section VII, third open question, p. 8217"
+          }
+        ]
+      },
+      {
+        "id": "roundwise-simulation-benchmark",
+        "kind": "proposition",
+        "title": "The Published Roundwise Simulation Bound",
+        "body": "For the roundwise noisy model, Theorem 11 gives an $n$-party, $r$-round, $k$-bounded-collusion protocol whose transcript has length $\\ell'$ and permits simulation of the original transcript with statistical error at most $3r\\delta$, where $0<\\delta<1$ and\n$$\\begin{aligned}\n\\ell'&\\le\\ell+r\\,c(\\delta),\\\\\nc(\\delta)&=6+2\\log_2(1/\\delta)\\\\\n&\\quad+\\log_2\\log_2(1/\\delta).\n\\end{aligned}$$\nThis is the benchmark to generalize. The final-transcript entropy condition is a consequence of the published roundwise condition, not a substitute already justified by the theorem. An extension must specify its own communication overhead and error guarantee.",
+        "references": [
+          {
+            "label": "Brian et al., The Mother of All Leakages",
+            "url": "https://doi.org/10.1109/TIT.2022.3193848",
+            "edition": "IEEE Transactions on Information Theory 68(12), December 2022; journal version",
+            "locator": "Section VI-C, Theorem 11, p. 8215; Section VII, third open question, p. 8217"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every noisy-communication bounded-collusion protocol whose leakage parameter $\\ell$ bounds the worst-case conditional average min-entropy drop with respect to the final protocol transcript, prove an analogue of published Theorem 11 (Theorem 18 in IACR ePrint 2020/1246): construct a bounded-communication BCP with explicit communication overhead and statistical simulation error comparable to the source theorem. Alternatively, give a protocol showing that such a generalization is impossible."

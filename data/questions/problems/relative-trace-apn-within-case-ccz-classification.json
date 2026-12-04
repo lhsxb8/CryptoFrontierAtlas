@@ -6,7 +6,7 @@
   "summary": "Classify CCZ equivalence within cases (i), (ii), (iii), and (v) of the relative-trace APN construction solely by the index parameter.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $f_{i,s,a,b,c}$ and $f_{\\ell,t,u,v,k}$ be source-admissible APN functions belonging to the same one of cases (i), (ii), (iii), or (v) of Theorem 2. Prove that they are CCZ-equivalent if and only if $i=\\ell$, independently of the admissible coefficients, or give a counterexample to either direction."
+    "body": "Fix one case among (i), (ii), (iii), and (v). For every two admissible functions $f_{i,s,a,b,c}$ and $f_{\\ell,t,u,v,k}$ in that same case on the same field, prove\n$$f_{i,s,a,b,c}\\sim_{\\mathrm{CCZ}}f_{\\ell,t,u,v,k}\\quad\\Longleftrightarrow\\quad i=\\ell,$$\nindependently of the coefficients, or give a counterexample to either direction."
   },
   "scope": {
     "domain": "CCZ-equivalence classes of the source's relative-trace quadratic APN functions",
@@ -98,5 +98,98 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "relative-trace-family",
+        "kind": "construction",
+        "title": "Relative-Trace Construction",
+        "body": "Let $m\\ge1$ be an odd integer, $n=2m$, $q=2^m$, $K=\\mathbb F_{2^n}$, and $K_0=\\mathbb F_q$. The relative trace is $T(z)=z+z^q$. Choose\n$$1\\le i\\le m,\\qquad \\gcd(i,n)=1,$$\na positive integer $s$, $a\\in K\\setminus K_0$, and $b,c\\in K^*$. Define\n$$\\begin{aligned}\nf_{i,s,a,b,c}(x)&=aT(bx^{2^i+1})\\\\\n&\\quad+a^qT(cx^{2^s+1}).\n\\end{aligned}$$\nAn admissible instance must also satisfy its case conditions below. A noncube in $K^*$ is an element outside $\\{u^3:u\\in K^*\\}$. These cases are sufficient APN constructions; the normalized range $i\\le m$ is the comparison convention in Remark 2.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-i",
+        "kind": "definition",
+        "title": "Case (i)",
+        "body": "Use $s=3i$, require $b$ to be a noncube in $K^*$, and impose\n$$\\frac{c}{b^{\\,2^{2i}-2^i+1}}\\in K_0^*.$$\nAll the common parameter and coefficient conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-ii",
+        "kind": "definition",
+        "title": "Case (ii)",
+        "body": "Use $s=m-2i>0$, require $b$ to be a noncube in $K^*$, and impose\n$$\\frac{c^{\\,2^{2i}}}{b^{\\,2^i-1}}\\in K_0^*.$$\nIn particular, the source's positive-$s$ convention requires $m>2i$.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-iii",
+        "kind": "definition",
+        "title": "Case (iii)",
+        "body": "Use $s=m+2i$, require $b$ to be a noncube in $K^*$, and impose\n$$cb^{\\,2^i-1}\\in K_0^*.$$\nAll the common parameter and coefficient conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-v",
+        "kind": "definition",
+        "title": "Case (v)",
+        "body": "Use $s=m$, require $b$ to be a noncube in $K^*$, and require $c\\in K\\setminus K_0$. The other common parameter conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "within-case-comparison",
+        "kind": "definition",
+        "title": "Same-Case Comparison",
+        "body": "Fix one case among (i), (ii), (iii), and (v). Compare $f_{i,s,a,b,c}$ with $f_{\\ell,t,u,v,k}$ on the same field, requiring each tuple to satisfy that same case's conditions and $1\\le i,\\ell\\le m$. The coefficient symbol $k$ in the second tuple is a field element. The proposed criterion is\n$$f_{i,s,a,b,c}\\sim_{\\mathrm{CCZ}}f_{\\ell,t,u,v,k}\n\\quad\\Longleftrightarrow\\quad i=\\ell.$$\nBoth implications range over all admissible coefficients. This is not a comparison between different construction cases.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Remark 2(1), pp. 7534–7535"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence",
+      "relative-trace"
+    ]
   }
 }

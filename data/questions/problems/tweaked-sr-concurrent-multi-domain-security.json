@@ -4,6 +4,52 @@
   "group_id": "morris-rogaway-sometimes-recurse",
   "title": "Concurrent multi-domain security of tweaked-SR",
   "summary": "Prove concurrent security of tweaked-SR when its round constants do not encode the initial domain.",
+  "context": {
+    "setup": [
+      {
+        "id": "sometimes-recurse-construction",
+        "kind": "construction",
+        "title": "Shuffle, Split, and Recurse on One Side",
+        "body": "At current domain size $N>1$, a swap-or-not round uses a uniform round constant $K(i,N)\\in[N]$ and pairs a point $X$ with\n$$X'=K(i,N)-X\\pmod N.$$\nLet $\\widehat X=\\max(X,X')$. A shared random bit for this pair decides whether to swap $X$ and $X'$, ensuring a permutation. After $t_N$ rounds, recurse only if $X<p_N$, replacing $N$ by $p_N$; otherwise return $X$. The canonical construction fixes $p_N=\\lfloor N/2\\rfloor$, and $N=1$ terminates.\n\nThe initial size $N_0$ and the current recursive size $N$ are different parameters. The published construction reaches logarithmic expected cost at fixed error, while its worst case can traverse every recursive level.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Section 4, initial/generated domains and Figure 1, pp. 7–8; Theorem 4, p. 9"
+          }
+        ]
+      },
+      {
+        "id": "shuffle-round-count-and-error-budget",
+        "kind": "definition",
+        "title": "Round Counts Must Meet a Statistical Budget",
+        "body": "For every generated size $N>1$, put $q_N=\\lceil N/2\\rceil$. Choose error budgets $\\varepsilon_N>0$ whose sum over the recursive stages is at most the desired $\\varepsilon\\in(0,1)$. A sufficient single-domain round-count condition from the source is\n$$\\begin{aligned}\na_N&=\\frac{q_N+N}{2N},\\\\\n\\Delta_N(r)&=\\frac{2N^{3/2}}{r+2}\\,a_N^{r/2+1},\\\\\n\\Delta_N(t_N)&\\le\\varepsilon_N.\n\\end{aligned}$$\nThe bound controls inverse images of any $q_N$ distinct output positions relative to uniform sampling without replacement. The SR composition then sums the stage errors. Round counts are part of the parameters, not arbitrary defaults. For the concurrent-domain question these are the baseline per-domain calibrations; a joint security bound under shared constants is still required.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Equation (1), p. 5; Section 4, Theorem 3 and round-count discussion, pp. 7–9; Section 5, round-count strategies, p. 9"
+          }
+        ]
+      },
+      {
+        "id": "concurrent-domain-tweak-experiment",
+        "kind": "definition",
+        "title": "Independent Ideal Permutations for Every Domain and Tweak",
+        "body": "A tweak $T$ names a permutation without changing the secret key. In the concurrent experiment an adversary may interleave queries for different pairs $(N_0,T)$; the ideal object supplies an independent uniform permutation on $[N_0]$ for every such pair. Security must hold jointly across these slices, not just separately for each domain.\n\nThe proposed variant keeps round constants $K(i,N)$ independent of both the tweak and the initial domain $N_0$. The round-function bits may still be separated by $(N_0,T)$, as well as the generated-domain and round indices needed by the construction. Theorem 5 justifies sharing constants among tweaks on one domain. The open extension asks whether sharing them across distinct initial domains remains secure with a quantitative joint bound; the theorem is not already that extension.",
+        "references": [
+          {
+            "label": "Morris–Rogaway, Sometimes-Recurse Shuffle",
+            "url": "https://eprint.iacr.org/2013/560",
+            "edition": "ePrint 2013/560, inspected 16-page manuscript; EUROCRYPT 2014",
+            "locator": "Section 6, tweak experiment and Theorem 5, pp. 10–12; Section 8, multiple concurrent domains, p. 14"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let the initial domain size $N_0$ range over arbitrary positive integers. In tweaked-SR, allow the round functions to remain domain-separated by $N_0$, but choose each round constant $K(i,N)$ using only the round index $i$ and current recursive domain size $N$, independently of $N_0$. Prove that the resulting family is secure in the source multi-slice PRP game against every finite adversary making concurrent queries across arbitrary initial domains, or give a compatible adversary that refutes this claim."

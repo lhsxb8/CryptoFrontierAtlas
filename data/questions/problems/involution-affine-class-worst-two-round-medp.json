@@ -6,7 +6,7 @@
   "summary": "Decide whether an involutional S-box is always the worst representative of its affine-equivalence class for two-round differential probability.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every involutional S-box $S$, every affine-equivalent representative $S^{\\prime}$, and every admissible $\\mathbb F_{2^m}$-linear MDS layer $M$, is $\\operatorname{MEDP}_2(S,M)\\geq\\operatorname{MEDP}_2(S^{\\prime},M)$? Prove the universal ordering or give a concrete triple $(S,S^{\\prime},M)$ that reverses it."
+    "body": "For every involution $S:K\\to K$, every affine-equivalent permutation $S'$, and every MDS layer $M$ defined above, is\n$$\\operatorname{MEDP}_2(S,M)\\ge\\operatorname{MEDP}_2(S',M)?$$\nProve this ordering or give a triple $(S,S',M)$ for which it fails."
   },
   "scope": {
     "domain": "Affine-equivalent S-box representatives in two-round AES-like SPNs under differential cryptanalysis.",
@@ -77,5 +77,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "field-linear-spn",
+        "kind": "construction",
+        "title": "Field-Linear Substitution–Permutation Network",
+        "body": "Let $K=\\mathbb F_{2^m}$, with $m,t\\ge1$, and let $S:K\\to K$ be a permutation. On a state of $t$ words, $\\mathcal S$ applies $S$ to every word; $M:K^t\\to K^t$ is an invertible $K$-linear diffusion layer. A round applies $\\mathcal S$, then $M$, with XOR round-key additions between rounds. The probability model averages uniformly over independent round keys. For two rounds, outer key additions and the last invertible linear layer do not change the maxima, so the relevant map is\n$$E_k=\\mathcal S\\circ\\operatorname{Add}_k\\circ M\\circ\\mathcal S.$$\nHere $\\operatorname{Add}_k(x)=x+k$ and $k$ is uniform in $K^t$. Write $\\operatorname{wt}(v)$ for the number of nonzero words of $v$. The layer is MDS when\n$$\\min_{v\\ne0}\\bigl(\\operatorname{wt}(v)+\\operatorname{wt}(Mv)\\bigr)=t+1.$$\nAn admissible width is a positive $t$ for which such a matrix exists over $K$. Both its differential and linear branch numbers then equal $d=t+1$.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2, Definitions 1–6 and Figure 1, pp. 3–8"
+          }
+        ]
+      },
+      {
+        "id": "maximum-expected-differential-probability",
+        "kind": "definition",
+        "title": "Maximum Expected Differential Probability",
+        "body": "For the $r$-round encryption permutation $E_k$, let $X$ be uniform on the $mt$-bit state and independent of the round keys $k$. Define\n$$\\begin{aligned}\n&\\operatorname{EDP}_r(a,b)=\\\\\n&\\quad\\mathbb E_k\\Pr_X[E_k(X+a)+E_k(X)=b],\\\\\n&\\operatorname{MEDP}_r=\\max_{a\\ne0,\\ b}\\operatorname{EDP}_r(a,b).\n\\end{aligned}$$\nThis is the full differential probability averaged over keys, not the probability of one differential characteristic and not the worst value over individual keys.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.1, Definition 2, pp. 4–5"
+          }
+        ]
+      },
+      {
+        "id": "affine-class-and-involution",
+        "kind": "definition",
+        "title": "Affine Representatives and Involutions",
+        "body": "An involution satisfies $S(S(x))=x$ for every $x\\in K$. Two permutations are affine equivalent if\n$$S'=A_2\\circ S\\circ A_1,$$\nwhere each $A_i(x)=L_i(x)+c_i$ has invertible $\\mathbb F_2$-linear $L_i$ and $c_i\\in K$. These affine maps need not be $K$-linear. The comparison holds the width, word representation, MDS diffusion matrix and key-averaging convention fixed; only $S$ is replaced by $S'$.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.2, Lemma 1, pp. 6–7; Section 5, p. 20"
+          }
+        ]
+      }
+    ]
   }
 }

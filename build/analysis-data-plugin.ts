@@ -22,6 +22,7 @@ export function analysisDataPlugin(profile: 'public' | 'internal'): Plugin {
       config.paths.questions, config.paths.cryptanalysisSchemas].map(p => resolve(projectRoot, p)),
     resolve(runtimeRoot, 'lib/cryptanalysis'), resolve(runtimeRoot, 'lib/node/cryptanalysis'),
     resolve(projectRoot, 'data/primitives'), resolve(projectRoot, 'schemas/primitives'),
+    resolve(projectRoot, 'schemas/questions'),
   ];
   const isDatasetFile = (file: string) => watchPaths().some(p => file === p || file.startsWith(p + sep));
   const isOptimizerInput = (file: string) => file.startsWith(resolve(runtimeRoot, 'lib/cryptanalysis') + sep)

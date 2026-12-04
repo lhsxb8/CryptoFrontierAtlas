@@ -4,9 +4,41 @@
   "group_id": "kim-song-run-sequences",
   "title": "Limit law for tuple multiplicities in random run sequences",
   "summary": "Determine the limiting normalized distribution of how often n-tuples occur in a uniformly random binary run sequence.",
+  "context": {
+    "definitions": [
+      {
+        "id": "binary-run-distribution",
+        "kind": "definition",
+        "title": "Binary Run Sequences",
+        "body": "Let $n\\ge2$ and $N=2^n-1$. Write a period as $s=(s_j)_{j\\in\\mathbb Z/N\\mathbb Z}$ with $s_j\\in\\{0,1\\}$. A run is a maximal consecutive string of one symbol, counted cyclically: a run can cross the boundary of the displayed period.\n\nThe family $\\mathcal R_n$ consists of sequences with the following exact counts. For each length $1\\le j\\le n-2$, there are $2^{n-2-j}$ zero-runs and $2^{n-2-j}$ one-runs. In addition, there is one zero-run of length $n-1$ and one one-run of length $n$, and no other runs. Thus an all-zero $n$-tuple never occurs. For $n=2$, the short-run range is empty and the unique cyclic class is represented by $011$.",
+        "references": [
+          {
+            "label": "Kim–Song, Statistical Span Property of Binary Run Sequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3222527",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Introduction, pp. 2713–2714; Table II; n=2 obtained directly from the stated run counts"
+          }
+        ]
+      },
+      {
+        "id": "tuple-histogram-and-average",
+        "kind": "definition",
+        "title": "Tuple Histogram and Its Average",
+        "body": "Choose a cyclic class $S$ uniformly from $\\mathcal R_n$ modulo rotation, and put $N=2^n-1$. For a nonzero binary $n$-tuple $u$, let $N_S(u)$ count its occurrences in the $N$ cyclic windows of the chosen sequence, including windows crossing the period boundary. For $i\\ge0$, define\n$$a_i(S)=\\#\\{u\\ne0:N_S(u)=i\\}.$$\nThe histogram obeys\n$$\\begin{aligned}\\sum_{i\\ge0}a_i(S)&=N,\\\\\\sum_{i\\ge0}i\\,a_i(S)&=N.\\end{aligned}$$\nThe source first averages these histograms over the cyclic classes and then normalizes:\n$$p_{n,i}=\\frac{\\mathbb E[a_i(S)]}{N}.$$\nThis is a probability distribution over multiplicities $i$. The conclusion asks for its behavior as $n$ increases. The source does not specify convergence of the random histogram $a_i(S)/N$ in probability, almost surely, or in distribution; those are additional questions.",
+        "references": [
+          {
+            "label": "Kim–Song, Statistical Span Property of Binary Run Sequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3222527",
+            "edition": "IEEE TIT 69(4), April 2023",
+            "locator": "Section II, p. 2715, Definition 2; Conclusion, p. 2720, Table V and final problem"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Choose uniformly from the cyclically distinct binary run sequences of period $2^n-1$. For a chosen sequence, let $a_i$ be the number of nonzero $n$-tuples that occur exactly $i$ times, so that $\\sum_{i\\ge0}a_i=2^n-1$ and $\\sum_{i\\ge0}i a_i=2^n-1$. Determine the limiting law of the normalized multiplicities $a_i/(2^n-1)$ as $n\\to\\infty$: prove convergence for every fixed $i$ and characterize the complete limiting probability distribution."
+    "body": "Choose a cyclically distinct binary run sequence $S$ uniformly and let $a_i(S)$ count the nonzero $n$-tuples occurring exactly $i$ times. With $N=2^n-1$, determine the limiting normalized average histogram\n$$p_{n,i}=\\frac{\\mathbb E[a_i(S)]}{N}$$\nas $n\\to\\infty$, including whether the limits for fixed $i$ form a probability distribution. This is the averaged distribution posed by the source; it does not specify a convergence mode for the random histogram itself."
   },
   "scope": {
     "domain": "Probability distribution of tuple occurrences in binary pseudorandom run sequences",

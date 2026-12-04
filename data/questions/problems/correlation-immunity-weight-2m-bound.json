@@ -4,6 +4,38 @@
   "group_id": "correlation-immune-side-channel-constructions",
   "title": "Correlation-immunity bound for weight-$2^m$ functions",
   "summary": "Determine whether the source conjectured lower bound on maximum correlation immunity is valid for all admissible parameters.",
+  "context": {
+    "definitions": [
+      {
+        "id": "systematic-support-class",
+        "kind": "construction",
+        "title": "Indicator Functions of Binary Linear Graphs",
+        "body": "For integers $m\\ge0$ and $k=n-m\\ge1$, choose column vectors $\\beta_1,\\ldots,\\beta_k\\in\\mathbb F_2^m$. The source's class consists of indicators $f_\\beta$ of the sets\n$$\\begin{aligned}\nS_\\beta=\\{&(x,x\\cdot\\beta_1,\\ldots,x\\cdot\\beta_k):\\\\\n&x\\in\\mathbb F_2^m\\}.\n\\end{aligned}$$\nHere $f_\\beta(z)=1$ exactly on $S_\\beta$, so its Hamming weight is $2^m$. This is a restricted class of Boolean functions, not all functions of that weight. Correlation immunity $\\operatorname{CI}(f)$ is the largest $d$ for which\n$$W_f(w)=\\sum_z(-1)^{f(z)+w\\cdot z}=0$$\nwhenever $1\\le\\operatorname{wt}(w)\\le d$. The value $D_{n,m}$ is the maximum of $\\operatorname{CI}(f_\\beta)$ over the choices of the $\\beta_j$.",
+        "references": [
+          {
+            "label": "Mesnager–Su, On Correlation Immune Boolean Functions With Minimum Hamming Weight Power of 2",
+            "url": "https://doi.org/10.1109/TIT.2021.3109946",
+            "edition": "IEEE Transactions on Information Theory 67(11), November 2021; inspected journal edition",
+            "locator": "Definition 1, p. 7503; equation (6), p. 7506; equation (25), p. 7511"
+          }
+        ]
+      },
+      {
+        "id": "recursive-immunity-target",
+        "kind": "definition",
+        "title": "The Recursive Sequence and All Three Branches",
+        "body": "For a nonnegative index $j$, write $M_k=2^k-1$. The source defines $\\nu_j^{(1)}=j$. For $k\\ge2$, let $r_j$ be the residue of $j$ in $\\{0,\\ldots,M_k-1\\}$. If $r_j<M_k-1$, use\n$$\\nu_j^{(k)}=\\nu_{j-\\lfloor j/M_k\\rfloor}^{(k-1)}.$$\nIf $r_j=M_k-1$, instead use $\\nu_j^{(k)}=\\nu_{j-1}^{(k)}$.\nFor $k$ in the stated interval for $l$, the conjectured lower bound is $D_{n,m}\\ge B_{l,k}(m)$, where\n$$\\begin{gathered}B_{l,k}(m)=\\\\\n\\begin{cases}\n0,&m=0,\\\\\n1,&1\\le m\\le l-2,\\\\\n\\nu_{m-l+2}^{(k)},&m\\ge l-1.\n\\end{cases}\\end{gathered}$$\nThe displayed power-sequence branch in the question applies only in the last range. The source says positive $l$, but $l=1$ includes $k=0$, for which it supplies no $\\nu^{(0)}$; this boundary is not completed here by inventing a recurrence. The definitions above cover $k\\ge1$, and the original admissibility conditions remain visible.",
+        "references": [
+          {
+            "label": "Mesnager–Su, On Correlation Immune Boolean Functions With Minimum Hamming Weight Power of 2",
+            "url": "https://doi.org/10.1109/TIT.2021.3109946",
+            "edition": "IEEE Transactions on Information Theory 67(11), November 2021; inspected journal edition",
+            "locator": "Conjecture 1 and equation (30), p. 7513"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Given a positive integer $l$ and $k=n-m$ in the source interval $\\{2^l-l-1,\\ldots,2^{l+1}-l-2\\}$, let $D_{n,m}$ be the maximum correlation immunity of the source-defined $n$-variable Boolean functions of Hamming weight $2^m$. Is the conjectured lower bound $$D_{n,m}\\ge \\nu^{(k)}_{m-l+2}$$ (with the source's piecewise definitions for $m$ and $\\nu^{(k)}$) valid for every admissible $l,m,n$? Prove or refute it and classify equality cases."

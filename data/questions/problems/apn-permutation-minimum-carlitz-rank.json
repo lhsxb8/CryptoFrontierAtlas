@@ -4,6 +4,38 @@
   "group_id": "analysis-low-differential-uniformity-carlitz-rank",
   "title": "Minimum Carlitz rank of an APN permutation",
   "summary": "Determine the smallest field size and Carlitz rank for which an APN permutation polynomial exists over a binary finite field.",
+  "context": {
+    "definitions": [
+      {
+        "id": "carlitz-decomposition",
+        "kind": "definition",
+        "title": "Carlitz Rank Counts Inversions",
+        "body": "Fix $q=2^n>5$. The inversion permutation is $I(x)=x^{q-2}$, including $I(0)=0$. Starting with $P_0(x)=a_0x+a_1$, where $a_0\\ne0$, form\n$$P_j(x)=I(P_{j-1}(x))+a_{j+1}.$$\nThe coefficients lie in $\\mathbb F_q$. Every permutation $G$ of $\\mathbb F_q$ has such a representation. Its Carlitz rank $\\operatorname{Crk}(G)$ is the smallest number $k$ of inversion steps for which $P_k$ and $G$ agree at every field element. Equality is equality of functions, or reduction modulo $x^q-x$, rather than equality of unreduced polynomial expressions.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Topuzoğlu, Low Differential Uniformity (I)",
+            "url": "https://doi.org/10.1109/TIT.2025.3597162",
+            "edition": "IEEE TIT 71(10), October 2025",
+            "locator": "Section IV-A, Eq. (20), p. 8009"
+          }
+        ]
+      },
+      {
+        "id": "apn-permutation",
+        "kind": "definition",
+        "title": "The APN Constraint",
+        "body": "The same map $G$ must be bijective and APN: for every $a\\in\\mathbb F_q\\setminus\\{0\\}$ and every $b\\in\\mathbb F_q$, the equation\n$$G(x+a)+G(x)=b$$\nhas at most two solutions. Remark 12 asks for small $q>5$ and rank $k$ without an explicit parity restriction or a lexicographic order. Its quoted lower bound, however, assumes even $n$. These are not interchangeable scopes; the reading definitions do not insert the even-dimension restriction into the recorded question.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Topuzoğlu, Low Differential Uniformity (I)",
+            "url": "https://doi.org/10.1109/TIT.2025.3597162",
+            "edition": "IEEE TIT 71(10), October 2025",
+            "locator": "Introduction, p. 8002; Remark 12, p. 8009"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $q=2^n>5$. Determine the minimum feasible field size $q$ and the minimum feasible Carlitz rank $k$ among APN permutation polynomials $G:\\mathbb F_q\\to\\mathbb F_q$ with $\\operatorname{Crk}(G)=k$. The source does not impose a lexicographic order on the pair $(q,k)$; settle both minima by construction or impossibility results for smaller values."

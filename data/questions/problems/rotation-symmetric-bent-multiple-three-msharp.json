@@ -4,9 +4,44 @@
   "group_id": "rotation-symmetric-bent-msharp",
   "title": "The multiple-of-three branch of an indirect-sum bent family",
   "summary": "For odd multiples of three, decide whether a concrete rotation-symmetric indirect-sum bent family lies outside the completed Maiorana--McFarland class.",
+  "context": {
+    "setup": [
+      {
+        "id": "quartic-indirect-sum",
+        "kind": "proposition",
+        "title": "A Quartic Rotation-Symmetric Indirect Sum",
+        "body": "Let $m>3$ be odd. For $x\\in\\mathbb F_2^m$, use indices modulo $m$ and define\n$$\\begin{aligned}\n&f_1(x)=\\sum_{i=0}^{m-1}(x_i+x_i x_{i+(m-1)/2}),\\\\\n&f_2(x)=\\sum_{i=0}^{m-1}x_i x_{i+1},\\\\\n&u(x)=f_1(x)+f_2(x).\n\\end{aligned}$$\nFor $x,y\\in\\mathbb F_2^m$, their indirect sum is\n$$h_m(x,y)=f_1(x)+f_1(y)+u(x)u(y).$$\nIt is a quartic bent function. To display its rotation symmetry, order the $2m$ coordinates by $z_j=x_{j\\bmod m}$ for even $j$ and $z_j=y_{j\\bmod m}$ for odd $j$, with $0\\le j<2m$. Since $m$ is odd, every coordinate occurs once.",
+        "references": [
+          {
+            "label": "Polujan–Kudin–Pasalic, Rotation-Symmetric Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2026.3685133",
+            "edition": "IEEE TIT 72(6), June 2026",
+            "locator": "Theorems 4–5, Eqs. (V.2)–(V.3), p. 4348"
+          }
+        ]
+      },
+      {
+        "id": "completed-mm-class",
+        "kind": "definition",
+        "title": "Completed Maiorana–McFarland Class",
+        "body": "In $2d$ variables, the Maiorana–McFarland class consists of\n$$g(x,y)=x\\cdot\\pi(y)+h(y),$$\nwhere $x,y\\in\\mathbb F_2^d$, $\\pi$ is a permutation, and $h$ is any Boolean function. Its completed class $\\mathcal M^\\#$ contains every $g\\circ A+\\ell$, where $A$ is an invertible affine map on all $2d$ coordinates and $\\ell$ is an affine Boolean function. This is extended-affine (EA) equivalence; the change of coordinates may mix the two halves.",
+        "references": [
+          {
+            "label": "Polujan–Kudin–Pasalic, Rotation-Symmetric Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2026.3685133",
+            "edition": "IEEE TIT 72(6), June 2026",
+            "locator": "Section II, p. 4343; Open Problem 4, p. 4350"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $m>3$ be odd with $3\\mid m$, and take all subscripts modulo $m$. Define $f_1,f_2\\in\\mathcal B_m$ by $f_1(x)=\\sum_{i=0}^{m-1}(x_i+x_ix_{(m-1)/2+i})$ and $f_2(x)=\\sum_{i=0}^{m-1}x_ix_{i+1}$. For $x,y\\in\\mathbb F_2^m$, let $h_m(x,y)=f_1(x)+f_1(y)+(f_1+f_2)(x)(f_1+f_2)(y)$, with the source's coordinate interleaving from Eq. (V.2). Determine whether $h_m$ lies outside the completed Maiorana--McFarland class $\\mathcal M^{\\#}$ for every such $m$."
+    "body": "For every odd $m>3$ divisible by three, is the indirect-sum function $h_m$ defined above outside $\\mathcal M^\\#$? This branch begins at $m=9$."
   },
   "scope": {
     "domain": "Rotation-symmetric Boolean bent functions and completed Maiorana--McFarland membership",

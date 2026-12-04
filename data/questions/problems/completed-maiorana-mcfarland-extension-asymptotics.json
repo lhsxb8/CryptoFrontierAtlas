@@ -3,10 +3,45 @@
   "id": "completed-maiorana-mcfarland-extension-asymptotics",
   "group_id": "maiorana-mcfarland-class-extensions",
   "title": "Asymptotics of completed Maiorana--McFarland extensions",
-  "summary": "Determine tight asymptotic cardinalities for the closest bent functions to the completed Maiorana--McFarland class and its indicator-extension closure.",
+  "summary": "Determine tight asymptotic counts for the one-step indicator extension of the completed Maiorana–McFarland class and for the new bent functions it adds.",
+  "context": {
+    "setup": [
+      {
+        "id": "completed-mm-class",
+        "kind": "definition",
+        "title": "Completed Maiorana–McFarland Class",
+        "body": "In $2d$ variables, the Maiorana–McFarland class consists of\n$$g(x,y)=x\\cdot\\pi(y)+h(y),$$\nwhere $x,y\\in\\mathbb F_2^d$, $\\pi$ is a permutation, and $h$ is any Boolean function. Its completed class $\\mathcal M^\\#$ contains every $g\\circ A+\\ell$, where $A$ is an invertible affine map on all $2d$ coordinates and $\\ell$ is an affine Boolean function. This is extended-affine (EA) equivalence; the change of coordinates may mix the two halves.",
+        "references": [
+          {
+            "label": "Kolomeec–Bykov, On the Maiorana–McFarland Class Extensions",
+            "url": "https://doi.org/10.1109/TIT.2026.3661419",
+            "edition": "IEEE TIT 72(4), April 2026",
+            "locator": "Introduction, p. 2514; Section II.D, p. 2516"
+          }
+        ]
+      },
+      {
+        "id": "one-step-indicator-extension",
+        "kind": "construction",
+        "title": "One-Step Affine-Flat Switching",
+        "body": "Work in $2n$ variables and write $K=\\mathcal M_{2n}^\\#$. An affine $n$-flat is a set $U=a+V$ with $\\dim V=n$. The restriction of $f$ to $U$ is affine if, in affine coordinates on $U$, it is a linear Boolean function plus a constant. For each $f\\in K$ and each such flat on which $f$ is affine, form\n$$f_U=f+\\mathbf1_U.$$\nThis switch is bent. The extension $\\widehat K$ is $K$ together with all these one-step outputs, and $N(K)=\\widehat K\\setminus K$. Outputs are counted as distinct Boolean functions on the fixed coordinate space: multiple representations contribute only once, but EA-equivalent functions are not identified. No repeated switching closure is taken.",
+        "references": [
+          {
+            "label": "Kolomeec–Bykov, On the Maiorana–McFarland Class Extensions",
+            "url": "https://doi.org/10.1109/TIT.2026.3661419",
+            "edition": "IEEE TIT 72(4), April 2026",
+            "locator": "Construction (1), p. 2514; Proposition 2 and Eqs. (6)–(7), p. 2516; Remark 8 and Open Problem 2, p. 2526"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $\\mathcal M_{2n}$ be the strict Maiorana--McFarland class and let $\\mathcal M_{2n}^{\\#}$ be its extended-affine closure. Let $\\widehat{(\\mathcal M_{2n}^{\\#})}$ be the class obtained by adjoining every bent function $f\\oplus\\operatorname{Ind}_U$ generated from $f\\in\\mathcal M_{2n}^{\\#}$ and an $n$-dimensional affine subspace $U\\subseteq\\mathbb F_2^{2n}$ on which $f$ is affine. Define $N(\\mathcal M_{2n}^{\\#})=\\widehat{(\\mathcal M_{2n}^{\\#})}\\setminus\\mathcal M_{2n}^{\\#}$. Determine asymptotically tight formulas, as $n\\to\\infty$, for both $|N(\\mathcal M_{2n}^{\\#})|$ and $|\\widehat{(\\mathcal M_{2n}^{\\#})}|$."
+    "body": "As $n\\to\\infty$, determine asymptotically tight formulas for $|N(K)|$ and $|\\widehat K|$, where $K=\\mathcal M_{2n}^\\#$ and the extension is the one-step construction above."
   },
   "scope": {
     "domain": "Cardinalities of completed Maiorana--McFarland bent-function classes",
