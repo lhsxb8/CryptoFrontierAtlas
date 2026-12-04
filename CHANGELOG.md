@@ -4,6 +4,7 @@
 
 ## 1.0.3
 
+- Increase the CI check budget for the complete desktop/mobile suite; reserve reporter-shutdown and upload time and retain browser diagnostics for seven days, while keeping all tests and protected-main checks required.
 - Add reading context to all 29 remaining questions: ten complete setups and nineteen supplemental definition sets. Explain extractor security experiments, authentication and leakage models, Feistel constructions, direct XOR cost and fixed-input AES collisions; expose source discrepancies in the cyclic-code parameters, layer-immunity formulation and chi-square interpretation. All 214 questions now have reading context, with scientific states and history preserved.
 - Extend reading context to twenty further questions across twenty papers: fifteen complete setups and five supplemental definition sets. Define differential tables, cyclic sequence complexity, annihilators, incidence designs, cyclotomic classes and bent-function components; expand the isotopic construction tests and preserve unresolved source boundaries, research states and history.
 - Extend reading context to twenty further questions across ten papers: twelve complete setups and eight supplemental definition sets. Specify Even–Mansour schedules, shuffle security budgets, code distances, leakage simulation, quantum one-time-pad experiments and APN equivalence; preserve source-specific SIMON/generator models and expose unresolved small-dimension and component-degree scope issues without changing scientific statements, states or history.
