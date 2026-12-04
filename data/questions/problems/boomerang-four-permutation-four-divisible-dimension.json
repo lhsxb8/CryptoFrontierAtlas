@@ -4,6 +4,24 @@
   "group_id": "li-qu-sun-boomerang-permutations",
   "title": "Boomerang-uniformity-four permutations in dimensions divisible by four",
   "summary": "Determine whether any binary dimension divisible by four admits a permutation with global boomerang uniformity exactly four.",
+  "context": {
+    "setup": [
+      {
+        "id": "standard-boomerang-table",
+        "kind": "definition",
+        "title": "The Standard Boomerang Connectivity Table",
+        "body": "Let $n>0$ be divisible by four, and let $f$ be a permutation of $V=\\mathbb F_2^n$. For input and output differences $a,b\\in V$, define\n$$\\begin{aligned}\nT_b(x)&=f^{-1}(f(x)+b),\\\\\nB_f(a,b)&=\\#\\{x\\in V:\\\\\n&\\ T_b(x)+T_b(x+a)=a\\},\\\\\n\\beta(f)&=\\max_{a\\ne0,\\,b\\ne0}B_f(a,b).\n\\end{aligned}$$\nHere $B_f$ denotes the BCT, and all additions are XOR. Both differences must be nonzero in the maximum: the zero row and column have value $2^n$. Thus $\\beta(f)=4$ requires every nontrivial entry to be at most four and at least one to equal four. Finding a single entry of size four is not enough.",
+        "references": [
+          {
+            "label": "Li et al., New Results About the Boomerang Uniformity of Permutation Polynomials",
+            "url": "https://doi.org/10.1109/TIT.2019.2918531",
+            "edition": "IEEE Transactions on Information Theory 65(11), November 2019; inspected journal edition",
+            "locator": "Section II, Definition 2.2 and equation (1), p. 7543; Section VI, p. 7550"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Does there exist a positive integer $n$ with $n\\equiv0\\pmod 4$ and a permutation $f:\\mathbb F_2^n\\to\\mathbb F_2^n$ whose global boomerang uniformity is $\\beta(f)=4$? Construct one such pair $(n,f)$, or prove that none exists for any positive dimension divisible by four."

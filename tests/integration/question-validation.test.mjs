@@ -16,7 +16,9 @@ function fixture(t) {
   const taxonomy = JSON.parse(readFileSync(join(root,'data/questions/taxonomy.json'),'utf8'));
   write('data/questions/taxonomy.json',taxonomy);
   mkdirSync(join(directory,'schemas/questions'),{recursive:true});
-  cpSync(join(root,'schemas/questions/problem.schema.json'),join(directory,'schemas/questions/problem.schema.json'));
+  cpSync(join(root,'schemas/questions'),join(directory,'schemas/questions'),{recursive:true});
+  mkdirSync(join(directory,'schemas/cryptanalysis'),{recursive:true});
+  cpSync(join(root,'schemas/cryptanalysis/publication-fields.json'),join(directory,'schemas/cryptanalysis/publication-fields.json'));
   const record = {
     schema_version:'0.2.0', id:'synthetic-question', group_id:'synthetic-group', title:'Synthetic question contract',
     summary:'Synthetic data for software validation, not a research claim.', formal_statement:{format:'markdown-latex',body:'A synthetic statement for a validation fixture.'},

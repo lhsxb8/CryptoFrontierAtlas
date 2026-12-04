@@ -34,7 +34,7 @@ problems, and source-backed cryptanalytic results.
 | --- | ---: | ---: |
 | Open Questions | 188 | 214 |
 | Symmetric Cryptanalysis | 162 | 1776 |
-| Asymmetric Cryptanalysis | 22 | 26 |
+| Asymmetric Cryptanalysis | 25 | 39 |
 | Implementation | 0 | 0 |
 <!-- paper-coverage:end -->
 
@@ -44,7 +44,7 @@ for cryptanalysis, deduplicating detailed records and index entries. Hard-proble
 analyses contribute to Asymmetric Cryptanalysis.
 See [coverage and collection](docs/literature-coverage.md).
 
-Application version: **v1.0.2** · [Version policy](docs/versioning.md)
+Application version: **v1.0.3** · [Version policy](docs/versioning.md)
 
 ## Quick start
 

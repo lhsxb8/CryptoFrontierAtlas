@@ -4,6 +4,38 @@
   "group_id": "cesmelioglu-meidl-high-output-vectorial-bent",
   "title": "Vectorial bent functions above the half-dimension threshold outside planar projections",
   "summary": "Determine whether a vectorial bent function with output dimension strictly above half its input dimension can lie outside all planar-function projections.",
+  "context": {
+    "setup": [
+      {
+        "id": "prime-field-vectorial-bentness",
+        "kind": "definition",
+        "title": "Every Nonzero Output Component Is Bent",
+        "body": "Let $p$ be prime and write $V_j^{(p)}=\\mathbb F_p^j$, with the ordinary dot product. For $F:V_n^{(p)}\\to V_m^{(p)}$, define\n$$\\begin{aligned}\n\\omega_p&=e^{2\\pi i/p},\\\\\nW_F(a,b)&=\\sum_{x\\in V_n^{(p)}}\\omega_p^{\\,a\\cdot F(x)-b\\cdot x}.\n\\end{aligned}$$\nVectorial bentness means $|W_F(a,b)|=p^{n/2}$ for every nonzero output mask $a$ and every input mask $b$. Equivalently, every nonzero component $a\\cdot F$ is bent. A planar function in this setting is a vectorial bent map $P:V_n^{(p)}\\to V_n^{(p)}$.",
+        "references": [
+          {
+            "label": "Çeşmelioğlu–Meidl, Vectorial Bent Functions With Non-Weakly Regular Components",
+            "url": "https://doi.org/10.1109/TIT.2024.3434481",
+            "edition": "IEEE Transactions on Information Theory 70(12), December 2024; inspected journal edition",
+            "locator": "Introduction, definitions, p. 9214"
+          }
+        ]
+      },
+      {
+        "id": "planar-lift-and-output-projection",
+        "kind": "definition",
+        "title": "A Projection Must Admit a Planar Lift",
+        "body": "A projection of a planar function means\n$$F=\\pi\\circ P,$$\nwhere $P:V_n^{(p)}\\to V_n^{(p)}$ is planar and $\\pi:V_n^{(p)}\\to V_m^{(p)}$ is a surjective $\\mathbb F_p$-linear output map. Nonprojection asks that no such pair $(P,\\pi)$ exist, not merely that $F$ differs from one familiar construction.\n\nThe question requires $m>\\lceil n/2\\rceil$. The source recalls $m\\le n$ for vectorial bent functions and $m\\le n/2$ in characteristic two. Thus the requested witness, if any, must have odd $p$ and $\\lceil n/2\\rceil<m<n$: the case $m=n$ is already planar, with the identity projection.",
+        "references": [
+          {
+            "label": "Çeşmelioğlu–Meidl, Vectorial Bent Functions With Non-Weakly Regular Components",
+            "url": "https://doi.org/10.1109/TIT.2024.3434481",
+            "edition": "IEEE Transactions on Information Theory 70(12), December 2024; inspected journal edition",
+            "locator": "Introduction, dimension bounds, p. 9214; question before Corollary 4, p. 9221"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Does there exist a prime $p$, dimensions $n$ and $m$ with $m>\\lceil n/2\\rceil$, and a vectorial bent function $F:V_n^{(p)}\\to V_m^{(p)}$ that is not a projection of any planar function? Equivalently, either exhibit and prove one such nonprojection witness or prove that every vectorial bent function in this dimension range is a planar-function projection."

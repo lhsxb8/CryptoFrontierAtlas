@@ -4,6 +4,38 @@
   "group_id": "koelsch-problem-6-5-4",
   "title": "Direct-XOR optimality for primitive F4 subfield multiplication",
   "summary": "Determine whether repeating an optimal proper-subfield multiplication matrix remains optimal in an extension field, beginning with the primitive F4 direct-XOR case.",
+  "context": {
+    "setup": [
+      {
+        "id": "direct-row-xor-cost",
+        "kind": "definition",
+        "title": "Direct XOR Counts Each Row Separately",
+        "body": "For an invertible binary $2d\\times2d$ matrix $A$, let $\\omega(A)$ be its number of one entries. Its direct-XOR cost is\n$$\\operatorname{cost}_{\\rm direct}(A)=\\omega(A)-2d.$$\nEach row with $w$ ones costs $w-1$ XORs, with no sharing of intermediate sums between rows. This differs from a sequential/in-place XOR count or the minimum cost of an arbitrary circuit. Multiplication by a fixed $\\alpha$ is represented using one common $\\mathbb F_2$ basis for input and output; changing that basis conjugates the matrix. Independent input/output basis changes are not allowed.",
+        "references": [
+          {
+            "label": "Kölsch, XOR-Counts and Lightweight Multiplication with Fixed Elements in Binary Finite Fields",
+            "url": "https://doi.org/10.1007/978-3-030-17653-2_10",
+            "edition": "EUROCRYPT 2019, LNCS 11476; inspected published chapter",
+            "locator": "Definitions 1 and 3, pp. 287, 292; proper-subfield Problem 4, p. 310"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-subfield-blocks",
+        "kind": "construction",
+        "title": "The Quadratic Subfield and Its Block-Diagonal Benchmark",
+        "body": "Let $d\\ge1$ and $\\alpha\\in\\mathbb F_4\\setminus\\mathbb F_2\\subseteq\\mathbb F_{2^{2d}}$. Its multiplication matrix satisfies $A^2+A+I=0$. A basis compatible with the subfield gives\n$$\\begin{gathered}B=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix},\\\\ A_0=\\operatorname{diag}(B,\\ldots,B),\\end{gathered}$$\nwith $d$ copies and direct cost $d$. Since $x^2+x+1$ is irreducible over $\\mathbb F_2$, every $2d\\times2d$ binary matrix satisfying this equation has the same rational canonical blocks. The minimization therefore ranges over all common-basis representations. The question asks whether any globally mixed basis beats the cost $d$; the displayed matrix supplies an upper bound.",
+        "references": [
+          {
+            "label": "Kölsch, XOR-Counts and Lightweight Multiplication with Fixed Elements in Binary Finite Fields",
+            "url": "https://doi.org/10.1007/978-3-030-17653-2_10",
+            "edition": "EUROCRYPT 2019, LNCS 11476; inspected published chapter",
+            "locator": "Definitions 1 and 3, pp. 287, 292; proper-subfield Problem 4, p. 310"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\alpha\\in\\mathbb F_4\\setminus\\mathbb F_2$ and represent multiplication by $\\alpha$ on $\\mathbb F_{2^{2d}}$ by a binary matrix $A$. Determine the minimum direct-XOR cost among matrices satisfying $A^2+A+I=0$, and compare it with the block diagonal sum of $d$ copies of the optimal $2\\times2$ matrix."

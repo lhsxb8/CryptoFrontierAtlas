@@ -74,6 +74,24 @@ pointer dismissal, route changes and breakpoint changes. Secondary navigation
 can scroll horizontally, without widening the page. Scientific routes, query
 state and comparison semantics are unchanged.
 
+## Open Question Reading Blocks
+
+Necessary definitions, constructions and propositions precede the question.
+Source-backed mathematical blocks use a restrained left rule, a descriptive
+serif heading and ordinary upright prose. Source numbering belongs to the
+compact reference line, not an unexplained heading or badge. These blocks have
+no card shadow, full enclosing border, proof-status icon or additional tab.
+Background concepts, parameter descriptions and historical examples share one
+Definitions & Notation disclosure. All conditions needed to read the question
+remain visible in the essential setup or statement.
+
+Inline mathematics stays in normal text flow. Display equations have enough
+vertical space for scripts, fractions and delimiters; related expressions use
+authored mathematical alignment. Horizontal scrolling is a single-equation
+fallback, never a default rectangle around every symbol. Do not mask overflow
+by clipping content or hiding required scrolling controls. Formula layout checks
+include narrow screens, text zoom, font loading and expanded definitions.
+
 ## Analysis attack surfaces
 
 Instance result pages show all attack surfaces together, with no attack-surface

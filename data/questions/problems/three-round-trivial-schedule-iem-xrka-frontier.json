@@ -6,7 +6,7 @@
   "summary": "Close the unknown two-query-budget region between the proved security bound and the generic attack on three-round IEM with one repeated key.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $\\operatorname{EM}[n,3,I]$ with three independent public random permutations and the same uniformly random $n$-bit key at every key addition, determine the adaptive bidirectional XOR-related-key security frontier throughout the gap between $\\operatorname{Adv}\\le 6q_e q_p/2^n+4q_e^2/2^n$ and the generic attack boundary $q_e q_p\\approx 2^n$, by giving matching security and attack bounds."
+    "body": "For the three-round repeated-key construction above, determine the adaptive bidirectional full-XOR-related-key frontier throughout the gap between\n$$\\operatorname{Adv}(q_e,q_p)\\le\\frac{6q_eq_p+4q_e^2}{2^n}$$\nand the generic attack boundary $q_eq_p\\asymp2^n$, by giving matching security and attack bounds."
   },
   "scope": {
     "domain": "Three-round iterated Even--Mansour with a trivial key schedule under adaptive bidirectional XOR-related-key attacks.",
@@ -73,5 +73,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "iterated-even-mansour",
+        "kind": "construction",
+        "title": "Iterated Even–Mansour with a Master-Key Schedule",
+        "body": "Let $N=2^n$, let $P_1,\\ldots,P_r$ be independent uniform permutations of $\\{0,1\\}^n$, and let the secret master key $k$ be uniform in $\\{0,1\\}^{\\kappa}$. A public schedule consists of maps $\\gamma_i:\\{0,1\\}^{\\kappa}\\to\\{0,1\\}^n$ for $0\\le i\\le r$. Encryption is the recurrence\n$$\\begin{aligned}\nx_0&=x\\oplus\\gamma_0(k),\\\\\nx_i&=P_i(x_{i-1})\\oplus\\gamma_i(k)\\quad(1\\le i\\le r),\\\\\nE_k^P(x)&=x_r.\n\\end{aligned}$$\nThe question specifies the key length and restrictions on the schedule. In particular, long-key schedules are not permutations of the master-key space onto the smaller block space.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, pp. 6–7; long-key questions, p. 6"
+          }
+        ]
+      },
+      {
+        "id": "full-xor-related-key-experiment",
+        "kind": "definition",
+        "title": "Full XOR-Related-Key Experiment",
+        "body": "The adversary adaptively queries $E_{k\\oplus\\Delta}^P(x)$ or its inverse for any offset $\\Delta\\in\\{0,1\\}^{\\kappa}$, and can query every $P_i$ in both directions. In the ideal experiment, each distinct offset selects an independent uniform permutation, independent also of the public $P_i$. The advantage is the absolute difference between the two acceptance probabilities, maximized over computationally unbounded adversaries. Write $q_e$ for the total number of related-key queries and $q_p$ for the queries to each individual $P_i$; $q_p$ is not the sum over all primitives. Full XOR access permits all offsets of the complete master key, not just offsets of selected subkeys. Beyond-birthday security means a vanishing distinguishing bound in a query range extending beyond the $N^{1/2}=2^{n/2}$ scale.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 2, Related-Key Oracle; Section 3.1, pp. 7–8"
+          }
+        ]
+      },
+      {
+        "id": "repeated-key-three-round-bound",
+        "kind": "proposition",
+        "title": "Three-Round Bound with a Repeated Key",
+        "body": "Here $\\kappa=n$, $r=3$ and $\\gamma_i(k)=k$ for all four key additions. Thus\n$$E_k^P(x)=k\\oplus P_3(k\\oplus P_2(k\\oplus P_1(k\\oplus x))).$$\nFor positive $q_e,q_p$, the 2015 security bound is\n$$\\operatorname{Adv}(q_e,q_p)\\le\\frac{6q_eq_p+4q_e^2}{N}.$$\nThe generic key-recovery attack has boundary $q_eq_p\\asymp N$. The unresolved region lies between this attack boundary and the sufficient conditions $q_eq_p/N\\to0$ and $q_e^2/N\\to0$. Both comparisons use $q_p$ queries to each of the three independent public permutations.",
+        "references": [
+          {
+            "label": "Cogliati and Seurin, On the Provable Security of the Iterated Even–Mansour Cipher Against Related-Key and Chosen-Key Attacks",
+            "url": "https://eprint.iacr.org/2015/069",
+            "edition": "ePrint 2015/069, revised full version, 26 May 2015",
+            "locator": "Section 3.2, Theorem 2 and tightness discussion, p. 11; Figure 4, p. 12"
+          }
+        ]
+      }
+    ]
   }
 }

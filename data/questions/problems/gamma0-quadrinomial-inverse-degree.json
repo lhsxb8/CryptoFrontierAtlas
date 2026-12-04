@@ -4,9 +4,55 @@
   "group_id": "li-xiong-zeng-permutation-quadrinomials",
   "title": "Inverse degree of the Gamma-zero permutation quadrinomials",
   "summary": "Determine the exact algebraic degree of the inverse throughout the admissible Gamma-zero permutation-quadrinomial family, including whether it always equals half the extension degree.",
+  "context": {
+    "setup": [
+      {
+        "id": "quadrinomial-and-conjugation",
+        "kind": "construction",
+        "title": "The Four-Term Field Map",
+        "body": "Let $m,k$ be positive odd integers with $\\gcd(m,k)=1$, and put $K=\\mathbb F_{2^{2m}}$. Its subfield is $\\mathbb F_{2^m}$; conjugation means $\\bar x=x^{2^m}$. For $\\mathbf c=(c_0,c_1,c_2,c_3)\\in K^4$, define\n$$\\begin{aligned}f_{\\mathbf c}(x)={}&c_0\\bar x^{2^k+1}\\\\&+c_1\\bar x^{2^k}x\\\\&+c_2\\bar x x^{2^k}\\\\&+c_3x^{2^k+1}.\\end{aligned}$$\nAll operations are in $K$. In particular, the coefficients may lie anywhere in $K$, not just in its subfield.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-B, p. 4846, Eq. (2)"
+          }
+        ]
+      },
+      {
+        "id": "gamma-zero-admissibility",
+        "kind": "proposition",
+        "title": "Admissible Coefficients Give a Permutation",
+        "body": "For the preceding field map, set\n$$\\begin{aligned}\\theta_1&=\\sum_{j=0}^{3}c_j\\bar c_j,\\\\\\theta_2&=\\bar c_0c_1+\\bar c_2c_3,\\\\\\theta_3&=c_0\\bar c_2+c_1\\bar c_3,\\\\\\theta_4&=c_1\\bar c_1+c_2\\bar c_2.\\end{aligned}$$\nWrite $T(z)=\\sum_{j=0}^{m-1}z^{2^j}$ for the absolute trace from $\\mathbb F_{2^m}$ to $\\mathbb F_2$. The admissible set $\\Gamma_0$ consists exactly of coefficient tuples satisfying all four conditions:\n$$\\begin{aligned}\\theta_1&\\ne0,\\\\T(\\theta_4/\\theta_1)&=1,\\\\(\\theta_2/\\theta_1)^{2^k}&=\\bar\\theta_3/\\theta_1,\\\\T(\\theta_2\\bar\\theta_2/\\theta_1^2)&=0.\\end{aligned}$$\nThe trace arguments lie in the subfield. Every $\\mathbf c\\in\\Gamma_0$ gives a permutation $f_{\\mathbf c}$ of $K$, so its compositional inverse exists. The conjugate on $\\theta_3$ is part of the admissibility condition.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-B, p. 4846, Eqs. (3)–(4) and Theorem 1(1)"
+          }
+        ]
+      },
+      {
+        "id": "inverse-algebraic-degree",
+        "kind": "definition",
+        "title": "Algebraic Degree of the Inverse",
+        "body": "The inverse $g=f_{\\mathbf c}^{-1}$ is the unique map with $g(f_{\\mathbf c}(x))=x$ for every $x\\in K$. Choose binary coordinates on $K$ and write each output coordinate of $g$ in algebraic normal form, a sum over $\\mathbb F_2$ of square-free monomials in the $2m$ input bits.\n\nThe algebraic degree $\\deg(g)$ is the largest number of variables in any monomial with nonzero coefficient, maximized over all output coordinates. It is unchanged by an invertible binary linear choice of bases. It is not the ordinary degree of the univariate polynomial used to represent $g$ over $K$.\n\nThe paper reports experiments giving inverse degree $m$. The requested statement is an exact degree result for the entire admissible family.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-C, p. 4846; Conclusion, p. 4854, Question (4); binary-coordinate meaning of algebraic degree"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $m$ and $k$ be odd with $\\gcd(m,k)=1$, and let $f_{\\mathbf c}$ be an admissible permutation quadrinomial over $\\mathbb F_{2^{2m}}$ with $\\mathbf c\\in\\Gamma_0$ as defined by the source. Determine $\\deg(f_{\\mathbf c}^{-1})$ for every admissible parameter tuple. In particular, prove or refute $$\\deg(f_{\\mathbf c}^{-1})=m.$$"
+    "body": "For every positive odd pair $m,k$ with $\\gcd(m,k)=1$ and every coefficient tuple $\\mathbf c\\in\\Gamma_0$ defined above, determine the binary algebraic degree of the compositional inverse of $f_{\\mathbf c}$. In particular, prove or refute the experimentally observed equality\n$$\\deg(f_{\\mathbf c}^{-1})=m.$$"
   },
   "scope": {
     "domain": "Inverses of the source-defined Gamma-zero permutation quadrinomials over $\\mathbb F_{2^{2m}}$",

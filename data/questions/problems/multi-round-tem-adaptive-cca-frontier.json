@@ -16,11 +16,12 @@
       "Construction and inner-permutation queries are adaptive and bidirectional."
     ],
     "parameters": [
-      "$n$",
-      "integer $r>2$",
-      "$q_c$",
-      "$q_p$",
-      "$\\varepsilon$"
+      "$n$: block length in bits; $N=2^n$.",
+      "$r>2$: fixed number of independently keyed rounds.",
+      "$t\\in\\mathcal T$: public tweak, chosen by the adversary and shared by all rounds of one query.",
+      "$q_c$: total encryption/decryption queries across all tweaks.",
+      "$q_p$: forward/inverse queries to each inner permutation, not the combined total over $r$ permutations.",
+      "$\\varepsilon$: AXU difference-probability bound; $\\varepsilon\\approx2^{-n}$ for the displayed conjectured exponent."
     ],
     "unresolved_remainder": "No matching adaptive CCA security and attack bounds at exponent $rn/(r+1)$ are known for every fixed $r>2$."
   },
@@ -75,5 +76,36 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "tem-construction",
+        "title": "Tweakable Even–Mansour",
+        "body": "Choose independent public random permutations $P_1,\\ldots,P_r$ on $\\{0,1\\}^n$ and independent secret keys $k_1,\\ldots,k_r$ for a family $H:\\mathcal K\\times\\mathcal T\\to\\{0,1\\}^n$. The public tweak $t$ is fixed during one encryption. Set$$\\begin{aligned}x_0&=x,\\\\x_i&=H_{k_i}(t)\\\\&\\quad\\oplus P_i\\bigl(H_{k_i}(t)\\oplus x_{i-1}\\bigr).\\end{aligned}$$Apply the recurrence for $1\\le i\\le r$.\nThe output is $x_r$. The family is uniform: $\\Pr_k[H_k(t)=a]=2^{-n}$, and $\\varepsilon$-almost-XOR-universal (AXU): $\\Pr_k[H_k(t)\\oplus H_k(t')=a]\\le\\varepsilon$ for every $t\\ne t'$ and $a\\in\\{0,1\\}^n$. Probabilities are over a uniform key; keys are sampled once, not afresh for each query.",
+        "references": [
+          {
+            "label": "Cogliati–Lampe–Seurin, Tweaking Even-Mansour Ciphers",
+            "url": "https://eprint.iacr.org/2015/539",
+            "edition": "Full version, June 2, 2015",
+            "locator": "§2.1, pp. 7–8; Definition 1"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "tem-experiment",
+        "title": "Adaptive distinguishing experiment",
+        "body": "The adversary queries the complete cipher and its inverse under chosen tweaks ($q_c$ queries in total), and each public permutation and its inverse (up to $q_p$ queries per permutation). The ideal cipher is an independent random permutation for each tweak, independent of all $P_i$. Security bounds the maximum absolute difference between the real and ideal output-one probabilities, without limiting computation. The conjectured $2^{rn/(r+1)}$ scale concerns $\\varepsilon\\approx2^{-n}$ and comparable query budgets; the full frontier retains $q_c$ and $q_p$ separately.",
+        "references": [
+          {
+            "label": "Cogliati–Lampe–Seurin, Tweaking Even-Mansour Ciphers",
+            "url": "https://eprint.iacr.org/2015/539",
+            "edition": "Full version, June 2, 2015",
+            "locator": "§2.2, pp. 9–10; conjecture, p. 5"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -214,6 +214,7 @@ import recordTwoRoundNonlinearIemFullXrkaLowerBound from '../../../data/question
 import recordGeneralizedTuDengConjecture from '../../../data/questions/problems/generalized-tu-deng-conjecture.json';
 import manifest from '../../../data/questions/manifest.json';
 import taxonomy from '../../../data/questions/taxonomy.json';
+import type {QuestionContext} from './context';
 
 export type ProblemStatus = 'open' | 'partial_progress' | 'resolved' | 'refuted' | 'corrected' | 'historically_settled';
 
@@ -247,6 +248,7 @@ export interface Problem {
   title: string;
   summary: string;
   formal_statement: { format: string; body: string };
+  context?: QuestionContext;
   scope: { domain: string; assumptions: string[]; parameters: string[]; unresolved_remainder: string };
   classification: { taxonomy_version: string; primary: string; secondary: string[]; tags: string[] };
   source: {

@@ -96,5 +96,37 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "independent-permutation-repeated-key-cipher",
+        "kind": "construction",
+        "title": "Independent Permutations with One Repeated Key",
+        "body": "Let $r>2$, $N=2^n$, and choose independent uniform permutations $P_1,\\ldots,P_r$ of $\\{0,1\\}^n$. A uniform secret $k\\in\\{0,1\\}^n$ is added at every key-addition position:\n$$\\begin{aligned}\nx_0&=x\\oplus k,\\\\\nx_i&=P_i(x_{i-1})\\oplus k\\quad(1\\le i\\le r),\\\\\nE_k^P(x)&=x_r.\n\\end{aligned}$$\nThe public permutations are independent, but the round keys are identical.",
+        "references": [
+          {
+            "label": "Chen et al., Minimizing the Two-Round Even–Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "ePrint 2014/443, revised full version, 18 December 2014",
+            "locator": "Section 1, Open Questions, p. 10; Section 2, pp. 11–12"
+          }
+        ]
+      },
+      {
+        "id": "single-key-random-permutation-experiment",
+        "kind": "definition",
+        "title": "Single-Key Strong-Pseudorandom-Permutation Experiment",
+        "body": "An adversary adaptively queries the encryption or decryption interface under the one hidden key and all public $P_i$ in both directions. Compare $(E_k^P,P_1,\\ldots,P_r)$ with $(Q,P_1,\\ldots,P_r)$ for an independent uniform permutation $Q$. Its advantage is the absolute difference of acceptance probabilities. There are no related-key or chosen-key encryption queries. Query complexity, rather than running time, is the resource under study; $\\widetilde O$ suppresses polynomial factors in $n$ in the target scale $2^{rn/(r+1)}$.",
+        "references": [
+          {
+            "label": "Chen et al., Minimizing the Two-Round Even–Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "ePrint 2014/443, revised full version, 18 December 2014",
+            "locator": "Section 1, Open Questions, p. 10; Section 2, Security Definition, pp. 12–13"
+          }
+        ]
+      }
+    ]
   }
 }

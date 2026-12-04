@@ -4,6 +4,38 @@
   "group_id": "nfsr-decomposition-cascade-open-problems",
   "title": "General cycle and period characterization for NFSRs",
   "summary": "Characterize both the state cycles and output periods of every admissible nonlinear feedback shift register beyond known special families.",
+  "context": {
+    "setup": [
+      {
+        "id": "nonsingular-register",
+        "kind": "definition",
+        "title": "Register State, Feedback and Output",
+        "body": "An $n$-stage binary register has state $s=(s_0,\\ldots,s_{n-1})$ and a Boolean function $h$ on $n-1$ bits. Its nonsingular characteristic function is\n$$\\begin{aligned}\nf(x_0,\\ldots,x_n)&=x_0+x_n\\\\\n&+h(x_1,\\ldots,x_{n-1}).\n\\end{aligned}$$\nThe next state is $T_f(s)=(s_1,\\ldots,s_{n-1},b)$, with $b=s_0+h(s_1,\\ldots,s_{n-1})$. Each step outputs $s_0$. The output sequence $a$ satisfies\n$$a_{t+n}=a_t+h(a_{t+1},\\ldots,a_{t+n-1}).$$\nAll additions are modulo two. Nonsingularity makes $T_f$ a permutation of the $2^n$ states. The family $\\mathcal G(f)$ contains the infinite output sequences from all initial states, with their starting positions retained.",
+        "references": [
+          {
+            "label": "Zhao et al., Decomposition of Cascade Connections of NFSRs",
+            "url": "https://doi.org/10.1109/TIT.2025.3592293",
+            "edition": "IEEE TIT 71(10), October 2025",
+            "locator": "Section II-B, p. 8032; register diagram, Fig. 1, p. 8031"
+          }
+        ]
+      },
+      {
+        "id": "cycles-and-periods",
+        "kind": "definition",
+        "title": "Cycle Structure and Least Output Period",
+        "body": "A state cycle is an orbit of $T_f$. Its length is the least positive $\\ell$ for which $T_f^\\ell(s)=s$. The output period is the least positive $\\ell$ with $a_{t+\\ell}=a_t$ for every $t\\ge0$. Under the register output convention above, the state at time $t$ is the consecutive word $(a_t,\\ldots,a_{t+n-1})$, so the state-cycle length and output period coincide. Characterizing the cycle structure includes the lengths and multiplicities of all cycles, not just the longest output period.",
+        "references": [
+          {
+            "label": "Zhao et al., Decomposition of Cascade Connections of NFSRs",
+            "url": "https://doi.org/10.1109/TIT.2025.3592293",
+            "edition": "IEEE TIT 71(10), October 2025",
+            "locator": "Introduction, pp. 8029–8030; recurrence and periodicity convention, Section II-B, p. 8032"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every nonsingular binary nonlinear feedback shift register (NFSR), characterize both its state-cycle structure and the periods of its generated output sequences. A complete theorem or effective algorithm must cover every admissible feedback function, beyond the special Galois, F-Ring, symmetric, and other restricted classes already studied."

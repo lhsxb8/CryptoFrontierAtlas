@@ -4,6 +4,38 @@
   "group_id": "guo-kafw-related-key-security",
   "title": "XOR-related-key security of five-round affine KAFw",
   "summary": "Determine whether every five-round key-alternating Feistel cipher with whitening is XOR-related-key secure under the source affine key-schedule condition.",
+  "context": {
+    "definitions": [
+      {
+        "id": "five-round-whitened-feistel",
+        "kind": "construction",
+        "title": "Five Rounds with One Shared Public Primitive",
+        "body": "The master key and each branch have $n$ bits. For the shared ideal primitive $f$ define\n$$\\Psi_\\gamma(L,R)=(R,L\\oplus f(\\gamma\\oplus R)).$$\nRound $i$ uses $\\gamma_i(k)=M_i k\\oplus C_i$. Affine whitening functions give $W_{\\rm in}(k)=w_0(k)\\Vert w_1(k)$ and $W_{\\rm out}(k)=w_2(k)\\Vert w_3(k)$. Encryption is\n$$\\begin{aligned}\nE_k(X)&=W_{\\rm out}(k)\\oplus\\\\\n&\\quad(\\Psi_{\\gamma_5(k)}\\circ\\cdots\\circ\\Psi_{\\gamma_1(k)})\\\\\n&\\qquad(X\\oplus W_{\\rm in}(k)).\n\\end{aligned}$$\nThe same primitive is reused across rounds; round keys are affine functions of one key, not independent random keys.",
+        "references": [
+          {
+            "label": "Chun Guo, Understanding the Related-Key Security of Feistel Ciphers From a Provable Perspective",
+            "url": "https://doi.org/10.1109/TIT.2019.2903796",
+            "edition": "TIT 65(8), August 2019; inspected primary text",
+            "locator": "Construction and affine schedules, pp. 5264–5265"
+          }
+        ]
+      },
+      {
+        "id": "xor-related-key-obstruction",
+        "kind": "definition",
+        "title": "Related-Key Queries and the End-Round Matrix Condition",
+        "body": "The attacker queries encryption and decryption under $k\\oplus\\Delta$ for chosen offsets $\\Delta$, together with the public primitive. The ideal comparison uses independent $2n$-bit permutations for distinct offsets. The exhibited five-round attack needs a nonzero offset with $M_1\\Delta=M_5\\Delta$. Its absence is\n$$\\ker(M_1\\oplus M_5)=\\{0\\}.$$\nThe source conjectures security without this obstruction and leaves the proof open. This condition alone must not be promoted to a proved sufficient theorem for arbitrary whitening and middle-round schedules; a complete set of five-round schedule hypotheses remains to be specified.",
+        "references": [
+          {
+            "label": "Chun Guo, Understanding the Related-Key Security of Feistel Ciphers From a Provable Perspective",
+            "url": "https://doi.org/10.1109/TIT.2019.2903796",
+            "edition": "TIT 65(8), August 2019; inspected primary text",
+            "locator": "Related-key experiment, pp. 5265–5266; five-round discussion after Theorem 4, p. 5272"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let a five-round key-alternating Feistel cipher with whitening (KAFw) use the affine whitening and round-key maps defined in the source. In the source XOR-induced related-key strong-PRP experiment, is the construction secure for every such schedule satisfying $M_1\\Delta \\ne M_5\\Delta$ for every nonzero $\\Delta$ (equivalently, $\\ker(M_1-M_5)=\\{0\\}$)? A compatible attack would refute the conjecture."

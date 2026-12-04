@@ -4,9 +4,69 @@
   "group_id": "yuan-li-zeng-periodic-nonlinear-complexity",
   "title": "Shift-maximum equality for periodic nonlinear complexity",
   "summary": "Determine whether the source's added-term threshold forces an exact maximum nonlinear complexity over all circular shifts of a representative sequence.",
+  "context": {
+    "setup": [
+      {
+        "id": "finite-and-periodic-nonlinear-complexity",
+        "kind": "definition",
+        "title": "Finite Words and Their Periodic Extensions",
+        "body": "For a binary word $s=(s_0,\\ldots,s_{n-1})$, $\\operatorname{nlc}(s)$ is the shortest feedback-register length $L$ for which some Boolean feedback function $g:\\mathbb F_2^L\\to\\mathbb F_2$ satisfies\n$$s_{j+L}=g(s_j,\\ldots,s_{j+L-1})$$\nat all positions wholly contained in the finite word. Constant words have complexity zero. For the infinite periodic extension $s^\\infty$, the same condition must hold at every position, including across period boundaries. These two complexities may differ.\n\nAn aperiodic length-$n$ word is not a concatenation of copies of a shorter word whose length divides $n$; its infinite repetition has least period $n$. The right circular shift is $R(s)=(s_{n-1},s_0,\\ldots,s_{n-2})$, and $R^i$ means $i$ repetitions of that operation. Finite-word complexity can change with $i$; periodic complexity cannot.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng–Helleseth–He, Further Investigations on Nonlinear Complexity of Periodic Binary Sequences",
+            "url": "https://doi.org/10.1109/TIT.2024.3394538",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5376–5391",
+            "locator": "Section II, Definition 1 and Lemmas 1–3, p. 5378"
+          }
+        ]
+      },
+      {
+        "id": "companion-prefix-family",
+        "kind": "construction",
+        "title": "A Repeated Prefix with One Flipped Successor",
+        "body": "Choose integers $1\\le c<n$ and $1\\le d\\le\\min\\{n-c,\\lfloor n/2\\rfloor\\}$. Start with an aperiodic binary word $b=(b_0,\\ldots,b_{d-1})$ of length $d$. Define the first $c+d$ bits by\n$$\\begin{gathered}\ns_j=b_{j\\bmod d}\\\\\n(0\\le j<c+d-1),\\\\\ns_{c+d-1}=1+b_{(c+d-1)\\bmod d}.\n\\end{gathered}$$\nThe final addition is modulo two. Append $n-c-d$ bits, retaining only aperiodic length-$n$ words. The resulting set is $B(n,c,d)$; define $B(n,c)$ as its union over the allowed $d$.\n\nThe two length-$(c-1)$ strings starting at positions $0$ and $d$ agree, but their successors differ. When $c\\ge\\lfloor n/2\\rfloor$, every word in this set has finite nonlinear complexity $c$.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng–Helleseth–He, Further Investigations on Nonlinear Complexity of Periodic Binary Sequences",
+            "url": "https://doi.org/10.1109/TIT.2024.3394538",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5376–5391",
+            "locator": "Section III, equation (1), Corollary 1, Definition 2 and equations (2)–(3), pp. 5378–5379"
+          }
+        ]
+      },
+      {
+        "id": "added-terms-and-shift-representatives",
+        "kind": "definition",
+        "title": "Added Terms and Maximal Representatives",
+        "body": "For $s\\in B(n,c,d)$, read its suffix backwards and compare it with the cyclic repetition of its first $d$ bits. The number $t=\\operatorname{add}(s)$ of consecutive matches is specified by\n$$\\begin{gathered}\ns_{n-1-j}=s_{(d-1-j)\\bmod d}\\\\\n(0\\le j<t),\\\\\ns_{n-1-t}\\ne s_{(d-1-t)\\bmod d}.\n\\end{gathered}$$\nIf the first comparison fails, $t=0$. For $c\\ge\\lfloor n/2\\rfloor$, the source proves $t\\le n-c-1$.\n\nLet $E(s)=\\{R^i(s):0\\le i<n\\}\\cap B(n,c)$. A representative is a member with largest $\\operatorname{add}$ among $E(s)$; all tied maximizers qualify. Let $R(n,c)$ be the set of these representatives and put $R(n,c,d)=R(n,c)\\cap B(n,c,d)$. The maximization of $\\operatorname{add}$ is over shifts remaining in $B(n,c)$, whereas the question maximizes finite complexity over all $n$ shifts.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng–Helleseth–He, Further Investigations on Nonlinear Complexity of Periodic Binary Sequences",
+            "url": "https://doi.org/10.1109/TIT.2024.3394538",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5376–5391",
+            "locator": "Section III, Definition 3 and Remark 1, pp. 5379–5380; Definition 4 and equation (8), p. 5381; zero-add convention in the Theorem 2 proof, p. 5384, and Theorem 3, p. 5385"
+          }
+        ]
+      },
+      {
+        "id": "shift-complexity-known-bound",
+        "kind": "proposition",
+        "title": "What Is Known Before the Unresolved Equality",
+        "body": "Let $s\\in R(n,c,d)$ with $c\\ge\\lfloor n/2\\rfloor$ and $t=\\operatorname{add}(s)$. Its periodic complexity is $c+t$. If $t\\le n-c-d$, then\n$$\\max_{0\\le i<n}\\operatorname{nlc}(R^i(s))=c+t.$$\nIf $t>n-c-d$, the source proves only\n$$n-d\\le\\max_{0\\le i<n}\\operatorname{nlc}(R^i(s))\\le c+t.$$\nThe question asks whether the lower bound in this second regime is always exact. Numerical checks reported for $n\\le30$ are evidence for the conjecture, not its proof.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng–Helleseth–He, Further Investigations on Nonlinear Complexity of Periodic Binary Sequences",
+            "url": "https://doi.org/10.1109/TIT.2024.3394538",
+            "edition": "IEEE Transactions on Information Theory 70(7), July 2024, pp. 5376–5391",
+            "locator": "Section IV, Theorem 2, p. 5383, and Corollary 2, p. 5384; Open Problem 1, p. 5385"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $s_n\\in R(n,c,d)$ be an aperiodic representative binary sequence with $c\\ge\\lfloor n/2\\rfloor$ and $\\operatorname{add}(s_n)=t$. If $t>n-c-d$, must $$\\max_{0\\le i<n}\\operatorname{nlc}(R_i(s_n))=n-d?$$ Prove the implication for every admissible $(n,c,d,t,s_n)$, or give a fully specified counterexample satisfying all source definitions and parameter constraints."
+    "body": "Let $s\\in R(n,c,d)$ be a representative as defined above, with $c\\ge\\lfloor n/2\\rfloor$ and $t=\\operatorname{add}(s)>n-c-d$. Must\n$$\\max_{0\\le i<n}\\operatorname{nlc}(R^i(s))=n-d?$$\nThe maximum uses the complexity of each finite length-$n$ shifted word, not its infinite periodic extension. Prove the implication for every admissible parameter choice or give a fully specified counterexample."
   },
   "scope": {
     "domain": "Periodic binary sequences and nonlinear feedback shift-register complexity",

@@ -16,10 +16,12 @@
       "The adversary may query the cipher and public permutation adaptively in both directions"
     ],
     "parameters": [
-      "fixed round count r>2",
-      "block length n",
-      "one-master-key schedule gamma",
-      "adaptive query count"
+      "$n$: block length and entire master-key length in bits; $N=2^n$.",
+      "$r>2$: fixed number of calls to the same public permutation.",
+      "$\\gamma=(\\gamma_0,\\ldots,\\gamma_r)$: public deterministic maps deriving every round key from the one master key.",
+      "$q_e$: total adaptive cipher encryption/decryption queries.",
+      "$q_p$: total adaptive direct/inverse queries to the public permutation.",
+      "$\\widetilde O$: the source suppresses factors polynomial in $n$ (polylogarithmic in $N$); the target is a query bound, not a runtime bound."
     ],
     "unresolved_remainder": "Later proofs attain the target for three rounds and then arbitrary rounds with one reused permutation but independent random round keys. Conditions deriving every round key from a single n-bit master key while retaining the target for every r>2 remain unknown."
   },
@@ -112,5 +114,36 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "emsp-construction",
+        "title": "One Permutation, One Master Key",
+        "body": "Sample a public uniform random permutation $P$ on $\\{0,1\\}^n$ and an independent uniform secret key $k\\in\\{0,1\\}^n$. For public deterministic maps $\\gamma_i:\\{0,1\\}^n\\to\\{0,1\\}^n$, define$$\\begin{aligned}x_0&=x\\oplus\\gamma_0(k),\\\\x_i&=P(x_{i-1})\\oplus\\gamma_i(k).\\end{aligned}$$Apply the recurrence for $1\\le i\\le r$.\nThen $\\operatorname{EMSP}_k^P(x)=x_r$. All $r+1$ round keys come from the same $n$-bit key, and the same permutation is reused in every round. Finding sufficient conditions on $\\gamma$ is part of the question; linearity or the two-round good-schedule conditions are not assumed for all $r$.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "§2.2, pp. 11–12; Open Questions, p. 10"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "emsp-experiment",
+        "title": "Query-security model",
+        "body": "A computationally unbounded adversary distinguishes $(\\operatorname{EMSP}_k^P,P)$ from $(R,P)$, where $R$ and $P$ are independent uniformly random permutations on $\\{0,1\\}^n$. Both interfaces accept adaptive forward and inverse queries. The separate budgets $q_e$ and $q_p$ count cipher and public-permutation queries, respectively. Strong-PRP advantage is the maximum absolute difference of output-one probabilities in the two experiments; it is not key-recovery probability.",
+        "references": [
+          {
+            "label": "Chen–Lampe–Lee–Seurin–Steinberger, Minimizing the Two-Round Even-Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "Revised full version, December 18, 2014",
+            "locator": "§2.3, pp. 12–13"
+          }
+        ]
+      }
+    ]
   }
 }

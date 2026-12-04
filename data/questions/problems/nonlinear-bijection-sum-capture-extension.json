@@ -81,5 +81,37 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "definitions": [
+      {
+        "id": "adaptive-sum-capture",
+        "kind": "definition",
+        "title": "Adaptive Permutation Transcript and Sum Capture",
+        "body": "Let $N=2^n$ and $9n\\le q\\le N/2$. Fix a bijection $\\Gamma:\\{0,1\\}^n\\to\\{0,1\\}^n$ independently of a uniform permutation $P$ and of the random coins $\\omega$ of an algorithm $A$. The algorithm makes exactly $q$ adaptive forward or inverse queries to $P$, producing distinct query–answer pairs\n$$Q=((x_1,y_1),\\ldots,(x_q,y_q)),\\qquad P(x_i)=y_i.$$\nFor arbitrary subsets $U,V\\subseteq\\{0,1\\}^n$, define\n$$\\begin{aligned}\n&\\mu_\\Gamma(Q,U,V)=\\\\\n&\\quad\\#\\{((x,y),u,v)\\in Q\\times U\\times V:\\\\\n&\\qquad x\\oplus u=\\Gamma(y\\oplus v)\\}.\n\\end{aligned}$$\nThe event below quantifies over all $U,V$ after the transcript is known; it does not assume that they were fixed before the queries.",
+        "references": [
+          {
+            "label": "Chen et al., Minimizing the Two-Round Even–Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "ePrint 2014/443, revised full version, 18 December 2014",
+            "locator": "Section 3, Theorem 1, p. 16"
+          }
+        ]
+      },
+      {
+        "id": "linear-sum-capture-bound",
+        "kind": "definition",
+        "title": "The Printed Comparison Threshold",
+        "body": "With $N=2^n$, the threshold appearing in the revised 2014 source is\n$$\\begin{aligned}\nT_q(U,V)&=\\frac{q|U||V|}{N}\n +\\frac{2q^2\\sqrt{|U||V|}}{N}\\\\\n&\\quad+3\\sqrt{nq|U||V|}.\n\\end{aligned}$$\nThe printed statement uses the event $\\exists U,V:\\mu_\\Gamma(Q,U,V)\\ge T_q(U,V)$ and failure bound $2/N$. Its empty-set boundary needs clarification: if either set is empty, both sides of the event's inequality are zero, so the event occurs. No nonempty-set convention or change from $\\ge$ to $>$ has been silently adopted here. This is the recorded comparison formula, not an assertion of the literal all-subsets bound.",
+        "references": [
+          {
+            "label": "Chen et al., Minimizing the Two-Round Even–Mansour Cipher",
+            "url": "https://eprint.iacr.org/2014/443",
+            "edition": "ePrint 2014/443, revised full version, 18 December 2014",
+            "locator": "Section 3, Theorem 1, p. 16; Section 1, Open Questions, p. 10"
+          }
+        ]
+      }
+    ]
   }
 }

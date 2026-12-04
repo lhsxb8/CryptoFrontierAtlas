@@ -2,11 +2,11 @@
   "schema_version": "0.2.0",
   "id": "li-kaleyski-theorem-9-odd-walsh-spectrum",
   "group_id": "li-kaleyski-trivariate-apn-open-questions",
-  "title": "Odd-dimensional Walsh spectrum of the Li-Kaleyski Theorem 9 family",
-  "summary": "Determine the exact Walsh spectrum of every odd-dimensional APN member of the Li-Kaleyski Theorem 9 family.",
+  "title": "Odd-dimensional Walsh spectrum of the second Li–Kaleyski family",
+  "summary": "Determine the exact Walsh spectrum of every odd-dimensional APN member of the second Li–Kaleyski family.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $q=2^i$, let $F^{(9)}_{i,m}:\\mathbb F_{2^m}^3\\to\\mathbb F_{2^m}^3$ be $F^{(9)}_{i,m}(x,y,z)=(x^{q+1}+xy^q+yz^q,\\ xy^q+z^{q+1},\\ x^qz+y^{q+1}+y^qz)$, under the admissibility and APN hypotheses of source Theorem 9 with $m$ odd. Determine and prove its complete extended Walsh spectrum for every admissible pair $(i,m)$. In particular, prove the computationally observed Gold-like spectrum throughout the family, or identify and prove every exceptional spectrum."
+    "body": "Determine and prove the complete Walsh spectrum, with multiplicities, of the second-family function $F^{(9)}_{i,m}$ for every admissible pair $(i,m)$ with $m$ odd. Use the convention above to give its extended absolute spectrum as well. Prove the observed Gold-like pattern throughout the admitted family, or identify and prove every exceptional spectrum."
   },
   "scope": {
     "domain": "Walsh spectra of the fixed odd-dimensional Theorem 9 trivariate APN family",
@@ -106,5 +106,54 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "trivariate-family-nine",
+        "kind": "construction",
+        "title": "Second Trivariate Family",
+        "body": "Let $i,m$ be positive integers with $\\gcd(i,m)=1$, put $q=2^i$, and set $K=\\mathbb F_{2^m}$ and $V=K^3\\cong\\mathbb F_2^{3m}$. Define $F^{(9)}_{i,m}=(f_1,f_2,f_3)$ by\n$$\\begin{aligned}\nf_1(x,y,z)&=x^{q+1}+xy^q+yz^q,\\\\\nf_2(x,y,z)&=xy^q+z^{q+1},\\\\\nf_3(x,y,z)&=x^qz+y^{q+1}+y^qz.\n\\end{aligned}$$\nThe APN family used here also requires all the root exclusions stated below. The symbol $q$ specifies the Frobenius exponent; the coordinate field is $K$, not generally $\\mathbb F_q$. In this question $m$ is odd, so the total binary dimension $n=3m$ is odd.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 9, p. 1445"
+          }
+        ]
+      },
+      {
+        "id": "second-family-admissibility",
+        "kind": "theorem",
+        "title": "Second-Family Root Exclusions",
+        "body": "Each of the following three polynomials must have no root in $K$:\n$$\\begin{aligned}\nC_3(X)&=X^{q^2+q+1}+X^{q+1}+X^q+X+1,\\\\\nA_2(X)&=X^{q^2+q+1}+X^{q^2}+1,\\\\\nA_1(X)&=X^{q^2+q+1}+X+1.\n\\end{aligned}$$\nIn addition, the polynomial\n$$\\begin{aligned}\nP_{11}(X,Y)&=X^{q^2+q+1}+X^{q+1}Y^{q^2}+XY^q\\\\\n&\\quad+X^qY^{q^2}+X^{q^2}Y+X^{q^2}\\\\\n&\\quad+Y^{q^2+q+1}+Y^{q^2+1}\\\\\n&\\quad+Y^{q^2+q}+Y^{q^2}+1.\n\\end{aligned}$$\nmust have no zero $(X,Y)\\in K^2$. Here $K^2$ is the Cartesian square, not a field extension. With these conditions, the source proves differential uniformity $2^{\\gcd(i,m)}$; for the imposed $\\gcd(i,m)=1$, the function is APN. The conjectured criterion $\\gcd(m,7)=1$ does not replace the bivariate root exclusion.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Theorem 9, p. 1445; Conjecture 11, p. 1448"
+          }
+        ]
+      },
+      {
+        "id": "vectorial-walsh-spectrum",
+        "kind": "definition",
+        "title": "Vectorial Walsh Spectrum",
+        "body": "Write $\\operatorname{Tr}_1^m(z)=\\sum_{j=0}^{m-1}z^{2^j}$. For $a,x\\in V$, use the binary pairing\n$$\\langle a,x\\rangle=\\operatorname{Tr}_1^m(a_1x_1+a_2x_2+a_3x_3).$$\nDefine\n$$W_F(a,b)=\\sum_{x\\in V}(-1)^{\\langle a,x\\rangle+\\langle b,F(x)\\rangle}.$$\nRecord the signed Walsh values $W_F(a,b)$ and their multiplicities for all $a\\in V$ and all nonzero $b\\in V$. Their absolute-value multiset is the extended absolute Walsh spectrum. This states the convention used here; a complete spectrum retains multiplicities, not only the set of attained magnitudes. In odd dimension $n=3m$, the phrase Gold-like refers to absolute support $\\{0,2^{(n+1)/2}\\}$. The target retains both alternatives: prove the observed pattern throughout the admitted family, or determine and prove the exceptional spectra.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Section II, pp. 1437–1439; Remark 13, p. 1448"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn"
+    ]
   }
 }

@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "id": "svp-dbbpw2026-lemma-4-7",
+  "title": "Fixed-Genus SVP Worst-to-Average Reduction",
+  "method": "kneser-walk-worst-to-average-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Under GRH, one average-case $\\gamma$-SVP oracle call within a fixed special genus yields a worst-case $p^2\\gamma$-SVP solution, with expected polynomial non-oracle overhead and success at least $\\beta-\\varepsilon$. The norm is relative to $\\lambda_1$, not to the determinant.",
+  "presentation": {
+    "title": "Fixed-Genus SVP Worst-to-Average Reduction",
+    "conditions": [
+      "Fixed module rank $r\\ge2$, cyclotomic CM field, integral Hermitian lattice; GRH.",
+      "Same special genus; $\\gamma\\mapsto p^2\\gamma$, where $p$ depends on the covolume and $\\varepsilon$."
+    ],
+    "guarantee": "Return $pv\\in\\Lambda\\setminus\\{0\\}$ with $\\|pv\\|\\le p^2\\gamma\\lambda_1(\\Lambda)$.",
+    "evidence": [
+      {
+        "source_id": "deboer-bombar-page-vanwoerden2026-special-genera",
+        "locator": "PDF p. 10, Definition 2.10: inverse-automorphism mass distribution. PDF pp. 11-13, Section 2.5 and Definition 2.15: norm, covolume, finite representation and representative distribution. PDF pp. 17-19, Algorithm 2, Lemma 3.6 and Theorem 3.9: coupled p/epsilon/determinant dependence and expected prime selection. PDF p. 20, Section 4 conventions and Theorem 4.2: one oracle call and input-size complexity. PDF pp. 21-22, Theorem 4.2 table, Definition 4.5 and Lemma 4.7: squared approximation loss and output mapping. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "svp",
+    "input_class": "module_lattice",
+    "description": "Average-case $\\gamma$-SVP oracle on representatives sampled from $\\mathcal D(H(G(\\Lambda)))$, in the traced positive-definite Hermitian Euclidean norm. Its output is one nonzero short vector.",
+    "parameters": [
+      {
+        "name": "d",
+        "meaning": "Cyclotomic field degree",
+        "domain": "$K=\\mathbb Q(\\zeta_M)$ is a cyclotomic CM field with $[K:\\mathbb Q]=d$.",
+        "value": "d"
+      },
+      {
+        "name": "r",
+        "meaning": "Fixed module rank",
+        "domain": "Fixed integer $r\\ge2$; integral positive-definite Hermitian $\\mathcal O_K$-lattice $\\Lambda$.",
+        "value": "r"
+      },
+      {
+        "name": "n",
+        "meaning": "Underlying integer lattice rank",
+        "domain": "$n=rd$.",
+        "value": "rd"
+      },
+      {
+        "name": "detLambda",
+        "meaning": "Euclidean lattice covolume",
+        "domain": "$\\det_{\\mathbb Q}(\\Lambda)$ for the traced Hermitian norm.",
+        "value": "det_Q(Lambda)"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Statistical-distance tolerance",
+        "domain": "$0<\\varepsilon<1$.",
+        "value": "epsilon"
+      },
+      {
+        "name": "beta",
+        "meaning": "Average-case oracle success",
+        "domain": "$0\\le\\beta\\le1$; the lower bound is positive when $\\beta>\\varepsilon$.",
+        "value": "beta"
+      },
+      {
+        "name": "p",
+        "meaning": "Totally split walk prime",
+        "domain": "$p=\\operatorname{poly}(d)\\det_{\\mathbb Q}(\\Lambda)^{O_r(1)/n}(1/\\varepsilon)^{2/d}$, totally split and coprime to $2\\det_{\\mathbb Q}(\\Lambda)^2$; Algorithm 2 uses auxiliary $Q=1$.",
+        "value": "p"
+      },
+      {
+        "name": "gamma",
+        "meaning": "Oracle approximation factor",
+        "domain": "$\\gamma\\ge1$.",
+        "value": "gamma"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "conditional",
+    "input_access": "public_lattice_basis",
+    "assumptions": [
+      "GRH, used for expected-efficient totally split prime selection; module rank is fixed, and hidden constants depend on it.",
+      "The same special genus $G(\\Lambda)$ is preserved. Its mass distribution weights each isometry class inversely to $|\\operatorname{Aut}(\\Lambda')|$, not uniformly over classes.",
+      "The average-case oracle receives a representative from the efficiently randomized distribution $\\mathcal D(H(G))$ of Definition 2.15 and Remark 4.3. This is not an arbitrary or q-ary module-lattice distribution."
+    ],
+    "auxiliary_information": [
+      "One average-case $\\gamma$-SVP solver call with success $\\beta$ over the source-defined distribution."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}_r(\\text{input bits},\\log(1/\\varepsilon))$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Expected polynomial non-oracle overhead, including prime selection; excludes the runtime of the average-case solver."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate memory bound for the complete selected reduction is stated."
+    },
+    "oracle_calls": {
+      "status": "reported",
+      "reported": "1",
+      "unit": "average-case-solver-calls",
+      "log2": 0,
+      "qualifier": "exact",
+      "note": "One oracle call, not an inverse-success amplified count."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "solve-original-worst-case-p-squared-gamma-svp",
+    "value": null,
+    "expression": "$\\Pr[\\mathrm{success}]\\ge\\beta-\\varepsilon$",
+    "basis": "source_proof",
+    "description": "The average-case oracle succeeds with probability beta; the statistical-distance argument loses at most epsilon. This is a lower bound, not certainty, and is nontrivial only when beta exceeds epsilon.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "PDF p. 10, Definition 2.10: inverse-automorphism mass distribution. PDF pp. 11-13, Section 2.5 and Definition 2.15: norm, covolume, finite representation and representative distribution. PDF pp. 17-19, Algorithm 2, Lemma 3.6 and Theorem 3.9: coupled p/epsilon/determinant dependence and expected prime selection. PDF p. 20, Section 4 conventions and Theorem 4.2: one oracle call and input-size complexity. PDF pp. 21-22, Theorem 4.2 table, Definition 4.5 and Lemma 4.7: squared approximation loss and output mapping. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10."
+    }
+  },
+  "reduction": {
+    "from": {
+      "problem_id": "svp",
+      "variant": "Worst-case p²γ-SVP",
+      "parameters": "Any integral Hermitian $\\Lambda$ in the fixed special genus, approximation $p^2\\gamma$."
+    },
+    "to": {
+      "problem_id": "svp",
+      "variant": "Average-case γ-SVP in the same special genus",
+      "parameters": "Representative distributed as $\\mathcal D(H(G))$; approximation $\\gamma$."
+    },
+    "oracle_model": "Run the Kneser walk, call the average-case solver once on the resulting lattice, and return p times its vector.",
+    "guarantee": "Return $pv\\in\\Lambda\\setminus\\{0\\}$ with $\\|pv\\|\\le p^2\\gamma\\lambda_1(\\Lambda)$."
+  },
+  "evidence": [
+    {
+      "source_id": "deboer-bombar-page-vanwoerden2026-special-genera",
+      "locator": "PDF p. 10, Definition 2.10: inverse-automorphism mass distribution. PDF pp. 11-13, Section 2.5 and Definition 2.15: norm, covolume, finite representation and representative distribution. PDF pp. 17-19, Algorithm 2, Lemma 3.6 and Theorem 3.9: coupled p/epsilon/determinant dependence and expected prime selection. PDF p. 20, Section 4 conventions and Theorem 4.2: one oracle call and input-size complexity. PDF pp. 21-22, Theorem 4.2 table, Definition 4.5 and Lemma 4.7: squared approximation loss and output mapping. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Selected ordinary-SVP or search-BDD statement, mapping proof and shared distribution conventions; not a complete-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "An oracle reduction, not a polynomial-time direct solver. The full solver runtime and memory are not supplied.",
+    "The selected rows do not establish SIVP, Hermite-SVP, Hermite-CVP, distinguishing BDD or discrete Gaussian sampling results under the current problem definitions."
+  ],
+  "related_result_ids": [
+    "bdd-dbbpw2026-lemma-4-12",
+    "sivp-dbptw2025-theorem-1"
+  ]
+}

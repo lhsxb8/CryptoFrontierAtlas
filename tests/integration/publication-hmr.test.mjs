@@ -88,6 +88,17 @@ test('real HMR fails closed on policy, schema and validator edits, hides diagnos
   await change(implementation, original, 'full-reload');
   assert.equal((await get('cryptanalysis-data')).status, 200);
 
+  const contextFile = 'schemas/questions/context.schema.json';
+  const contextSchema = JSON.parse(readFileSync(join(root, contextFile), 'utf8'));
+  contextSchema.properties.curator_message = {type: 'string'};
+  await change(contextFile, json(contextSchema), 'error');
+  await unavailable('cryptanalysis-data');
+  await unavailable('primitive-catalog');
+  policy.documents['question-context'].internal.push('/curator_message');
+  await change(policyFile, json(policy), 'full-reload');
+  assert.equal((await get('cryptanalysis-data')).status, 200);
+  assert.equal((await get('primitive-catalog')).status, 200);
+
   await change('data/primitives/catalog.json', json({...catalog, curator_message: 'SYNTHETIC_PRIVATE_ERROR_DETAIL'}),
     'error', 'atlas-public-primitive-catalog');
   await unavailable('primitive-catalog');

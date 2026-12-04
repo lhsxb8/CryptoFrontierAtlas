@@ -4,6 +4,38 @@
   "group_id": "aes-kiasu-key-collision-open-problem",
   "title": "Full-round fixed-target key collisions for AES",
   "summary": "Determine whether full-round AES-128, AES-192, or AES-256 admits a sub-birthday fixed-zero-plaintext key collision attack.",
+  "context": {
+    "setup": [
+      {
+        "id": "fixed-input-key-map",
+        "kind": "definition",
+        "title": "Collisions in the Key-to-Ciphertext Map",
+        "body": "For each AES key length $\\ell\\in\\{128,192,256\\}$, fix the 128-bit plaintext to zero and define\n$$\\begin{gathered}H_\\ell:\\{0,1\\}^{\\ell}\\to\\{0,1\\}^{128},\\\\ H_\\ell(k)=\\operatorname{AES}_k(0^{128}).\\end{gathered}$$\nThe attacker chooses both distinct keys $k_1,k_2$ and seeks $H_\\ell(k_1)=H_\\ell(k_2)$. The common output is free: “fixed target” here refers to the fixed plaintext, not a prescribed ciphertext. All rounds of the selected AES instance are included. This is a chosen-key collision task, not recovery of an unknown encryption key.",
+        "references": [
+          {
+            "label": "Albertini et al., How to Abuse and Fix Authenticated Encryption Without Key Commitment",
+            "url": "https://eprint.iacr.org/archive/2020/1456/1605779149.pdf",
+            "edition": "IACR ePrint 2020/1456, November 19, 2020; inspected primary text",
+            "locator": "Section 5.3, Assumptions on the Underlying Primitives, p. 11"
+          }
+        ]
+      },
+      {
+        "id": "birthday-and-key-commitment",
+        "kind": "definition",
+        "title": "The Birthday Benchmark in the Padding-Fix Setting",
+        "body": "For an ideal 128-bit-output map, generic collision search has birthday-scale cost about $2^{64}$ evaluations. That is the comparison benchmark in this question. In key commitment, the adversary is allowed to choose competing keys; ordinary pseudorandomness under one hidden random key does not settle this chosen-key property. The source raises the fixed-zero collision task while analyzing its AES-GCM padding fix. A collision on fewer rounds, or one obtained by choosing a different plaintext, has a different success condition.",
+        "references": [
+          {
+            "label": "Albertini et al., How to Abuse and Fix Authenticated Encryption Without Key Commitment",
+            "url": "https://eprint.iacr.org/archive/2020/1456/1605779149.pdf",
+            "edition": "IACR ePrint 2020/1456, November 19, 2020; inspected primary text",
+            "locator": "Section 5.3, pp. 10–11"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each $\\ell\\in\\{128,192,256\\}$, decide whether there are distinct AES-$\\ell$ keys $k_1,k_2$ such that $\\operatorname{AES}_{k_1}(0)=\\operatorname{AES}_{k_2}(0)$ using fewer than approximately $2^{64}$ trials in the AES-GCM padding-fix key-commitment setting. A reduced-round or free-target collision does not settle the full-round fixed-zero-plaintext question."

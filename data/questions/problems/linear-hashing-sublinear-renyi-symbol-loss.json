@@ -4,9 +4,57 @@
   "group_id": "pathegama-barg-linear-code-hashing-open-questions",
   "title": "Sublinear Renyi-order symbol loss for linear hashing",
   "summary": "Determine whether random linear-code hashing can extract a source's Renyi entropy with symbol loss sublinear in the Renyi order.",
+  "context": {
+    "setup": [
+      {
+        "id": "random-linear-syndrome",
+        "kind": "construction",
+        "title": "Random Linear Syndrome Hashing",
+        "body": "Fix a prime power $q$ and integers $1\\le m\\le n$. The source $Z$ has an arbitrary probability distribution on $\\mathbb F_q^n$. Independently of $Z$, choose $C$ uniformly among all $(n-m)$-dimensional linear subspaces of $\\mathbb F_q^n$.\n\nChoose a full-row-rank parity-check matrix $H$ with kernel $C$. Its hash output is $HZ\\in\\mathbb F_q^m$. Write $P_{HZ}$ for the output distribution with this selected code held fixed; $\\mathbb E_C$ then averages the stated quantity over codes. Different full-rank parity-check matrices for the same code only relabel output values. All logarithms and entropies here use base $q$, so entropy is measured in $q$-ary symbols.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Sections II-A–B, pp. 5810–5811; Section III, p. 5812"
+          }
+        ]
+      },
+      {
+        "id": "renyi-entropy-and-normalized-smoothness",
+        "kind": "definition",
+        "title": "Rényi Entropy and Normalized Smoothness",
+        "body": "For an integer $p\\ge2$, define\n$$H_p(Z)=\\frac{1}{1-p}\\log_q\\sum_z P_Z(z)^p.$$\nFor a real function $f$ on $\\mathbb F_q^m$, use the normalized norm\n$$\\|f\\|_p=\\left(q^{-m}\\sum_y|f(y)|^p\\right)^{1/p}.$$\nFor an output distribution $P$, its order-$p$ smoothness is\n$$\\Delta_p^{(m)}(P)=\\|q^mP\\|_p-1.$$\nUniform $P$ has smoothness zero. The source calls the hashing ensemble $(\\epsilon,p)$-uniform when\n$$\\mathbb E_C[\\Delta_p^{(m)}(P_{HZ})]\\le\\epsilon.$$\nThe norm uses uniform averaging over the output space; the subtraction of $1$ is outside the norm.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Section II-B, pp. 5810–5811; Section III, p. 5812"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "linear-order-loss-bound",
+        "kind": "proposition",
+        "title": "The Source’s Linear-in-Order Loss Bound",
+        "body": "For every integer $p\\ge2$, every $\\epsilon>0$ and every source in the preceding ensemble, Theorem 3 gives\n$$m\\le H_p(Z)-p-\\log_q(1/\\epsilon)$$\nas a sufficient condition for expected smoothness at most $\\epsilon$. The actual symbol loss is $H_p(Z)-m$. The question asks whether a sufficient loss can grow sublinearly in the Rényi order $p$, with $q$ and $\\epsilon$ fixed. Output length $m$ remains an integer.\n\nFor uniform $U_m$ on $\\mathbb F_q^m$, the associated divergence is\n$$D_p(P\\|U_m)=\\frac{p}{p-1}\\log_q\\|q^mP\\|_p.$$\nThis identity is pointwise in $P$; the ensemble criterion above averages smoothness over $C$.",
+        "references": [
+          {
+            "label": "Pathegama–Barg, Rényi Divergence Guarantees for Hashing With Linear Codes",
+            "url": "https://doi.org/10.1109/TIT.2025.3577765",
+            "edition": "IEEE TIT 71(8), August 2025",
+            "locator": "Theorem 3, p. 5812; Remark 4, pp. 5814–5815; Section II-B, Eq. (7), p. 5811"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $Z$ be an arbitrary random vector in $\\mathbb F_q^n$, let $p\\ge 2$ be an integer, and choose uniformly an $[n,n-m]_q$ linear code $C$ with parity-check matrix $H$. Determine whether, for fixed $\\epsilon>0$, the source's $(\\epsilon,p)$-uniformity condition $\\mathbb E_C[\\Delta_p^{(m)}(P_{HZ})]\\le\\epsilon$ can always be attained whenever $m\\le H_p(Z)-s(p,\\epsilon,q)$ with $s(p,\\epsilon,q)=o(p)$ as $p\\to\\infty$, or prove that such sublinear symbol loss is impossible."
+    "body": "For fixed prime-power $q$ and fixed $\\epsilon>0$, does there exist a sufficient loss function $L_q(p,\\epsilon)=o(p)$ as the integer order $p\\to\\infty$ such that\n$$m\\le H_p(Z)-L_q(p,\\epsilon)$$\nalways implies\n$$\\mathbb E_C[\\Delta_p^{(m)}(P_{HZ})]\\le\\epsilon$$\nfor the arbitrary-source random syndrome ensemble above? Establish such a bound uniformly in admissible $n,Z,m$, or prove that sublinear-in-$p$ sufficient loss is impossible."
   },
   "scope": {
     "domain": "Randomness extraction by random linear syndrome hashes under higher-order Renyi uniformity",

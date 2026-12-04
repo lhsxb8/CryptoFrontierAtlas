@@ -15,9 +15,12 @@
       "The adversary has adaptive chosen-plaintext and chosen-ciphertext access."
     ],
     "parameters": [
-      "$n$",
-      "integer $r>2$",
-      "adaptive query budget"
+      "$n$: block length in bits.",
+      "$r>2$: fixed number of independently keyed LRW layers.",
+      "$t\\in\\mathcal T$: public, attacker-chosen tweak shared across one query's rounds.",
+      "$q$: total adaptive encryption/decryption queries across all tweaks; no inner-permutation query budget is present.",
+      "$\\varepsilon$: AXU difference-probability bound; $\\varepsilon\\approx2^{-n}$ for the conjectured exponent.",
+      "$E$: underlying block cipher; concrete security includes its strong-PRP reduction term."
     ],
     "unresolved_remainder": "A later result gives roughly $2^{3n/4}$ security for the relevant cascaded LRW family, but the conjectured $2^{rn/(r+1)}$ frontier is not matched for every $r>2$."
   },
@@ -107,5 +110,36 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "clrw-construction",
+        "title": "Chained LRW",
+        "body": "Let $E:\\mathcal K\\times\\{0,1\\}^n\\to\\{0,1\\}^n$ be a block cipher. Independently choose cipher keys $k_i$ and functions $h_i$ from an $\\varepsilon$-AXU family $H$ of functions from $\\mathcal T$ to $\\{0,1\\}^n$. With one public tweak $t$, define$$\\begin{aligned}x_0&=x,\\\\x_i&=h_i(t)\\\\&\\quad\\oplus E_{k_i}\\bigl(x_{i-1}\\oplus h_i(t)\\bigr).\\end{aligned}$$Apply the recurrence for $1\\le i\\le r$.\nThe output is $x_r$. AXU means $\\Pr_{h\\leftarrow H}[h(t)\\oplus h(t')=a]\\le\\varepsilon$ for every distinct $t,t'$ and every $n$-bit $a$. Uniform output for each fixed tweak is not an additional requirement.",
+        "references": [
+          {
+            "label": "Lampe–Seurin, Tweakable Blockciphers with Asymptotically Optimal Security",
+            "url": "https://doi.org/10.1007/978-3-662-43933-3_8",
+            "edition": "FSE 2013 proceedings, published 2014",
+            "locator": "§2.1, p. 137; §2.3, pp. 138–139"
+          }
+        ],
+        "kind": "construction"
+      },
+      {
+        "id": "clrw-experiment",
+        "title": "Hidden inner permutations",
+        "body": "For the information-theoretic query bound, replace the $E_{k_i}$ by independent hidden random permutations. The adversary has only adaptive encryption/decryption access to the complete construction, with $q$ queries across all tweaks; it has no oracle for the inner permutations. Compare this with independent random permutations for each tweak. The round-dependent exponent assumes $\\varepsilon\\approx2^{-n}$. For a concrete block cipher, the hybrid reduction additionally accounts for its strong-PRP advantage (distinguishing $E_k$ from a random permutation with forward/inverse access).",
+        "references": [
+          {
+            "label": "Lampe–Seurin, Tweakable Blockciphers with Asymptotically Optimal Security",
+            "url": "https://doi.org/10.1007/978-3-662-43933-3_8",
+            "edition": "FSE 2013 proceedings, published 2014",
+            "locator": "§2.1, p. 137; §2.3, pp. 138–139; Lemma 2, p. 140"
+          }
+        ]
+      }
+    ]
   }
 }

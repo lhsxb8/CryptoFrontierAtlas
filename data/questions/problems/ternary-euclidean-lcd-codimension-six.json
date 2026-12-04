@@ -4,6 +4,68 @@
   "group_id": "araya-lcd-large-dimension-exceptions",
   "title": "Ternary codimension-six LCD distance-four exceptions",
   "summary": "Decide whether ternary Euclidean LCD codes of codimension six and minimum distance four exist at each of six residual lengths.",
+  "context": {
+    "setup": [
+      {
+        "id": "linear-code-distance",
+        "kind": "definition",
+        "title": "Code Length, Dimension and Minimum Distance",
+        "body": "A linear $[n,k]$ code over $\\mathbb F_q$ is a $k$-dimensional subspace $C$ of $\\mathbb F_q^n$. The Hamming weight $\\operatorname{wt}(c)$ counts the nonzero coordinates of $c$, and\n$$d(C)=\\min_{c\\in C\\setminus\\{0\\}}\\operatorname{wt}(c).$$\nThe notation $[n,k,d]$ specifies $d(C)=d$. The codimension is $n-k$, not the minimum distance.",
+        "references": [
+          {
+            "label": "Araya–Harada–Ishizuka–Tanaka, Minimum Weights of LCD Codes",
+            "url": "https://doi.org/10.1109/TIT.2024.3483218",
+            "edition": "IEEE TIT 70(12), December 2024",
+            "locator": "Section II-A, p. 8759"
+          }
+        ]
+      },
+      {
+        "id": "euclidean-lcd",
+        "kind": "definition",
+        "title": "Euclidean Complementary Duality",
+        "body": "For $x,y\\in\\mathbb F_q^n$, use the inner product $x\\cdot y=\\sum_{i=1}^n x_i y_i$. The Euclidean dual $C^\\perp$ consists of all $y$ such that $x\\cdot y=0$ for every $x\\in C$.\nThe code is Euclidean LCD (linear complementary dual) when $C\\cap C^\\perp=\\{0\\}$. Write $d_q^E(n,k)$ for the largest minimum distance among these codes. Here $q=2$ means binary and $q=3$ means ternary.",
+        "references": [
+          {
+            "label": "Araya–Harada–Ishizuka–Tanaka, Minimum Weights of LCD Codes",
+            "url": "https://doi.org/10.1109/TIT.2024.3483218",
+            "edition": "IEEE TIT 70(12), December 2024",
+            "locator": "Sections II-A–C, pp. 8759–8760; Section II-F, pp. 8760–8761"
+          }
+        ]
+      },
+      {
+        "id": "distance-three-or-four",
+        "kind": "proposition",
+        "title": "The 2024 Distance-Three/Four Boundary",
+        "body": "For $51\\le n\\le56$, the 2024 paper establishes\n$$3\\le d_3^E(n,n-6)\\le4.$$\nThus a length contributes the value four exactly when an LCD code with parameters $[n,n-6,4]$ exists; otherwise the optimum is three. This is the original boundary. The Remaining Cases and Progress sections record subsequent claims.",
+        "references": [
+          {
+            "label": "Araya–Harada–Ishizuka–Tanaka, Minimum Weights of LCD Codes",
+            "url": "https://doi.org/10.1109/TIT.2024.3483218",
+            "edition": "IEEE TIT 70(12), December 2024",
+            "locator": "Theorem 25 and Remark 26, p. 8766"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "euclidean-generator-test",
+        "kind": "proposition",
+        "title": "A Generator-Matrix Test for LCD",
+        "body": "Let the rows of a full-row-rank $k\\times n$ matrix $G$ generate $C$. Then $C$ is Euclidean LCD if and only if $GG^T$ is nonsingular over $\\mathbb F_q$. A candidate distance-four code must satisfy this test as well as the distance requirement.",
+        "references": [
+          {
+            "label": "Araya–Harada–Ishizuka–Tanaka, Minimum Weights of LCD Codes",
+            "url": "https://doi.org/10.1109/TIT.2024.3483218",
+            "edition": "IEEE TIT 70(12), December 2024",
+            "locator": "Lemma 4, p. 8760"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every $n\\in\\{51,52,53,54,55,56\\}$, decide whether a ternary Euclidean LCD code with parameters $[n,n-6,4]$ exists. Equivalently, determine whether $d_3^E(n,n-6)=4$ or $d_3^E(n,n-6)=3$ for each of these six lengths."

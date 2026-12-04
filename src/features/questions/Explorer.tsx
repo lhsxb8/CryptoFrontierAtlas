@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import { areaLabels, areaOf, domainOf, problems, researchTopicCategories, taxonomyPath } from './data';
 import type { Problem } from './data';
+import {contextSearchText} from './context';
+import {QuestionSetup, QuestionDefinitions} from './QuestionContext';
 
 type Status = Problem['status']['public_mathematical_status'];
 
@@ -249,6 +251,8 @@ function ProblemExplorer({ problemId, searchParams, onParamsChange }: ProblemExp
           problem.title,
           problem.summary,
           problem.formal_statement.body,
+          contextSearchText(problem.context),
+          ...problem.scope.parameters,
           ...classifications.flatMap((item) => [item.area, item.domain, item.leaf]),
           problem.classification.tags.join(' '),
           ...problem.source.citations.map((citation) => citation.label),
@@ -447,7 +451,7 @@ function ProblemExplorer({ problemId, searchParams, onParamsChange }: ProblemExp
                 <a className="record-row" href={questionHref(problem.id)} data-record-id={problem.id} aria-labelledby={`title-${problem.id}`} key={problem.id} onClick={(event) => openProblem(event, problem.id)}>
                   <span className="record-index" aria-hidden="true">{String(pageStart + index + 1).padStart(2, '0')}</span>
                   <span className="record-main">
-                    <strong id={`title-${problem.id}`}>{problem.title}</strong>
+                    <strong id={`title-${problem.id}`}><MathText text={problem.title} /></strong>
                     <span className="record-topline">
                       <span className={`status-pill ${statusTone[problem.status.public_mathematical_status]}`}><span />{statusLabels[problem.status.public_mathematical_status]}</span>
                       <span className="record-category">{taxonomyPath(problem.classification.primary).leaf}</span>
@@ -534,7 +538,7 @@ function Detail({ problem, questionHref, onNavigate }: {
       <div className="detail-topbar"><a className="back-button" href={questionHref()}><ArrowLeft size={16} /> Back to questions</a><time dateTime={problem.status.last_reviewed}>Reviewed {problem.status.last_reviewed}</time></div>
       <div className="detail-heading">
         <div className="record-topline"><span className={`status-pill ${statusTone[problem.status.public_mathematical_status]}`}><span />{statusLabels[problem.status.public_mathematical_status]}</span><span className="record-category">{taxonomyPath(problem.classification.primary).leaf}</span></div>
-        <h1 tabIndex={-1}>{problem.title}</h1>
+        <h1 tabIndex={-1}><MathText text={problem.title} /></h1>
         <p><MathText text={problem.summary} /></p>
         {(verification !== 'none' || review !== 'published' || hasLean) && <div className="evidence-badges" aria-label="Evidence summary">
           {verification !== 'none' && <span><ShieldCheck size={13} />{verificationLabels[verification]}</span>}
@@ -545,23 +549,18 @@ function Detail({ problem, questionHref, onNavigate }: {
       </div>
       <div className="detail-grid">
         <div className="detail-main">
+          <QuestionSetup problem={problem} />
           <section className="detail-section">
-            <h2 className="section-kicker">Formal Statement</h2>
-            <div className="formula-block"><MathText text={problem.formal_statement.body} /></div>
-            {problem.scope.assumptions.length > 0 && <div className="conditions">
+            <h2 className="section-kicker">Question</h2>
+            <div className="formula-block"><MathText text={problem.formal_statement.body} readable /></div>
+            {!problem.context?.setup?.length && problem.scope.assumptions.length > 0 && <div className="conditions">
               <h3>Conditions</h3>
-              <ul>{problem.scope.assumptions.map((assumption, index) => <li key={index}><MathText text={assumption} /></li>)}</ul>
+              <ul>{problem.scope.assumptions.map((assumption, index) => <li key={index}><MathText text={assumption} readable /></li>)}</ul>
             </div>}
-            <details className="disclosure scope-details">
-              <summary>Parameters &amp; Domain <ChevronDown size={14} aria-hidden="true" /></summary>
-              <dl className="metadata-list">
-                <div><dt>Domain</dt><dd><MathText text={problem.scope.domain} /></dd></div>
-                {problem.scope.parameters.length > 0 && <div><dt>Parameters</dt><dd><MathText text={problem.scope.parameters.join(' · ')} /></dd></div>}
-              </dl>
-            </details>
+            <QuestionDefinitions problem={problem} />
           </section>
           <section className="detail-section">
-            <h2 className="section-kicker">Scope &amp; Unresolved Questions</h2>
+            <h2 className="section-kicker">{['open', 'partial_progress'].includes(problem.status.public_mathematical_status) ? 'Remaining Cases' : 'Scope'}</h2>
             <p className="scope-remainder"><MathText text={problem.scope.unresolved_remainder} /></p>
           </section>
           {progress.length > 0 && <section className="detail-section progress-section">
@@ -622,7 +621,7 @@ function Detail({ problem, questionHref, onNavigate }: {
                     const target = problems.find((candidate) => candidate.id === id);
                     return (
                       <a className="relation-link" href={questionHref(id)} key={id} onClick={(event) => onNavigate(event, id)}>
-                        <span>{target?.title ?? id}</span>
+                        <span><MathText text={target?.title ?? id} /></span>
                         <ArrowUpRight size={13} />
                       </a>
                     );

@@ -4,6 +4,40 @@
   "group_id": "carlet-graph-indicator-degree-questions",
   "title": "Boolean functions with equal numerical and algebraic degree",
   "summary": "Classify all Boolean functions whose integer numerical-normal-form degree equals their algebraic-normal-form degree over the binary field.",
+  "context": {
+    "setup": [
+      {
+        "id": "integer-and-binary-normal-forms",
+        "kind": "definition",
+        "title": "Two Polynomial Representations of the Same Truth Table",
+        "body": "Put $[n]=\\{1,\\ldots,n\\}$ and $x^I=\\prod_{i\\in I}x_i$, with $x^\\varnothing=1$. A Boolean function has two unique multilinear representations:\n$$\\begin{aligned}\nf(x)&=\\bigoplus_{I\\subseteq[n]}a_Ix^I,\n&&a_I\\in\\mathbb F_2,\\\\\nf(x)&=\\sum_{I\\subseteq[n]}\\lambda_Ix^I,\n&&\\lambda_I\\in\\mathbb Z.\n\\end{aligned}$$\nThe first is its algebraic normal form (ANF), with addition modulo two. The second is its numerical normal form (NNF), evaluated with ordinary integer arithmetic on binary inputs and taking values in $\\{0,1\\}$. The degrees $d_{\\mathrm{alg}}$ and $d_{\\mathrm{num}}$ are the largest $|I|$ with a nonzero coefficient in their respective forms. Constants, including the zero function, are assigned degree zero here, consistently with the source's algebraic-degree convention.\n\nReducing the integer coefficients modulo two gives $a_I=\\lambda_I\\bmod2$. Thus $d_{\\mathrm{alg}}(f)\\le d_{\\mathrm{num}}(f)$. The question asks when the integer representation has no additional higher-degree terms.",
+        "references": [
+          {
+            "label": "Carlet, Graph Indicators of Vectorial Functions and Bounds on the Algebraic Degree of Composite Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3017494",
+            "edition": "IEEE Transactions on Information Theory 66(12), December 2020, pp. 7702–7716",
+            "locator": "Section II, equations (1), (4)–(6), pp. 7704–7705; degree convention on p. 7704 and equality question on p. 7705"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "xor-and-product-degrees",
+        "kind": "construction",
+        "title": "XOR and Product Have Different Degree Behavior",
+        "body": "For two bits, the XOR function has ANF $x_1\\oplus x_2$ but NNF\n$$x_1+x_2-2x_1x_2.$$\nIts algebraic degree is one and its numerical degree is two. The product function $x_1x_2$ has degree two in both representations. These examples follow by evaluating the displayed polynomials on the four binary inputs; they illustrate equality and strict inequality, not a classification.",
+        "references": [
+          {
+            "label": "Carlet, Graph Indicators of Vectorial Functions and Bounds on the Algebraic Degree of Composite Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3017494",
+            "edition": "IEEE Transactions on Information Theory 66(12), December 2020, pp. 7702–7716",
+            "locator": "Equation (6), p. 7705; two-variable substitutions"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every positive integer $n$ and Boolean function $f:\\mathbb F_2^n\\to\\mathbb F_2$, let $d_{\\mathrm{num}}(f)$ be the degree of the unique multilinear numerical normal form over $\\mathbb Z$, and let $d_{\\mathrm{alg}}(f)$ be the degree of the algebraic normal form over $\\mathbb F_2$. Give necessary and sufficient conditions for $$d_{\\mathrm{num}}(f)=d_{\\mathrm{alg}}(f),$$ thereby classifying every equality case in every dimension."

@@ -117,6 +117,35 @@ test('resource details precede parameters and retain proof scope without theorem
   await healthy(page);
 });
 
+test('reduction guarantees retain complete math and scroll oversized atoms within their own paragraph', async ({page}) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({width: 320, height: 900});
+  const reductions = records.filter(r => r.reduction);
+  expect(reductions.length).toBeGreaterThan(0);
+  for (const record of reductions) {
+    await page.goto(base + record.target.problem_id + '/results/' + record.id);
+    const guarantee = page.locator('.hp-reduction > p').last();
+    await expect(guarantee).toBeVisible();
+    const tokens = record.reduction!.guarantee.match(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g) ?? [];
+    const expected = tokens.map(token => token.startsWith('$$') || token.startsWith('\\') ? token.slice(2, -2) : token.slice(1, -1));
+    await expect(guarantee.locator('annotation[encoding="application/x-tex"]')).toHaveText(expected);
+    await healthy(page);
+  }
+  const guarantee = page.locator('.hp-reduction > p').last();
+  // Synthetic future expression: containment must not depend on this corpus's current lengths.
+  const scroll = await guarantee.evaluate(element => {
+    const atom = document.createElement('span');
+    atom.textContent = 'Synthetic indivisible mathematical atom';
+    atom.style.cssText = 'display:inline-block;width:1600px';
+    element.append(atom);
+    element.scrollLeft = element.scrollWidth;
+    return {left: element.scrollLeft, overflow: getComputedStyle(element).overflowX};
+  });
+  expect(scroll.overflow).toBe('auto');
+  expect(scroll.left).toBeGreaterThan(0);
+  await healthy(page);
+});
+
 test('long formulas remain single, visible expressions across viewport changes without route changes', async ({page}) => {
   await page.goto(base + 'integer-factorization');
   const url = page.url();

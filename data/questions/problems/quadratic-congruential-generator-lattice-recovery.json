@@ -4,6 +4,38 @@
   "group_id": "li-zhang-liu-icg-future-directions",
   "title": "Lattice recovery for the Bauer-linked quadratic congruential generator",
   "summary": "Determine whether the source MIHNP/ICG lattice method extends to state recovery for the geometrically linked quadratic congruential generator.",
+  "context": {
+    "definitions": [
+      {
+        "id": "inversive-generator-and-leaked-prefixes",
+        "kind": "construction",
+        "title": "An Inversive Recurrence with Truncated Outputs",
+        "body": "Let $p$ be prime and identify $\\mathbb F_p$ with residues $0,\\ldots,p-1$. For $a,b\\in\\mathbb F_p$, the inversive congruential generator (ICG) starts at a secret seed $v_0$ and iterates\n$$v_{i+1}=a\\,\\overline{v_i}+b\\pmod p,$$\nwhere $\\overline v=v^{-1}$ for $v\\ne0$ and $\\overline0=0$. The observed outputs are prefixes $\\operatorname{MSB}_\\delta(v_{i+1})$ from consecutive states, not complete states or independent hidden-number samples. The source treats a prefix as the retained leading part of a residue, so a state is represented by a known approximation plus a bounded unknown suffix.\n\nIts published lattice attack fixes both coefficients. In Section V it additionally works with a full-period generator, obtained when $x^2-bx-a$ is primitive over $\\mathbb F_p$, and handles the nonzero-state conditions in its reduction. Those restrictions and the method's heuristic algebraic-independence assumptions must be tracked when extending the attack.",
+        "references": [
+          {
+            "label": "Xu–Sarkar–Hu–Wang–Pan, Revisiting Modular Inversion Hidden Number Problem and Its Applications",
+            "url": "https://doi.org/10.1109/TIT.2023.3263485",
+            "edition": "IEEE Transactions on Information Theory 69(8), August 2023, pp. 5337–5356",
+            "locator": "Section I, Definition 2, p. 5338; Section V, Lemmas 14–15 and the small-root reduction, pp. 5346–5347; Conclusion, Future Direction 1, p. 5351"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-generator-antecedent",
+        "kind": "definition",
+        "title": "The Geometric Link Is Part of the Problem",
+        "body": "The source's second future direction points specifically to the quadratic generator geometrically related to ICG by Bauer–Vergnaud–Zapalowicz, Section 3.4 of their PKC 2012 paper. It asks whether the new ICG lattice technique can be transferred through that relation.\n\nThe inspected TIT passage does not give the quadratic recurrence, its geometric change of variables or the leakage transformation. A generic recurrence $w_{i+1}=Aw_i^2+Bw_i+C$ is therefore not a substitute for the named construction. The exact linked generator and compatible partial-output observation remain to be supplied from that antecedent before this can have a complete setup. The ICG definition gives the starting side of the proposed transfer, not the missing geometric link.",
+        "references": [
+          {
+            "label": "Xu–Sarkar–Hu–Wang–Pan, Revisiting Modular Inversion Hidden Number Problem and Its Applications",
+            "url": "https://doi.org/10.1109/TIT.2023.3263485",
+            "edition": "IEEE Transactions on Information Theory 69(8), August 2023, pp. 5337–5356",
+            "locator": "Conclusion, Future Direction 2, p. 5351; reference [9], Bauer–Vergnaud–Zapalowicz, PKC 2012, Section 3.4"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the quadratic congruential generator linked geometrically to the source inversive congruential generator in Bauer et al., under a compatible partial-output leakage model, give and prove a lattice-based state-recovery attack with explicit leakage, sample, success-probability, and complexity bounds, or prove that the source technique cannot apply."

@@ -4,6 +4,24 @@
   "group_id": "zhang-zhang-yang-feng-two-adic-complexity",
   "title": "Perfect periodic binary sequences beyond period four",
   "summary": "Determine whether any periodic binary sequence of period greater than four has zero autocorrelation at every nonzero shift.",
+  "context": {
+    "setup": [
+      {
+        "id": "periodic-autocorrelation",
+        "kind": "definition",
+        "title": "Every Nonzero Cyclic Shift Must Be Orthogonal",
+        "body": "For a bit sequence $s$ of least period $N$, set $a_j=(-1)^{s_j}\\in\\{1,-1\\}$, with indices modulo $N$. Its periodic autocorrelation is\n$$A_s(\\tau)=\\sum_{j=0}^{N-1}a_{j+\\tau}a_j.$$\nThe zero-shift value is $N$. Perfect autocorrelation requires zero for every shift $1\\le\\tau<N$. The question takes $N>4$ divisible by four. The four-bit period $(0,0,0,1)$ is the excluded benchmark, not a witness for the requested range.\n\nEquivalently, form the circulant matrix $C$ whose rows are cyclic shifts of $(a_0,\\ldots,a_{N-1})$. The requirement is $CC^\\top=NI_N$, the Hadamard orthogonality condition. This is periodic correlation; no endpoints are discarded as they would be in an aperiodic correlation sum.",
+        "references": [
+          {
+            "label": "Zhang et al., On the 2-Adic Complexity of the Ding-Helleseth-Martinsen Binary Sequences",
+            "url": "https://doi.org/10.1109/TIT.2020.2964171",
+            "edition": "IEEE Transactions on Information Theory 66(7), July 2020; inspected journal edition",
+            "locator": "Introduction, autocorrelation definition and perfect-sequence conjecture, p. 4613"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For a binary sequence $S=(s_i)$ of least period $N\\equiv0\\pmod 4$, define $A_S(\\tau)=\\sum_{i=0}^{N-1}(-1)^{s_{i+\\tau}-s_i}$. Prove that $A_S(\\tau)=0$ for every $1\\le\\tau<N$ is impossible whenever $N>4$, or construct one such perfect sequence. Equivalently, settle the nonexistence of circulant Hadamard matrices of order greater than four."

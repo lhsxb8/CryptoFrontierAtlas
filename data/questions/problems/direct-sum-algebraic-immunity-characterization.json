@@ -4,6 +4,24 @@
   "group_id": "carlet-meaux-direct-sum-boolean-functions",
   "title": "Algebraic immunity of arbitrary Boolean direct sums",
   "summary": "Characterize exactly the algebraic immunity of a Boolean direct sum and when it attains the optimum for its total dimension.",
+  "context": {
+    "setup": [
+      {
+        "id": "annihilators-and-direct-sums",
+        "kind": "definition",
+        "title": "Annihilators on Disjoint Variable Sets",
+        "body": "A Boolean function is represented by its square-free algebraic normal form over $\\mathbb F_2$; its degree is the largest number of variables in a monomial with nonzero coefficient. For $f:\\mathbb F_2^n\\to\\mathbb F_2$, a nonzero function $a$ annihilates $f$ if $a(x)f(x)=0$ for every $x$. Let $\\mathcal A_f$ consist of nonzero functions annihilating $f$ or $f+1$. Define\n$$\\operatorname{AI}(f)=\\min_{a\\in\\mathcal A_f}\\deg(a).$$\nBoth $f$ and its complement must be considered. For $g:\\mathbb F_2^m\\to\\mathbb F_2$ on a disjoint set of variables, the direct sum is\n$$h(x,y)=f(x)+g(y),$$\nwith addition modulo two. Its annihilators may involve both $x$ and $y$. The general upper bound for $n+m$ variables is $\\lceil(n+m)/2\\rceil$; attaining that value is what optimal algebraic immunity means here. The requested characterization covers arbitrary component functions, not only the monomial and threshold families studied in the source.",
+        "references": [
+          {
+            "label": "Carlet–Méaux, A Complete Study of Two Classes of Boolean Functions",
+            "url": "https://doi.org/10.1109/TIT.2021.3139804",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022; inspected journal edition",
+            "locator": "Section II-B, Definition 8; Section II-C, Definition 10; Section IV-E, p. 3423"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $f:\\mathbb F_2^n\\to\\mathbb F_2$ and $g:\\mathbb F_2^m\\to\\mathbb F_2$, and define their direct sum by $h(x,y)=f(x)+g(y)$. Determine $\\operatorname{AI}(h)$ from the component data and give necessary and sufficient conditions for $$\\operatorname{AI}(h)=\\left\\lceil\\frac{n+m}{2}\\right\\rceil.$$ The characterization must cover every admissible pair $(f,g)$, rather than only sufficient conditions or selected constructions."

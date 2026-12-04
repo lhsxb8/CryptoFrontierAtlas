@@ -4,6 +4,52 @@
   "group_id": "zhang-andrx-open-problems",
   "title": "Indirect contradictions beyond the direct SIMON boundaries",
   "summary": "Determine whether indirect contradictions extend the maximum impossible-differential length beyond the direct-contradiction boundary for each larger SIMON block size.",
+  "context": {
+    "definitions": [
+      {
+        "id": "simon-truncated-difference-model",
+        "kind": "definition",
+        "title": "Direct and Indirect Contradictions",
+        "body": "For the source's SIMON analysis, a truncated pattern records each state-bit difference as $0$, $1$ or $2$, with $2$ meaning undetermined. It is not a third binary difference value. Patterns propagate forward from the input and backward from the output under the source's differential-propagation matrices. The source works in a single-key model and ignores correlations among multiple AND operations; its model boundaries retain that restriction.\n\nA direct contradiction occurs when one direction forces a bit difference to zero and the other forces it to one at the same internal position. An indirect contradiction first replaces undetermined entries using information from the opposite direction, then recomputes consequences to find a conflict. This is the particular secondary-calculation procedure of Algorithm 1, not arbitrary logical deduction or an unrestricted satisfiability solver.\n\nThe target sizes $48,64,96,128$ are complete block sizes; SIMON's Feistel words have half those widths. A single-bit endpoint has Hamming weight one in the entire block, with all other difference bits zero.",
+        "references": [
+          {
+            "label": "Impossible Differential Cryptanalysis and a Security Evaluation Framework for AND-RX Ciphers",
+            "url": "https://doi.org/10.1109/TIT.2023.3292241",
+            "edition": "IEEE Transactions on Information Theory 70(8), August 2024; journal version",
+            "locator": "Section I, Remark 3, p. 6026; Section II-B, Figure 1; Section II-C, Definition 1; Section II-D, Figure 3; Section IV-A, Algorithm 1, pp. 6028–6035"
+          }
+        ]
+      },
+      {
+        "id": "simon-comparison-target",
+        "kind": "definition",
+        "title": "Can Secondary Calculation Extend the Length?",
+        "body": "Let $r_{\\mathrm{dir}}$ be the largest length certified by the source's direct model, and $r_{\\mathrm{both}}$ the largest length when its indirect step is also allowed, over the same endpoint domain. The question compares these two maxima for each target block size. A longer indirect certificate would show strict inequality; failure to find one in a finite search does not prove equality.",
+        "references": [
+          {
+            "label": "Impossible Differential Cryptanalysis and a Security Evaluation Framework for AND-RX Ciphers",
+            "url": "https://doi.org/10.1109/TIT.2023.3292241",
+            "edition": "IEEE Transactions on Information Theory 70(8), August 2024; journal version",
+            "locator": "Section V-B, Propositions 2–3; Section V-C, open items (1)–(3), pp. 6037–6038"
+          }
+        ]
+      },
+      {
+        "id": "model-boundary-versus-cipher-boundary",
+        "kind": "definition",
+        "title": "What a Boundary Does and Does Not Exclude",
+        "body": "For a fixed key $K$, an impossible input/output difference pair $(\\alpha,\\beta)$ for $r$ rounds has no plaintext $x$ satisfying\n$$E_K^r(x)\\oplus E_K^r(x\\oplus\\alpha)=\\beta.$$\nThis fixed-key equation explains the impossibility predicate. A boundary for one truncated-difference construction method is not by itself a bound on every impossible differential of the cipher.\n\nThe source's practical-boundary procedure tests a representative set of endpoints for compatible differential trails. Its conclusion covers only that set unless its representativeness and the required trail realizability are justified. For larger SIMON variants the source explicitly leaves the single-bit representative claim open. The exact propagation/secondary-calculation rules and fixed-key convention therefore remain part of the source model; these definitions do not turn the reported tests into an all-key security theorem.",
+        "references": [
+          {
+            "label": "Impossible Differential Cryptanalysis and a Security Evaluation Framework for AND-RX Ciphers",
+            "url": "https://doi.org/10.1109/TIT.2023.3292241",
+            "edition": "IEEE Transactions on Information Theory 70(8), August 2024; journal version",
+            "locator": "Section V-A, Algorithm 2 and remarks on representative sets; Section V-B, Propositions 2–3; Section V-C(1)–(3), pp. 6036–6038"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each $v\\in\\{48,64,96,128\\}$, let $L_v^{\\mathrm{dir}}$ be the maximum round length of a SIMON-$v$ impossible differential under the source's direct-contradiction model, and let $L_v^{\\mathrm{all}}$ be the maximum when its indirect-contradiction model is also allowed. Is $L_v^{\\mathrm{all}}=L_v^{\\mathrm{dir}}$ for all four values of $v$? For each variant, prove equality by an exhaustive certificate or give a verified indirect-contradiction distinguisher showing a strict inequality."

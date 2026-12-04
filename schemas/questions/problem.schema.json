@@ -41,6 +41,9 @@
       "type": "string",
       "minLength": 20
     },
+    "context": {
+      "$ref": "urn:cryptofrontieratlas:schema:question-context:1"
+    },
     "formal_statement": {
       "type": "object",
       "additionalProperties": false,

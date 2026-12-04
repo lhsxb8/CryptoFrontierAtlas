@@ -4,6 +4,66 @@
   "group_id": "beierle-brinkmann-leander-apn-automorphisms",
   "title": "Self-equivalent permutation representatives of APN CCZ classes",
   "summary": "Determine whether every APN permutation is CCZ-equivalent to a permutation with a nontrivial linear-equivalence automorphism.",
+  "context": {
+    "definitions": [
+      {
+        "id": "apn-map",
+        "kind": "definition",
+        "title": "APN Maps and Quadratic Degree",
+        "body": "Work in $V=\\mathbb F_2^n$, with addition given by coordinatewise XOR. A map $F:V\\to V$ is APN if, for every $a\\ne0$ and every $b\\in V$, the equation\n$$F(x+a)+F(x)=b$$\nhas at most two solutions $x$. Its algebraic degree is the largest degree of a monomial appearing in any coordinate's binary algebraic normal form. A quadratic map has degree two. An APN permutation must also be bijective.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Definition 1 and algebraic normal form, p. 4864"
+          }
+        ]
+      },
+      {
+        "id": "affine-graph-automorphisms",
+        "kind": "definition",
+        "title": "Affine Symmetries of a Function Graph",
+        "body": "For $F:V\\to V$, with $V=\\mathbb F_2^n$, its graph is\n$$\\Gamma_F=\\{(x,F(x)):x\\in V\\}.$$\nThe full group $\\operatorname{Aut}(F)$ consists of invertible affine maps $\\sigma$ of $V\\times V$ satisfying $\\sigma(\\Gamma_F)=\\Gamma_F$. These maps have the form $z\\mapsto Mz+t$ with $M$ invertible over $\\mathbb F_2$. They may mix input and output coordinates; arbitrary permutations of graph points are not included. Nontrivial means containing a map other than the identity.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, pp. 4864–4865"
+          }
+        ]
+      },
+      {
+        "id": "ccz-and-linear-symmetry",
+        "kind": "definition",
+        "title": "CCZ Representatives and Linear Self-Equivalence",
+        "body": "Two maps $F,G:V\\to V$ are CCZ-equivalent when an invertible affine map of $V\\times V$ takes $\\Gamma_F$ onto $\\Gamma_G$. A linear-equivalence automorphism of $G$ instead preserves the two coordinate blocks: it is $(x,y)\\mapsto(Ax,By)$ with $A,B$ invertible linear maps and\n$$G\\circ A=B\\circ G.$$\nThese maps form $\\operatorname{Aut}_{\\mathrm{LE}}(G)$. Nontrivial means $(A,B)\\ne(I_n,I_n)$. CCZ-equivalence preserves APN and the full automorphism group up to isomorphism, but need not preserve bijectivity or the size of the LE subgroup.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, pp. 4864–4865; Section III-F and Remark 2, pp. 4867–4868"
+          }
+        ]
+      },
+      {
+        "id": "permutation-dimension-range",
+        "kind": "definition",
+        "title": "The Nontrivial-Dimension Convention",
+        "body": "The source's conjecture does not state a lower dimension bound. In dimension one the only invertible binary linear map is the identity, so a nontrivial LE automorphism cannot exist. The intended exclusion of this trivial case needs a separate scope audit; this context does not insert a new lower bound or change the recorded research status.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Conjecture 1, p. 4868; invertible linear maps, Section II, p. 4864"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every APN permutation $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, does there exist a permutation $G$ CCZ-equivalent to $F$ such that $$|\\operatorname{Aut}_{\\mathrm{LE}}(G)|>1?$$ Prove existence for every APN permutation, or find a CCZ class in which every permutation representative has trivial linear-equivalence automorphism group."

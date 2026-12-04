@@ -4,9 +4,57 @@
   "group_id": "maximal-bent-component-structural-questions",
   "title": "Vectorial bent functions admitting maximal-component extensions",
   "summary": "Classify which vectorial bent functions admit nontrivial square extensions with the maximum possible number of bent components.",
+  "context": {
+    "setup": [
+      {
+        "id": "bent-components-and-masks",
+        "kind": "definition",
+        "title": "Bent Components and the Non-Bent Mask Space",
+        "body": "Put $V=\\mathbb F_2^{2m}$ for a positive integer $m$. For a square vectorial function $F:V\\to V$ and a mask $v\\in V$, its Boolean component is $F_v(x)=v\\cdot F(x)$, using the binary dot product. Its Walsh transform is\n$$W_{F_v}(u)=\\sum_{x\\in V}(-1)^{F_v(x)+u\\cdot x}.$$\nA component is bent when $|W_{F_v}(u)|=2^m$ for every $u\\in V$. A square $F$ has at most $2^{2m}-2^m$ bent components. When it attains that bound, the masks of its non-bent components, including the zero mask, form an $m$-dimensional subspace $N_F\\subseteq V$.\n\nChoose a basis $c_1,\\ldots,c_m$ of $N_F$ and define the bent complement by\n$$H(x)=(c_1\\cdot F(x),\\ldots,c_m\\cdot F(x)).$$\nChanging that basis only recombines the output coordinates of $H$ invertibly. The dimension assertion concerns the mask space; the component functions themselves may have linear dependencies.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Introduction, pp. 6174–6175; Fact 1 and Remark 1, p. 6175; coordinate-mask formulation of Eq. (1)"
+          }
+        ]
+      },
+      {
+        "id": "nontrivial-square-extension",
+        "kind": "definition",
+        "title": "Nontrivial Square Extensions",
+        "body": "A function $B:V\\to\\mathbb F_2^m$ is vectorial bent if $a\\cdot B$ is bent for every nonzero $a\\in\\mathbb F_2^m$. A square extension appends $m$ Boolean coordinates: for some map $C:V\\to\\mathbb F_2^m$, set $F(x)=(B(x),C(x))$.\n\nRequire $F$ to have exactly $2^{2m}-2^m$ bent components, and form its bent complement $H$ from the non-bent mask space as above. The source calls this extension trivial when $H$ is affine, and nontrivial when $H$ is not affine. The appended map $C$ is not automatically the bent complement until the output coordinates are adapted to that mask space.\n\nRequiring every nonzero complement component to be non-affine, or requiring the largest possible nonlinearity, would impose stronger conditions than nontriviality.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Fact 1 and Remark 1, p. 6175; Remark 3, p. 6177; Question 1, p. 6185"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "maiorana-mcfarland-extension",
+        "kind": "construction",
+        "title": "A Common Half-Variable Extension",
+        "body": "Identify the input with $\\mathbb F_{2^m}\\times\\mathbb F_{2^m}$. For any permutation $\\pi$ of $\\mathbb F_{2^m}$ and any function $h:\\mathbb F_{2^m}\\to\\mathbb F_{2^m}$, set\n$$\\begin{aligned}B(x,y)&=x\\pi(y),\\\\F(x,y)&=(B(x,y),h(y)).\\end{aligned}$$\nThe map $B$ is vectorial bent: every nonzero binary component is bent. The square map $F$ has exactly $2^{2m}-2^m$ bent components and bent complement $H(x,y)=h(y)$. Here all coordinates of $H$ use the same $m$ variables $y$. The construction supplies a source example, not a classification of all extensions.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Section IV-C, p. 6184, Theorem 7"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $n=2m$ and let $B:\\mathbb F_2^n\\to\\mathbb F_2^m$ be vectorial bent. Give necessary and sufficient conditions for $B$ to admit a nontrivial extension $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ having exactly $2^n-2^m$ bent components, and construct such an $F$ for every positive case. Nontriviality and extension are understood in the source sense."
+    "body": "For a positive integer $m$ and a vectorial bent map $B:\\mathbb F_2^{2m}\\to\\mathbb F_2^m$, give necessary and sufficient conditions for a square extension $F=(B,C)$ to exist with exactly $2^{2m}-2^m$ bent components and a non-affine bent complement. Construct an extension for every positive case."
   },
   "scope": {
     "domain": "Vectorial bent functions and square functions with the maximum number of bent components",

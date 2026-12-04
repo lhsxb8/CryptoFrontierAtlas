@@ -6,7 +6,7 @@
   "summary": "Determine the exact asymptotic security exponent of privacy amplification against quantum side information under the operational trace-distance criterion.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $\\rho_{XE}$ be an admissible finite-dimensional classical-quantum state and let $f_n:X^n\\to Z_n$ be a hash with $n^{-1}\\log|Z_n|\\to R$. Writing $\\rho_{Z_nE^n}^{f_n}$ for the hashed state and $\\tau_{Z_n}$ for the uniform state, determine the exact optimal exponent of $$\\min_{f_n}\\left\\|\\rho_{Z_nE^n}^{f_n}-\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}\\right\\|_1$$ for every source-admissible $\\rho_{XE}$ and extraction rate $R$. Establish matching achievability and converse formulas under the source hashing model."
+    "body": "Let $\\rho_{XE}$ be a finite-dimensional classical-quantum state and let $f_n:X^n\\to Z_n$ be a hash with $n^{-1}\\log|Z_n|\\to R$. Writing $\\rho_{Z_nE^n}^{f_n}$ for the hashed state and $\\tau_{Z_n}$ for the uniform state, determine the exact optimal exponent of $$\\min_{f_n}\\left\\|\\rho_{Z_nE^n}^{f_n}-\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}\\right\\|_1$$ for every $\\rho_{XE}$ and extraction rate $R$. Establish matching achievability and converse formulas under the hashing model defined above."
   },
   "scope": {
     "domain": "Quantum-proof privacy amplification from i.i.d. classical-quantum sources",
@@ -94,5 +94,37 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "cq-hashing-experiment",
+        "kind": "construction",
+        "title": "Hashing a Classical–Quantum Source",
+        "body": "Let $X$ be a finite classical alphabet and $E$ a finite-dimensional quantum system. The source is\n$$\\rho_{XE}=\\sum_{x\\in X}p_x|x\\rangle\\langle x|\\otimes\\rho_E^x,$$\nwith $p_x\\ge0$, $\\sum_xp_x=1$, and density operators $\\rho_E^x$. Its marginal is $\\rho_E=\\sum_xp_x\\rho_E^x$. For $n$ independent copies, a deterministic map $f_n:X^n\\to Z_n$ gives\n$$\\rho_{Z_nE^n}^{f_n}=\\sum_{x^n}p_{x^n}|f_n(x^n)\\rangle\\langle f_n(x^n)|\\otimes\\rho_{E^n}^{x^n},$$\nwhere $p_{x^n}=\\prod_{j=1}^np_{x_j}$ and $\\rho_{E^n}^{x^n}=\\bigotimes_{j=1}^n\\rho_E^{x_j}$. The ideal output is $\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}$, with $\\tau_{Z_n}=I_{Z_n}/|Z_n|$. For this question, choose alphabets with $n^{-1}\\log_2|Z_n|\\to R$ and allow every map $f_n:X^n\\to Z_n$. Optimal insecurity minimizes over all these maps, not only over two-universal hash families. All logarithms are base two, with $-\\log_2 0=+\\infty$ for a vanishing insecurity.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-A, p. 1681; Section IV, Eq. (19) and Theorem 2, pp. 1684–1685"
+          }
+        ]
+      },
+      {
+        "id": "trace-distance-insecurity",
+        "kind": "definition",
+        "title": "Trace-Norm Security Exponent",
+        "body": "For a matrix $A$, $\\|A\\|_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$. Minimize the trace norm between the real and ideal states over all deterministic hashes, with $n^{-1}\\log_2|Z_n|\\to R$. Conventional trace distance is\n$$d_{\\mathrm{tr}}(\\rho,\\sigma)=\\tfrac12\\|\\rho-\\sigma\\|_1.$$\nThe factor $1/2$ does not change the asymptotic exponent $-n^{-1}\\log_2d$. This question is not restricted to low rates, nor to classical or commuting side information.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-A, Proposition 1(ii), p. 1682; Section IV and Section VI, pp. 1684–1685 and 1692"
+          }
+        ]
+      }
+    ]
   }
 }

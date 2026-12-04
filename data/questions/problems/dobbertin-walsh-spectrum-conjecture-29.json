@@ -4,6 +4,52 @@
   "group_id": "budaghyan-calderini-carlet-davidova-kaleyski-apn-power",
   "title": "Walsh spectrum of the Dobbertin APN power function",
   "summary": "Prove the parity-dependent Walsh spectrum and nonlinearity formula conjectured for every Dobbertin APN power function.",
+  "context": {
+    "definitions": [
+      {
+        "id": "component-nonlinearity-and-walsh-transform",
+        "kind": "definition",
+        "title": "Component Nonlinearity and Walsh Coefficients",
+        "body": "For $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, its nonzero scalar components are $F_b(x)=b\\cdot F(x)$ with $b\\ne0$. Nonlinearity is the minimum Hamming distance from any component to any affine Boolean function $a\\cdot x+c$, including constant functions. Equivalently,\n$$\\begin{aligned}\nW_F(a,b)&=\\sum_x(-1)^{b\\cdot F(x)+a\\cdot x},\\\\\n\\Lambda(F)&=\\max_{a,\\ b\\ne0}|W_F(a,b)|,\\\\\n\\operatorname{NL}(F)&=2^{n-1}-\\tfrac12\\Lambda(F).\n\\end{aligned}$$\nThe input mask $a$ may be zero; it is the output mask $b$ that must be nonzero. In the finite-field representation, replace dot products by the absolute trace $\\operatorname{Tr}(z)=\\sum_{j=0}^{n-1}z^{2^j}$. This gives the same set of Walsh values under the field/vector-space identification.",
+        "references": [
+          {
+            "label": "Budaghyan–Calderini–Carlet–Davidova–Kaleyski, On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, component functions, Hamming-distance definition and Walsh transform, p. 3390; trace definition, p. 3389"
+          }
+        ]
+      },
+      {
+        "id": "dobbertin-map-and-spectrum-conventions",
+        "kind": "definition",
+        "title": "The Dobbertin Map and What a Spectrum Counts",
+        "body": "For a positive integer $m$, let $n=5m$ and\n$$\\begin{aligned}\nd&=2^{4m}+2^{3m}\\\\\n&\\quad+2^{2m}+2^m-1,\\\\\nF(x)&=x^d\\quad(x\\in\\mathbb F_{2^{5m}}).\n\\end{aligned}$$\nUse $W_F(a,b)=\\sum_x(-1)^{\\operatorname{Tr}(bF(x)+ax)}$. The nontrivial component masks have $b\\ne0$. A signed value set records which integers occur; an absolute value set records their magnitudes. A spectrum as a multiset additionally records the multiplicities of those values.\n\nThe source's preliminary spectrum definition uses multisets and includes all masks, but its conjectured lists describe signed possible values and omit the trivial coefficient $W_F(0,0)=2^{5m}$. The lists below therefore expose the printed coefficient-value claim; they are not a multiplicity table. This distinction needs to be reconciled before presenting the existing “extended Walsh spectrum” target as a complete self-contained setup.",
+        "references": [
+          {
+            "label": "Budaghyan–Calderini–Carlet–Davidova–Kaleyski, On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, Walsh/extended-spectrum definitions, pp. 3390–3391; Section V, Conjecture 29, p. 3402"
+          }
+        ]
+      },
+      {
+        "id": "dobbertin-parity-dependent-value-sets",
+        "kind": "definition",
+        "title": "The Two Printed Parity-Dependent Value Sets",
+        "body": "Write $M_m=2^{2m}(2^m+1)$. For odd $m=2k-1$, with $k\\ge1$, the source gives the signed value set\n$$\\begin{gathered}\n\\mathcal S_m=\\{0,M_m,\\pm2^{5k-2}\\}\\\\\n{}\\cup\\{\\pm a2^{2m}:a\\text{ odd},\\\\\n1\\le a\\le k(k+1)\\}.\n\\end{gathered}$$\nFor even $m=2k$, with $k\\ge1$, it gives\n$$\\begin{gathered}\n\\mathcal S_m=\\{0,-M_m,\\\\\n\\pm2^{5k},\\pm2^{5k+1}\\}\\\\\n{}\\cup\\{\\pm a2^{2m}:a\\text{ odd},\\\\\n1\\le a\\le k(k+2)\\}.\n\\end{gathered}$$\nHere $\\pm z$ includes both signs. Taking $\\{|v|:v\\in\\mathcal S_m\\}$ removes signs but does not supply multiplicities. These expressions transcribe the 2022 conjecture, not a proved spectrum. The conjecture also places an extreme coefficient at $(a,b)=(1,1)$, positive for odd $m$ and negative for even $m$, leading to the nonlinearity formula in the question.",
+        "references": [
+          {
+            "label": "Budaghyan–Calderini–Carlet–Davidova–Kaleyski, On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section V, Conjecture 29 and following maximum-coefficient claim, p. 3402"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every positive integer $m$, put $n=5m$ and $$d=2^{4m}+2^{3m}+2^{2m}+2^m-1.$$ Determine whether the extended Walsh spectrum of $F(x)=x^d$ on $\\mathbb F_{2^{5m}}$ is exactly the parity-dependent spectrum stated in source Conjecture 29, with maximum absolute Walsh coefficient $2^{2m}(2^m+1)$ and hence $$\\operatorname{NL}(F)=2^{5m-1}-2^{2m-1}(2^m+1).$$ Prove the complete conjectured spectra for both parities of $m$, or give a counterexample."

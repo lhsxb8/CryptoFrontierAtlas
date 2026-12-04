@@ -4,9 +4,61 @@
   "group_id": "combinatorial-aont-arbitrary-prior-security",
   "title": "Conditional-entropy security of asymmetric AONTs under arbitrary priors",
   "summary": "Characterize the information-theoretic security of every combinatorial asymmetric AONT or weak-AONT under an arbitrary prior input distribution.",
+  "context": {
+    "definitions": [
+      {
+        "id": "asymmetric-and-weak-aont-arrays",
+        "kind": "construction",
+        "title": "Asymmetric AONTs and Covering Weak-AONTs",
+        "body": "Let $v\\ge2$, $1\\le t_i\\le t_o\\le s$, and let $\\Gamma$ have size $v$. An array with $v^s$ rows and $2s$ columns lists every full input and every full output exactly once, defining a bijection $\\phi:\\Gamma^s\\to\\Gamma^s$.\n\nThe protected input sets have $|I|=t_i$; observed output sets have $|J|=s-t_o$. For a combinatorial asymmetric $(t_i,t_o,s,v)$-AONT, every projected joint tuple on these coordinates occurs exactly\n$$v^{t_o-t_i}$$\ntimes. For a combinatorial asymmetric weak-AONT, each such tuple need only occur at least once; the multiplicities may differ. Both requirements apply to every permitted $I,J$.\n\nAt $t_i=t_o$ this recovers the symmetric AONT condition. The word “weak” in weak-AONT names the covering property of the array; weak security is the separate prior-dependent condition below.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Section I-B, Definitions 5–7 and Problem 8, pp. 6905–6906"
+          }
+        ]
+      },
+      {
+        "id": "prior-and-observed-coordinates",
+        "kind": "definition",
+        "title": "Input Prior and Observed Outputs",
+        "body": "Give the input vector $X=(X_1,\\ldots,X_s)$ any joint prior $P_X$ on $\\Gamma^s$, and set $Y=\\phi(X)$. The prior may have dependent coordinates, different marginals and zero-probability tuples. For index sets $I,J\\subseteq\\{1,\\ldots,s\\}$, write $X_I$ for the protected input tuple and $Y_J$ for the observed output tuple.\n\nFor any finite random variable $U$, entropy is measured in bits:\n$$H(U)=-\\sum_u P_U(u)\\log_2P_U(u),$$\nwith $0\\log_2 0=0$. Conditional entropy averages over output observations with positive probability:\n$$\\begin{aligned}H(X_I\\mid Y_J)={}&\\sum_y\\Pr[Y_J=y]\\\\&\\cdot H(X_I\\mid Y_J=y).\\end{aligned}$$\nThe transform and the coordinate sets are fixed when evaluating this quantity. Array multiplicities describe the transform; the prior supplies its row probabilities.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Problems 3 and 8, pp. 6905–6906; Section II, pp. 6906–6907; Section V, p. 6913"
+          }
+        ]
+      },
+      {
+        "id": "perfect-and-weak-aont-security",
+        "kind": "definition",
+        "title": "Perfect Security and Support-Based Weak Security",
+        "body": "Perfect security for the selected coordinates means that $X_I$ and $Y_J$ are independent, equivalently\n$$H(X_I\\mid Y_J)=H(X_I).$$\nThe cited weak-security definition assumes a full-support input prior: every input tuple has positive probability. It requires every protected input value to remain possible after every permitted observation. In symbols,\n$$\\Pr[X_I=a\\mid Y_J=b]>0$$\nfor every $a\\in\\Gamma^{|I|}$ and every $b$ with $\\Pr[Y_J=b]>0$. Positive conditional entropy alone does not ensure this: it can hold while some input values have been excluded.\n\nA full-support joint prior is sufficient for weak security for both the unbiased and covering structures. A uniform joint prior guarantees perfect security for the unbiased AONT structure. Covering alone does not give that perfect-security guarantee.\n\nFor priors with zero masses, the sources leave unspecified whether “possible input values” means all alphabet tuples or only values in the prior support. That convention must be fixed before extending the weak-security question to those priors.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Section I-A, p. 6905, Definition 2 and discussion of weak security; Theorem 9, p. 6906"
+          },
+          {
+            "label": "Nasr Esfahani–Stinson, On Security Properties of All-or-nothing Transforms",
+            "url": "https://arxiv.org/abs/2103.05697v1",
+            "edition": "arXiv:2103.05697v1, 9 March 2021",
+            "locator": "Section 2, full-support assumption and Definition 2.1, p. 4"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every combinatorial asymmetric $(t_i,t_o,s,v)$-AONT or weak-AONT $A$, every prior distribution on its input $s$-tuples, every set $X$ of $t_i$ input coordinates, and every set $Y$ of $s-t_o$ output coordinates, characterize $H(X\\mid Y)$ exactly, including necessary and sufficient conditions for perfect and weak security."
+    "body": "For every combinatorial asymmetric $(t_i,t_o,s,v)$-AONT or weak-AONT defined below, every joint input prior and every pair of coordinate sets with\n$$|I|=t_i,\\qquad |J|=s-t_o,$$\ncharacterize $H(X_I\\mid Y_J)$ exactly, including necessary and sufficient conditions for perfect security. The question includes dependent inputs, unequal marginals and both the unbiased and covering array classes. Its support-based weak-security part uses a definition stated for full-support inputs; the convention for priors with zero masses remains unspecified."
   },
   "scope": {
     "domain": "Combinatorial asymmetric all-or-nothing transforms under arbitrary prior input distributions",

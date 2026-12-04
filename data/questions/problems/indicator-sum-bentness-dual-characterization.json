@@ -3,24 +3,46 @@
   "id": "indicator-sum-bentness-dual-characterization",
   "group_id": "li-kan-mesnager-generic-bent",
   "title": "Bentness and duals of subspace-indicator sums",
-  "summary": "Give an exact bentness criterion and dual formula for arbitrary source-admissible sums of subspace indicators added to a bent function.",
+  "summary": "Give an exact bentness criterion and dual formula for sums of binary linear-subspace indicators added to a bent function.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $f$ be bent on $\\mathbb F_2^n$, let $V_1,\\ldots,V_\\tau$ be binary linear subspaces, and let $a_i\\in\\mathbb F_2$. For the source function $$h(x)=f(x)+\\sum_{i=1}^{\\tau}a_i\\mathbf 1_{V_i}(x),$$ give necessary and sufficient conditions covering every source-admissible tuple $(f,(V_i),(a_i))$ for $h$ to be bent, and compute the dual $h^*$ whenever those conditions hold."
+    "body": "For every tuple $(f,(V_i),(a_i))$ in the construction above, give necessary and sufficient conditions for $h$ to be bent, and compute its dual $h^*$ whenever those conditions hold."
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "indicator-perturbation",
+        "title": "Subspace Indicators and the Dual",
+        "body": "Let $n$ be even and fix a bent function $f:\\mathbb F_2^n\\to\\mathbb F_2$. Each $V_i$ is a binary linear subspace; its indicator $\\mathbf1_{V_i}(x)$ equals $1$ when $x\\in V_i$ and $0$ otherwise. Choose an integer $1\\le\\tau\\le n/2$ and coefficients $a_i\\in\\mathbb F_2$. Define, with addition modulo two,$$h(x)=f(x)+\\sum_{i=1}^{\\tau}a_i\\mathbf1_{V_i}(x).$$When $h$ is bent, its dual is fixed by$$\\begin{aligned}\nW_h(u)&=\\sum_{x\\in\\mathbb F_2^n}(-1)^{h(x)+u\\cdot x},\\\\\nW_h(u)&=2^{n/2}(-1)^{h^*(u)}.\n\\end{aligned}$$The question covers all such inputs, not merely the sufficient second-derivative criterion provided earlier in the paper.",
+        "references": [
+          {
+            "label": "Li et al., Generic Constructions of (Boolean and Vectorial) Bent Functions and Their Consequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3140180",
+            "edition": "IEEE TIT 68(4), 2022",
+            "locator": "Section II, p. 2736; Section IV-A, Eq. (16), p. 2740; Open Problem 1, p. 2742"
+          }
+        ],
+        "kind": "construction"
+      }
+    ],
+    "concept_ids": [
+      "bent-functions",
+      "walsh-transform",
+      "boolean-derivative"
+    ]
   },
   "scope": {
     "domain": "Indicator perturbations of Boolean bent functions",
     "assumptions": [
-      "f is a Boolean bent function",
-      "Each V_i is a binary linear subspace",
-      "Each coefficient a_i is binary",
-      "h is exactly Equation (16) of the source"
+      "$f$ is bent on $\\mathbb F_2^n$ with even $n$.",
+      "$1\\le\\tau\\le n/2$; each $V_i$ is a binary linear subspace and each $a_i\\in\\mathbb F_2$.",
+      "$h$ is the pointwise binary sum defined in the construction above."
     ],
     "parameters": [
-      "even dimension n",
-      "bent function f",
-      "subspaces V_i",
-      "coefficients a_i"
+      "$n$: even input dimension.",
+      "$1\\le\\tau\\le n/2$: number of selected subspaces in the source's parameter convention.",
+      "$V_i\\le\\mathbb F_2^n$: linear subspaces, not affine cosets.",
+      "$a_i\\in\\mathbb F_2$: coefficients selecting the indicator terms; $f$: the base bent function."
     ],
     "unresolved_remainder": "The source proves sufficient conditions and the corresponding dual under second-derivative restrictions. No later result found in the audit supplies an if-and-only-if criterion and dual for every admissible indicator-sum tuple."
   },

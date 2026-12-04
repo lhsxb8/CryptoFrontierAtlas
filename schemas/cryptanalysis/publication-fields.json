@@ -2,6 +2,28 @@
   "schema_version": 1,
   "description": "Reviewed publication classifications, independent of scientific validity. Do not regenerate permissions from schemas. Every new field requires an explicit decision; * denotes declared array items or dictionary values, never arbitrary descendants.",
   "documents": {
+    "question-context": {
+      "public": [
+        "/setup", "/setup/*", "/setup/*/id", "/setup/*/kind", "/setup/*/title", "/setup/*/body",
+        "/setup/*/references", "/setup/*/references/*", "/setup/*/references/*/label",
+        "/setup/*/references/*/url", "/setup/*/references/*/edition", "/setup/*/references/*/locator",
+        "/definitions", "/definitions/*", "/definitions/*/id", "/definitions/*/kind", "/definitions/*/title", "/definitions/*/body",
+        "/definitions/*/references", "/definitions/*/references/*", "/definitions/*/references/*/label",
+        "/definitions/*/references/*/url", "/definitions/*/references/*/edition", "/definitions/*/references/*/locator",
+        "/concept_ids", "/concept_ids/*",
+        "/examples", "/examples/*", "/examples/*/id", "/examples/*/kind", "/examples/*/title", "/examples/*/body",
+        "/examples/*/references", "/examples/*/references/*", "/examples/*/references/*/label",
+        "/examples/*/references/*/url", "/examples/*/references/*/edition", "/examples/*/references/*/locator"
+      ],
+      "internal": []
+    },
+    "question-concept": {
+      "public": [
+        "/id", "/kind", "/title", "/body", "/references", "/references/*", "/references/*/label",
+        "/references/*/url", "/references/*/edition", "/references/*/locator"
+      ],
+      "internal": []
+    },
     "problem-result": {
       "reuse": {
         "result": [

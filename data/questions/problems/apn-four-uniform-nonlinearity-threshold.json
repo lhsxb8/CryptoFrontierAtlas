@@ -4,6 +4,38 @@
   "group_id": "rodriguez-aldama-nonlinearity-threshold",
   "title": "Nonlinearity above one third for APN and 4-uniform permutations",
   "summary": "Determine whether every APN or differentially 4-uniform binary permutation without affine components has nonlinearity strictly greater than one third of the code-space size.",
+  "context": {
+    "setup": [
+      {
+        "id": "differential-count-and-components",
+        "kind": "definition",
+        "title": "Low Differential Uniformity, No Affine Component",
+        "body": "Let $m\\ge6$ and let $F$ permute $K=\\mathbb F_{2^m}$. Addition in $K$ is XOR. For $a\\ne0$ and $b\\in K$, put\n$$\\begin{aligned}\n\\delta_F(a,b)&=\\#\\{x\\in K:\\\\\n&\\ F(x+a)+F(x)=b\\},\\\\\n\\delta(F)&=\\max_{a\\ne0,\\,b\\in K}\\delta_F(a,b).\n\\end{aligned}$$\nAPN means $\\delta(F)=2$; the other permitted value is exactly $4$. Write $\\operatorname{Tr}(z)=\\sum_{j=0}^{m-1}z^{2^j}$. For each $b\\ne0$, the Boolean component is $F_b(x)=\\operatorname{Tr}(bF(x))$. Having no affine components means no such $F_b$ has the form $\\operatorname{Tr}(ax)+c$ with $a\\in K$ and $c\\in\\mathbb F_2$.",
+        "references": [
+          {
+            "label": "Rodríguez-Aldama et al., Minimal p-Ary Codes",
+            "url": "https://doi.org/10.1109/TIT.2023.3338577",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024; inspected journal edition",
+            "locator": "Section IV, differential uniformity and component notation, pp. 4455–4457"
+          }
+        ]
+      },
+      {
+        "id": "minimum-component-nonlinearity",
+        "kind": "definition",
+        "title": "Distance from Every Affine Boolean Function",
+        "body": "The nonlinearity of $F$ is the smallest nonlinearity among its nonzero components. Equivalently, define\n$$\\begin{aligned}\nW_F(a,b)&=\\sum_{x\\in K}(-1)^{\\operatorname{Tr}(bF(x)+ax)},\\\\\nM_F&=\\max_{a\\in K,\\,b\\ne0}|W_F(a,b)|,\\\\\n\\operatorname{NL}(F)&=2^{m-1}-\\tfrac12M_F.\n\\end{aligned}$$\nThe question asks for a strict lower bound on this minimum, not on an average component. The source distinguishes this numerical question from its non-covering-permutation conjecture: the nonlinearity threshold is sufficient for the latter, not an equivalent formulation.",
+        "references": [
+          {
+            "label": "Rodríguez-Aldama et al., Minimal p-Ary Codes",
+            "url": "https://doi.org/10.1109/TIT.2023.3338577",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024; inspected journal edition",
+            "locator": "Section IV, Proposition 2 and discussion after Conjecture 1, pp. 4455–4457"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every integer $m\\ge 6$ and every permutation $F:\\mathbb F_{2^m}\\to\\mathbb F_{2^m}$ without affine components whose differential uniformity is in $\\{2,4\\}$, is $\\operatorname{NL}(F)>2^m/3$? Prove the universal inequality or give an admissible counterexample with $\\operatorname{NL}(F)\\le 2^m/3$."

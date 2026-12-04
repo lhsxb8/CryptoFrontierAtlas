@@ -15,6 +15,33 @@ The manifest lists exactly the records in a release. Relations must resolve
 within that release. Keep related questions separate when their quantifiers,
 assumptions or unresolved cases differ.
 
+## Optional reading context
+
+The compatible optional `context` field references
+`schemas/questions/context.schema.json`; existing question record versions and
+IDs remain unchanged. It can contain:
+
+| Field | Purpose | Display |
+| --- | --- | --- |
+| `setup` | Essential local definitions and experiment | Before the question |
+| `definitions` | Additional question-specific notation | Folded |
+| `concept_ids` | Stable references to shared concept records | Folded |
+| `examples` | Source-backed illustrative cases | Folded |
+
+Each block has `id`, `title`, `body` and nonempty `references`. Every reference
+includes a human-readable label, HTTP(S) URL, inspected edition and precise
+locator. Shared concept files use the same block contract, and their filenames
+must match their IDs. Reuse never overrides a question's pairing, parameter or
+oracle conventions. Parameter descriptions remain in `scope.parameters`, one
+symbol or coupled group per item.
+
+Context is curated explanatory data, not a second scientific result model.
+It does not alter the status dimensions, timeline, verification evidence or
+paper counts. Questions and concepts are public source data, so internal notes
+must stay outside them. Every new nested field requires independent permission
+in `schemas/cryptanalysis/publication-fields.json`; schema validity alone is
+insufficient. Both data checks and builds validate this boundary.
+
 ## Evidence and status
 
 Mathematical status, publication status, verification and disclosure are separate

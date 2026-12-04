@@ -4,6 +4,38 @@
   "group_id": "yang-guo-johansson-lentmaier-goldreich-prg",
   "title": "Asymptotic complexity of GAD and GADec on Goldreich PRGs",
   "summary": "Derive tight asymptotic complexities for the source GAD and GADec attacks on its XOR-AND and XOR-MAJ predicate families.",
+  "context": {
+    "definitions": [
+      {
+        "id": "random-local-function",
+        "kind": "construction",
+        "title": "A Public Local Graph and a Hidden Uniform Seed",
+        "body": "Fix a Boolean predicate $P:\\{0,1\\}^d\\to\\{0,1\\}$. Independently choose $m$ ordered lists $\\sigma_i$ of $d$ distinct positions from $\\{1,\\ldots,n\\}$ and publish $G=(\\sigma_i)_{i=1}^m$. For a uniform seed $x$, define\n$$F_{P,G}(x)_i=P(x_{\\sigma_i(1)},\\ldots,x_{\\sigma_i(d)}).$$\nThe inverter receives $G$ and $F_{P,G}(x)$. A successful inversion produces any preimage with that output; uniqueness of the original seed is not required. The output length is written $m=n^s$, where $s$ is the stretch exponent.",
+        "references": [
+          {
+            "label": "Yang–Guo–Johansson–Lentmaier, Revisiting the Concrete Security of Goldreich’s Pseudorandom Generator",
+            "url": "https://doi.org/10.1109/TIT.2021.3128315",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section I, pp. 1329–1330; Section V, p. 1350"
+          }
+        ]
+      },
+      {
+        "id": "predicate-and-attack-families",
+        "kind": "definition",
+        "title": "XOR–AND and XOR–Threshold Attack Exponents",
+        "body": "The XOR–AND predicate XORs $k$ variables with the product of another $q$. XOR–threshold instead XORs those first $k$ variables with the indicator that at least $h$ of the last $q$ are one; majority is the usual majority-threshold subclass. The paper's base predicate is\n$$P_5(x)=x_1\\oplus x_2\\oplus x_3\\oplus x_4x_5.$$\nGuess-and-determine substitutes guesses into the local equations and propagates resulting constraints. Guess-and-decode additionally exploits biases through iterative decoding. The open analysis concerns their asymptotic costs as the seed length and stretch vary for the other predicates. The full algorithm choices, stopping rules and intermediate-equation dependencies must be retained; finite measured runtimes alone do not specify this target.",
+        "references": [
+          {
+            "label": "Yang–Guo–Johansson–Lentmaier, Revisiting the Concrete Security of Goldreich’s Pseudorandom Generator",
+            "url": "https://doi.org/10.1109/TIT.2021.3128315",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section V, general predicate families and future analysis, p. 1350"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every XOR-AND and XOR-MAJ predicate family considered by the source, derive and rigorously justify the asymptotic attack complexity of both the source guess-and-determine (GAD) and guess-and-decode (GADec) attacks. State the seed-length, stretch, locality, sample, guessing, and success regime needed to interpret each asymptotic bound."

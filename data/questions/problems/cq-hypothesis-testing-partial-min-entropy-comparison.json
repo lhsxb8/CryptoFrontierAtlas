@@ -4,6 +4,38 @@
   "group_id": "shen-gao-cheng-privacy-amplification-entropy",
   "title": "General cq-state comparison of hypothesis-testing and partially smoothed min-entropies",
   "summary": "Compare conditional hypothesis-testing entropy with partially trace-distance-smoothed conditional min-entropy for general classical-quantum states.",
+  "context": {
+    "definitions": [
+      {
+        "id": "fixed-reference-hypothesis-testing",
+        "kind": "definition",
+        "title": "Hypothesis Testing with the Actual Side-Information State",
+        "body": "For $\\rho_{XE}=\\sum_xp_x|x\\rangle\\langle x|\\otimes\\rho_E^x$, let $\\rho_E=\\sum_xp_x\\rho_E^x$ and $0\\le\\varepsilon<1$. Define\n$$\\begin{aligned}\n\\beta_\\varepsilon(\\rho\\|\\sigma)&=\\inf_T\\operatorname{Tr}(\\sigma T),\\\\\n D_h^\\varepsilon(\\rho\\|\\sigma)&=-\\log_2\\beta_\\varepsilon(\\rho\\|\\sigma).\n\\end{aligned}$$\nThe test satisfies $0\\le T\\le I$ and $\\operatorname{Tr}(\\rho T)\\ge1-\\varepsilon$. Then\n$$\\begin{gathered}\nH_h^\\varepsilon(X|E)_\\rho=\\\\\n-D_h^\\varepsilon(\\rho_{XE}\\|I_X\\otimes\\rho_E).\n\\end{gathered}$$\nThe second argument uses the actual marginal $\\rho_E$, with no optimization over a replacement state.",
+        "references": [
+          {
+            "label": "Shen--Gao--Cheng, quantum soft covering and privacy amplification",
+            "url": "https://doi.org/10.1109/TIT.2024.3351963",
+            "edition": "TIT 70(7), July 2024; inspected primary text",
+            "locator": "Section I-A, equations (3), (5) and footnote 3, p. 5079"
+          }
+        ]
+      },
+      {
+        "id": "partial-smoothing-constraint",
+        "kind": "definition",
+        "title": "Partial Smoothing Uses Marginal Domination",
+        "body": "For positive operators define $D_{\\max}(\\tau\\|\\sigma)=\\log_2\\inf\\{\\lambda:\\tau\\le\\lambda\\sigma\\}$. The antecedent's trace-distance partial smoothing is\n$$\\begin{gathered}H_{\\min}^{\\varepsilon,\\mathrm{part},T}(X|E)_\\rho=\\\\\n\\sup_{\\widetilde\\rho}-D_{\\max}(\\widetilde\\rho_{XE}\\|I_X\\otimes\\rho_E),\\end{gathered}$$\nwhere $\\widetilde\\rho\\ge0$, $\\operatorname{Tr}\\widetilde\\rho\\le1$, $\\widetilde\\rho_E\\le\\rho_E$, and $T(\\rho,\\widetilde\\rho)\\le\\varepsilon$. The distance is\n$$\\begin{aligned}\nT(\\rho,\\widetilde\\rho)&=\\tfrac12\\|\\rho-\\widetilde\\rho\\|_1\\\\\n&\\quad+\\tfrac12|\\operatorname{Tr}\\rho-\\operatorname{Tr}\\widetilde\\rho|.\n\\end{aligned}$$\nAlthough called smoothing with fixed $E$, the admissibility condition is an operator inequality, not equality of marginals. Replacing it with equality is not established as equivalent in the inspected antecedent. This distinction qualifies the record's existing “fixed marginal” wording.",
+        "references": [
+          {
+            "label": "Anshu et al., Partially Smoothed Information Measures",
+            "url": "https://doi.org/10.1109/TIT.2020.2981573",
+            "edition": "TIT 66(8), August 2020; inspected journal edition",
+            "locator": "Definition 3, equation (12), p. 5023; marginal-constraint discussion, p. 5024"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\rho_{XE}=\\sum_x p_x |x\\rangle\\!\\langle x|\\otimes\\rho_E^x$ be a finite-dimensional cq state. Establish bounds or an equivalence between the source-defined conditional hypothesis-testing entropy $H_h^{\\varepsilon}(X|E)_\\rho$ and partially trace-distance-smoothed conditional min-entropy $H_{\\min}^{\\varepsilon,\\mathrm{part},T}(X|E)_\\rho$ beyond the classical or commuting cases. The comparison should hold for every admissible cq state and error parameters and be sharp enough to determine the associated asymptotic relation."

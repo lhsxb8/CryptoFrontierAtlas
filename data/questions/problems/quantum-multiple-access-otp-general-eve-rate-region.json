@@ -4,6 +4,52 @@
   "group_id": "wakakuwa-quantum-multiple-access-otp-open-questions",
   "title": "Asymptotic QMA-OTP rate region with general Eve side information",
   "summary": "Characterize the asymptotic quantum multiple-access one-time-pad rate region without requiring Eve's side information to be a subsystem of the receiver's.",
+  "context": {
+    "setup": [
+      {
+        "id": "quantum-multiple-access-encoding",
+        "kind": "construction",
+        "title": "Local Encoders and a Shared Quantum State",
+        "body": "There are $Z$ senders with finite-dimensional systems $A_1,\\ldots,A_Z$, receiver side information $B$ and eavesdropper side information $E$. They share $n$ independent copies of a state $\\rho^{A_1\\cdots A_ZBE}$. Sender $z$ has an independent uniform classical message $m_z\\in\\{1,\\ldots,M_z\\}$ and applies a completely positive trace-preserving map\n$$\\mathcal E_{z,m_z}:A_z^n\\longrightarrow A'_z.$$\nThe maps act locally; the output systems are sent to the receiver. Write $A'=A'_1\\cdots A'_Z$ and $\\mathcal M=\\prod_z\\{1,\\ldots,M_z\\}$. For $m=(m_1,\\ldots,m_Z)$, let $\\rho_m$ be the resulting state on $A'B^nE^n$ and set\n$$\\bar\\rho=\\frac1{|\\mathcal M|}\\sum_{m\\in\\mathcal M}\\rho_m.$$\nThe receiver uses one joint measurement with outcomes $m$, described by positive operators $\\Lambda_m$ summing to the identity. Its available systems are specified below; Eve's view is $A'E^n$. These views are alternative access experiments, not a physical cloning of the transmitted quantum systems.",
+        "references": [
+          {
+            "label": "Wakakuwa, Quantum Multiple-Access One-Time Pad",
+            "url": "https://doi.org/10.1109/TIT.2023.3320678",
+            "edition": "IEEE Transactions on Information Theory 70(1), January 2024, pp. 336–348",
+            "locator": "Section II, equations (5)–(8), p. 337"
+          }
+        ]
+      },
+      {
+        "id": "general-eavesdropper-rate-region",
+        "kind": "definition",
+        "title": "Independent Receiver and Eavesdropper Side Information",
+        "body": "For the general-side-information question, the receiver has $R=A'B^n$ and Eve has $V=A'E^n$, with arbitrary correlations in $\\rho^{A_1\\cdots A_ZBE}$. No assumption gives the receiver access to $E^n$.\n\nA rate tuple has $R_z=(\\log_2M_z)/n$. It is achievable when both errors tend to zero using codes for all sufficiently large $n$; the rate region is the closure of these tuples. The target is its exact characterization, including constraints involving every subset of senders.\n\nBy contrast, the source's solved conditional task gives the receiver $A'B^nE^n$. Its conditional-mutual-information formula is proved for that extra access. The open general task removes the inclusion of Eve's side information in the receiver's view, so that formula cannot be asserted for the new region.",
+        "references": [
+          {
+            "label": "Wakakuwa, Quantum Multiple-Access One-Time Pad",
+            "url": "https://doi.org/10.1109/TIT.2023.3320678",
+            "edition": "IEEE Transactions on Information Theory 70(1), January 2024, pp. 336–348",
+            "locator": "Section II, Definition 1 and Theorem 2, p. 337; Section VIII, general-side-information question, p. 347"
+          }
+        ]
+      },
+      {
+        "id": "quantum-reliability-and-secrecy",
+        "kind": "definition",
+        "title": "Separate Decoding and Leakage Errors",
+        "body": "Let $R$ denote the receiver's available systems and $V=A'E^n$ Eve's view. Using the corresponding reduced states, define\n$$\\begin{aligned}\n\\varepsilon(C)&=1-\\frac1{|\\mathcal M|}\\sum_m p_m,\\\\\np_m&=\\operatorname{Tr}(\\rho_m^R\\Lambda_m),\\\\\n\\vartheta(C)&=\\frac1{|\\mathcal M|}\\sum_m d_m,\\\\\nd_m&=\\lVert\\rho_m^V-\\bar\\rho^V\\rVert_1.\n\\end{aligned}$$\nHere $\\lVert X\\rVert_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$. The first quantity is the average message-decoding error. The second measures how far Eve's message-conditioned states are from their message average. Equation (10) uses the full trace norm, with no factor $1/2$; a tolerance written in conventional trace distance must be converted accordingly. The two error tolerances are independent requirements.",
+        "references": [
+          {
+            "label": "Wakakuwa, Quantum Multiple-Access One-Time Pad",
+            "url": "https://doi.org/10.1109/TIT.2023.3320678",
+            "edition": "IEEE Transactions on Information Theory 70(1), January 2024, pp. 336–348",
+            "locator": "Section I-A, trace-norm convention, p. 336; Section II, equations (9)–(10), p. 337"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the source's quantum multiple-access one-time-pad task with senders $A_1,\\ldots,A_Z$, receiver side information $B$, and arbitrary correlated eavesdropper side information $E$, remove the assumption that $E$ is a subsystem of the receiver's side information. Characterize exactly the closure of rate tuples $(R_1,\\ldots,R_Z)$ achievable from independent copies of the shared state with vanishing decoding error and secrecy error, by proving matching direct and converse bounds for every sender subset."

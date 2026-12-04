@@ -4,6 +4,52 @@
   "group_id": "carlet-apn-differential-spectrum-open-problems",
   "title": "Attainable nonlinearity values of APN functions",
   "summary": "Classify the nonlinearity values attainable by APN vectorial functions and their differential-spectrum functions.",
+  "context": {
+    "setup": [
+      {
+        "id": "component-walsh-nonlinearity",
+        "kind": "definition",
+        "title": "Components, Walsh Coefficients and Nonlinearity",
+        "body": "For a map $F:\\mathbb F_2^n\\to\\mathbb F_2^m$, a nonzero output mask $v$ selects the Boolean component $x\\mapsto v\\cdot F(x)$. For $u\\in\\mathbb F_2^n$, define\n$$W_F(u,v)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{u\\cdot x+v\\cdot F(x)}.$$\nLet $L(F)$ be the maximum of $|W_F(u,v)|$ over all $u$ and all $v\\ne0$. Then\n$$\\operatorname{NL}(F)=2^{n-1}-\\tfrac12L(F).$$\nThis is the smallest Hamming distance of a nonzero component from any affine Boolean function $x\\mapsto u\\cdot x+c$. The input mask $u$ may be zero; only the output mask is excluded from zero.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section II, Eqs. (1), (8)–(9), pp. 6927–6928"
+          }
+        ]
+      },
+      {
+        "id": "differential-spectrum-indicator",
+        "kind": "definition",
+        "title": "The Differential-Spectrum Indicator",
+        "body": "Let $F:V\\to V$ be APN, where $V=\\mathbb F_2^n$, and put $D_aF(x)=F(x+a)+F(x)$. For $a,b\\in V$, set $\\gamma_F(a,b)=1$ exactly when $a\\ne0$ and $b$ is in the image of $D_aF$; set it to zero otherwise. In particular,\n$$\\gamma_F(0,b)=0\\quad\\text{for every }b.$$\nFor a nonzero input difference $a$, APN means every attained value of $D_aF$ has exactly two preimages. The Boolean map $\\gamma_F$ has $2n$ input bits, whereas $F$ has $n$.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Introduction, p. 6926; Section III, p. 6929; Section IV, p. 6930"
+          }
+        ]
+      },
+      {
+        "id": "coupled-nonlinearities",
+        "kind": "proposition",
+        "title": "The Two Nonlinearities Determine Each Other",
+        "body": "For an APN $(n,n)$-function, write $t=\\operatorname{NL}(F)$. The source proves\n$$\\begin{aligned}\n\\operatorname{NL}(\\gamma_F)={}&2^{n+1}t-2t^2\\\\\n&+2^{n-1}.\n\\end{aligned}$$\nThe left side is Boolean nonlinearity on $2n$ bits; the right uses the least component nonlinearity on $n$ bits. Thus the two attainable-value sets are coupled, not independent classification problems.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section VI-C, Proposition 6, Eq. (18), p. 6938"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every dimension $n$, determine exactly which values can occur as $\\operatorname{NL}(F)$ for a general APN function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, and consequently which values can occur as $\\operatorname{NL}(\\gamma_F)$. In particular, decide whether odd APN nonlinearity values are possible."

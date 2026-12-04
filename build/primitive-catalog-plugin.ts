@@ -14,12 +14,13 @@ export function primitiveCatalogPlugin(): Plugin {
   let reportLocalError = (_message: string) => {};
   const runtimeRoot = resolve(dirname(require.resolve('../lib/node/primitive-catalog.cjs')), '../..');
   const files = () => ['data/primitives', 'data/questions', 'data/cryptanalysis-public', 'schemas/primitives', 'package.json',
-    'schemas/cryptanalysis', 'lib/node/cryptanalysis',
+    'schemas/cryptanalysis', 'schemas/questions', 'lib/node/cryptanalysis', 'lib/node/question-context.cjs',
     'lib/node/primitive-catalog.cjs', 'lib/node/primitive-diagrams.cjs', 'lib/node/release.cjs',
     'docs/figures/primitives', 'public/figures/primitives', 'scripts/build-diagrams.mjs'].map(file => resolve(root, file));
   const watched = (file: string) => files().some(path => file === path || file.startsWith(path + sep));
   function loadRaw() {
     refreshNodeDataModules(require, runtimeRoot, root);
+    require('../lib/node/question-context.cjs').validateQuestionContexts(root);
     const catalog = require('../lib/node/primitive-catalog.cjs').loadPrimitiveCatalog(root);
     const structures = require('../lib/node/primitive-diagrams.cjs').validateDiagramAssets(root, catalog);
     return { catalog, structures, release: require('../lib/node/release.cjs').releaseMetadata(root, catalog) };

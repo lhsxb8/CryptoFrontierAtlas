@@ -4,6 +4,38 @@
   "group_id": "derbez-gfn-diffusion",
   "title": "Ten-round structural diffusion for 38- and 40-branch type-II GFNs",
   "summary": "Determine whether even--odd branch permutations on 38 and 40 branches can reach full forward and inverse structural diffusion in ten rounds.",
+  "context": {
+    "setup": [
+      {
+        "id": "structural-union-recurrence",
+        "kind": "construction",
+        "title": "Propagate Dependencies through the Updated Branch Only",
+        "body": "For $k\\in\\{19,20\\}$, let $\\Omega_k=\\{0,\\ldots,2k-1\\}$ and start with $D_j^{(0)}=\\{j\\}$. A type-II step replaces the even branch by $X_{2i}\\oplus F_i(X_{2i+1})$ and keeps the odd branch. Its structural dependency update is\n$$\\begin{aligned}\n\\widetilde D_{2i}&=D_{2i}^{(r)}\\cup D_{2i+1}^{(r)},\\\\\n\\widetilde D_{2i+1}&=D_{2i+1}^{(r)},\\\\\nD_{\\pi(j)}^{(r+1)}&=\\widetilde D_j.\n\\end{aligned}$$\nThus the union is assigned only to the updated branch, not to both. An even–odd permutation swaps parity and can be written $\\pi(2i)=2p(i)+1$, $\\pi(2i+1)=2q(i)$ for $p,q\\in S_k$.",
+        "references": [
+          {
+            "label": "Derbez--Fouque--Lambin--Mollimard, diffusion in type-II GFNs",
+            "url": "https://doi.org/10.46586/tosc.v2019.i2.218-240",
+            "edition": "ToSC 2019(2), pp. 218–240; inspected primary text",
+            "locator": "Section 2, Definitions 1–3 and even–odd permutations, pp. 220–222"
+          }
+        ]
+      },
+      {
+        "id": "two-direction-diffusion-round",
+        "kind": "definition",
+        "title": "Full Structural Diffusion in Both Directions",
+        "body": "Full diffusion means $D_j^{(r)}=\\Omega_k$ for every output position $j$. Let $r(\\pi)$ be the first such round, or infinity if it never occurs. Set\n$$\\operatorname{DR}(\\pi)=\\max\\{r(\\pi),r(\\pi^{-1})\\}.$$\nThe target is an even–odd permutation with value ten separately for 38 and 40 branches. This is structural dependency propagation: it ignores accidental algebraic cancellation and does not assert a security level or minimum active-S-box count. Forward diffusion alone does not settle the question.",
+        "references": [
+          {
+            "label": "Derbez--Fouque--Lambin--Mollimard, diffusion in type-II GFNs",
+            "url": "https://doi.org/10.46586/tosc.v2019.i2.218-240",
+            "edition": "ToSC 2019(2), pp. 218–240; inspected primary text",
+            "locator": "Definition 3, p. 221; discussion of 38- and 40-branch search results"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For each $k\\in\\{19,20\\}$, let $\\Omega_k=\\{0,\\ldots,2k-1\\}$ and initialize dependency sets by $D_j^{(0)}=\\{j\\}$. Update them by unioning the two branches of each type-II Feistel pair before applying an even--odd permutation $\\pi_k$. Define $\\operatorname{DR}(\\pi_k)$ as the maximum of the first round at which every dependency set equals $\\Omega_k$ for $\\pi_k$ and for $\\pi_k^{-1}$. Do permutations $\\pi_{19}$ and $\\pi_{20}$ exist with $\\operatorname{DR}(\\pi_{19})=\\operatorname{DR}(\\pi_{20})=10$?"

@@ -4,6 +4,52 @@
   "group_id": "carlet-stability",
   "title": "Dual lexicographic normal form for fast-point-free Boolean functions",
   "summary": "Determine whether the absence of a fast point forces a dual lexicographic normal form for a Boolean function under affine equivalence.",
+  "context": {
+    "setup": [
+      {
+        "id": "top-degree-support-and-equivalence",
+        "kind": "definition",
+        "title": "Top-Degree Support and Changes of Variables",
+        "body": "Write the ANF of a degree-$r$ Boolean function as\n$$\\begin{gathered}\nf(x)=f_r(x)+h(x),\\quad \\deg h<r,\\\\\nf_r(x)=\\bigoplus_{S\\in A}\\prod_{j\\in S}x_j,\\\\\nA\\subseteq\\binom{[n]}r.\n\\end{gathered}$$\nHere $[n]=\\{1,\\ldots,n\\}$, $\\binom{[n]}r$ is the collection of $r$-element subsets, and $\\operatorname{Var}(A)=\\bigcup_{S\\in A}S$ is the set of coordinates present in the top-degree part. Set replacement means\n$$S-t+i=(S\\setminus\\{t\\})\\cup\\{i\\}.$$\nThe source studies homogeneous representatives modulo lower-degree functions: $g\\sim_{r-1}f$ means $g(x)=f(Mx+b)+\\ell(x)$ for an invertible binary matrix $M$, $b\\in\\mathbb F_2^n$ and $\\deg\\ell<r$. This is the quotient-space convention used in the question, distinct from literal affine equivalence of the full functions. The support being tested is that of the transformed homogeneous representative $g$.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Section 2, pp. 4801–4802: ANF, Notation 1, Definition 1 and equivalence modulo RM(r−1,n); Section 3, p. 4803"
+          }
+        ]
+      },
+      {
+        "id": "fast-points-and-full-support",
+        "kind": "definition",
+        "title": "Fast Points and Active Coordinates",
+        "body": "For $a\\in\\mathbb F_2^n$, the derivative is\n$$\\Delta_a f(x)=f(x+a)+f(x).$$\nIf $f$ has degree $r$, every nonzero direction satisfies $\\deg\\Delta_a f\\le r-1$. A fast point is a nonzero $a$ for which the inequality is strict; the zero derivative has degree $-\\infty$ in this source. Hence no fast points means equality for every nonzero direction, not just the coordinate directions.\n\nFor $n>r\\ge2$, this condition depends only on $f_r$. If a coordinate is missing from $f_r$, differentiating in that coordinate gives degree at most $r-2$. Thus the top support of a no-fast-point function must use every ambient coordinate.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Section 2, Definitions 2–3, p. 4802; Section 7, Corollary 8 and Open Problem 2, p. 4821; full-support implication follows directly from the derivative definition"
+          }
+        ]
+      },
+      {
+        "id": "fast-point-exchange-condition",
+        "kind": "definition",
+        "title": "The Desired Support Form",
+        "body": "For the transformed homogeneous representative $g$, write its support as $A\\subseteq\\binom{[n]}r$. The target first requires $\\operatorname{Var}(A)=[n]$. For each coordinate $i$ there must then be a $T\\in A$ containing $i$ such that\n$$\\begin{gathered}\n(T\\setminus\\{i\\})\\cup\\{t\\}\\notin A\\\\\n\\text{for every }t\\in[n]\\setminus T.\n\\end{gathered}$$\nThe monomial $T$ may depend on $i$, but its exclusion condition must hold for all outside coordinates $t$. The full-support requirement follows from the no-fast-point hypothesis; omitting it from a standalone support criterion would leave unused coordinate directions unchecked.",
+        "references": [
+          {
+            "label": "Carlet–Feukoua–Sălăgean, The stability of the algebraic degree of Boolean functions when restricted to affine spaces",
+            "url": "https://doi.org/10.1007/s10623-025-01702-z",
+            "edition": "Designs, Codes and Cryptography 93, 2025, pp. 4799–4832",
+            "locator": "Section 7, Corollary 8 and Open Problem 2, p. 4821; Section 2, Notation 1 and derivative definition, pp. 4801–4802"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $f:\\mathbb F_2^n\\to\\mathbb F_2$ have degree $r$ with $n>r\\ge2$, and call $a\\ne0$ a fast point when $\\deg(\\Delta_a f)<r-1$. Assume no fast point exists. Does an affine change of variables, modulo terms of degree below $r$, produce a top support $A$ with every ambient coordinate active and $\\forall i\\in\\operatorname{Var}(A),\\exists T\\in A$ containing $i$ such that $T-i+t\\notin A$ for every $t\\notin T$?"

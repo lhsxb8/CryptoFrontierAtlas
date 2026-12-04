@@ -4,9 +4,55 @@
   "group_id": "anbar-kalayci-meidl-derivative-spreads",
   "title": "Quadratic bent functions with derivative-kernel spreads",
   "summary": "Characterize the quadratic bent functions whose derivative kernels over all nonzero directions form a spread.",
+  "context": {
+    "setup": [
+      {
+        "id": "quadratic-vectorial-bent",
+        "kind": "definition",
+        "title": "Quadratic Vectorial Bent Maps",
+        "body": "Let $m\\ge1$. Identify the binary vector spaces of dimensions $2m$ and $m$ with $E=\\mathbb F_{2^{2m}}$ and $K=\\mathbb F_{2^m}$ using fixed bases. A map $F:E\\to K$ is quadratic when its coordinate algebraic normal forms have degree at most two. It is vectorial bent when every nonzero binary component $f_\\lambda(x)=\\lambda\\cdot F(x)$ is bent: all unnormalized Walsh coefficients of $f_\\lambda$ have magnitude $2^m$. Replacing $F$ by $F+F(0)$ gives a zero-normalized map with the same degree and bentness. The linear part $L_a$ below is the source's adjusted derivative of that normalized map.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Introduction, pp. 4891–4892; Section II-B, p. 4894; general spread question, Section IV, p. 4900"
+          }
+        ]
+      },
+      {
+        "id": "linearized-derivative",
+        "kind": "definition",
+        "title": "Linear Part of a Quadratic Derivative",
+        "body": "The ordinary derivative is $D_aF(x)=F(x+a)+F(x)$. For quadratic $F$ it is generally affine. Its linear part is\n$$\\begin{aligned}\nL_a(x)&=D_aF(x)+D_aF(0)\\\\\n&=F(x+a)+F(x)\\\\\n&\\quad+F(a)+F(0).\n\\end{aligned}$$\nThe source studies kernels of this linear map. For its trace family $F(0)=0$, it writes the adjusted derivative as $F(x+a)+F(x)+F(a)$. The zero fibre of the ordinary derivative need not be a linear subspace. For general quadratic functions, the displayed $F(0)$ term makes the normalization explicit.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Introduction, pp. 4891–4892; Section II-B, Theorem 2, p. 4894"
+          }
+        ]
+      },
+      {
+        "id": "spread-and-desarguesianity",
+        "kind": "definition",
+        "title": "Spreads and Desarguesian Spreads",
+        "body": "An $m$-spread of the binary vector space $E$ is a collection of $m$-dimensional linear subspaces whose nonzero vectors partition $E\\setminus\\{0\\}$. It has $2^m+1$ distinct members. Repeated derivative directions yielding the same subspace contribute only one member. The standard Desarguesian spread is\n$$\\{cK:c\\in E\\setminus\\{0\\}\\},$$\nwith repeated subspaces removed. A spread is Desarguesian if an invertible binary linear change of coordinates carries it to this standard spread.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, Functions From the Maiorana–McFarland Class",
+            "url": "https://doi.org/10.1109/TIT.2021.3079223",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II-B, Lemma 2 and discussion after Theorem 2, p. 4894; Section IV, p. 4900"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^m$ be a quadratic bent function in the source setting. Characterize exactly those $F$ for which the family $$\\{\\ker(D_aF):a\\in\\mathbb F_2^{2m}\\setminus\\{0\\}\\},\\qquad D_aF(x)=F(x+a)+F(x),$$ forms a spread of $\\mathbb F_2^{2m}$. Give proved necessary and sufficient conditions valid for every such $F$."
+    "body": "For every $m\\ge1$, characterize exactly the quadratic vectorial bent maps $F:E\\to K$ for which the collection of distinct kernels $\\ker(L_a)$, over all $a\\in E\\setminus\\{0\\}$, is an $m$-spread of the binary vector space $E$. Give necessary and sufficient conditions. Here the kernel is taken after removing the ordinary derivative's constant part: $L_a(x)=D_aF(x)+D_aF(0)$, not the zero fibre of $D_aF$ itself."
   },
   "scope": {
     "domain": "Quadratic bent functions and the kernels of all their nonzero derivatives",

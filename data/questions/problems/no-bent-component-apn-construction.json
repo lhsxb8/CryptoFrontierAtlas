@@ -4,6 +4,38 @@
   "group_id": "gologlu-biprojective-apn",
   "title": "APN construction from two bent-component-free parts",
   "summary": "Construct a quadratic APN function with at least two source-defined bent-component-free subspaces by combining parts that individually have no bent component.",
+  "context": {
+    "setup": [
+      {
+        "id": "nonbent-component-subspaces",
+        "kind": "definition",
+        "title": "Count Subspaces of Non-Bent Component Masks",
+        "body": "Put $n=2m$ and $K=\\mathbb F_{2^{2m}}$. A vectorial map $F:K\\to K$ is quadratic if its binary coordinate functions have algebraic degree at most two. It is APN if every equation $F(x+a)+F(x)=b$ has at most two solutions for $a\\ne0$.\n\nFor a mask $u\\in K$, let $F_u(x)=\\operatorname{Tr}_1^{2m}(uF(x))$. A Boolean function $h$ on $K$ is bent when every Walsh sum\n$$W_h(v)=\\sum_{x\\in K}(-1)^{h(x)+\\operatorname{Tr}_1^{2m}(vx)}$$\nhas magnitude $2^m$. For the quadratic functions considered here, $\\operatorname{NBF}$ is the set of masks $u$ for which $F_u$ is not bent, including $u=0$. The number $\\eta_m(\\operatorname{NBF})$ counts $m$-dimensional binary linear subspaces contained in this set. It counts subspaces, not individual masks or affine cosets.",
+        "references": [
+          {
+            "label": "Göloğlu, Biprojective Almost Perfect Nonlinear Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3157798",
+            "edition": "IEEE Transactions on Information Theory 68(7), July 2022; inspected journal edition",
+            "locator": "Section II, component functions and the invariant, p. 4751"
+          }
+        ]
+      },
+      {
+        "id": "two-output-parts",
+        "kind": "construction",
+        "title": "Two Output Parts on the Same Full Input",
+        "body": "Identify the output with $\\mathbb F_{2^m}\\times\\mathbb F_{2^m}$ and write $F(x,y)=(f(x,y),g(x,y))$, where both parts take the full $2m$-bit input $(x,y)$. Each part must have no bent nonzero Boolean component: for every $a\\ne0$, both $\\operatorname{Tr}_1^m(af(x,y))$ and $\\operatorname{Tr}_1^m(ag(x,y))$ are non-bent on that full input space.\n\nThis does not require every mixed component of $F$ to be non-bent. The two coordinate-mask subspaces explain the target $\\eta_m\\ge2$. The parts are not required to be biprojective. This invariant supplies a necessary condition for equivalence to a permutation, not a sufficient proof of such equivalence.",
+        "references": [
+          {
+            "label": "Göloğlu, Biprojective Almost Perfect Nonlinear Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3157798",
+            "edition": "IEEE Transactions on Information Theory 68(7), July 2022; inspected journal edition",
+            "locator": "Section III, two-part representation, pp. 4751–4752; discussion before Problem III.5, p. 4753"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Does there exist a quadratic APN function $F$, not required to be biprojective, obtained by combining two parts that each have no bent Boolean component and satisfying $$\\eta_m(\\operatorname{NBF})\\ge 2?$$ Construct such a function or infinite family, or prove that no such construction exists."

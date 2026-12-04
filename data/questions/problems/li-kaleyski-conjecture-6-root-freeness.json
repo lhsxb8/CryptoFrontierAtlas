@@ -2,11 +2,11 @@
   "schema_version": "0.2.0",
   "id": "li-kaleyski-conjecture-6-root-freeness",
   "group_id": "li-kaleyski-trivariate-apn-open-questions",
-  "title": "Li-Kaleyski Conjecture 6 root-freeness criterion",
+  "title": "Root-freeness criterion for the first Li–Kaleyski polynomial",
   "summary": "Prove the exact root-freeness criterion conjectured for the first bivariate polynomial underlying the Li-Kaleyski trivariate APN family.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $i>1$ and $m$ be positive integers with $\\gcd(i,m)=1$ and put $q=2^i$. Define $P_6(X,Y)=X^{q^2+q+1}+XY^{q^2+q}+XY^q+X^{q^2+q}+X^qY^{q^2}+X^{q^2}Y+Y^{q^2+q+1}+Y^{q^2+q}+Y^{q^2}+Y^q+1$. Prove that $P_6$ has no zero in $\\mathbb F_{2^m}^2$ if and only if $\\gcd(m,7)=1$, or give a counterexample to either implication."
+    "body": "For every $i>1$ and $m\\ge1$ with $\\gcd(i,m)=1$, prove the equivalence\n$$\\begin{aligned}\n&\\bigl(\\forall(x,y)\\in K^2,\\ P_{6}(x,y)\\ne0\\bigr)\\\\\n&\\quad\\Longleftrightarrow\\quad\\gcd(m,7)=1,\n\\end{aligned}$$\nor give a counterexample to either implication. The polynomial and its complete root domain are defined above."
   },
   "scope": {
     "domain": "Root-freeness of the Conjecture 6 polynomial controlling a trivariate APN construction",
@@ -75,5 +75,23 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "root-polynomial-6",
+        "kind": "definition",
+        "title": "The Polynomial and Its Root Domain",
+        "body": "Let $i>1$ and $m\\ge1$ be integers with $\\gcd(i,m)=1$, set $q=2^i$, and write $K=\\mathbb F_{2^m}$. Define\n$$\\begin{aligned}\nP_6(X,Y)&=X^{q^2+q+1}+XY^{q^2+q}+XY^q\\\\\n&\\quad+X^{q^2+q}+X^qY^{q^2}+X^{q^2}Y\\\\\n&\\quad+Y^{q^2+q+1}+Y^{q^2+q}\\\\\n&\\quad+Y^{q^2}+Y^q+1.\n\\end{aligned}$$\nA zero means a pair $(x,y)\\in K\\times K$ at which the polynomial vanishes. All pairs are allowed, including pairs with a zero coordinate or equal coordinates. The condition $\\gcd(m,7)=1$ is the proposed equivalent criterion, not an additional assumption. The existing question retains $i>1$ because the source treats $i=1$ separately.",
+        "references": [
+          {
+            "label": "Li–Kaleyski, Two New Infinite Families of APN Functions in Trivariate Form",
+            "url": "https://doi.org/10.1109/TIT.2023.3313148",
+            "edition": "IEEE TIT 70(2), 2024",
+            "locator": "Conjecture 6 and Proposition 7, p. 1445"
+          }
+        ]
+      }
+    ]
   }
 }

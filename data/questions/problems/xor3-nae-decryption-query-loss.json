@@ -4,6 +4,38 @@
   "group_id": "namprempre-rogaway-shrimpton-generic-composition",
   "title": "Decryption-query loss in the XOR3 nAE reduction",
   "summary": "Determine whether the multiplicative decryption-query loss in the XOR3-based nAE security reduction is removable or necessary.",
+  "context": {
+    "definitions": [
+      {
+        "id": "three-key-vector-mac",
+        "kind": "construction",
+        "title": "A Tuple Tag from Three Independent PRF Keys",
+        "body": "For independent keys $L_1,L_2,L_3$ and a $\\tau$-bit-output PRF $f$, put\n$$\\begin{aligned}\nF(N,A,M)&=f'_{L_1}(N)\\oplus f'_{L_2}(A)\\\\\n&\\quad\\oplus f'_{L_3}(M),\\\\\nf'_L(X)&=f_L(X),\\\\\nf'_L(\\diamond)&=0^\\tau.\n\\end{aligned}$$\nHere $X$ is an ordinary string and $\\diamond$ denotes an omitted component, distinct from the ordinary empty string. The source proves its PRF claim only when each first coordinate $N$ occurs at most twice among the queries. Unrestricted tuple queries can expose XOR relations between tags.",
+        "references": [
+          {
+            "label": "Namprempre--Rogaway--Shrimpton, XOR3 decryption-query loss question",
+            "url": "https://eprint.iacr.org/2014/206",
+            "edition": "IACR ePrint 2014/206; inspected full version; inspected primary text",
+            "locator": "Section 4, equation (3) and Lemma 1, printed p. 12"
+          }
+        ]
+      },
+      {
+        "id": "one-versus-many-decryptions",
+        "kind": "definition",
+        "title": "The Reduction Loss, Not the Tag-Guessing Term",
+        "body": "Nonce-based authenticated-encryption security lets the attacker encrypt under fresh nonces and submit decryption attempts; replaying the exact encryption output is excluded from forgery success. A single decryption query adds at most one occurrence of an encryption nonce, allowing the two-repeat lemma to apply. The reduction from $q_d$ decryption queries to that one-query game introduces a multiplicative $q_d$ loss. The question is whether this extra reduction loss is inherent for the specified composed schemes. It does not ask to eliminate the ordinary multiple-attempt tag-guessing dependence. The precise favored encryption/MAC compositions and full real/ideal games remain source-specific ingredients.",
+        "references": [
+          {
+            "label": "Namprempre--Rogaway--Shrimpton, XOR3 decryption-query loss question",
+            "url": "https://eprint.iacr.org/2014/206",
+            "edition": "IACR ePrint 2014/206; inspected full version; inspected primary text",
+            "locator": "Section 4, printed p. 12; Appendix A, one-decryption characterization"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For the source favored ivE-plus-vector-MAC compositions whose MAC is instantiated by $\\mathrm{XOR3}[f]$, let $q_d$ be the number of decryption queries in the arbitrary-query nAE game. The source obtains security from its one-decryption-query characterization with a multiplicative $q_d$ degradation. Prove a bound under the same games and primitive assumptions that avoids this multiplicative factor, or exhibit a source-admissible composition and adversary family showing that a matching dependence on $q_d$ is unavoidable."

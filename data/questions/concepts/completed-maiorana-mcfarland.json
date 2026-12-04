@@ -1,0 +1,7 @@
+{
+  "id": "completed-maiorana-mcfarland",
+  "kind": "definition",
+  "title": "Completed Maiorana–McFarland Class",
+  "body": "The Maiorana–McFarland class in $2m$ variables consists of$$f(x,y)=x\\cdot\\pi(y)+g(y),$$where $x,y\\in\\mathbb F_2^m$, $\\pi$ is a permutation and $g$ is any Boolean function. Its completed class $\\mathcal M^\\#$ is the set of all $f\\circ A+\\ell$, where $f$ belongs to that class, $A$ is an invertible affine map on $\\mathbb F_2^{2m}$, and $\\ell$ is an affine Boolean function. Membership therefore allows a change of coordinates and an added affine function, not only the displayed split into $x$ and $y$.",
+  "references": [{"label": "Li et al., Generic Constructions of (Boolean and Vectorial) Bent Functions and Their Consequences", "url": "https://doi.org/10.1109/TIT.2022.3140180", "edition": "IEEE TIT 68(4), 2022", "locator": "Section II, Eq. (4) and completed class, p. 2738"}]
+}

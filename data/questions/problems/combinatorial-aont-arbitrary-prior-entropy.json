@@ -4,9 +4,75 @@
   "group_id": "combinatorial-aont-arbitrary-prior-security",
   "title": "Conditional-entropy security of combinatorial AONTs under arbitrary priors",
   "summary": "Characterize the information-theoretic security of every combinatorial all-or-nothing transform under an arbitrary prior input distribution.",
+  "context": {
+    "definitions": [
+      {
+        "id": "combinatorial-aont-array",
+        "kind": "construction",
+        "title": "The Combinatorial AONT Array",
+        "body": "Let $v\\ge2$ and $1\\le t\\le s$, and let $\\Gamma$ be an alphabet of size $v$. A combinatorial $(t,s,v)$ all-or-nothing transform (AONT) is an array with $v^s$ rows and $2s$ columns. The first $s$ columns list every input tuple once, and the last $s$ columns list every output tuple once, defining a bijection $\\phi:\\Gamma^s\\to\\Gamma^s$.\n\nChoose any $t$ input coordinates $I$ and any $s-t$ output coordinates $J$. Projecting the array to these $s$ coordinates must list each possible joint tuple exactly once. This is the source’s unbiasedness condition. The question asks how the protection of $X_I$ changes when the array rows receive an arbitrary input prior.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Section I-A, Definition 2 and Problem 3, pp. 6904–6905"
+          }
+        ]
+      },
+      {
+        "id": "prior-and-observed-coordinates",
+        "kind": "definition",
+        "title": "Input Prior and Observed Outputs",
+        "body": "Give the input vector $X=(X_1,\\ldots,X_s)$ any joint prior $P_X$ on $\\Gamma^s$, and set $Y=\\phi(X)$. The prior may have dependent coordinates, different marginals and zero-probability tuples. For index sets $I,J\\subseteq\\{1,\\ldots,s\\}$, write $X_I$ for the protected input tuple and $Y_J$ for the observed output tuple.\n\nFor any finite random variable $U$, entropy is measured in bits:\n$$H(U)=-\\sum_u P_U(u)\\log_2P_U(u),$$\nwith $0\\log_2 0=0$. Conditional entropy averages over output observations with positive probability:\n$$\\begin{aligned}H(X_I\\mid Y_J)={}&\\sum_y\\Pr[Y_J=y]\\\\&\\cdot H(X_I\\mid Y_J=y).\\end{aligned}$$\nThe transform and the coordinate sets are fixed when evaluating this quantity. Array multiplicities describe the transform; the prior supplies its row probabilities.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Problems 3 and 8, pp. 6905–6906; Section II, pp. 6906–6907; Section V, p. 6913"
+          }
+        ]
+      },
+      {
+        "id": "perfect-and-weak-aont-security",
+        "kind": "definition",
+        "title": "Perfect Security and Support-Based Weak Security",
+        "body": "Perfect security for the selected coordinates means that $X_I$ and $Y_J$ are independent, equivalently\n$$H(X_I\\mid Y_J)=H(X_I).$$\nThe cited weak-security definition assumes a full-support input prior: every input tuple has positive probability. It requires every protected input value to remain possible after every permitted observation. In symbols,\n$$\\Pr[X_I=a\\mid Y_J=b]>0$$\nfor every $a\\in\\Gamma^{|I|}$ and every $b$ with $\\Pr[Y_J=b]>0$. Positive conditional entropy alone does not ensure this: it can hold while some input values have been excluded.\n\nA full-support joint prior is sufficient for weak security for both the unbiased and covering structures. A uniform joint prior guarantees perfect security for the unbiased AONT structure. Covering alone does not give that perfect-security guarantee.\n\nFor priors with zero masses, the sources leave unspecified whether “possible input values” means all alphabet tuples or only values in the prior support. That convention must be fixed before extending the weak-security question to those priors.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Section I-A, p. 6905, Definition 2 and discussion of weak security; Theorem 9, p. 6906"
+          },
+          {
+            "label": "Nasr Esfahani–Stinson, On Security Properties of All-or-nothing Transforms",
+            "url": "https://arxiv.org/abs/2103.05697v1",
+            "edition": "arXiv:2103.05697v1, 9 March 2021",
+            "locator": "Section 2, full-support assumption and Definition 2.1, p. 4"
+          }
+        ]
+      },
+      {
+        "id": "aont-independent-input-bound",
+        "kind": "proposition",
+        "title": "Known Bounds for Independent Inputs",
+        "body": "For a combinatorial $(t,s,v)$-AONT with mutually independent input coordinates, write\n$$\\begin{aligned}S&=\\sum_{i=1}^s H(X_i),\\\\M_t&=\\min_{|K|=t}\\sum_{i\\in K}H(X_i).\\end{aligned}$$\nTheorem 10 gives, for every permitted $I,J$,\n$$\\begin{gathered}\\max\\{0,S-(s-t)\\log_2v\\}\\\\\\le H(X_I\\mid Y_J)\\le M_t.\\end{gathered}$$\nFor fixed $J$, this entropy is the same for every permitted $I$. The upper bound is attained when at most $t$ input coordinates are nonuniform. The source also treats dependence within a block of at most $t$ inputs when all remaining inputs are uniform, mutually independent and independent of that block. These are specified subcases of the arbitrary-prior question.",
+        "references": [
+          {
+            "label": "Gu–Akao–Nasr Esfahani–Miao–Sakurai, On the Information-Theoretic Security of Combinatorial All-or-Nothing Transforms",
+            "url": "https://doi.org/10.1109/TIT.2022.3174008",
+            "edition": "IEEE TIT 68(10), October 2022",
+            "locator": "Theorem 10, pp. 6906–6907; Theorems 14–15 and footnote 3, pp. 6908–6909"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every combinatorial $(t,s,v)$-AONT $A$, every prior distribution on its input $s$-tuples, every set $X$ of $t$ input coordinates, and every set $Y$ of $s-t$ output coordinates, characterize $H(X\\mid Y)$ exactly. The characterization must determine the perfect-security case $H(X\\mid Y)=H(X)$ and the weak-security case $0<H(X\\mid Y)\\le H(X)$ for all admissible priors."
+    "body": "For every combinatorial $(t,s,v)$-AONT, every joint input prior, every $t$-element input index set $I$ and every $(s-t)$-element output index set $J$, characterize exactly the conditional entropy\n$$H(X_I\\mid Y_J)$$\nand determine when perfect security holds. Allow dependent inputs and unequal marginals. The source also asks about support-based weak security, which requires more than positive conditional entropy. Its defining reference assumes full-support inputs; the convention for priors with zero masses remains unspecified. The definitions below give the transform, entropy and this boundary."
   },
   "scope": {
     "domain": "Combinatorial all-or-nothing transforms under arbitrary prior input distributions",

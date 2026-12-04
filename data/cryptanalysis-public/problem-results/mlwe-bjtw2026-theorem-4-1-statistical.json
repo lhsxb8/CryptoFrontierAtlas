@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "id": "mlwe-bjtw2026-theorem-4-1-statistical",
+  "title": "General-Error MLWE Hardness with Statistical Second-Preimage Bounds",
+  "method": "general-error-mlwe-statistical-hardness-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Theorem 4.1 transfers decision Module-LWE hardness with source error distribution D to search Module-LWE with an arbitrary efficiently sampleable bounded error distribution X, uniform residue-class secret, and the exact entropy-, norm- and sample-dependent advantage loss. Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch.",
+  "presentation": {
+    "title": "General-Error MLWE · Statistical",
+    "conditions": [
+      "$m>d\\ge k\\ge1$, $\\ell=m-d+k$; prime unramified modulus and the stated residue-norm growth condition.",
+      "Decision Module-LWE hardness plus a small statistical collision penalty; no Module-SIS assumption."
+    ],
+    "guarantee": "A hardness transfer with an explicit adversarial-advantage bound, not a secret-recovery cost estimate.",
+    "evidence": [
+      {
+        "source_id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+        "locator": "PKC 2026 full version, PDF/printed pp. 17–19, Theorem 4.1, proof and statistical alternative; pp. 14–17, Lemmas 4.1–4.3; p. 9, hardness conventions."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "module-lwe",
+    "input_class": "module_lwe_distribution",
+    "description": "Search Module-LWE of rank $d$ with $m$ ring samples, uniform secret in $R_q^d$ and joint error $X$ on the bounded support $\\mathcal X\\subset R^m$. Error coordinates need not be independent. The required oracle solves this target task.",
+    "parameters": [
+      {
+        "name": "lambda",
+        "meaning": "Security parameter",
+        "domain": "Security parameter $\\lambda$, with negligible terms measured in $\\lambda$.",
+        "value": "lambda"
+      },
+      {
+        "name": "n",
+        "meaning": "Number field degree",
+        "domain": "$R$ is the ring of integers of a degree-$n$ number field.",
+        "value": "n"
+      },
+      {
+        "name": "m",
+        "meaning": "Target ring sample count",
+        "domain": "Integers $m>d\\ge k\\ge1$.",
+        "value": "m"
+      },
+      {
+        "name": "d",
+        "meaning": "Target module rank",
+        "domain": "Integers $m>d\\ge k\\ge1$.",
+        "value": "d"
+      },
+      {
+        "name": "k",
+        "meaning": "Source decision module rank",
+        "domain": "Integers $m>d\\ge k\\ge1$.",
+        "value": "k"
+      },
+      {
+        "name": "ell",
+        "meaning": "Source decision ring sample count",
+        "domain": "$\\ell=m-d+k$.",
+        "value": "m-d+k"
+      },
+      {
+        "name": "q",
+        "meaning": "Prime unramified modulus",
+        "domain": "Prime $q$ unramified in $R$, with $\\min_i\\mathrm N(\\mathfrak p_i)^{\\min(m-d,k)+1}\\ge\\lambda^{\\omega(1)}$ for the prime factors of $qR$.",
+        "value": "q"
+      },
+      {
+        "name": "D",
+        "meaning": "Source error distribution",
+        "domain": "Distribution $D$ on $R^\\ell$; $Y$ has $m-\\ell$ independent columns sampled from $D$.",
+        "value": "D"
+      },
+      {
+        "name": "X",
+        "meaning": "Target bounded error distribution",
+        "domain": "Efficiently sampleable distribution $X$ with bounded support $\\mathcal X\\subset R^m$.",
+        "value": "X"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Input operator norm exponent",
+        "domain": "$\\alpha\\in[1,\\infty]$.",
+        "value": "alpha"
+      },
+      {
+        "name": "beta",
+        "meaning": "Output operator norm exponent",
+        "domain": "$\\beta\\in[1,\\infty]$.",
+        "value": "beta"
+      },
+      {
+        "name": "Balpha",
+        "meaning": "Maximum target error norm",
+        "domain": "$B_\\alpha=\\max_{x\\in\\mathcal X}\\|x\\|_\\alpha$.",
+        "value": "Balpha"
+      },
+      {
+        "name": "Boperator",
+        "meaning": "Induced operator norm threshold",
+        "domain": "$B_{\\alpha,\\beta}\\ge0$ and $\\Pr[\\|M_\\tau([I_\\ell\\mid Y])\\|_{\\alpha,\\beta}>B_{\\alpha,\\beta}]\\le p_{\\alpha,\\beta}$.",
+        "value": "B_alpha_beta"
+      },
+      {
+        "name": "ptail",
+        "meaning": "Operator norm tail bound",
+        "domain": "$p_{\\alpha,\\beta}\\in[0,1]$ in the same induced-norm event.",
+        "value": "p_alpha_beta"
+      },
+      {
+        "name": "H",
+        "meaning": "Target error min-entropy",
+        "domain": "$H=H_\\infty(X)$; meaningful hardness requires the displayed total bound to be small.",
+        "value": "H_infty(X)"
+      },
+      {
+        "name": "epsilonMLWE",
+        "meaning": "Source decision hardness bound",
+        "domain": "$\\varepsilon_{\\mathrm{MLWE}}$ bounds every PPT decision adversary's advantage for rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$.",
+        "value": "epsilon_MLWE"
+      },
+      {
+        "name": "Nideal",
+        "meaning": "Largest difference-ideal norm",
+        "domain": "$N=\\max_{x\\ne x'\\in\\mathcal X}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$, as in Lemma 4.3.",
+        "value": "N"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [
+      "Decision Module-LWE with rank $k$, $\\ell$ ring samples, modulus $q$, uniform secret in $R_q^k$ and error distribution $D$ is $\\varepsilon_{\\mathrm{MLWE}}$-hard.",
+      "Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch.",
+      "The operator-norm tail, bounded support, min-entropy and prime-ideal conditions are coupled to the same parameter assignment; the theorem does not state hardness for every distribution or arbitrary sample count."
+    ],
+    "auxiliary_information": [
+      "A hypothetical target search solver is used in the hybrid/one-wayness argument with the statistical second-preimage bound. Decision-MLWE hardness remains a computational premise."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(\\text{input length})$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "PPT reduction overhead in the stated polynomial parameter regime; excludes the target solver runtime and does not quantify a concrete attack cost."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate complete-reduction memory bound is reported in the selected statement."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "transfer-hardness-via-general-error-search-solver",
+    "value": null,
+    "description": "The selected statement bounds every PPT target adversary advantage by epsilon. This hardness bound is not a numerical success probability of an end-to-end recovery algorithm; its exact expression is retained in the reduction guarantee.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-01",
+      "scope": "PKC 2026 full version, PDF/printed pp. 17–19, Theorem 4.1, proof and statistical alternative; pp. 14–17, Lemmas 4.1–4.3; p. 9, hardness conventions."
+    }
+  },
+  "reduction": {
+    "from": {
+      "problem_id": "module-lwe",
+      "variant": "Decision MLWE with a statistical second-preimage bound",
+      "parameters": "Rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$; Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch."
+    },
+    "to": {
+      "problem_id": "module-lwe",
+      "variant": "General bounded-error search Module-LWE",
+      "parameters": "Rank $d$, $m$ samples, uniform $R_q^d$ secret and error $X$; preserved degree $n$ and modulus $q$."
+    },
+    "oracle_model": "A target search solver with advantage exceeding the stated hardness bound gives a contradiction through the source hybrid/one-wayness reductions. All required premises and statistical losses remain explicit.",
+    "guarantee": "$\\varepsilon=\\delta(m,d)+\\frac{(m-\\ell)\\bigl(2\\delta(\\ell,m-d)+\\varepsilon_{\\mathrm{MLWE}}/(1-\\delta(\\ell,k))\\bigr)+E_{\\mathrm{inv}}+\\varepsilon_{\\mathrm{spr}}}{1-\\delta(m,m-d)}$. Here $E_{\\mathrm{inv}}=2^{-H_\\infty(X)}\\bigl(|B_{\\beta,n\\ell}(B_{\\alpha,\\beta}B_\\alpha)\\cap\\mathbb Z^{n\\ell}|+|\\mathcal X|p_{\\alpha,\\beta}\\bigr)$ and $\\delta(a,b)=1-\\Pr_{A\\leftarrow R_q^{b\\times a}}[AR_q^a=R_q^b]$ is surjectivity failure. Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch."
+  },
+  "evidence": [
+    {
+      "source_id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+      "locator": "PKC 2026 full version, PDF/printed pp. 17–19, Theorem 4.1, proof and statistical alternative; pp. 14–17, Lemmas 4.1–4.3; p. 9, hardness conventions.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Exact Theorem 4.1 bound and its explicitly described statistical alternative. The selected target secret is uniform over residue classes; no arbitrary integer-lift recovery is claimed."
+    },
+    {
+      "source_id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+      "locator": "PDF/printed pp. 19–21, Theorem 5.1 and regular-HNF proof; p. 9, Definition 2.1.",
+      "fields": [
+        "/limitations"
+      ],
+      "interpretation": "The unresolved HNF statements are a distinct, unextracted branch; their issues do not relabel the selected Theorem 4.1 residue-secret statements."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "This is a hardness implication, not a direct MLWE solver or a numerical security bound for standardized ML-KEM parameters.",
+    "The exact ball cardinality and surjectivity terms are retained; volume heuristics and negligible-term approximations are not substituted into the stored guarantee.",
+    "Theorem 5.1 HNF transformations and leakage corollaries are not extracted here. The inspected HNF passage has unresolved probability-notation and integer-lift issues; these do not alter the separate residue-secret Theorem 4.1 statement."
+  ],
+  "related_result_ids": [
+    "mlwe-bjrw2023-theorem-3-1"
+  ]
+}

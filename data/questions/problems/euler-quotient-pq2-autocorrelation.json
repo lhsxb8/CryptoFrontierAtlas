@@ -4,9 +4,41 @@
   "group_id": "zhang-gao-zhao-euler-quotient-sequences",
   "title": "Autocorrelation of an Euler-quotient pq-squared sequence",
   "summary": "Determine the complete periodic autocorrelation distribution of the source-defined binary sequence derived from Euler quotients modulo pq.",
+  "context": {
+    "setup": [
+      {
+        "id": "euler-quotient-threshold-sequence",
+        "kind": "construction",
+        "title": "The Exact Binary Threshold Sequence",
+        "body": "Choose distinct odd primes $p,q$ with $p\\mid(q-1)$ and $2^{q-1}\\not\\equiv1\\pmod{q^2}$. Set $N=pq^2$ and $\\varphi(pq)=(p-1)(q-1)$. For nonnegative integers $t$ coprime to $pq$, let $\\psi(t)\\in\\{0,\\ldots,pq-1\\}$ be the residue\n$$\\psi(t)\\equiv\\frac{t^{\\varphi(pq)}-1}{pq}\\pmod{pq}.$$\nFor nonunits set $\\psi(t)=0$. Define\n$$s_t=\\begin{cases}\n0,&2\\psi(t)<pq,\\\\\n1,&2\\psi(t)\\ge pq.\n\\end{cases}$$\nThis sequence has least period $N$. All sequence indices in the question are reduced modulo $N$. Choosing the integer residue before comparing it with $pq/2$ is part of the definition.",
+        "references": [
+          {
+            "label": "Zhang–Gao–Zhao, Linear Complexity of a Family of Binary pq²-Periodic Sequences From Euler Quotients",
+            "url": "https://doi.org/10.1109/TIT.2020.2979838",
+            "edition": "IEEE Transactions on Information Theory 66(9), September 2020, pp. 5774–5780",
+            "locator": "Section I, equations (1)–(3), p. 5774; Theorem 1 and Section II, Lemma 1, p. 5775"
+          }
+        ]
+      },
+      {
+        "id": "periodic-autocorrelation-and-distribution",
+        "kind": "definition",
+        "title": "Correlation at a Shift and Its Value Distribution",
+        "body": "For the binary period word $s$, use the unnormalized periodic autocorrelation\n$$A_s(\\tau)=\\sum_{j=0}^{N-1}(-1)^{s_j+s_{j+\\tau}}.$$\nThe shift is taken modulo $N$; $A_s(0)=N$. The nontrivial shifts are $1\\le\\tau<N$. Its out-of-phase value distribution records\n$$\\begin{gathered}\nM(v)=\\#\\{\\tau:1\\le\\tau<N,\\\\\nA_s(\\tau)=v\\}.\n\\end{gathered}$$\nAn exact shift-by-shift formula determines this distribution. The converse need not hold: multiplicities do not identify which shifts attain a value. These are two ways of reporting correlation information, with the shift-resolved question retaining the stronger target.",
+        "references": [
+          {
+            "label": "Zhang–Gao–Zhao, Linear Complexity of a Family of Binary pq²-Periodic Sequences From Euler Quotients",
+            "url": "https://doi.org/10.1109/TIT.2020.2979838",
+            "edition": "IEEE Transactions on Information Theory 66(9), September 2020, pp. 5774–5780",
+            "locator": "Section III, final-page autocorrelation question, p. 5780; explicit periodic-correlation convention for the sequence in equation (3)"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $p$ and $q$ be distinct odd primes with $p\\mid(q-1)$ and $2^{q-1}\\not\\equiv1\\pmod{q^2}$, and let $s$ be the source-defined binary threshold sequence of period $pq^2$ derived from Euler quotients modulo $pq$. Determine $A_s(\\tau)$ exactly for every nonzero periodic shift $\\tau$, equivalently give the complete autocorrelation value distribution for every admissible pair $(p,q)$."
+    "body": "For every pair of primes satisfying the construction above, determine $A_s(\\tau)$ exactly for every nonzero shift $1\\le\\tau<pq^2$. Give the resulting complete out-of-phase value distribution as well. A list of correlation values and multiplicities alone does not specify their assignment to individual shifts."
   },
   "scope": {
     "domain": "Binary pq-squared-periodic threshold sequences derived from Euler quotients",

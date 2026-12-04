@@ -3,10 +3,70 @@
   "id": "self-orthogonal-theorem2-residual-weight-distribution",
   "group_id": "self-orthogonal-vectorial-dual-bent-codes",
   "title": "Residual weight distributions of vectorial dual-bent self-orthogonal codes",
-  "summary": "Determine the complete weight distributions of the self-orthogonal codes from the source's Theorem 2 outside its explicitly solved cases.",
+  "summary": "Determine complete weight distributions for the common-sign vectorial dual-bent code construction outside the source’s explicitly solved defining sets.",
+  "context": {
+    "setup": [
+      {
+        "id": "common-sign-dual-bent",
+        "kind": "definition",
+        "title": "The Common-Sign Homogeneous Dual-Bent Data",
+        "body": "Let $p$ be prime and let $n,m,t,l,d$ be positive integers. Require $n$ even, $t\\mid n$, $t\\mid m$, $m<n/2$, and\n$$\\begin{aligned}\n&(l-1)(d-1)\\equiv1\\pmod{p^m-1},\\\\\n&\\gcd(d-1,p^m-1)=1.\n\\end{aligned}$$\nIf $p=2$, also require $m\\ge2$ and $m+t<n/2$. Write $V=\\mathbb F_{p^t}^{n/t}$ and use its standard $\\mathbb F_{p^t}$ dot product. The notation $\\operatorname{Tr}_a^b$ means the field trace from $\\mathbb F_{p^b}$ to $\\mathbb F_{p^a}$. Choose $F:V\\to\\mathbb F_{p^m}$ with $F(0)=0$ and\n$$F(ax)=a^lF(x)\\quad(a\\in\\mathbb F_{p^t}^*).$$\nFor each $c\\in\\mathbb F_{p^m}^*$, put $F_c(x)=\\operatorname{Tr}_1^m(cF(x))$. There must be a vectorial bent map $F^*:V\\to\\mathbb F_{p^m}$ and one common sign $\\varepsilon\\in\\{1,-1\\}$ such that\n$$\\begin{aligned}\n&W_{F_c}(u)=\\sum_{x\\in V}\\zeta_p^{F_c(x)-\\operatorname{Tr}_1^t(u\\cdot x)},\\\\\n&W_{F_c}(u)=\\varepsilon p^{n/2}\\zeta_p^{\\operatorname{Tr}_1^m(c^{1-d}F^*(u))},\n\\end{aligned}$$\nwhere $\\zeta_p=e^{2\\pi i/p}$. A vectorial bent map means that every nonzero trace component has Walsh magnitude $p^{n/2}$. These conditions give the common-sign branch of the source's dual-bent construction used here.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Section II.B, p. 128; Condition C and (A.1), pp. 129–130; Theorem 2, p. 133"
+          }
+        ]
+      },
+      {
+        "id": "defining-set-code",
+        "kind": "construction",
+        "title": "An Affine Evaluation Code",
+        "body": "For a nonempty $I\\subseteq\\mathbb F_{p^m}$, define\n$$D_{F,I}=\\{x\\in V:F(x)\\in I\\}.$$\nEvaluate all affine linear functions on this set:\n$$\\begin{aligned}\n&c_{\\alpha,\\beta}=(\\alpha\\cdot x+\\beta)_{x\\in D_{F,I}},\\\\\n&C_{D_F,I}=\\{c_{\\alpha,\\beta}:\\alpha\\in V,\\ \\beta\\in\\mathbb F_{p^t}\\}.\n\\end{aligned}$$\nThe code is over $\\mathbb F_{p^t}$. The zero vector is retained in the defining set if $0\\in I$; it is not punctured out. Under the hypotheses above this code is self-orthogonal: the dot product of any two codewords is zero.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Eq. (1), p. 129; Theorem 2, p. 133"
+          }
+        ]
+      },
+      {
+        "id": "solved-defining-sets",
+        "kind": "definition",
+        "title": "The Defining Sets Already Counted in the Source",
+        "body": "For $b\\mid(p^m-1)$ put $H_b=\\{z^b:z\\in\\mathbb F_{p^m}^*\\}$, and let $\\gamma\\ne0$. Exclude the following solved cases: $I=\\{0\\}$; $I=\\{a\\}$ with $a\\ne0$, $t=m$ and $l=d=2$; and $I=\\gamma H_b$ when $b\\mid l$. Also exclude $I=\\gamma H_b$ when $l=d=2$, $t=m=2jj'$, and $b\\ge2$ divides $p^j+1$, where $j$ is the least positive integer with that divisibility and $j'$ is positive. The separately tracked quadratic norm-trace family with $I=H_b$ is not part of this record's residual count.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Theorem 3(i)–(iv), pp. 134–135; Remark 5, p. 141; Conclusion, p. 143"
+          }
+        ]
+      },
+      {
+        "id": "weight-distribution",
+        "kind": "definition",
+        "title": "The Full Hamming-Weight Distribution",
+        "body": "For a code $C$ of length $N$, the Hamming weight $\\operatorname{wt}(c)$ is the number of nonzero coordinates of $c$. Set\n$$A_j=\\#\\{c\\in C:\\operatorname{wt}(c)=j\\}.$$\nThe requested distribution is $(A_0,A_1,\\ldots,A_N)$, including every occurring weight and its multiplicity. It is more information than the minimum distance or the number of distinct weights.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Section II.C, pp. 128–129"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F:V_n^{(p)}\\to\\mathbb F_{p^m}$ be a vectorial dual-bent function satisfying Condition C and all hypotheses of Theorem 2, and let $\\varnothing\\ne I\\subseteq\\mathbb F_{p^m}$. Determine the complete weight distribution of the code $C_{D_F,I}$ for every admissible Theorem-2 parameter tuple not covered by Theorem 3. The separately named Wang--Heng family $C_{D_F,H_b}$ is tracked by the related record."
+    "body": "For every admissible tuple $(p,n,m,t,l,d,F,I)$ in the construction above outside the explicitly excluded cases, determine the complete Hamming-weight distribution of $C_{D_F,I}$. Keep the separately named quadratic norm-trace $H_b$ family in its related record."
   },
   "scope": {
     "domain": "Self-orthogonal linear codes constructed from p-ary vectorial dual-bent functions",

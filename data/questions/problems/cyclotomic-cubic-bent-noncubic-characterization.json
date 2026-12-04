@@ -4,9 +4,41 @@
   "group_id": "xie-cyclotomic-cubic-bent-functions",
   "title": "Cyclotomic cubic bentness versus noncubic coefficients",
   "summary": "Confirm that the source's piecewise cubic cyclotomic trace function is bent exactly for noncubic coefficients.",
+  "context": {
+    "setup": [
+      {
+        "id": "cyclotomic-branch-function",
+        "kind": "construction",
+        "title": "A Cubic Trace Function on Multiplicative Cosets",
+        "body": "Take positive even $m$, $q=2^m$ and $K=\\mathbb F_{q^2}$; then $n=2m$. Choose $u\\in K^*$ of order $q+1$. Every nonzero $x$ lies in exactly one coset $u^i\\mathbb F_q^*$ with $0\\le i\\le q$, since $\\gcd(q-1,q+1)=1$. For $\\alpha\\in\\mathbb F_q^*$, put\n$$\\begin{aligned}\nA_i&=\\frac{\\alpha u^{6i}}{(1+u^{2i}+u^{-2i})^3},\\\\\nf(0)&=0,\\\\\nf(x)&=\\operatorname{Tr}_1^n(A_i x^3)\n\\quad(x\\in u^i\\mathbb F_q^*).\n\\end{aligned}$$\nThe trace is $\\operatorname{Tr}_1^n(z)=\\sum_{j=0}^{n-1}z^{2^j}$. The denominators are nonzero: a zero would make $u^{2i}$ a nonidentity cube root of unity, whereas $3\\nmid q+1$ for even $m$.",
+        "references": [
+          {
+            "label": "Xie et al., On Constructing Bent Functions From Cyclotomic Mappings",
+            "url": "https://doi.org/10.1109/TIT.2024.3521236",
+            "edition": "IEEE Transactions on Information Theory 71(2), February 2025; inspected journal edition",
+            "locator": "Section III, cyclotomic conventions; Section V-C, Conjecture 1, p. 1397"
+          }
+        ]
+      },
+      {
+        "id": "bent-versus-noncube",
+        "kind": "definition",
+        "title": "Two Exact Predicates in the Characterization",
+        "body": "For $b\\in K$, define\n$$W_f(b)=\\sum_{x\\in K}(-1)^{f(x)+\\operatorname{Tr}_1^n(bx)}.$$\nBent means $|W_f(b)|=q$ for every $b$, including zero. A noncube $\\alpha$ is an element outside $\\{z^3:z\\in\\mathbb F_q^*\\}$. The question is the equivalence of these predicates for the entire displayed family; it is not merely the existence of some bent parameter choices.",
+        "references": [
+          {
+            "label": "Xie et al., On Constructing Bent Functions From Cyclotomic Mappings",
+            "url": "https://doi.org/10.1109/TIT.2024.3521236",
+            "edition": "IEEE Transactions on Information Theory 71(2), February 2025; inspected journal edition",
+            "locator": "Section II, bentness; Section V-C, Conjecture 1 and Remark 9, p. 1397"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $q=2^m$, $n=2m$, and let $m$ be a positive even integer. Let $u$ generate the subgroup of order $q+1$ in $\\mathbb F_{q^2}^*$. For $\\alpha\\in\\mathbb F_q^*$, define $f(0)=0$ and, for $x\\in u^i\\mathbb F_q^*$ with $i\\in\\mathbb Z_{q+1}$, define $$f(x)=\\operatorname{Tr}_1^n\\left(\\frac{\\alpha u^{6i}x^3}{(1+u^{2i}+u^{-2i})^3}\\right).$$ Prove that $f$ is bent over $\\mathbb F_{q^2}$ if and only if $\\alpha$ is not a cube in $\\mathbb F_q^*$."
+    "body": "For the coset-defined function $f$ above, prove that $f$ is bent over $\\mathbb F_{q^2}$ if and only if $\\alpha$ is a noncube in $\\mathbb F_q^*$. The quantifiers range over every positive even $m$, the stated generator $u$, and every $\\alpha\\in\\mathbb F_q^*$."
   },
   "scope": {
     "domain": "Boolean bent functions constructed from multiplicative cyclotomic mappings",

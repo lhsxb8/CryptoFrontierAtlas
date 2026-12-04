@@ -4,9 +4,55 @@
   "group_id": "budaghyan-calderini-carlet-coulter-villa-isotopic-shifts",
   "title": "Infinitude of the Theorem VI.3 isotopic-shift APN family",
   "summary": "Determine whether the source's isotopic-shift conditions produce APN functions for infinitely many admissible finite-field parameters.",
+  "context": {
+    "definitions": [
+      {
+        "id": "gold-isotopic-shift",
+        "kind": "construction",
+        "title": "A Gold Map Shifted by a Subfield-Linear Map",
+        "body": "Choose positive integers $k,m$, put $q=2^m$, $n=km$, and $K=\\mathbb F_{q^k}$. Choose a positive $i$ with $\\gcd(i,n)=1$. A $q$-polynomial\n$$L(x)=\\sum_{j=0}^{k-1}a_jx^{q^j},\\qquad a_j\\in K,$$\nrepresents an $\\mathbb F_q$-linear map on $K$. For the APN Gold map $G_i(x)=x^{2^i+1}$, its isotopic shift is\n$$\\begin{aligned}\nG_{i,L}(x)&=G_i(x+L(x))+G_i(x)\\\\\n&\\qquad+G_i(L(x))\\\\\n&=x^{2^i}L(x)+xL(x)^{2^i}.\n\\end{aligned}$$\nAPN means each equation $G_{i,L}(x+a)+G_{i,L}(x)=b$ has at most two solutions for $a\\ne0$. The next two blocks specify the exact construction test used by the question.",
+        "references": [
+          {
+            "label": "Budaghyan et al., Constructing APN Functions Through Isotopic Shifts",
+            "url": "https://doi.org/10.1109/TIT.2020.2974471",
+            "edition": "IEEE Transactions on Information Theory 66(8), August 2020; inspected journal edition",
+            "locator": "Definition I.1, p. 5300; equation (6), p. 5302; Theorem VI.3, p. 5303"
+          }
+        ]
+      },
+      {
+        "id": "subfield-coset-representatives",
+        "kind": "definition",
+        "title": "The Representative Set Used in the Test",
+        "body": "Fix a generator $\\zeta$ of $K^*$ and put\n$$\\begin{aligned}R&=\\frac{q^k-1}{q-1},\\\\d&=\\gcd(q-1,R).\\end{aligned}$$\nLet $d'$ be the divisor of $R$ containing exactly the prime factors of $d$, with their full multiplicities in $R$; set $d'=1$ if $d=1$. Define\n$$\\begin{aligned}\nU&=\\langle\\zeta^{d'(q-1)}\\rangle,\\\\\nW&=\\{y\\zeta^j:y\\in U,\\ 0\\le j<d'\\}.\n\\end{aligned}$$\nEvery nonzero element of $K$ has a unique representation $ut$ with $u\\in W$ and $t\\in\\mathbb F_q^*$. The test is over this representative set, not over an arbitrarily chosen subgroup.",
+        "references": [
+          {
+            "label": "Budaghyan et al., Constructing APN Functions Through Isotopic Shifts",
+            "url": "https://doi.org/10.1109/TIT.2020.2974471",
+            "edition": "IEEE Transactions on Information Theory 66(8), August 2020; inspected journal edition",
+            "locator": "Theorem VI.3 and its representative-set argument, p. 5303"
+          }
+        ]
+      },
+      {
+        "id": "isotopic-apn-criterion",
+        "kind": "definition",
+        "title": "The Three Source Admissibility Tests",
+        "body": "The construction in the question uses all three of the following source tests:\n\n1. $L(u)\\notin\\{0,u\\}$ for every $u\\in W$.\n2. If $n$ is even, the set $\\{L(u)/u:u\\in W\\}$ meets the subfield $\\mathbb F_4$ in at most one element.\n3. For distinct $u,v\\in W$, define\n$$\\begin{aligned}\nA(u,v)&=u^{2^i}L(v)+vL(u)^{2^i},\\\\\nB(u,v)&=v^{2^i}L(u)+uL(v)^{2^i}.\n\\end{aligned}$$\nWhenever $A(u,v)\\ne0$, require $B(u,v)/A(u,v)\\notin\\mathbb F_q^*$.\n\nThe third condition is conditional on a nonzero denominator; it does not require all denominators to be nonzero. The preceding Theorem VI.2 assumes $m>1$, but the printed Theorem VI.3 does not repeat that restriction. Its proof invokes that earlier theorem. This boundary needs clarification before treating the printed criterion as an unrestricted equivalence, so these are supplemental definitions of the construction and tests, not a newly certified theorem. The infinitude question concerns this exact construction, not later generalized shift methods.",
+        "references": [
+          {
+            "label": "Budaghyan et al., Constructing APN Functions Through Isotopic Shifts",
+            "url": "https://doi.org/10.1109/TIT.2020.2974471",
+            "edition": "IEEE Transactions on Information Theory 66(8), August 2020; inspected journal edition",
+            "locator": "Theorems VI.2–VI.3, pp. 5303–5304; Conjecture VII.2, p. 5308"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For the maps $G_{i,L}$ and admissibility conditions defined in Theorem VI.3 of the source, prove that infinitely many APN functions satisfy every theorem condition, or prove that only finitely many APN functions arise from this exact construction."
+    "body": "For the maps $G_{i,L}$ and all admissibility conditions of the source construction, expanded in Definitions & Notation below, prove that infinitely many APN functions satisfy every condition, or prove that only finitely many APN functions arise from this exact construction."
   },
   "scope": {
     "domain": "APN functions produced by the source's Theorem VI.3 isotopic-shift construction",

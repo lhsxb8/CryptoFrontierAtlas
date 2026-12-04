@@ -4,6 +4,66 @@
   "group_id": "beierle-brinkmann-leander-apn-automorphisms",
   "title": "CCZ representatives with linear-equivalence automorphisms",
   "summary": "Determine whether every quadratic vectorial Boolean function with a nontrivial graph automorphism has a CCZ representative with a nontrivial linear-equivalence automorphism.",
+  "context": {
+    "setup": [
+      {
+        "id": "affine-graph-automorphisms",
+        "kind": "definition",
+        "title": "Affine Symmetries of a Function Graph",
+        "body": "For $F:V\\to V$, with $V=\\mathbb F_2^n$, its graph is\n$$\\Gamma_F=\\{(x,F(x)):x\\in V\\}.$$\nThe full group $\\operatorname{Aut}(F)$ consists of invertible affine maps $\\sigma$ of $V\\times V$ satisfying $\\sigma(\\Gamma_F)=\\Gamma_F$. These maps have the form $z\\mapsto Mz+t$ with $M$ invertible over $\\mathbb F_2$. They may mix input and output coordinates; arbitrary permutations of graph points are not included. Nontrivial means containing a map other than the identity.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, pp. 4864–4865"
+          }
+        ]
+      },
+      {
+        "id": "ccz-and-linear-symmetry",
+        "kind": "definition",
+        "title": "CCZ Representatives and Linear Self-Equivalence",
+        "body": "Two maps $F,G:V\\to V$ are CCZ-equivalent when an invertible affine map of $V\\times V$ takes $\\Gamma_F$ onto $\\Gamma_G$. A linear-equivalence automorphism of $G$ instead preserves the two coordinate blocks: it is $(x,y)\\mapsto(Ax,By)$ with $A,B$ invertible linear maps and\n$$G\\circ A=B\\circ G.$$\nThese maps form $\\operatorname{Aut}_{\\mathrm{LE}}(G)$. Nontrivial means $(A,B)\\ne(I_n,I_n)$. CCZ-equivalence preserves APN and the full automorphism group up to isomorphism, but need not preserve bijectivity or the size of the LE subgroup.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, pp. 4864–4865; Section III-F and Remark 2, pp. 4867–4868"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-domain",
+        "kind": "definition",
+        "title": "Which Maps Are Required to Be Quadratic",
+        "body": "A quadratic map has coordinate algebraic normal forms of degree at most two, with at least one degree-two term. In this recorded question $F$ is quadratic and need not be APN. The sought CCZ representative $G$ need not be quadratic or a permutation. The requirement is a nontrivial LE automorphism of $G$.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section II, algebraic degree, p. 4864; Section III-A, open question, pp. 4865–4866"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-graph-symmetries",
+        "kind": "proposition",
+        "title": "Quadratic Maps Already Have Affine Graph Symmetries",
+        "body": "If $F$ is quadratic, then $|\\operatorname{Aut}(F)|\\ge2^n$. For each $a\\in V$, the map\n$$\\begin{aligned}\n\\sigma_a(x,y)={}&(x+a,\\\\\n&y+D_aF(x))\n\\end{aligned}$$\nis an affine graph automorphism because $D_aF(x)=F(x+a)+F(x)$ is affine. For $a\\ne0$, it is nontrivial. These automorphisms can mix coordinates and translate the input; they do not by themselves give a nontrivial LE automorphism.",
+        "references": [
+          {
+            "label": "Beierle–Brinkmann–Leander, Linearly Self-Equivalent APN Permutations",
+            "url": "https://doi.org/10.1109/TIT.2021.3071533",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section III-A, Proposition 1 and proof, p. 4865"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be quadratic and suppose its full graph automorphism group $\\operatorname{Aut}(F)$ is nontrivial. Must the CCZ class of $F$ contain a representative $G$ with a nontrivial linear-equivalence automorphism, that is, $$|\\operatorname{Aut}_{\\mathrm{LE}}(G)|>1?$$ Prove this for every such $F$, or give a counterexample."

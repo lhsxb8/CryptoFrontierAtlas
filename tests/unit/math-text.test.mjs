@@ -66,6 +66,16 @@ test('display preference does not turn mathematical fragments inside prose into 
   assert.match(html, / and probability /);
 });
 
+test('readable formulas preserve middle delimiters in both inline and display math', () => {
+  for (const delimiter of ['$', '$$']) {
+    const formula = String.raw`D\!\left(\rho\middle\|\sigma\right)`;
+    const html = renderToStaticMarkup(createElement(MathText, {text: `${delimiter}${formula}${delimiter}`, readable: true}));
+    assert.doesNotMatch(html, /katex-error/);
+    assert.match(html, /\\middle/);
+    assert.equal(count(html, delimiter === '$' ? 'math-inline' : 'math-display'), 1);
+  }
+});
+
 test('mixed delimiters retain surrounding prose and render each formula once', () => {
   const html = render(String.raw`Before $a$ / \(b\) / $$c$$ / \[d\] after.`);
   assert.equal(count(html, 'math-inline'), 2);

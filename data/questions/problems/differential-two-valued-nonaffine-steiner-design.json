@@ -4,9 +4,41 @@
   "group_id": "tang-ding-xiong-differential-code-designs",
   "title": "A non-affine Steiner design from a differential-spectrum {0,4} function",
   "summary": "Determine whether a differentially two-valued {0,4} function can produce a weight-four design inequivalent to the affine-geometry Steiner system.",
+  "context": {
+    "setup": [
+      {
+        "id": "code-and-four-point-blocks",
+        "kind": "construction",
+        "title": "From a Differential Table to an Incidence Structure",
+        "body": "Let $K=\\mathbb F_{2^n}$ and $F:K\\to K$. Differential spectrum $\\{0,4\\}$ means every count $\\#\\{x:F(x+a)+F(x)=b\\}$ is zero or four for $a\\ne0$. With the absolute trace $\\operatorname{Tr}:K\\to\\mathbb F_2$, form the binary code\n$$\\begin{gathered}\nc_{a,b,c}=(\\operatorname{Tr}(aF(x)+bx)+c)_{x\\in K},\\\\\nC(F)=\\{c_{a,b,c}:a,b\\in K,\\ c\\in\\mathbb F_2\\}.\n\\end{gathered}$$\nThe dual $C(F)^\\perp$ consists of words orthogonal to every codeword under the binary dot product. The point set $P$ is the set of $2^n$ coordinate positions, labeled by $K$. Blocks in $B_4$ are the supports of dual words with exactly four nonzero coordinates. Equivalently, a block is a four-element set $B\\subset K$ satisfying\n$$\\sum_{x\\in B}x=0,\\qquad\\sum_{x\\in B}F(x)=0.$$",
+        "references": [
+          {
+            "label": "Tang–Ding–Xiong, Codes, Differentially δ-Uniform Functions, and t-Designs",
+            "url": "https://doi.org/10.1109/TIT.2019.2959764",
+            "edition": "IEEE Transactions on Information Theory 66(6), June 2020; inspected journal edition",
+            "locator": "Section III-C, equation (5), p. 3696; Section VI, dual-code definitions, p. 3700"
+          }
+        ]
+      },
+      {
+        "id": "steiner-design-comparison",
+        "kind": "proposition",
+        "title": "Steiner Blocks and the Affine-Geometry Benchmark",
+        "body": "For this differential spectrum, each pair of distinct points lies in exactly one block: $(P,B_4)$ is a Steiner system $S(2,4,2^n)$. The number of blocks through a point is $(2^n-1)/3$, so admissible $n$ is even.\n\nThe affine benchmark has point set $\\mathbb F_4^{n/2}$ and lines $\\{v+tw:t\\in\\mathbb F_4\\}$, where $w\\ne0$. Two designs are equivalent if a bijection of their point sets carries the block family of one onto the other. This is arbitrary incidence isomorphism, not just an affine change of the original field coordinates. The question seeks a design not isomorphic to this benchmark.",
+        "references": [
+          {
+            "label": "Tang–Ding–Xiong, Codes, Differentially δ-Uniform Functions, and t-Designs",
+            "url": "https://doi.org/10.1109/TIT.2019.2959764",
+            "edition": "IEEE Transactions on Information Theory 66(6), June 2020; inspected journal edition",
+            "locator": "Section II-A, design conventions; Corollary 6.2 and following open question, pp. 3700–3701"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F$ be a binary vectorial function with differential spectrum $\\{0,4\\}$, and form the source-defined binary code $C(F)$ and incidence structure $(P(C(F)^\\perp),B_4(C(F)^\\perp))$. Construct an admissible $F$ for which this incidence structure is not equivalent to the Steiner system arising from affine geometry, or prove that every such $F$ yields an equivalent Steiner system."
+    "body": "Does some function $F$ with differential spectrum $\\{0,4\\}$ yield a design $(P(C(F)^\\perp),B_4(C(F)^\\perp))$ that is not isomorphic to the affine-geometry benchmark defined above? Construct and verify one such $F$, or prove that every admissible $F$ yields an isomorphic Steiner system."
   },
   "scope": {
     "domain": "Differentially two-valued binary functions and the weight-four incidence structures of their associated codes",

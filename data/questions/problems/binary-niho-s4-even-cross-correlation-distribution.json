@@ -4,9 +4,41 @@
   "group_id": "xiong-yan-niho-cross-correlation-questions",
   "title": "Even-m distribution of the binary Niho s=4 cross-correlation",
   "summary": "Determine every correlation value and its exact multiplicity for the binary Niho decimation with s equal to four and even extension parameter.",
+  "context": {
+    "setup": [
+      {
+        "id": "m-sequence-and-periodic-cross-correlation",
+        "kind": "definition",
+        "title": "Trace Sequences, Decimation and Periodic Correlation",
+        "body": "Let $p$ be prime, let $\\alpha$ generate $\\mathbb F_{p^n}^{\\times}$, and put $N=p^n-1$. The trace sequence is\n$$\\begin{aligned}\ns_t&=\\operatorname{Tr}(\\alpha^t),\\\\\n\\operatorname{Tr}(z)&=\\sum_{j=0}^{n-1}z^{p^j}\\in\\mathbb F_p.\n\\end{aligned}$$\nIt is a maximum-length linear feedback sequence, usually called an m-sequence; the letter “m” in that name is not a separate parameter. For $\\gcd(d,N)=1$, its $d$-decimation is $s_{dt}$, again with period $N$. Indices are reduced modulo $N$.\n\nWith $\\zeta_p=e^{2\\pi i/p}$, use\n$$C_d(\\tau)=\\sum_{t=0}^{N-1}\\zeta_p^{s_{t+\\tau}-s_{dt}}.$$\nThis is an unnormalized sum, not a probability. In the binary case, the summands are $+1$ for matching bits and $-1$ for differing bits.",
+        "references": [
+          {
+            "label": "Xiong–Yan, On Correlation Distribution of Niho-Type Decimation d = 3(p^m − 1) + 1",
+            "url": "https://doi.org/10.1109/TIT.2024.3444892",
+            "edition": "IEEE Transactions on Information Theory 70(11), November 2024, pp. 8289–8302",
+            "locator": "Section I, m-sequence, decimation and cross-correlation conventions, p. 8289; Section III, trace representation, p. 8293"
+          }
+        ]
+      },
+      {
+        "id": "niho-four-decimation-and-multiplicities",
+        "kind": "definition",
+        "title": "The s = 4 Niho Family",
+        "body": "In the binary instance, set $n=2m$ with positive even $m$ and use\n$$\\begin{gathered}\nd=4(2^m-1)+1,\\\\\nN=2^{2m}-1.\n\\end{gathered}$$\nRetain the decimation requirement $\\gcd(d,N)=1$. For each possible integer correlation value $v$, its multiplicity is\n$$\\begin{gathered}\nM_m(v)=\\#\\{\\tau:0\\le\\tau<N,\\\\\nC_d(\\tau)=v\\}.\n\\end{gathered}$$\nThe multiplicities sum to $N$. The target is to identify every attained value and its exact multiplicity as a function of the admissible parameter $m$. Merely bounding the number of possible values by five does not determine their distribution. The source's title studies a different Niho parameter; this question is the $s=4$ direction posed in its conclusion.",
+        "references": [
+          {
+            "label": "Xiong–Yan, On Correlation Distribution of Niho-Type Decimation d = 3(p^m − 1) + 1",
+            "url": "https://doi.org/10.1109/TIT.2024.3444892",
+            "edition": "IEEE Transactions on Information Theory 70(11), November 2024, pp. 8289–8302",
+            "locator": "Section I, equation (1), p. 8289; Section VII, concluding s=4 question, p. 8298"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every positive even integer $m$, let $d=4(2^m-1)+1$ and let $C_d(\\tau)$ be the cross-correlation between a binary m-sequence of period $2^{2m}-1$ and its $d$-decimated sequence. Determine all values of $C_d(\\tau)$ and, for each value, the exact number of shifts $\\tau\\in\\{0,\\ldots,2^{2m}-2\\}$ at which it occurs, as explicit functions of $m$."
+    "body": "For every positive even $m$ with $d=4(2^m-1)+1$ and $\\gcd(d,2^{2m}-1)=1$, determine the complete distribution of the binary periodic cross-correlation $C_d$ defined above. Give every attained value and the exact number of shifts $0\\le\\tau<2^{2m}-1$ attaining it, as functions of $m$."
   },
   "scope": {
     "domain": "Cross-correlation distributions of binary Niho-type m-sequence decimations",

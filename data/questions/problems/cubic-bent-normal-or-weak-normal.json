@@ -6,7 +6,7 @@
   "summary": "Determine whether every cubic bent function in every even dimension at least ten is normal or weakly normal.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For a Boolean function $f:\\mathbb F_2^m\\to\\mathbb F_2$, define its relative degree on affine $r$-flats by $\\deg_r(f)=\\min_{a,V:\\,\\dim V=r}\\deg(f|_{a+V})$. For every even $m\\ge 10$ and every bent $f$ of algebraic degree exactly $3$, is $\\deg_{m/2}(f)\\le 1$? Equivalently, prove that every such $f$ is normal or weakly normal, or construct one with $\\deg_{m/2}(f)\\ge 2$."
+    "body": "For every even $m\\ge10$ and every cubic bent $f:\\mathbb F_2^m\\to\\mathbb F_2$, is\n$$\\deg_{m/2}(f)\\le1?$$\nProve that every such function is normal or weakly normal, or construct one for which $\\deg_{m/2}(f)\\ge2$."
   },
   "scope": {
     "domain": "Boolean bent functions and affine-flat normality",
@@ -77,5 +77,40 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "cubic-bent-domain",
+        "kind": "definition",
+        "title": "Cubic Bent Functions",
+        "body": "Let $m\\ge10$ be even and $f:\\mathbb F_2^m\\to\\mathbb F_2$. Bentness means\n$$\\left|\\sum_{x\\in\\mathbb F_2^m}(-1)^{f(x)+u\\cdot x}\\right|=2^{m/2}$$\nfor every $u\\in\\mathbb F_2^m$. The algebraic normal form is the unique square-free polynomial representing $f$ over $\\mathbb F_2$. Cubic means its largest monomial has degree exactly three, not merely at most three.",
+        "references": [
+          {
+            "label": "Gillot, Langevin and Polujan, Normality of 8-Bit Bent Functions",
+            "url": "https://arxiv.org/abs/2504.21779v1",
+            "edition": "arXiv:2504.21779v1, posted 30 April 2025 (manuscript dated 1 May 2025)",
+            "locator": "Section 2, algebraic degree, p. 4; Definition 5.1 and Theorem 5.2, p. 14; Section 6, p. 21"
+          }
+        ]
+      },
+      {
+        "id": "affine-flat-normality",
+        "kind": "definition",
+        "title": "Affine Flats, Normality and Relative Degree",
+        "body": "An affine $r$-flat is $a+V$, where $V\\le\\mathbb F_2^m$ is an $r$-dimensional linear subspace. Express $f|_{a+V}$ in any affine coordinates on that flat; its algebraic degree is independent of the chosen coordinates. Put\n$$\\deg_r(f)=\\min_{\\substack{a\\in\\mathbb F_2^m\\\\\\dim V=r}}\\deg(f|_{a+V}),$$\nwith constant functions assigned degree zero. For even $m$, $f$ is normal if it is constant on an $m/2$-flat, equivalently $\\deg_{m/2}(f)=0$. Being normal or weakly normal means that some such restriction is affine, equivalently $\\deg_{m/2}(f)\\le1$. A non-normal function can still be weakly normal; ruling out both requires relative degree at least two.",
+        "references": [
+          {
+            "label": "Gillot, Langevin and Polujan, Normality of 8-Bit Bent Functions",
+            "url": "https://arxiv.org/abs/2504.21779v1",
+            "edition": "arXiv:2504.21779v1, posted 30 April 2025 (manuscript dated 1 May 2025)",
+            "locator": "Section 1, pp. 2–3; Definition 2.3, p. 6; Definition 3.1, p. 8"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions"
+    ]
   }
 }

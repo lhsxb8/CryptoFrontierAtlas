@@ -33,3 +33,14 @@ test('scripts, fractions, text, escaped braces and authored multiline environmen
   ]) assert.equal(readableMath(latex), latex);
   assert.equal(tokens(readableMath(String.raw`x\in\{1,2\}`)), tokens(String.raw`x\in\{1,2\}`));
 });
+
+test('middle delimiters retain their enclosing automatic delimiter pair', () => {
+  for (const latex of [
+    String.raw`D\!\left(\rho\middle\|\sigma\right)`,
+    String.raw`\widetilde D_{1+s}\!\left(\rho_{AB}^{f}\middle\|\tau_A\otimes\rho_B\right)`,
+    String.raw`\left(a+\left(b\middle|c\right)\middle\|d\right)`,
+  ]) {
+    assert.equal(readableMath(latex), latex);
+    assert.doesNotThrow(() => katex.renderToString(readableMath(latex), {throwOnError: true, trust: false}));
+  }
+});

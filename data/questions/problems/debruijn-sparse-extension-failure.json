@@ -4,6 +4,80 @@
   "group_id": "li-lin-partial-cycle-debruijn-search",
   "title": "Failure probability of sparse partial-cycle extensions",
   "summary": "Determine the probability that the sparse partial-cycle algorithm cannot extend an acyclic degree-$(d-1)$ structure at degree $d$.",
+  "context": {
+    "definitions": [
+      {
+        "id": "debruijn-register",
+        "kind": "definition",
+        "title": "Characteristic Functions and Full Cycles",
+        "body": "An order-$n$ characteristic function has the form\n$$\\begin{aligned}\nf(x_0,\\ldots,x_n)&=x_0+x_n\\\\\n&\\quad+g(x_1,\\ldots,x_{n-1}).\n\\end{aligned}$$\nThe register shifts out its first bit $s_0$ and appends $s_0+g(s_1,\\ldots,s_{n-1})$. A de Bruijn generator is one for which all $2^n$ states form a single cycle. Its output has least period $2^n$ and contains each binary word of length $n$ once per period. Sums are modulo two; the order counts register cells, not the $n+1$ arguments of $f$.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section II-B–C, pp. 599–600"
+          }
+        ]
+      },
+      {
+        "id": "partial-cycle-structure",
+        "kind": "construction",
+        "title": "A Graph Determined by Low-Degree Terms",
+        "body": "Write $g_{\\le d}$ for the algebraic-normal-form terms of $g$ of degree at most $d$, and put $f^{[\\le d]}=x_0+g_{\\le d}+x_n$. The partial structure $C^{[\\le d]}(f)$ retains the successor edge of every state $s$ for which\n$$\\operatorname{wt}(s_1,\\ldots,s_{n-1})\\le d.$$\nInclude both endpoints of each retained edge. Higher-degree terms vanish on these tails, so $f^{[\\le d]}$ determines the graph. It can contain directed chains and directed cycles. Acyclic means that no directed cycle has already closed. The restriction concerns the last $n-1$ bits, not the weight of the entire state.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section III, Lemma 2 and Definition 1, p. 600"
+          }
+        ]
+      },
+      {
+        "id": "degree-coefficient-vectors",
+        "kind": "definition",
+        "title": "Choosing the Next Degree Layer",
+        "body": "Let $T(d)$ be the lexicographically ordered list of square-free monomials of degree $d$ in $x_1,\\ldots,x_{n-1}$. It has $N_d=\\binom{n-1}{d}$ entries. A binary coefficient vector $\\alpha_d$ chooses the layer $\\alpha_d\\cdot T(d)$. Algorithm 2 starts at $x_0+x_n$ and, for $d=0,\\ldots,n-2$, tries random layers until the enlarged partial graph is acyclic. It finally adds $x_1\\cdots x_{n-1}$ deterministically. Thus the formal factor $q_{n-1}=2$ does not describe an extra randomized loop of the actual algorithm.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section VI, Example 4 and Algorithm 2, p. 606"
+          }
+        ]
+      },
+      {
+        "id": "sparse-degree-cap",
+        "kind": "definition",
+        "title": "A Separate Monomial Budget at Every Degree",
+        "body": "Fix a nonnegative integer $k$. Let $\\alpha_d$ be the coefficient vector for the degree-$d$ monomials in the ANF of $g$. The sparse set $\\mathcal S_{n,k}$ contains exactly those characteristic functions satisfying\n$$\\operatorname{wt}(\\alpha_d)\\le k\\quad(0\\le d\\le n-1).$$\nThe same cap is imposed separately at every degree, including the constant term. It is not a cap of $k$ on the total number of monomials. The density counts distinct characteristic functions, not initial states or cyclic shifts of output sequences.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section VII, sparse search-space discussion, p. 607"
+          }
+        ]
+      },
+      {
+        "id": "sparse-extension-event",
+        "kind": "definition",
+        "title": "Structural Failure Versus a Trial Cutoff",
+        "body": "Fix the incoming characteristic function $f$ whose degree-$(d-1)$ partial graph is acyclic. An allowed next vector satisfies $\\operatorname{wt}(\\alpha_d)\\le k$; it is proper if the new degree-$d$ partial graph remains acyclic. There may be no proper vector under this cap. Separately, a run may miss existing proper vectors within $b$ attempts, at which point the source restarts the search. A numerical failure probability needs the sampling law for the permitted vectors and the incoming state. The sparse discussion does not specify enough detail to identify a universal independent-uniform-trial formula, so no such formula is assumed here.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section VII, sparse variant and cutoff experiment, p. 607"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "In the source's sparse variant of Algorithm 2, restrict the algebraic normal form to at most $k$ terms of every degree. For each admissible order $n$, extension degree $d$, cap $k$, and attempt cutoff $b$ when imposed, determine exactly or asymptotically the probability that the algorithm fails to find a proper coefficient vector $\\alpha_d$ extending an acyclic partial cycle structure $C^{[\\le d-1]}$ to an acyclic $C^{[\\le d]}$."

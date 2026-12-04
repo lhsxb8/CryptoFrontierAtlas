@@ -4,6 +4,68 @@
   "group_id": "wang-fu-generalized-bent-duals",
   "title": "Non-weakly regular self-dual generalized bent functions",
   "summary": "Determine the existence of non-weakly regular self-dual generalized bent functions in even dimension for primes congruent to three modulo four.",
+  "context": {
+    "setup": [
+      {
+        "id": "generalized-walsh-transform",
+        "kind": "definition",
+        "title": "Generalized Bentness and the Inner Product",
+        "body": "Let $p$ be an odd prime, $n,k\\ge1$, and let $V_n$ be an $n$-dimensional vector space over $\\mathbb F_p$ with a specified non-degenerate inner product $\\langle\\cdot,\\cdot\\rangle$. The codomain $\\mathbb Z_{p^k}$ is the ring of integers modulo $p^k$. Write $\\zeta_q=\\exp(2\\pi\\mathrm i/q)$, where $\\mathrm i^2=-1$.\n\nFor $f:V_n\\to\\mathbb Z_{p^k}$, define the unnormalized Walsh transform\n$$W_f(a)=\\sum_{x\\in V_n}\\zeta_{p^k}^{f(x)}\\zeta_p^{-\\langle a,x\\rangle}.$$\nThe function is generalized bent if $|W_f(a)|=p^{n/2}$ for every $a\\in V_n$.\n\nThe source uses the dot product on $\\mathbb F_p^n$, the trace product $\\langle a,x\\rangle=\\operatorname{Tr}_{\\mathbb F_{p^n}/\\mathbb F_p}(ax)$ on $\\mathbb F_{p^n}$, and the sum of the factor inner products on a direct product. Here $\\operatorname{Tr}_{\\mathbb F_{p^n}/\\mathbb F_p}(z)=\\sum_{j=0}^{n-1}z^{p^j}$. Self-duality is evaluated with the chosen inner product kept fixed.",
+        "references": [
+          {
+            "label": "Wang–Fu, On the Duals of Generalized Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3162402",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Introduction, pp. 4770–4771, Eqs. (1)–(3) and inner-product conventions"
+          }
+        ]
+      },
+      {
+        "id": "dual-phase-and-regularity",
+        "kind": "definition",
+        "title": "The Dual Phase and Weak Regularity",
+        "body": "For a generalized bent $f$, the source defines its dual $f^*:V_n\\to\\mathbb Z_{p^k}$ through\n$$W_f(a)=\\mu_f(a)\\,p^{n/2}\\zeta_{p^k}^{f^*(a)}.$$\nIf $p\\equiv1\\pmod4$ or $n$ is even, then $\\mu_f(a)\\in\\{1,-1\\}$. If $p\\equiv3\\pmod4$ and $n$ is odd, then $\\mu_f(a)\\in\\{\\mathrm i,-\\mathrm i\\}$. These allowed phases fix the dual uniquely.\n\nWeak regularity means that $\\mu_f(a)$ is constant as $a$ varies; non-weak regularity means that it is not constant. Self-duality means equality $f^*=f$ as functions with values in $\\mathbb Z_{p^k}$. It is stronger than equivalence under a change of coordinates. The dual phase exists for every generalized bent $f$, but its own generalized bentness is a separate property.",
+        "references": [
+          {
+            "label": "Wang–Fu, On the Duals of Generalized Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3162402",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Introduction, p. 4770, Eqs. (3)–(5); p. 4771"
+          }
+        ]
+      },
+      {
+        "id": "even-dimension-selfdual-target",
+        "kind": "definition",
+        "title": "The Requested Witness",
+        "body": "In this question $p\\equiv3\\pmod4$, $n$ is positive and even, and $k\\ge1$. Consequently $\\mu_f$ takes values in $\\{1,-1\\}$. The requested function must be generalized bent, satisfy $f^*(x)=f(x)$ at every input, and take both signs in its phase function $\\mu_f$.\n\nOne witness for one admissible choice of parameters and a specified source inner product settles the existence direction. Requiring a construction for every admissible parameter choice would be a stronger question.",
+        "references": [
+          {
+            "label": "Wang–Fu, On the Duals of Generalized Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3162402",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Conclusion, p. 4781, first further problem; Eqs. (3)–(5), p. 4770"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "selfdual-parity-obstruction",
+        "kind": "proposition",
+        "title": "Why the Question Uses Even Dimension",
+        "body": "For an odd prime $p$, if a generalized bent function and its dual are both generalized bent, then $f^{**}(x)=f(-x)$. Hence a self-dual function satisfies $f(x)=f(-x)$. The source proves that no self-dual generalized bent function exists when $p\\equiv3\\pmod4$ and $n$ is odd. In the $p\\equiv3\\pmod4$ branch retained here, the remaining existence question concerns even $n$ and a nonconstant phase function.",
+        "references": [
+          {
+            "label": "Wang–Fu, On the Duals of Generalized Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3162402",
+            "edition": "IEEE TIT 68(7), July 2022",
+            "locator": "Theorem 4, pp. 4776–4777; Theorem 5, p. 4778; Conclusion, p. 4781"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Does there exist any odd prime $p\\equiv3\\pmod4$, even positive integer $n$, positive integer $k$, and non-weakly regular self-dual generalized bent function $$f:V_n\\longrightarrow\\mathbb Z_{p^k}?$$ Give one witness anywhere in this admissible parameter domain, or prove global nonexistence over the domain."

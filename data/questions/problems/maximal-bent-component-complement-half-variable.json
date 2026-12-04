@@ -4,9 +4,57 @@
   "group_id": "maximal-bent-component-structural-questions",
   "title": "Bent complements beyond common half-variable dependence",
   "summary": "Determine whether a square function with the maximum number of bent components can have a bent complement that does not depend on one common half of the variables.",
+  "context": {
+    "setup": [
+      {
+        "id": "bent-components-and-masks",
+        "kind": "definition",
+        "title": "Bent Components and the Non-Bent Mask Space",
+        "body": "Put $V=\\mathbb F_2^{2m}$ for a positive integer $m$. For a square vectorial function $F:V\\to V$ and a mask $v\\in V$, its Boolean component is $F_v(x)=v\\cdot F(x)$, using the binary dot product. Its Walsh transform is\n$$W_{F_v}(u)=\\sum_{x\\in V}(-1)^{F_v(x)+u\\cdot x}.$$\nA component is bent when $|W_{F_v}(u)|=2^m$ for every $u\\in V$. A square $F$ has at most $2^{2m}-2^m$ bent components. When it attains that bound, the masks of its non-bent components, including the zero mask, form an $m$-dimensional subspace $N_F\\subseteq V$.\n\nChoose a basis $c_1,\\ldots,c_m$ of $N_F$ and define the bent complement by\n$$H(x)=(c_1\\cdot F(x),\\ldots,c_m\\cdot F(x)).$$\nChanging that basis only recombines the output coordinates of $H$ invertibly. The dimension assertion concerns the mask space; the component functions themselves may have linear dependencies.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Introduction, pp. 6174–6175; Fact 1 and Remark 1, p. 6175; coordinate-mask formulation of Eq. (1)"
+          }
+        ]
+      },
+      {
+        "id": "common-half-variable-form",
+        "kind": "definition",
+        "title": "One Common Half of the Input",
+        "body": "The source describes dependence on the same $m$ variables, with affine terms ignored. Here we express this in coordinate-invariant form: a common half-variable representation of the bent complement $H:V\\to\\mathbb F_2^m$ is\n$$H(x)=h(\\pi(x))+A(x),$$\nwhere $\\pi:V\\to\\mathbb F_2^m$ is a surjective linear map, $h:\\mathbb F_2^m\\to\\mathbb F_2^m$ is a function, and $A:V\\to\\mathbb F_2^m$ is affine. Equivalently, after one common linear choice of input coordinates and subtraction of the affine map, all coordinates of $H$ depend only on the same $m$ variables. Using a different quotient separately for each component would not give this form.\n\nThe question seeks a maximal-bent-component function whose whole bent complement has no such representation.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Section IV-A–C, pp. 6183–6184; paragraph preceding Question 2 and Question 2, p. 6185"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "maiorana-mcfarland-extension",
+        "kind": "construction",
+        "title": "A Common Half-Variable Extension",
+        "body": "Identify the input with $\\mathbb F_{2^m}\\times\\mathbb F_{2^m}$. For any permutation $\\pi$ of $\\mathbb F_{2^m}$ and any function $h:\\mathbb F_{2^m}\\to\\mathbb F_{2^m}$, set\n$$\\begin{aligned}B(x,y)&=x\\pi(y),\\\\F(x,y)&=(B(x,y),h(y)).\\end{aligned}$$\nThe map $B$ is vectorial bent: every nonzero binary component is bent. The square map $F$ has exactly $2^{2m}-2^m$ bent components and bent complement $H(x,y)=h(y)$. Here all coordinates of $H$ use the same $m$ variables $y$. The construction supplies a source example, not a classification of all extensions.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl–Mérai, On a Class of Functions With the Maximal Number of Bent Components",
+            "url": "https://doi.org/10.1109/TIT.2022.3174672",
+            "edition": "IEEE TIT 68(9), September 2022",
+            "locator": "Section IV-C, p. 6184, Theorem 7"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $n=2m$. Does there exist a function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ with exactly $2^n-2^m$ bent components whose bent complement cannot, after ignoring affine terms as in the source, be represented by functions depending only on one common set of $m$ variables? Construct and verify one such $F$, or prove that every admissible bent complement has the common-half-variable form."
+    "body": "Does there exist a positive integer $m$ and a square function $F:\\mathbb F_2^{2m}\\to\\mathbb F_2^{2m}$ with exactly $2^{2m}-2^m$ bent components whose bent complement $H$ has no common half-variable representation $H=h\\circ\\pi+A$ as defined above? Construct one such function, or prove that every maximal-bent-component function admits that form."
   },
   "scope": {
     "domain": "Bent complements of square vectorial functions with the maximum number of bent components",

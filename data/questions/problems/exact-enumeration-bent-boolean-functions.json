@@ -6,7 +6,50 @@
   "summary": "Determine the exact total number of bent Boolean functions in every even dimension at least ten, beyond counts for strict construction classes.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $n\\ge5$, let $\\operatorname{Bent}(2n)=\\{f:\\mathbb F_2^{2n}\\to\\mathbb F_2:|W_f(a)|=2^n\\text{ for every }a\\in\\mathbb F_2^{2n}\\}$, where $W_f$ is the Walsh transform. Determine $|\\operatorname{Bent}(2n)|$ exactly for every $n\\ge5$."
+    "body": "For every integer $n\\ge5$, determine the exact number $|\\operatorname{Bent}(2n)|$ of bent Boolean functions on $2n$ variables, using the transform and counting convention above."
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "enumeration-convention",
+        "title": "Bent Functions and the Counting Convention",
+        "body": "The ambient space has $m=2n$ binary coordinates. For a Boolean function $f:\\mathbb F_2^{2n}\\to\\mathbb F_2$, use the unnormalized Walsh transform$$W_f(a)=\\sum_{x\\in\\mathbb F_2^{2n}}(-1)^{f(x)+a\\cdot x}.$$Write $\\operatorname{Bent}(2n)$ for the functions whose Walsh coefficients all have magnitude $2^n$.\n\nDistinct truth tables count as distinct functions, even when the functions are affine-equivalent. The target is the size of the entire bent-function set, not the number of equivalence classes or the size of the Maiorana–McFarland subclass.",
+        "references": [
+          {
+            "label": "Kolomeec–Bykov, On the Maiorana–McFarland Class Extensions",
+            "url": "https://arxiv.org/abs/2503.21440v1",
+            "edition": "arXiv v1, 27 March 2025",
+            "locator": "Introduction, p. 1; Section 2.4, p. 5"
+          },
+          {
+            "label": "Li et al., Generic Constructions of (Boolean and Vectorial) Bent Functions and Their Consequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3140180",
+            "edition": "IEEE TIT 68(4), 2022",
+            "locator": "Section II, Definition 1 and Walsh transform, p. 2738"
+          }
+        ],
+        "kind": "definition"
+      }
+    ],
+    "concept_ids": [
+      "bent-functions",
+      "walsh-transform"
+    ],
+    "examples": [
+      {
+        "id": "two-variable-illustration",
+        "title": "A Two-Variable Illustration",
+        "body": "For $f(x_1,x_2)=x_1x_2$, the Walsh coefficients in the order $(0,0),(0,1),(1,0),(1,1)$ are $2,2,2,-2$. Their equal magnitude makes $f$ bent. This illustrates the definition only: two variables lie outside the question's range $2n\\ge10$.",
+        "references": [
+          {
+            "label": "Li et al., Generic Constructions of (Boolean and Vectorial) Bent Functions and Their Consequences",
+            "url": "https://doi.org/10.1109/TIT.2022.3140180",
+            "edition": "IEEE TIT 68(4), 2022",
+            "locator": "Section II, Maiorana–McFarland construction, p. 2738"
+          }
+        ]
+      }
+    ]
   },
   "scope": {
     "domain": "Enumeration of Boolean bent functions",
@@ -16,15 +59,18 @@
       "The count includes all bent Boolean functions, not only a construction class or equivalence quotient"
     ],
     "parameters": [
-      "$n\\ge5$: half-dimension",
-      "$m=2n$: number of variables"
+      "$n\\ge5$: half the input dimension.",
+      "$m=2n\\ge10$: number of binary input coordinates.",
+      "$a,x\\in\\mathbb F_2^{2n}$: Walsh frequency and input vector, respectively."
     ],
     "unresolved_remainder": "Exact totals are known through eight variables, and exact formulas or asymptotically tight counts exist for important strict subclasses. The exact total number of all bent Boolean functions remains unknown for every even dimension $m\\ge10$."
   },
   "classification": {
     "taxonomy_version": "0.2.0",
     "primary": "foundations.combinatorics-finite-geometry",
-    "secondary": ["foundations.boolean-vectorial"],
+    "secondary": [
+      "foundations.boolean-vectorial"
+    ],
     "tags": [
       "bent-functions",
       "boolean-functions",

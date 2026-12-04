@@ -6,7 +6,7 @@
   "summary": "Determine the exact purified-distance security exponent of quantum privacy amplification at extraction rates below the source's critical rate.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For an admissible i.i.d. cq state $\\rho_{XE}^{\\otimes n}$ and source-model hash $f_n:X^n\\to Z_n$ of rate $R<R_{\\mathrm{critical}}$, determine the exact optimal exponent of the purified distance $P(\\rho_{Z_nE^n}^{f_n},\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n})$. Prove matching achievability and converse exponents for every admissible source and every rate below its critical rate."
+    "body": "For the i.i.d. classical–quantum source $\\rho_{XE}^{\\otimes n}$ defined above and a hash $f_n:X^n\\to Z_n$ of rate $R<R_{\\mathrm{critical}}$, determine the exact optimal exponent of the purified distance $P(\\rho_{Z_nE^n}^{f_n},\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n})$. Prove matching achievability and converse exponents for every source defined above and every rate below its critical rate."
   },
   "scope": {
     "domain": "Quantum-proof privacy amplification measured by purified distance in the low-rate regime",
@@ -79,5 +79,51 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "cq-hashing-experiment",
+        "kind": "construction",
+        "title": "Hashing a Classical–Quantum Source",
+        "body": "Let $X$ be a finite classical alphabet and $E$ a finite-dimensional quantum system. The source is\n$$\\rho_{XE}=\\sum_{x\\in X}p_x|x\\rangle\\langle x|\\otimes\\rho_E^x,$$\nwith $p_x\\ge0$, $\\sum_xp_x=1$, and density operators $\\rho_E^x$. Its marginal is $\\rho_E=\\sum_xp_x\\rho_E^x$. For $n$ independent copies, a deterministic map $f_n:X^n\\to Z_n$ gives\n$$\\rho_{Z_nE^n}^{f_n}=\\sum_{x^n}p_{x^n}|f_n(x^n)\\rangle\\langle f_n(x^n)|\\otimes\\rho_{E^n}^{x^n},$$\nwhere $p_{x^n}=\\prod_{j=1}^np_{x_j}$ and $\\rho_{E^n}^{x^n}=\\bigotimes_{j=1}^n\\rho_E^{x_j}$. The ideal output is $\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n}$, with $\\tau_{Z_n}=I_{Z_n}/|Z_n|$. The fixed-rate convention uses $|Z_n|=2^{nR}$ and $\\mathcal F_n(R)=\\{f_n:X^n\\to Z_n\\}$. Optimal insecurity minimizes over all these maps, not only over two-universal hash families. All logarithms are base two, with $-\\log_2 0=+\\infty$ for a vanishing insecurity.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-A, p. 1681; Section IV, Eq. (19) and Theorem 2, pp. 1684–1685"
+          }
+        ]
+      },
+      {
+        "id": "quantum-divergence-critical-rate",
+        "kind": "definition",
+        "title": "Sandwiched Rényi Entropy and the Critical Rate",
+        "body": "For $\\alpha>1$, define\n$$\\begin{aligned}\nQ_\\alpha(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[\\left(\\sigma^{(1-\\alpha)/(2\\alpha)}\\rho\\,\\sigma^{(1-\\alpha)/(2\\alpha)}\\right)^\\alpha\\right],\\\\\n\\widetilde D_\\alpha(\\rho\\Vert\\sigma)&=\\frac{\\log_2 Q_\\alpha(\\rho\\Vert\\sigma)}{\\alpha-1}.\n\\end{aligned}$$\nNegative powers are taken on the support of $\\sigma$; the divergence is $+\\infty$ if $\\operatorname{supp}\\rho\\not\\subseteq\\operatorname{supp}\\sigma$. The conditional entropy keeps the actual marginal $\\rho_E$ fixed:\n$$\\begin{aligned}\nH_\\alpha(X|E)_\\rho&=-\\widetilde D_\\alpha(\\rho_{XE}\\Vert I_X\\otimes\\rho_E),\\\\\nR_{\\mathrm{critical}}&=\\left.\\frac{d}{du}\\bigl(uH_{1+u}(X|E)_\\rho\\bigr)\\right|_{u=1}.\n\\end{aligned}$$\nThere is no optimization over a replacement marginal. The low-rate region is $0\\le R<R_{\\mathrm{critical}}$ for this particular source.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-B, Definition 1 and Eqs. (4)–(5), p. 1682"
+          }
+        ]
+      },
+      {
+        "id": "purified-distance-insecurity",
+        "kind": "definition",
+        "title": "Purified-Distance Security Exponent",
+        "body": "For normalized density operators, write\n$$\\begin{aligned}\n\\mathcal F(\\rho,\\sigma)&=\\|\\sqrt{\\rho}\\sqrt{\\sigma}\\|_1,\\\\\nP(\\rho,\\sigma)&=\\sqrt{1-\\mathcal F(\\rho,\\sigma)^2}.\n\\end{aligned}$$\nHere $\\|A\\|_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$. Minimize $P(\\rho_{Z_nE^n}^{f_n},\\tau_{Z_n}\\otimes\\rho_E^{\\otimes n})$ over $f_n\\in\\mathcal F_n(R)$. The exponent concerns $-n^{-1}\\log_2$ of this minimum. Squaring the purified distance would change the exponent and is not the convention here.",
+        "references": [
+          {
+            "label": "Li, Yao and Hayashi, Tight Exponential Analysis for Smoothing the Max-Relative Entropy and for Quantum Privacy Amplification",
+            "url": "https://doi.org/10.1109/TIT.2022.3217671",
+            "edition": "IEEE TIT 69(3), 2023",
+            "locator": "Section II-A, pp. 1681–1682; Theorems 2–3, Eqs. (21) and (23), p. 1685"
+          }
+        ]
+      }
+    ]
   }
 }

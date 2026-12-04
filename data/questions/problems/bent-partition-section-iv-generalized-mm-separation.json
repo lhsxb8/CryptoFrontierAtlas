@@ -4,6 +4,100 @@
   "group_id": "alkan-bent-partition-construction-questions",
   "title": "Generalized Maiorana--McFarland separation for Section IV partitions",
   "summary": "Determine whether a bent partition from the source's Section IV construction can generate a bent function outside the generalized Maiorana--McFarland class.",
+  "context": {
+    "definitions": [
+      {
+        "id": "bentness-and-partition-labels",
+        "kind": "definition",
+        "title": "Bent Functions and Balanced Cell Labels",
+        "body": "Let $p$ be prime and $V_N=\\mathbb F_p^N$, with $N$ even and a fixed nondegenerate inner product. Put $\\zeta_p=e^{2\\pi i/p}$. A function $f:V_N\\to\\mathbb F_p$ is bent when\n$$\\begin{gathered}\nW_f(b)=\\sum_{x\\in V_N}\\zeta_p^{f(x)-\\langle b,x\\rangle},\\\\\n|W_f(b)|=p^{N/2}\\quad(b\\in V_N).\n\\end{gathered}$$\nA partition $\\Gamma=\\{A_1,\\ldots,A_K\\}$ is a bent partition of depth $K$ when every labeling $\\lambda:\\{1,\\ldots,K\\}\\to\\mathbb F_p$ that uses each label exactly $K/p$ times gives a bent function $f(x)=\\lambda(j)$ for $x\\in A_j$. Balance counts cells, not points: the resulting bent function need not be balanced on $V_N$.\n\nFor a normal bent partition $\\{U,A_1,\\ldots,A_K\\}$, $U$ is an $N/2$-dimensional subspace. Balance applies to the $K$ other cells; the value on $U$ is any one constant. A vectorial representative labels the $p^r$ cells bijectively by $\\mathbb F_{p^r}$, and, in the normal case, is also constant on $U$.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section I, p. 752; Section II-A, Definitions 1–2, p. 753; Section II-C, p. 755"
+          }
+        ]
+      },
+      {
+        "id": "component-duals-and-condition-a",
+        "kind": "definition",
+        "title": "Component Duals and Compatible Labels",
+        "body": "For $F:V_N\\to\\mathbb F_{p^r}$, its nonzero scalar components are $F_a(x)=\\operatorname{Tr}_1^r(aF(x))$, $a\\ne0$. The relative trace used below is\n$$\\operatorname{Tr}_s^k(z)=\\sum_{j=0}^{k/s-1}z^{p^{sj}},\\qquad s\\mid k.$$\n$F$ is vectorial bent if every $F_a$ is bent. It is vectorial dual-bent if their scalar duals, together with zero, form an $r$-dimensional vector space whose nonzero elements are bent. For even input dimension, a weakly regular component has\n$$W_{F_a}(b)=\\epsilon_a p^{N/2}\\zeta_p^{(F_a)^*(b)},$$\nwith $\\epsilon_a\\in\\{1,-1\\}$ independent of $b$. Sign $+1$ means regular; sign $-1$ means weakly regular but not regular.\n\nCondition A requires one common sign $\\epsilon$ for all nonzero components and a vectorial dual $F^*$ with $(F_a)^*=(F^*)_a$ for every $a\\ne0$. The source calls the common-sign cases Type I ($+1$) and Type II ($-1$). This is a condition on the chosen representative, not on arbitrary vectorial bent functions.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section I, pp. 752–753, equation (2); Section II-C, Definition 4 and Remark 1, p. 755"
+          }
+        ]
+      },
+      {
+        "id": "condition-a-fiber-partition",
+        "kind": "proposition",
+        "title": "Bent Partitions from Compatible Component Duals",
+        "body": "If $F:V_N\\to\\mathbb F_{p^r}$ satisfies Condition A, with $1\\le r\\le N/2$, its fibers\n$$\\begin{gathered}\nA_c=\\{x\\in V_N:F(x)=c\\},\\\\\n\\Gamma_F=\\{A_c:c\\in\\mathbb F_{p^r}\\}\n\\end{gathered}$$\nform a bent partition. Thus every balanced map $B:\\mathbb F_{p^r}\\to\\mathbb F_p$ generates the bent function $B\\circ F$.\n\nIf $F$ is constant $c_0$ on an $N/2$-dimensional subspace $U$, the normal partition has cells $U$, $A_{c_0}\\setminus U$, and $A_c$ for $c\\ne c_0$. Label the $p^r$ cells outside $U$ in a balanced way and assign an arbitrary constant on $U$. In particular, the exceptional fiber contains $U$ before the split; the split cells are not all full fibers.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section II-C, Proposition 1, p. 755; Propositions 3–4, p. 756; Section III, Theorem 1(ii), p. 758"
+          }
+        ]
+      },
+      {
+        "id": "generalized-mm-partition-construction",
+        "kind": "construction",
+        "title": "Trace-Paired Family of Bent Functions",
+        "body": "Let $n$ be even, $1\\le k<n$, and $s\\mid k$. For each $z\\in\\mathbb F_{p^k}$ take $F^{(z)}:\\mathbb F_{p^n}\\to\\mathbb F_{p^s}$ satisfying Condition A, all of the same type. Choose a permutation $\\pi$ of $\\mathbb F_{p^k}$ with $\\pi(0)=0$. For every $z\\in\\mathbb F_{p^k}$ and $\\alpha\\in\\mathbb F_{p^s}^{\\times}$ require\n$$\\begin{gathered}\nF^{(\\alpha z)}=F^{(z)},\\\\\n\\pi^{-1}(z/\\alpha)=\\alpha\\pi^{-1}(z).\n\\end{gathered}$$\nOn $\\mathbb F_{p^n}\\times\\mathbb F_{p^k}\\times\\mathbb F_{p^k}$ define\n$$\\begin{aligned}\nH(x,y,z)&=F^{(z)}(x)\\\\\n&\\quad+\\operatorname{Tr}_s^k(y\\pi(z)).\n\\end{aligned}$$\nThen $H$ satisfies Condition A and its $p^s$ fibers form a bent partition. If $F^{(0)}$ vanishes on an $n/2$-dimensional subspace $U$, splitting $U\\times\\mathbb F_{p^k}\\times\\{0\\}$ gives a normal partition. This is the partition-producing case of the source's Section IV, not just the weaker assertion that $H$ is vectorial bent.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section IV, Theorem 3(iii) and (ii), p. 760; Corollary 3, p. 761"
+          }
+        ]
+      },
+      {
+        "id": "ordinary-mm-membership",
+        "kind": "definition",
+        "title": "Ordinary Maiorana–McFarland Membership",
+        "body": "For even $N=2r$, the ordinary Maiorana–McFarland form is\n$$f(u,v)=\\operatorname{Tr}_1^r(u\\pi(v))+g(v),$$\nwhere $u,v\\in\\mathbb F_{p^r}$, $\\pi$ permutes $\\mathbb F_{p^r}$, and $g:\\mathbb F_{p^r}\\to\\mathbb F_p$ is arbitrary. Class membership is considered up to extended-affine equivalence: an invertible affine change of input, multiplication of the output by a nonzero field scalar, and addition of an affine scalar function. Thus failure to have the displayed form in the current coordinates is not a non-membership certificate.\n\nThe separation question concerns every bent function generated by a partition, including nonlinear balanced labelings of its cells. Checking only the linear trace components of one vectorial representative does not test that whole set.",
+        "references": [
+          {
+            "label": "Anbar–Kalaycı–Meidl, On generalized spread bent partitions",
+            "url": "https://doi.org/10.1007/s12095-023-00670-2",
+            "edition": "Cryptography and Communications 15, December 2023, pp. 1217–1234",
+            "locator": "Section 1, p. 1218, extended-affine equivalence; Section 5, pp. 1229–1230, ordinary MM form and equivalent members"
+          },
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section VII, first question and preceding class discussion, p. 766"
+          }
+        ]
+      },
+      {
+        "id": "generalized-mm-membership-boundary",
+        "kind": "definition",
+        "title": "Construction Formula and Class-Membership Target",
+        "body": "The trace-paired construction specifies the input family, the coupling permutation and the partition it produces. Its generated scalar functions are all $B\\circ H$ with balanced $B$, and the normal variant additionally allows a separately chosen value on its distinguished subspace.\n\nThe target is non-membership in the generalized Maiorana–McFarland class. The source refers to Çeşmelioğlu–Meidl–Pott, “Generalized Maiorana–McFarland class and normality of p-ary bent functions” (2013), for the membership criterion. That criterion has not been verified in this reading-context update. The construction and ordinary-class definitions are supplemental; failure to fit one displayed coordinate formula is not a certificate of generalized-class non-membership.",
+        "references": [
+          {
+            "label": "Alkan–Anbar–Kalaycı–Meidl, Bent Partition, Vectorial Dual-Bent Function, and LP-Packing Constructions",
+            "url": "https://doi.org/10.1109/TIT.2024.3505600",
+            "edition": "IEEE Transactions on Information Theory 71(1), January 2025, pp. 752–767",
+            "locator": "Section IV, p. 760; Section VII, second question and reference [9], pp. 766–767"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\Gamma$ be a bent partition obtained in Section IV as the preimage-set partition of a vectorial generalized Maiorana--McFarland bent function. Does some admissible $\\Gamma$ generate a bent function outside the generalized Maiorana--McFarland class? Construct such a function and certify non-membership using the cited class criterion, or prove that every bent function generated by every admissible Section IV partition belongs to the generalized class."

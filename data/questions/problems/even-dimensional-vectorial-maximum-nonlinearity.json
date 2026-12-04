@@ -4,6 +4,38 @@
   "group_id": "budaghyan-calderini-carlet-davidova-kaleyski-apn-power",
   "title": "Maximum nonlinearity of even-dimensional vectorial functions",
   "summary": "Determine whether the conjectured value is the maximum nonlinearity of every square vectorial Boolean function in even dimension.",
+  "context": {
+    "setup": [
+      {
+        "id": "component-nonlinearity-and-walsh-transform",
+        "kind": "definition",
+        "title": "Component Nonlinearity and Walsh Coefficients",
+        "body": "For $F:\\mathbb F_2^n\\to\\mathbb F_2^n$, its nonzero scalar components are $F_b(x)=b\\cdot F(x)$ with $b\\ne0$. Nonlinearity is the minimum Hamming distance from any component to any affine Boolean function $a\\cdot x+c$, including constant functions. Equivalently,\n$$\\begin{aligned}\nW_F(a,b)&=\\sum_x(-1)^{b\\cdot F(x)+a\\cdot x},\\\\\n\\Lambda(F)&=\\max_{a,\\ b\\ne0}|W_F(a,b)|,\\\\\n\\operatorname{NL}(F)&=2^{n-1}-\\tfrac12\\Lambda(F).\n\\end{aligned}$$\nThe input mask $a$ may be zero; it is the output mask $b$ that must be nonzero. In the finite-field representation, replace dot products by the absolute trace $\\operatorname{Tr}(z)=\\sum_{j=0}^{n-1}z^{2^j}$. This gives the same set of Walsh values under the field/vector-space identification.",
+        "references": [
+          {
+            "label": "Budaghyan–Calderini–Carlet–Davidova–Kaleyski, On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, component functions, Hamming-distance definition and Walsh transform, p. 3390; trace definition, p. 3389"
+          }
+        ]
+      },
+      {
+        "id": "even-dimensional-nonlinearity-target",
+        "kind": "definition",
+        "title": "The Extremum Ranges over All Square Maps",
+        "body": "For each positive even $n$, the optimization domain is every map $F:\\mathbb F_2^n\\to\\mathbb F_2^n$. There is no permutation, APN, quadratic or power-function restriction. The 2022 source recalls that the value\n$$2^{n-1}-2^{n/2}$$\nis attained by known maps and asks whether any map can do better. In Walsh terms, an improvement would require $\\Lambda(F)<2^{n/2+1}$. A proof of optimality must therefore cover all square maps, not just a catalog of APN constructions.",
+        "references": [
+          {
+            "label": "Budaghyan–Calderini–Carlet–Davidova–Kaleyski, On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, even-dimensional nonlinearity discussion, p. 3390"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every positive even integer $n$, is $$\\max_{F:\\mathbb F_2^n\\to\\mathbb F_2^n}\\operatorname{NL}(F)=2^{n-1}-2^{n/2},$$ where $\\operatorname{NL}(F)$ is the minimum nonlinearity among the nonzero scalar components of $F$? Prove that no $(n,n)$-function exceeds the known attainable value, or exhibit an $(n,n)$-function with larger nonlinearity."

@@ -4,6 +4,41 @@
   "group_id": "carlet-apn-differential-spectrum-open-problems",
   "title": "Full algebraic degree APN functions",
   "summary": "Determine whether an APN vectorial Boolean function can attain algebraic degree equal to its dimension.",
+  "context": {
+    "definitions": [
+      {
+        "id": "full-algebraic-degree",
+        "kind": "definition",
+        "title": "The Top Coefficient in Algebraic Normal Form",
+        "body": "Write $[n]=\\{1,\\ldots,n\\}$. A vectorial Boolean map has a unique square-free expansion\n$$F(x)=\\sum_{I\\subseteq[n]}a_I\\prod_{i\\in I}x_i,$$\nwith coefficients $a_I\\in\\mathbb F_2^n$. Its degree is the largest $|I|$ for which $a_I\\ne0$. Full degree means $a_{[n]}\\ne0$, equivalently\n$$\\sum_{x\\in\\mathbb F_2^n}F(x)\\ne0,$$\nwhere the sum is coordinatewise XOR. It suffices for one nonzero scalar component to have degree $n$; not every coordinate must do so. A component of degree $n$ may contain lower-degree terms.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section II, algebraic normal form and degree criterion, p. 6927; full-degree question, p. 6930"
+          }
+        ]
+      },
+      {
+        "id": "dimension-range-caveat",
+        "kind": "definition",
+        "title": "Dimension Range of the Recorded Question",
+        "body": "The source's open statement on p. 6930 does not specify a lower bound on $n$. Its surrounding nonlinearity discussion also uses nontrivial-dimension properties of APN maps. The intended low-dimensional exclusions need a separate scope audit; these definitions do not silently add a new lower bound to the recorded question.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Full-degree open statement, p. 6930; nonlinearity discussion, pp. 6931 and 6938"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Does there exist an APN function $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ with algebraic degree $\\deg(F)=n$? Construct such a function or prove nonexistence for every dimension."

@@ -4,9 +4,69 @@
   "group_id": "carlet-apn-differential-spectrum-open-problems",
   "title": "Linear structures of the APN differential-spectrum function",
   "summary": "Determine whether the Boolean function associated with an APN differential spectrum has nonzero linear structures.",
+  "context": {
+    "definitions": [
+      {
+        "id": "differential-spectrum-indicator",
+        "kind": "definition",
+        "title": "The Differential-Spectrum Indicator",
+        "body": "Let $F:V\\to V$ be APN, where $V=\\mathbb F_2^n$, and put $D_aF(x)=F(x+a)+F(x)$. For $a,b\\in V$, set $\\gamma_F(a,b)=1$ exactly when $a\\ne0$ and $b$ is in the image of $D_aF$; set it to zero otherwise. In particular,\n$$\\gamma_F(0,b)=0\\quad\\text{for every }b.$$\nFor a nonzero input difference $a$, APN means every attained value of $D_aF$ has exactly two preimages. The Boolean map $\\gamma_F$ has $2n$ input bits, whereas $F$ has $n$.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Introduction, p. 6926; Section III, p. 6929; Section IV, p. 6930"
+          }
+        ]
+      },
+      {
+        "id": "linear-structure",
+        "kind": "definition",
+        "title": "A Constant Derivative in a Nonzero Direction",
+        "body": "For a Boolean $h:V\\times V\\to\\mathbb F_2$, a linear structure is a nonzero pair $(\\alpha,\\beta)$ for which\n$$\\begin{aligned}\n\\varepsilon={}&h(a+\\alpha,b+\\beta)\\\\\n&+h(a,b)\n\\end{aligned}$$\nfor every $(a,b)$, with one fixed $\\varepsilon\\in\\mathbb F_2$. The structure is zero-valued if $\\varepsilon=0$ and one-valued if $\\varepsilon=1$. This is a translation of the full function, not a property of a single derivative row.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section III, linear structures, p. 6930"
+          }
+        ]
+      },
+      {
+        "id": "structure-bent-hyperplane",
+        "kind": "proposition",
+        "title": "Linear Structures Correspond to Bent Components",
+        "body": "For an APN map $F$, every nonzero linear structure of $\\gamma_F$ is zero-valued and has the form $(0,\\beta)$ with $\\beta\\ne0$. Such a pair is a structure exactly when every component $v\\cdot F$ with $v\\cdot\\beta=1$ is bent. Bent means that every Walsh coefficient of that component has magnitude $2^{n/2}$. Consequently there are no nonzero structures for odd $n$; the question concerns even $n$.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section V, Proposition 1 and Open problem 1, p. 6931"
+          }
+        ]
+      },
+      {
+        "id": "structure-dimension-range",
+        "kind": "definition",
+        "title": "Even Dimension Does Not Specify a Lower Bound",
+        "body": "The source reduces the problem to even $n$ but gives no further lower bound in its open statement. Low-dimensional examples must be reconciled with the intended existence question and later subclass claims before assigning a complete setup. The structural equivalence does not itself supply that missing range.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Open problem 1, p. 6931; Section V-A, pp. 6932–6933"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be APN and let $\\gamma_F(a,b)=1$ exactly when $F(x+a)+F(x)=b$ has a solution. For the source-defined even-dimensional case, determine all linear structures of $\\gamma_F$ (in particular, whether a nonzero structure of the form $(0,\\beta)$ exists). Prove nonexistence or characterize every such structure for general APN $F$."
+    "body": "Let $n$ be even and $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be APN. The indicator $\\gamma_F(a,b)$ equals one exactly when $a\\ne0$ and $F(x+a)+F(x)=b$ has a solution; otherwise it is zero. Determine whether a nonzero $\\beta$ can satisfy\n$$\\gamma_F(a,b+\\beta)=\\gamma_F(a,b)$$\nfor every $a,b$. Prove nonexistence or characterize all such structures for general APN $F$. The intended low-dimensional exclusions are not yet reconciled; see Definitions & Notation."
   },
   "scope": {
     "domain": "APN vectorial Boolean functions and the Boolean differential-spectrum function $\\gamma_F$",

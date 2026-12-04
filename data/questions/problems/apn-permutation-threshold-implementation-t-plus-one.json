@@ -4,9 +4,77 @@
   "group_id": "bilgin-nikova-turan-t-plus-one-threshold-conjectures",
   "title": "Threshold implementations with $t+1$ shares for APN permutations",
   "summary": "Determine whether any APN permutation of algebraic degree $t$ admits a $t+1$-share threshold implementation.",
+  "context": {
+    "setup": [
+      {
+        "id": "equal-share-threshold-map",
+        "kind": "construction",
+        "title": "Equal-Share Threshold Implementations",
+        "body": "Let $V=\\mathbb F_2^n$ and let $F:V\\to V$ be a bijection of algebraic degree $t\\ge2$. The degree is the largest degree of a square-free monomial in any coordinate’s algebraic normal form; $t$ is not a security or probing order.\n\nFor a secret $x\\in V$, let $\\operatorname{Sh}_s(x)$ be the set of tuples $(x_1,\\ldots,x_s)\\in V^s$ satisfying\n$$\\sum_i x_i=x,$$\nwhere addition is XOR. The input sharing is uniform on this set of $2^{n(s-1)}$ tuples. A threshold implementation is a deterministic map $\\mathcal T:V^s\\to V^s$ with the same number of input and output shares, satisfying the three requirements below. Evaluation uses no fresh random input beyond the initial sharing.",
+        "references": [
+          {
+            "label": "Piccione et al., An Optimal Universal Construction for the Threshold Implementation of Bijective S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2023.3287534",
+            "edition": "IEEE TIT 69(10), October 2023",
+            "locator": "Sections II-A–B, pp. 6701–6702; Section V, pp. 6707–6708"
+          }
+        ]
+      },
+      {
+        "id": "nonlinear-apn-permutation",
+        "kind": "definition",
+        "title": "The Nonlinear APN Target",
+        "body": "Identify $V$ with $\\mathbb F_{2^n}$. An APN permutation is a bijection $F$ for which, for every $a\\ne0$ and every $b$, the equation\n$$F(x+a)+F(x)=b$$\nhas at most two solutions $x$. Use the nonlinear setting $t\\ge2$ of the source’s conjecture section. The quantifier covers all such APN permutations, without restricting them to power maps, quadratic functions or odd dimensions.",
+        "references": [
+          {
+            "label": "Piccione et al., An Optimal Universal Construction for the Threshold Implementation of Bijective S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2023.3287534",
+            "edition": "IEEE TIT 69(10), October 2023",
+            "locator": "Section V and Conjecture 2, p. 6708; APN definition from the additional reference"
+          },
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Section II, p. 7530: APN definition"
+          }
+        ]
+      },
+      {
+        "id": "threshold-correctness-completeness-uniformity",
+        "kind": "definition",
+        "title": "Correctness, Non-Completeness and Uniformity",
+        "body": "Write $\\mathcal T_j$ for output share $j$. Correctness requires, for every share tuple $\\mathbf x=(x_1,\\ldots,x_s)$,\n$$\\begin{aligned}\\sum_j\\mathcal T_j(\\mathbf x)&=F(x),\\\\x&=\\sum_i x_i.\\end{aligned}$$\nNon-completeness requires each output-share function $\\mathcal T_j$ to omit at least one whole input share: there is a fixed index $i$ such that changing $x_i$ never changes that output. The omitted index may depend on $j$.\n\nUniformity requires the restriction of $\\mathcal T$ to each $\\operatorname{Sh}_s(x)$ to be a bijection onto $\\operatorname{Sh}_s(F(x))$. Thus a uniform sharing of the input becomes a uniform sharing of the output. Under correctness and bijective $F$, this is equivalent to $\\mathcal T$ being a permutation of $V^s$.\n\nThe conjectures concern all maps with these properties at $s=t+1$, not just a particular sharing construction. Families that average over additional fresh randomness use a different model.",
+        "references": [
+          {
+            "label": "Piccione et al., An Optimal Universal Construction for the Threshold Implementation of Bijective S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2023.3287534",
+            "edition": "IEEE TIT 69(10), October 2023",
+            "locator": "Section II-B, p. 6702, requirements 1–3, Proposition 1 and fresh-randomness discussion"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "known-threshold-share-bounds",
+        "kind": "proposition",
+        "title": "The Universal Share Bounds",
+        "body": "A target of algebraic degree $t$ needs at least $t+1$ shares for correctness and non-completeness in this model. For every bijection of degree $t\\ge2$, the source constructs a threshold implementation with $t+2$ shares satisfying uniformity as well. The two conjectures ask whether the lower count $t+1$ is unattainable for all nonlinear power permutations and all nonlinear APN permutations.",
+        "references": [
+          {
+            "label": "Piccione et al., An Optimal Universal Construction for the Threshold Implementation of Bijective S-Boxes",
+            "url": "https://doi.org/10.1109/TIT.2023.3287534",
+            "edition": "IEEE TIT 69(10), October 2023",
+            "locator": "Section II-B, p. 6702; Theorem 1, p. 6703; Section V-B, Conjectures 1–2, p. 6708"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F$ be an APN permutation of algebraic degree $t$ over a binary field. Decide whether there exists a threshold implementation of $F$ with exactly $t+1$ shares satisfying correctness, non-completeness, and uniformity in the source model. Prove nonexistence for every such APN permutation, or exhibit and verify a counterexample."
+    "body": "For every APN permutation $F:\\mathbb F_{2^n}\\to\\mathbb F_{2^n}$ of algebraic degree $t\\ge2$, is a threshold implementation with exactly $s=t+1$ shares impossible in the deterministic, equal-share model above? Prove universal nonexistence, or give one such permutation and share map satisfying correctness, non-completeness and uniformity."
   },
   "scope": {
     "domain": "APN permutation S-boxes and their side-channel threshold implementations",

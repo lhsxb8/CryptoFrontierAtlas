@@ -4,9 +4,44 @@
   "group_id": "bent-concatenation-m-subspace-open-problems",
   "title": "EA-inequivalent bent four-concatenations outside the completed Maiorana--McFarland class",
   "summary": "Construct theoretically proved EA-inequivalent pairs of the source's four-concatenation form outside the completed Maiorana--McFarland class.",
+  "context": {
+    "setup": [
+      {
+        "id": "two-affine-concatenations",
+        "kind": "construction",
+        "title": "Two Four-Concatenations With a Common Base",
+        "body": "Let $n\\ge6$ be even, $g:\\mathbb F_2^n\\to\\mathbb F_2$ bent, and $A,A'$ affine permutations. Set $h=g\\circ A$ and $h'=g\\circ A'$. With selector bits $s,t\\in\\mathbb F_2$, define\n$$\\begin{aligned}\n&f(z,s,t)=g(z)+s(g(z)+h(z))+st,\\\\\n&f'(z,s,t)=g(z)+s(g(z)+h'(z))+st.\n\\end{aligned}$$\nIn the source's selector order $(s,t)=(0,0),(1,0),(0,1),(1,1)$, these are $g\\|h\\|g\\|(h+1)$ and $g\\|h'\\|g\\|(h'+1)$. Both are bent. The same $g$ must be used for the two outputs.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Eq. (II.3), p. 4001; Section V and Open Problem 2, pp. 4005–4008"
+          }
+        ]
+      },
+      {
+        "id": "completed-mm-class",
+        "kind": "definition",
+        "title": "Completed Maiorana–McFarland Class",
+        "body": "In $2d$ variables, the Maiorana–McFarland class consists of\n$$g(x,y)=x\\cdot\\pi(y)+h(y),$$\nwhere $x,y\\in\\mathbb F_2^d$, $\\pi$ is a permutation, and $h$ is any Boolean function. Its completed class $\\mathcal M^\\#$ contains every $g\\circ A+\\ell$, where $A$ is an invertible affine map on all $2d$ coordinates and $\\ell$ is an affine Boolean function. This is extended-affine (EA) equivalence; the change of coordinates may mix the two halves.",
+        "references": [
+          {
+            "label": "Kudin–Pasalic–Polujan–Zhang, Subspaces of Bent Concatenations",
+            "url": "https://doi.org/10.1109/TIT.2025.3547533",
+            "edition": "IEEE TIT 71(5), May 2025",
+            "locator": "Section II, p. 4000; Open Problem 2, pp. 4007–4008"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "bent-functions"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For even $n\\ge 6$, let $g\\in\\mathcal B_n$ be bent and let $A,A'$ be affine permutations of $\\mathbb F_2^n$. Set $h=g\\circ A$, $h'=g\\circ A'$, $f=g\\|h\\|g\\|(h+1)$, and $f'=g\\|h'\\|g\\|(h'+1)$ in $\\mathcal B_{n+2}$. Construct a theoretically specified pair for which $f$ and $f'$ are bent, both lie outside $\\mathcal M^{\\#}$, and $f$ and $f'$ are EA-inequivalent; alternatively prove nonexistence under this form."
+    "body": "Construct a theoretically specified pair $f,f'$ of the form above that both lie outside $\\mathcal M^\\#$ and are EA-inequivalent, with a proof of inequivalence. Alternatively, prove nonexistence under this form. Retain the common bent base $g$, even $n\\ge6$, and two affine permutations $A,A'$."
   },
   "scope": {
     "domain": "Bent four-concatenations, EA-equivalence, and the completed Maiorana--McFarland class",

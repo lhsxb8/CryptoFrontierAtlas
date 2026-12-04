@@ -6,7 +6,7 @@
   "summary": "Determine whether every quartic Boolean function on eight variables is normal or weakly normal.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For a Boolean function $f:\\mathbb F_2^8\\to\\mathbb F_2$, let $\\deg_4(f)=\\min_{a,V:\\,\\dim V=4}\\deg(f|_{a+V})$. Prove or refute the conjecture that every function $f$ of algebraic degree exactly $4$ satisfies $\\deg_4(f)\\le 1$. Equivalently, every eight-variable quartic Boolean function is normal or weakly normal; bentness is not assumed."
+    "body": "Does every quartic Boolean function $f:\\mathbb F_2^8\\to\\mathbb F_2$ satisfy\n$$\\deg_4(f)\\le1?$$\nProve that every such function is normal or weakly normal, or exhibit a quartic function with $\\deg_4(f)\\ge2$. Bentness is not required."
   },
   "scope": {
     "domain": "Quartic Boolean functions and affine-flat normality",
@@ -74,5 +74,37 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "eight-variable-quartic-domain",
+        "kind": "definition",
+        "title": "Quartic Boolean Functions on Eight Variables",
+        "body": "Here $m=8$ and $f:\\mathbb F_2^8\\to\\mathbb F_2$ is arbitrary except that its algebraic normal form has degree exactly four. Thus it is a square-free polynomial in eight binary variables with at least one degree-four monomial and none of higher degree. Bentness is not assumed. The affine flats tested below have dimension four.",
+        "references": [
+          {
+            "label": "Gillot, Langevin and Polujan, Normality of 8-Bit Bent Functions",
+            "url": "https://arxiv.org/abs/2504.21779v1",
+            "edition": "arXiv:2504.21779v1, posted 30 April 2025 (manuscript dated 1 May 2025)",
+            "locator": "Section 2, algebraic degree, p. 4; Section 6, quartic-function question, p. 21"
+          }
+        ]
+      },
+      {
+        "id": "affine-flat-normality",
+        "kind": "definition",
+        "title": "Affine Flats, Normality and Relative Degree",
+        "body": "An affine $r$-flat is $a+V$, where $V\\le\\mathbb F_2^m$ is an $r$-dimensional linear subspace. Express $f|_{a+V}$ in any affine coordinates on that flat; its algebraic degree is independent of the chosen coordinates. Put\n$$\\deg_r(f)=\\min_{\\substack{a\\in\\mathbb F_2^m\\\\\\dim V=r}}\\deg(f|_{a+V}),$$\nwith constant functions assigned degree zero. For even $m$, $f$ is normal if it is constant on an $m/2$-flat, equivalently $\\deg_{m/2}(f)=0$. Being normal or weakly normal means that some such restriction is affine, equivalently $\\deg_{m/2}(f)\\le1$. A non-normal function can still be weakly normal; ruling out both requires relative degree at least two.",
+        "references": [
+          {
+            "label": "Gillot, Langevin and Polujan, Normality of 8-Bit Bent Functions",
+            "url": "https://arxiv.org/abs/2504.21779v1",
+            "edition": "arXiv:2504.21779v1, posted 30 April 2025 (manuscript dated 1 May 2025)",
+            "locator": "Section 1, pp. 2–3; Definition 2.3, p. 6; Definition 3.1, p. 8"
+          }
+        ]
+      }
+    ]
   }
 }

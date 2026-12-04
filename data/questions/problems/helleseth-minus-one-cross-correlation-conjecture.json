@@ -4,6 +4,38 @@
   "group_id": "xiong-yan-niho-cross-correlation-questions",
   "title": "Helleseth's minus-one conjecture for m-sequence cross-correlation",
   "summary": "Determine whether every admissible p-ary m-sequence decimation congruent to one modulo p minus one attains cross-correlation value minus one.",
+  "context": {
+    "definitions": [
+      {
+        "id": "m-sequence-and-periodic-cross-correlation",
+        "kind": "definition",
+        "title": "Trace Sequences, Decimation and Periodic Correlation",
+        "body": "Let $p$ be prime, let $\\alpha$ generate $\\mathbb F_{p^n}^{\\times}$, and put $N=p^n-1$. The trace sequence is\n$$\\begin{aligned}\ns_t&=\\operatorname{Tr}(\\alpha^t),\\\\\n\\operatorname{Tr}(z)&=\\sum_{j=0}^{n-1}z^{p^j}\\in\\mathbb F_p.\n\\end{aligned}$$\nIt is a maximum-length linear feedback sequence, usually called an m-sequence; the letter “m” in that name is not a separate parameter. For $\\gcd(d,N)=1$, its $d$-decimation is $s_{dt}$, again with period $N$. Indices are reduced modulo $N$.\n\nWith $\\zeta_p=e^{2\\pi i/p}$, use\n$$C_d(\\tau)=\\sum_{t=0}^{N-1}\\zeta_p^{s_{t+\\tau}-s_{dt}}.$$\nThis is an unnormalized sum, not a probability. In the binary case, the summands are $+1$ for matching bits and $-1$ for differing bits.",
+        "references": [
+          {
+            "label": "Xiong–Yan, On Correlation Distribution of Niho-Type Decimation d = 3(p^m − 1) + 1",
+            "url": "https://doi.org/10.1109/TIT.2024.3444892",
+            "edition": "IEEE Transactions on Information Theory 70(11), November 2024, pp. 8289–8302",
+            "locator": "Section I, m-sequence, decimation and cross-correlation conventions, p. 8289; Section III, trace representation, p. 8293"
+          }
+        ]
+      },
+      {
+        "id": "minus-one-domain-boundary",
+        "kind": "definition",
+        "title": "A Boundary Case in the Recorded Quantifiers",
+        "body": "The condition $d\\equiv1\\pmod{p-1}$ constrains the action of the power map on the prime field; for $p=2$ it imposes no additional restriction. The target is the occurrence of the single value $-1$, not the full correlation distribution.\n\nThe current record includes $p=2,n=1$. Under its displayed trace and shift conventions this gives $N=1$, a single term $s_0=1$ and only $C_d(0)=1$. Thus that degenerate parameter cannot be included in a universal minus-one assertion. The inspected 2024 paper recalls the historical conjecture but does not spell out its full original domain. These definitions are supplemental pending a separate domain/status audit; they do not silently exclude that case or certify the existing universal quantifiers.",
+        "references": [
+          {
+            "label": "Xiong–Yan, On Correlation Distribution of Niho-Type Decimation d = 3(p^m − 1) + 1",
+            "url": "https://doi.org/10.1109/TIT.2024.3444892",
+            "edition": "IEEE Transactions on Information Theory 70(11), November 2024, pp. 8289–8302",
+            "locator": "Section I, correlation definition and historical minus-one-conjecture discussion, p. 8289; boundary calculation by substitution into that definition"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $p$ be a prime, let $n\\ge 1$, and let $s_t=\\operatorname{Tr}_{\\mathbb F_{p^n}/\\mathbb F_p}(\\alpha^t)$ be a p-ary m-sequence of period $p^n-1$, where $\\alpha$ is primitive. For every integer $d$ such that $\\gcd(d,p^n-1)=1$ and $d\\equiv1\\pmod{p-1}$, define $C_d(\\tau)=\\sum_{t=0}^{p^n-2}\\zeta_p^{s_{t+\\tau}-s_{dt}}$. Must there exist a shift $\\tau\\in\\{0,\\ldots,p^n-2\\}$ for which $C_d(\\tau)=-1$?"

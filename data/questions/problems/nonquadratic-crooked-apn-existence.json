@@ -78,5 +78,41 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "quadratic-apn-functions",
+        "kind": "definition",
+        "title": "Quadratic APN Functions",
+        "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$. For $a\\ne0$, its derivative is\n$$D_aF(x)=F(x+a)+F(x).$$\nThe function is almost perfect nonlinear (APN) when, for every $a\\ne0$ and every $b$, the equation $D_aF(x)=b$ has at most two solutions. A Boolean component is $F_b(x)=b\\cdot F(x)$ for $b\\in\\mathbb F_2^n$. In this source, quadratic means that every component has algebraic degree at most two: its unique square-free polynomial over $\\mathbb F_2$ contains only constant, linear and quadratic terms. It does not mean that $F$ must be a permutation.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section I, Definition I.1 and quadratic-function convention, p. 1"
+          }
+        ]
+      },
+      {
+        "id": "crooked-derivative-images",
+        "kind": "definition",
+        "title": "Crookedness via Derivative Images",
+        "body": "An affine hyperplane of $\\mathbb F_2^n$ is a set\n$$H_{b,c}=\\{y:b\\cdot y=c\\},\\qquad b\\ne0,\\ c\\in\\mathbb F_2.$$\nFor the convention in this question, an APN function is crooked when every nonzero derivative image is such a hyperplane: for each $a\\ne0$ there are $b_a\\ne0$ and $c_a$ with $\\operatorname{Im}(D_aF)=H_{b_a,c_a}$. The hyperplane may depend on $a$. A non-quadratic witness has algebraic degree greater than two. No normalization such as $F(0)=0$, and no permutation assumption, is imposed here.",
+        "references": [
+          {
+            "label": "Bénéteau, Goluboff, Kölsch and Vaghasiya, On the Walsh Spectra of Quadratic APN Functions",
+            "url": "https://arxiv.org/abs/2510.12008v3",
+            "edition": "arXiv:2510.12008v3, 17 May 2026",
+            "locator": "Section II, derivative hyperplanes, p. 2; Remark III.11, p. 10"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "boolean-derivative"
+    ]
   }
 }

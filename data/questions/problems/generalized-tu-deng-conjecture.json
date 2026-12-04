@@ -4,6 +4,38 @@
   "group_id": "wu-jin-liu-lin-additive-decompositions",
   "title": "The generalized Tu--Deng conjecture for unequal word lengths",
   "summary": "Determine whether the uniform low-weight pair bound holds for words of lengths $rm$ and $m$ under $ua+b\\equiv t\\pmod{2^m-1}$, as conjectured by Wu, Jin, Liu and Lin.",
+  "context": {
+    "setup": [
+      {
+        "id": "ordinary-binary-weight",
+        "kind": "definition",
+        "title": "Count Integer Words Before Reducing the Congruence",
+        "body": "For $0\\le x<2^\\ell$, write $x=\\sum_{j=0}^{\\ell-1}x_j2^j$ and put $\\operatorname{HW}_\\ell(x)=\\sum_jx_j$. The word length is part of this definition. In the counting problem, congruence is modulo $M=2^m-1$, but weights use the original words. In particular $b=0$ and $b=M$ are distinct permitted integers with weights $0$ and $m$, even though they represent the same residue. The first word excludes its all-ones endpoint, while the second includes it.",
+        "references": [
+          {
+            "label": "Wu--Jin--Liu--Lin, Constructing Boolean Functions With Potential Optimal Algebraic Immunity Based on Additive Decompositions of Finite Fields",
+            "url": "https://arxiv.org/abs/1401.6604v1",
+            "edition": "arXiv:1401.6604v1, January 26, 2014; inspected primary text",
+            "locator": "Section III, Conjecture 2 and Remark 2, p. 4; the record retains its stated exponent-weight normalization"
+          }
+        ]
+      },
+      {
+        "id": "annihilator-motivation",
+        "kind": "definition",
+        "title": "Why This Counting Bound Appears in Cryptography",
+        "body": "For a Boolean function $f$, an annihilator is a nonzero Boolean polynomial $g$ satisfying $fg=0$ at every input. Algebraic immunity is the least degree of a nonzero annihilator of either $f$ or $f+1$. The source uses the pair-counting conjecture to exclude low-degree annihilators in its constructed functions. The present question is the exact finite counting inequality for every odd $r\\ge1$, $m\\ge3$, unit $u\\pmod M$ and residue $t$; neither that motivation nor numerical checks replace the universal inequality. The existing statement explicitly retains the source's endpoint-weight normalization issue.",
+        "references": [
+          {
+            "label": "Wu--Jin--Liu--Lin, Constructing Boolean Functions With Potential Optimal Algebraic Immunity Based on Additive Decompositions of Finite Fields",
+            "url": "https://arxiv.org/abs/1401.6604v1",
+            "edition": "arXiv:1401.6604v1, January 26, 2014; inspected primary text",
+            "locator": "Definition 1, p. 4; Conjecture 2, Remark 2 and Theorems 1 and 5"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $r\\ge1$ be odd, $m\\ge3$, $n=(r+1)m$, and $M=2^m-1$. Let $u\\in\\mathbb Z$ satisfy $\\gcd(u,M)=1$. For $0\\le x<2^\\ell$, let $\\operatorname{HW}_\\ell(x)$ denote the number of ones in its ordinary $\\ell$-bit expansion, without modular reduction; in particular, $\\operatorname{HW}_m(M)=m$.\n\nFor every $0\\le t<M$, define $S_{r,m,u}(t)$ to be the set of integer pairs $(a,b)$ satisfying $0\\le a\\le2^{rm}-2$, $0\\le b\\le M$, $ua+b\\equiv t\\pmod M$, and $\\operatorname{HW}_{rm}(a)+\\operatorname{HW}_m(b)\\le n/2-1$. The conjecture asserts $|S_{r,m,u}(t)|\\le2^{rm-1}$ for all such parameters.\n\nEditorial normalization: the source's Section II.A defines a modular-weight convention that would assign weight zero to $b=M$. This entry instead makes explicit the fixed-length exponent-weight interpretation supported by Remark 2 and Theorems 1 and 5. The all-ones endpoint $b=M$ is retained, with weight $m$; it is not identified with $b=0$."

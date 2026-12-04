@@ -4,9 +4,27 @@
   "group_id": "self-orthogonal-vectorial-dual-bent-codes",
   "title": "Ternary vectorial dual-bent functions with negative sign",
   "summary": "Decide whether the source's negative-sign Condition C branch exists for output dimension at least two.",
+  "context": {
+    "setup": [
+      {
+        "id": "negative-ternary-data",
+        "kind": "definition",
+        "title": "The Negative-Sign Ternary Branch",
+        "body": "Let $m\\ge2$, let $n$ be even with $m\\le n/2$, and put $V=\\mathbb F_3^n$. In the branch with common sign $-1$ and $(3^m-1)\\mid d$, the source forces the scalar field parameter to be $t=1$. Take positive $d,l$ with $(3^m-1)\\mid d$ and $2\\mid l$. The required map $F:V\\to\\mathbb F_{3^m}$ satisfies $F(0)=0$ and $F(-x)=F(x)$. For $c\\ne0$, write\n$$F_c(x)=\\operatorname{Tr}_1^m(cF(x)),$$\nwhere the trace is to $\\mathbb F_3$. There must be a vectorial bent map $F^*:V\\to\\mathbb F_{3^m}$ such that every component has Walsh transform\n$$\\begin{aligned}\n&W_{F_c}(u)=\\sum_{x\\in V}\\zeta_3^{F_c(x)-u\\cdot x},\\\\\n&W_{F_c}(u)=-3^{n/2}\\zeta_3^{\\operatorname{Tr}_1^m(cF^*(u))},\n\\end{aligned}$$\nwith $\\zeta_3=e^{2\\pi i/3}$. Vectorial bent means that every nonzero trace component is bent. The same $F^*$ must work for all $c$; the exponent $c^{1-d}$ reduces to $c$ in this branch.",
+        "references": [
+          {
+            "label": "Wang–Wei–Fu–Li, Self-Orthogonal Codes From Vectorial Dual-Bent Functions",
+            "url": "https://doi.org/10.1109/TIT.2025.3637038",
+            "edition": "IEEE TIT 72(1), January 2026",
+            "locator": "Condition C and Remark 1, pp. 129–130; Remark 3(i), p. 130"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $p=3$ and $m\\ge2$, does there exist an admissible $F:V_n(3)\\to\\mathbb F_{3^m}$ satisfying the source's Condition C with common sign $\\varepsilon=-1$ and $(3^m-1)\\mid d$? A single explicit witness settles the positive direction; a proof of nonexistence settles the negative direction."
+    "body": "Does at least one tuple $(n,m,d,l,F,F^*)$ in the negative-sign ternary branch above exist with $m\\ge2$? One explicit witness settles the positive direction; a negative answer must exclude every admissible tuple. This asks for existence somewhere in the range, not a construction for each $m$."
   },
   "scope": {
     "domain": "Ternary vectorial dual-bent functions and their Condition C sign/divisibility parameters",

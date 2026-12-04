@@ -4,9 +4,41 @@
   "group_id": "vega-hernandez-irreducible-cyclic-authentication",
   "title": "Substitution success probabilities for Theorem-4 cyclic-code authentication",
   "summary": "Determine the exact substitution-attack success probabilities for authentication codes based on the remaining dimension-two irreducible cyclic codes.",
+  "context": {
+    "definitions": [
+      {
+        "id": "code-based-authentication",
+        "kind": "construction",
+        "title": "Authenticate a Codeword Index with a Hidden Coordinate",
+        "body": "Let $C$ be a length-$n$, dimension-two linear code over $\\mathbb F_q$, with codewords $c_s$ indexed by $s\\in\\{0,\\ldots,q^2-1\\}$. A uniform secret key is a coordinate $i\\in\\{0,\\ldots,n-1\\}$ and a pad $b\\in\\mathbb F_q$. The tag is\n$$E_{(i,b)}(s)=c_{s,i}+b.$$\nThe transmitted pair is $(s,E_{(i,b)}(s))$. After seeing it, a substitution attacker submits a different message/tag pair. For a codeword $c$, put $N(a,c)=\\#\\{i:c_i=a\\}$. The source proves\n$$P_S=\\frac1n\\max_{0\\ne c\\in C,\\ a\\in\\mathbb F_q}N(a,c).$$\nThe zero codeword is excluded. Complete weight data records symbol multiplicities, not just the number of nonzero coordinates.",
+        "references": [
+          {
+            "label": "Vega--Hernández, The Complete Weight Distribution of a Family of Irreducible Cyclic Codes of Dimension Two",
+            "url": "https://doi.org/10.1109/TIT.2025.3639204",
+            "edition": "TIT 72(1), January 2026; inspected pp. 348–357; inspected primary text",
+            "locator": "Definition 3 and Theorem 5, p. 356"
+          }
+        ]
+      },
+      {
+        "id": "cyclic-length-source-check",
+        "kind": "definition",
+        "title": "The Source Family Uses a Different Length Formula",
+        "body": "Theorem 4 concerns dimension-two irreducible cyclic codes with $N\\mid(q-1)$ and length\n$$n=(q^2-1)/N.$$\nThis differs from the retained record's $q^{N-1}(q-1)/N$. The inspected extract includes the complete-weight theorem and authentication map but omits the earlier defining-code construction. These definitions therefore remain supplemental pending reconciliation of the code family and recorded parameters. The known $N=q-1$ subfamily is handled separately in Theorem 6.",
+        "references": [
+          {
+            "label": "Vega--Hernández, The Complete Weight Distribution of a Family of Irreducible Cyclic Codes of Dimension Two",
+            "url": "https://doi.org/10.1109/TIT.2025.3639204",
+            "edition": "TIT 72(1), January 2026; inspected pp. 348–357; inspected primary text",
+            "locator": "Theorem 4, p. 354; Theorems 5–6 and conclusion, pp. 356–357"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $C_N$ be any dimension-two irreducible cyclic code in Theorem 4 of Vega and Hernández, with length $n=q^{N-1}(q-1)/N$ and its source-defined complete weight distribution. For the systematic authentication code constructed from $C_N$, determine the exact maximum substitution-attack success probability $P_S=\\max_{u\\in\\mathbb F_q,\\,0\\ne c\\in C_N}N(u,c)/n$."
+    "body": "Let $C_N$ be any dimension-two irreducible cyclic code in Theorem 4 of Vega and Hernández, with length $n=q^{N-1}(q-1)/N$ and its source-defined complete weight distribution. For the systematic authentication code constructed from $C_N$, determine the exact maximum substitution-attack success probability $P_S=\\max_{u\\in\\mathbb F_q,\\,0\\ne c\\in C_N}N(u,c)/n$.\n\nSource-reading note: Theorem 4 states $n=(q^2-1)/N$, not the length formula retained above. The code-family parameters require reconciliation before this recorded statement can be used as a fully specified problem."
   },
   "scope": {
     "domain": "Systematic authentication codes constructed from finite-field irreducible cyclic codes",

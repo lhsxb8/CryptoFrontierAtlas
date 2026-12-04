@@ -4,9 +4,41 @@
   "group_id": "periodic-binary-nonlinear-complexity",
   "title": "Exact nonlinear-complexity distribution of periodic binary sequences",
   "summary": "Determine the exact number of binary sequences of every period and every admissible nonlinear complexity, beyond the known high-complexity range.",
+  "context": {
+    "setup": [
+      {
+        "id": "period-and-counting",
+        "kind": "definition",
+        "title": "Least Period and Shift-Equivalence Classes",
+        "body": "Write $s=(s_0,s_1,\\ldots)$ for the infinite repetition of a binary word of length $n$. The word is aperiodic: it is not a repetition of a shorter word whose length divides $n$. Thus $n$ is the least period, not merely any period. The source's $P(n,c)$ counts sequences up to a cyclic shift of this period block: different starting positions in the same cycle give one class. The fixed-starting-position count is instead $n|P(n,c)|$, because a least-period-$n$ sequence has exactly $n$ distinct phases.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng, Periodic Binary Sequences With High Nonlinear Complexity",
+            "url": "https://doi.org/10.1109/TIT.2026.3695307",
+            "edition": "IEEE TIT 72(8), August 2026",
+            "locator": "Section II, pp. 6190–6191; definition of P(n,ω), p. 6197; Theorem 3, p. 6199; Remark 4, pp. 6200–6201"
+          }
+        ]
+      },
+      {
+        "id": "feedback-complexity",
+        "kind": "definition",
+        "title": "Nonlinear Feedback Complexity",
+        "body": "A length-$c$ nonlinear feedback shift register uses a Boolean feedback function $\\psi$ so that\n$$s_{i+c}=\\psi(s_i,\\ldots,s_{i+c-1})$$\nfor every $i\\ge0$. Its initial state is the first $c$ symbols. The nonlinear complexity $\\operatorname{nlc}(s)$ is the least register length capable of generating the entire periodic sequence. For fixed $n,c$, let $P(n,c)$ consist of the shift-equivalence classes of least-period-$n$ binary sequences with this complexity.",
+        "references": [
+          {
+            "label": "Yuan–Li–Zeng, Periodic Binary Sequences With High Nonlinear Complexity",
+            "url": "https://doi.org/10.1109/TIT.2026.3695307",
+            "edition": "IEEE TIT 72(8), August 2026",
+            "locator": "Definition 1 and sequence conventions, pp. 6190–6191; Theorem 3, p. 6199"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For a positive integer $n$ and an admissible complexity $c$, let $P(n,c)$ be the set of binary $n$-periodic sequences $s$ with $\\operatorname{nlc}(s)=c$, where $\\operatorname{nlc}$ is the minimum length of an NFSR generating $s$. Determine $|P(n,c)|$ exactly for every pair $(n,c)$, equivalently the complete nonlinear-complexity distribution of binary $n$-periodic sequences."
+    "body": "Determine $|P(n,c)|$ exactly for every positive least period $n$ and every admissible nonlinear complexity $c$, counting shift-equivalence classes as above. Equivalently, determine the fixed-phase count $n|P(n,c)|$. The goal is the complete complexity distribution, including the lower-complexity range beyond the source's high-complexity enumeration."
   },
   "scope": {
     "domain": "Periodic binary sequences and nonlinear feedback shift registers",

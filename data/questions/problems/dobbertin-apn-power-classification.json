@@ -4,6 +4,44 @@
   "group_id": "tu-li-wu-zeng-tang-jiang-apcn-power",
   "title": "Completeness of the six APN power families",
   "summary": "Determine whether the six known binary APN power-function families exhaust all APN power mappings up to CCZ equivalence.",
+  "context": {
+    "setup": [
+      {
+        "id": "apn-power-and-graph-equivalence",
+        "kind": "definition",
+        "title": "APN Powers and Affine Equivalence of Graphs",
+        "body": "A power map is $F(x)=x^d$ on $\\mathbb F_{2^n}$ with positive integer $d$, so $F(0)=0$. Exponents on nonzero inputs are read modulo $2^n-1$. It is APN if, for every $a\\ne0$ and every $b$, the equation $F(x+a)+F(x)=b$ has at most two solutions.\n\nThe graph is $\\Gamma_F=\\{(x,F(x)):x\\in\\mathbb F_{2^n}\\}$. Maps $F,G$ are CCZ-equivalent if an affine permutation of the binary vector space $\\mathbb F_{2^n}\\times\\mathbb F_{2^n}$ sends $\\Gamma_F$ to $\\Gamma_G$. This transformation may mix input and output coordinates. EA-equivalence instead has the form $G=A_1\\circ F\\circ A_2+A_3$, with $A_1,A_2$ affine permutations and $A_3$ affine over $\\mathbb F_2$. Every EA-equivalence is a CCZ-equivalence; the reverse is not automatic.",
+        "references": [
+          {
+            "label": "Kölsch, On CCZ-Equivalence of the Inverse Function",
+            "url": "https://doi.org/10.1109/TIT.2021.3065068",
+            "edition": "IEEE Transactions on Information Theory 67(7), July 2021, pp. 4856–4862",
+            "locator": "Section I, Definitions 1–2 and graph discussion, p. 4856"
+          },
+          {
+            "label": "Budaghyan et al., On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, differential uniformity, power exponents and equivalences, pp. 3390–3391"
+          }
+        ]
+      },
+      {
+        "id": "six-apn-power-families",
+        "kind": "definition",
+        "title": "The Six Candidate Families and Their Parameters",
+        "body": "For $x\\in\\mathbb F_{2^n}$, the source's Table I lists these representatives $x^d$:\n\n- Gold: $d=2^i+1$, with $\\gcd(i,n)=1$.\n- Kasami: $d=2^{2i}-2^i+1$, with $\\gcd(i,n)=1$.\n- Welch: $d=2^t+3$, with $n=2t+1$.\n- Niho for even $t$: $d=2^t+2^{t/2}-1$, with $n=2t+1$.\n- Niho for odd $t$: $d=2^t+2^{(3t+1)/2}-1$, with $n=2t+1$.\n- Inverse: $d=2^{n-1}-1$, with odd $n$.\n- Dobbertin: $n=5i$, with\n$$\\begin{aligned}\nd&=2^{4i}+2^{3i}\\\\\n&\\quad+2^{2i}+2^i-1.\n\\end{aligned}$$\nThe two Niho rows are one family. The nondegenerate table parameters are positive integers; the single-bit binary case is represented by a Gold power as a map. The inverse row is a representative of the inverse family, rather than literally the exponent $2^n-2$ of inversion.\n\nThe classification question quantifies over every APN power map on each field and asks for a CCZ-equivalent representative from these families on that same field. It does not classify all APN functions, and the six families need not define disjoint classes in small dimensions.",
+        "references": [
+          {
+            "label": "Budaghyan et al., On Two Fundamental Problems on APN Power Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3147060",
+            "edition": "IEEE Transactions on Information Theory 68(5), May 2022, pp. 3389–3403",
+            "locator": "Section I, Table I and Dobbertin completeness conjecture, p. 3391; exponent-equivalence conventions, p. 3390"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every positive integer $m$ and exponent $d$, suppose the power mapping $F_d(x)=x^d$ is almost perfect nonlinear on $\\mathbb F_{2^m}$. Prove that $F_d$ is CCZ-equivalent to a member of one of the six known APN power families (Gold, Kasami, Welch, Niho, inverse, or Dobbertin), or exhibit an APN power mapping outside all six CCZ-equivalence families."

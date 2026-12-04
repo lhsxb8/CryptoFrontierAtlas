@@ -3,6 +3,9 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import {createRequire} from 'node:module';
+
+const {validateQuestionContexts} = createRequire(import.meta.url)('../lib/node/question-context.cjs');
 
 const root = path.resolve('data/questions/problems');
 const repositoryRoot = path.resolve('.');
@@ -12,7 +15,9 @@ const manifest = JSON.parse(fs.readFileSync('data/questions/manifest.json', 'utf
 const problemSchema = JSON.parse(fs.readFileSync('schemas/questions/problem.schema.json', 'utf8'));
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
 addFormats(ajv);
+ajv.addSchema(JSON.parse(fs.readFileSync('schemas/questions/context.schema.json', 'utf8')));
 const validateProblem = ajv.compile(problemSchema);
+validateQuestionContexts(repositoryRoot);
 const taxonomyIds = new Set(taxonomy.domains.flatMap((domain) => domain.children.map((child) => child.id)));
 const areaIds = new Set(taxonomy.areas.map((area) => area.id));
 const ids = new Set();

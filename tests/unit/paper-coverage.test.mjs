@@ -49,6 +49,14 @@ test('proceedings containers and identical titles do not collapse distinct paper
   assert.equal(paperCoverage(input).total, 2);
 });
 
+test('reading-context references and shared definitions are not research-paper or result counts', () => {
+  const q = question('synthetic-question', {doi: '10.1000/original'});
+  const before = counts({questions: [q]});
+  q.context = {concept_ids: ['synthetic-concept'], setup: [{id: 'synthetic-setup',
+    references: [{url: 'https://doi.org/10.1000/background', label: 'Background only'}]}]};
+  assert.deepEqual(counts({questions: [q]}), before);
+});
+
 test('curated edition joins and non-paper exclusions need known identities and reasons', () => {
   const input = empty();
   input.sources = [source('a'), source('b'), source('thesis'), source('standard', {publication: {kind: 'standard'}}), source('uncited')];

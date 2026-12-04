@@ -4,9 +4,41 @@
   "group_id": "carlet-13-7-7",
   "title": "Algebraic immunity on a fixed Hamming layer",
   "summary": "Determine the least degree threshold at which a nonzero Boolean polynomial must vanish on a fixed Hamming layer of the Boolean cube.",
+  "context": {
+    "definitions": [
+      {
+        "id": "restricted-annihilator-nonzero",
+        "kind": "definition",
+        "title": "An Annihilator Must Remain Nonzero on the Layer",
+        "body": "Let $E=\\Omega_{n,k}=\\{x:\\operatorname{wt}(x)=k\\}$. The book's restricted algebraic immunity of a Boolean function $f$ minimizes $\\deg g$ subject to\n$$\\begin{gathered}g|_E\\not\\equiv0,\\\\ (fg)|_E=0\\ \\text{or}\\ ((f+1)g)|_E=0.\\end{gathered}$$\nThe nonzero restriction is essential: a polynomial that vanishes everywhere on $E$ conveys no annihilation information about $f|_E$. The retained statement below instead asks for such a layer-vanishing polynomial, so it is not equivalent to the book's restricted-immunity question.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions for Cryptography and Coding Theory",
+            "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+            "edition": "Author-hosted preliminary book; inspected December 4, 2026",
+            "locator": "Section 12.2, algebraic immunity with restricted inputs, pp. 503–504"
+          }
+        ]
+      },
+      {
+        "id": "carlet-binomial-threshold",
+        "kind": "definition",
+        "title": "The Book Asks for a Binomial Upper-Bound Threshold",
+        "body": "Open question 13.7(7) asks for the smallest integer $e$ with\n$$2\\binom ne>\\binom nk,$$\nand its asymptotic behavior relative to $\\lceil n/2\\rceil$. The factor on the left is two times a binomial coefficient, not an exponent or a cumulative sum. The underlying evaluation matrix has monomial rows and points of $E$ as columns; its rank controls the dimension of restricted polynomial functions. This gives an upper bound on restricted algebraic immunity, not an asserted sharp degree for a nonzero polynomial vanishing on the whole layer. The existing record needs a separate source/statement reconciliation.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions for Cryptography and Coding Theory",
+            "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+            "edition": "Author-hosted preliminary book; inspected December 4, 2026",
+            "locator": "Section 12.2, Proposition 194 and fixed-weight rank formula, pp. 503–504; Section 13.7(7), p. 520"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For $1\\le k\\le n$, let $\\Omega_{n,k}=\\{x\\in\\mathbb F_2^n:\\operatorname{wt}(x)=k\\}$. Define $e(n,k)$ as the least degree $d$ for which there is a nonzero Boolean polynomial $g$ of degree at most $d$ whose evaluation is zero on every point of $\\Omega_{n,k}$. Determine this sharp layer-restricted annihilator threshold, or equivalently the dimension threshold for restricted monomial evaluations."
+    "body": "Source-reading issue: the cited book asks for the smallest $e$ satisfying $2\\binom ne>\\binom nk$, an upper-bound threshold for algebraic immunity on a Hamming layer. The retained formulation below is different and needs reconciliation with that source.\n\nFor $1\\le k\\le n$, let $\\Omega_{n,k}=\\{x\\in\\mathbb F_2^n:\\operatorname{wt}(x)=k\\}$. Define $e(n,k)$ as the least degree $d$ for which there is a nonzero Boolean polynomial $g$ of degree at most $d$ whose evaluation is zero on every point of $\\Omega_{n,k}$. Determine this sharp layer-restricted annihilator threshold, or equivalently the dimension threshold for restricted monomial evaluations."
   },
   "scope": {
     "domain": "Layer-restricted annihilators and algebraic immunity",

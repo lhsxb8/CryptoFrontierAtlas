@@ -4,6 +4,38 @@
   "group_id": "takeuchi-watanabe-bounded-storage-privacy-amplification",
   "title": "Tight security exponent for bounded-storage privacy amplification",
   "summary": "Determine the exact total-variation security exponent of randomized privacy amplification when an eavesdropper stores a rate-limited encoding of correlated side information.",
+  "context": {
+    "definitions": [
+      {
+        "id": "stored-side-information",
+        "kind": "definition",
+        "title": "A Public Hash and a Storage-Limited Adversary",
+        "body": "Alice and Bob share $X^n$; Eve observes correlated $Y^n$, with $(X^n,Y^n)\\sim P_{XY}^{\\otimes n}$ on finite alphabets. Eve retains $S_n=g_n(Y^n)$ in an alphabet of size at most $2^{nR_2}$. A public random hash $F_n$ produces $K_n=F_n(X^n)$ with $2^{nR_1}$ possible values. A universal hash family satisfies\n$$\\Pr[F_n(x)=F_n(x')]\\le2^{-nR_1}$$\nfor every $x\\ne x'$.\nThe comparison distribution keeps Eve's stored information and the public hash, replacing only the key with an independent uniform value. In base-two units,\n$$\\begin{aligned}\nQ_n&=U_{K_n}P_{S_n}P_{F_n},\\\\\n\\Delta_n&=d_{\\rm TV}(P_{K_nS_nF_n},Q_n),\\\\\nd_{\\rm TV}(P,Q)&=\\tfrac12\\sum_z|P(z)-Q(z)|.\n\\end{aligned}$$",
+        "references": [
+          {
+            "label": "Takeuchi--Watanabe, Tight Exponential Strong Converse for Source Coding Problem With Encoded Side Information",
+            "url": "https://arxiv.org/abs/2209.10275",
+            "edition": "TIT 71(3), March 2025; inspected primary text",
+            "locator": "Section VI-A, equations (104)–(106), p. 1543"
+          }
+        ]
+      },
+      {
+        "id": "secrecy-decay-exponent",
+        "kind": "definition",
+        "title": "Matching the Exponential Decay of Leakage",
+        "body": "For a fixed sequence of admissible schemes and storage maps, exponential secrecy is measured by $\\liminf_{n\\to\\infty}-n^{-1}\\log_2\\Delta_n$. Larger values mean faster decay. The requested optimum also quantifies over hashing schemes and worst-case storage maps. The source bounds $\\Delta_n$ using its solved source-coding exponent, but leaves tightness of the privacy-amplification exponent open. Its application does not give a separate minimax definition fixing every order of optimization; that convention remains part of the question's stated model.",
+        "references": [
+          {
+            "label": "Takeuchi--Watanabe, Tight Exponential Strong Converse for Source Coding Problem With Encoded Side Information",
+            "url": "https://arxiv.org/abs/2209.10275",
+            "edition": "TIT 71(3), March 2025; inspected primary text",
+            "locator": "Section VI-B, Theorem 3; conclusion, pp. 1543–1544"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $(X^n,Y^n)\\sim P_{XY}^{\\otimes n}$ over finite alphabets. A rate-$R_1$ randomized universal hash $F_n$ produces $K_n=F_n(X^n)\\in\\{0,1\\}^{nR_1}$, while Eve stores $S_n=g_n(Y^n)\\in\\{0,1\\}^{nR_2}$. With $\\Delta_n=d_{\\mathrm{var}}(P_{K_nS_nF_n},P_{\\mathrm{unif}}\\times P_{S_n}\\times P_{F_n})$, determine the exact optimal worst-case exponent $E_{\\mathrm{sec}}(R_1,R_2\\mid P_{XY})$ of $\\Delta_n$ under the source's admissible hashing model and all rate-$R_2$ storage maps $g_n$. Prove matching achievable and converse exponent bounds throughout the source-defined secure rate region; in particular, decide when the exponent implicit in Theorem 3 is tight."

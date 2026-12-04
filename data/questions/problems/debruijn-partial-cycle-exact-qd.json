@@ -4,9 +4,71 @@
   "group_id": "li-lin-partial-cycle-debruijn-search",
   "title": "Exact partial-cycle search factors for de Bruijn sequences",
   "summary": "Determine every unknown intermediate search factor $q_d$ in the partial-cycle algorithm for finding de Bruijn characteristic functions.",
+  "context": {
+    "setup": [
+      {
+        "id": "debruijn-register",
+        "kind": "definition",
+        "title": "Characteristic Functions and Full Cycles",
+        "body": "An order-$n$ characteristic function has the form\n$$\\begin{aligned}\nf(x_0,\\ldots,x_n)&=x_0+x_n\\\\\n&\\quad+g(x_1,\\ldots,x_{n-1}).\n\\end{aligned}$$\nThe register shifts out its first bit $s_0$ and appends $s_0+g(s_1,\\ldots,s_{n-1})$. A de Bruijn generator is one for which all $2^n$ states form a single cycle. Its output has least period $2^n$ and contains each binary word of length $n$ once per period. Sums are modulo two; the order counts register cells, not the $n+1$ arguments of $f$.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section II-B–C, pp. 599–600"
+          }
+        ]
+      },
+      {
+        "id": "partial-cycle-structure",
+        "kind": "construction",
+        "title": "A Graph Determined by Low-Degree Terms",
+        "body": "Write $g_{\\le d}$ for the algebraic-normal-form terms of $g$ of degree at most $d$, and put $f^{[\\le d]}=x_0+g_{\\le d}+x_n$. The partial structure $C^{[\\le d]}(f)$ retains the successor edge of every state $s$ for which\n$$\\operatorname{wt}(s_1,\\ldots,s_{n-1})\\le d.$$\nInclude both endpoints of each retained edge. Higher-degree terms vanish on these tails, so $f^{[\\le d]}$ determines the graph. It can contain directed chains and directed cycles. Acyclic means that no directed cycle has already closed. The restriction concerns the last $n-1$ bits, not the weight of the entire state.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section III, Lemma 2 and Definition 1, p. 600"
+          }
+        ]
+      },
+      {
+        "id": "partial-function-families",
+        "kind": "definition",
+        "title": "The Families Counted by the Search Factors",
+        "body": "For $0\\le d\\le n-2$, the set $\\mathcal F(d)$ consists of characteristic functions $x_0+g+x_n$ such that $\\deg(g)\\le d$ and $C^{[\\le d]}$ is acyclic. The endpoint conventions are different:\n$$\\mathcal F(-1)=\\{x_0+x_n\\},$$\nwhile $\\mathcal F(n-1)$ is the set of full de Bruijn characteristic functions. The full graph at $d=n-1$ is one cycle, not an acyclic graph. For $n\\ge3$, define the source's aggregate factor\n$$q_d=\\frac{|\\mathcal F(d-1)|\\,2^{\\binom{n-1}{d}}}{|\\mathcal F(d)|}.$$\nIt compares all degree-$d$ extensions with the accepted ones. It is not a success probability for a specified incoming partial function.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Definition 3 and Theorem 6, p. 603; Section VI, p. 606"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "id": "degree-coefficient-vectors",
+        "kind": "definition",
+        "title": "Choosing the Next Degree Layer",
+        "body": "Let $T(d)$ be the lexicographically ordered list of square-free monomials of degree $d$ in $x_1,\\ldots,x_{n-1}$. It has $N_d=\\binom{n-1}{d}$ entries. A binary coefficient vector $\\alpha_d$ chooses the layer $\\alpha_d\\cdot T(d)$. Algorithm 2 starts at $x_0+x_n$ and, for $d=0,\\ldots,n-2$, tries random layers until the enlarged partial graph is acyclic. It finally adds $x_1\\cdots x_{n-1}$ deterministically. Thus the formal factor $q_{n-1}=2$ does not describe an extra randomized loop of the actual algorithm.",
+        "references": [
+          {
+            "label": "Li–Lin, Partial Cycle Structure of FSRs",
+            "url": "https://doi.org/10.1109/TIT.2022.3201519",
+            "edition": "IEEE TIT 69(1), January 2023",
+            "locator": "Section VI, Example 4 and Algorithm 2, p. 606"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For the source-defined acyclic partial-cycle families $\\mathcal F(d)$, let $$q_d=\\frac{|\\mathcal F(d-1)|2^{\\binom{n-1}{d}}}{|\\mathcal F(d)|}.$$ Determine $q_d$ exactly for every admissible order $n$ and every $2\\le d\\le n-2$. The endpoint values $q_0=2$, $q_1=2^{n-1}/(2^{n-1}-2)$, and $q_{n-1}=2$ do not settle the intermediate values."
+    "body": "Determine the exact aggregate factor $q_d$ for every $n\\ge4$ and every intermediate degree $2\\le d\\le n-2$. The endpoint identities\n$$\\begin{aligned}\nq_0&=2,\\\\\nq_1&=\\frac{2^{n-1}}{2^{n-1}-2},\\\\\nq_{n-1}&=2\n\\end{aligned}$$\ndo not determine the intermediate factors."
   },
   "scope": {
     "domain": "Partial-cycle extensions in a search algorithm for de Bruijn characteristic functions",

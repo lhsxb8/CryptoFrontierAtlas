@@ -6,7 +6,7 @@
   "summary": "Decide whether AES has lower maximum expected differential probability than the corresponding naive-inversion construction at every round count above two.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every integer $r>2$, is $\\operatorname{MEDP}_r(\\text{AES S-box})<\\operatorname{MEDP}_r(\\text{naive inversion})$ for the otherwise corresponding AES-like construction under the source-defined key-averaged MEDP model? Prove the inequality for all $r>2$ or refute it by one exact compatible comparison."
+    "body": "For every integer $r>2$, is\n$$\\operatorname{MEDP}_r(S_{\\mathrm{AES}})<\\operatorname{MEDP}_r(I)$$\nfor the otherwise corresponding AES-like construction, using the key-averaged MEDP defined below? Prove the inequality for all $r>2$ or refute it by one exact compatible comparison."
   },
   "scope": {
     "domain": "Multi-round maximum expected differential probability of AES and its naive-inversion S-box variant.",
@@ -72,5 +72,37 @@
     "related": [],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "definitions": [
+      {
+        "id": "maximum-expected-differential-probability",
+        "kind": "definition",
+        "title": "Maximum Expected Differential Probability",
+        "body": "For the $r$-round encryption permutation $E_k$, let $X$ be uniform on the cipher's full state and independent of the round keys $k$. Define\n$$\\begin{aligned}\n&\\operatorname{EDP}_r(a,b)=\\\\\n&\\quad\\mathbb E_k\\Pr_X[E_k(X+a)+E_k(X)=b],\\\\\n&\\operatorname{MEDP}_r=\\max_{a\\ne0,\\ b}\\operatorname{EDP}_r(a,b).\n\\end{aligned}$$\nThis is the full differential probability averaged over keys, not the probability of one differential characteristic and not the worst value over individual keys.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.1, Definition 2, pp. 4–5"
+          }
+        ]
+      },
+      {
+        "id": "aes-affine-representatives",
+        "kind": "construction",
+        "title": "The Two AES S-Box Representatives",
+        "body": "Represent bytes in $K=\\mathbb F_2[z]/(z^8+z^4+z^3+z+1)$. The naive S-box is inversion $I(x)=x^{-1}$ for $x\\ne0$ with $I(0)=0$. The AES S-box is $S_{\\mathrm{AES}}=A\\circ I$, where $A$ is the standard invertible binary affine output map of AES. In the comparison, the AES round structure and diffusion operations are the same; only this output affine map is removed from each S-box. The source discusses the key-averaged differential model and the higher-round conjecture, not a comparison of individual fixed keys.",
+        "references": [
+          {
+            "label": "Canteaut and Roué, On the Behaviors of Affine Equivalent Sboxes Regarding Differential and Linear Attacks",
+            "url": "https://eprint.iacr.org/2015/085",
+            "edition": "ePrint 2015/085, EUROCRYPT 2015 full paper",
+            "locator": "Section 2.1, p. 4; Section 2.2, p. 7; Section 5, p. 20"
+          }
+        ]
+      }
+    ]
   }
 }

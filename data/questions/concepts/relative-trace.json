@@ -1,0 +1,7 @@
+{
+  "id": "relative-trace",
+  "kind": "definition",
+  "title": "Relative and Absolute Trace",
+  "body": "When $r$ divides $n$, the relative trace maps $\\mathbb F_{2^n}$ to its subfield $\\mathbb F_{2^r}$: $$\\operatorname{Tr}_r^n(x)=\\sum_{j=0}^{n/r-1}x^{2^{rj}}.$$ It is linear over $\\mathbb F_{2^r}$. In particular, $\\operatorname{Tr}_m^{2m}(x)=x+x^{2^m}$. The case $r=1$ is the absolute trace, with values in $\\mathbb F_2$.",
+  "references": [{"label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions", "url": "https://doi.org/10.1109/TIT.2022.3186899", "edition": "IEEE TIT 68(11), 2022", "locator": "Section II, p. 7530"}]
+}

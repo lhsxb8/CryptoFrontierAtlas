@@ -4,9 +4,41 @@
   "group_id": "carlet-graph-indicator-degree-questions",
   "title": "Equality cases in Carlet's composition-degree bound",
   "summary": "Classify all permutation-function pairs that attain Carlet's upper bound on the algebraic degree of a vectorial-function composition.",
+  "context": {
+    "setup": [
+      {
+        "id": "vectorial-algebraic-degree",
+        "kind": "definition",
+        "title": "Degree of a Vectorial Map",
+        "body": "For $H=(h_1,\\ldots,h_s):\\mathbb F_2^n\\to\\mathbb F_2^s$, define\n$$d_{\\mathrm{alg}}(H)=\\max_{1\\le j\\le s}d_{\\mathrm{alg}}(h_j).$$\nEach scalar degree is read from its multilinear ANF over $\\mathbb F_2$; constants, including zero, have degree zero in this source. Equivalently, maximize over all nonzero linear combinations of the coordinates. This is not the degree of an arbitrary univariate finite-field polynomial.\n\nA permutation $F$ is a bijection of $\\mathbb F_2^n$; $F^{-1}$ denotes its compositional inverse, not a reciprocal. For $n\\ge1$, $d_{\\mathrm{alg}}(F^{-1})\\ge1$. The map $G$ need not be bijective.",
+        "references": [
+          {
+            "label": "Carlet, Graph Indicators of Vectorial Functions and Bounds on the Algebraic Degree of Composite Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3017494",
+            "edition": "IEEE Transactions on Information Theory 66(12), December 2020, pp. 7702–7716",
+            "locator": "Section II, equations (1)–(2) and degree conventions, p. 7704; Section VI-B, Corollary 5, p. 7711"
+          }
+        ]
+      },
+      {
+        "id": "inverse-degree-composition-bound",
+        "kind": "proposition",
+        "title": "An Upper Bound Controlled by the Inverse",
+        "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be a permutation and $G:\\mathbb F_2^n\\to\\mathbb F_2^r$, with positive integers $n,r$. Set $a=d_{\\mathrm{alg}}(F^{-1})$ and $b=d_{\\mathrm{alg}}(G)$. Then\n$$d_{\\mathrm{alg}}(G\\circ F)\\le n-\\left\\lceil\\frac{n-b}{a}\\right\\rceil.$$\nEquality holds when $F$ is affine, and also when $G\\circ F$ has degree $n$. The ceiling denotes the least integer at least its argument. These are sufficient equality cases from the 2020 source, not a complete classification of all pairs.",
+        "references": [
+          {
+            "label": "Carlet, Graph Indicators of Vectorial Functions and Bounds on the Algebraic Degree of Composite Functions",
+            "url": "https://doi.org/10.1109/TIT.2020.3017494",
+            "edition": "IEEE Transactions on Information Theory 66(12), December 2020, pp. 7702–7716",
+            "locator": "Section VI-B, Corollary 5 and following equality discussion, p. 7711"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be a permutation and let $G:\\mathbb F_2^n\\to\\mathbb F_2^r$ be a vectorial function. Give necessary and sufficient conditions on $(F,G)$ for equality in Corollary 5: $$d_{\\mathrm{alg}}(G\\circ F)=n-\\left\\lceil\\frac{n-d_{\\mathrm{alg}}(G)}{d_{\\mathrm{alg}}(F^{-1})}\\right\\rceil.$$ The classification must cover every admissible $n$, $r$, $F$, and $G$, including but not limited to the source's known equality cases where $F$ is affine or $G\\circ F$ has maximal algebraic degree $n$."
+    "body": "For every positive $n,r$, every permutation $F$ of $\\mathbb F_2^n$ and every map $G:\\mathbb F_2^n\\to\\mathbb F_2^r$, characterize exactly when the inverse-degree bound above is attained. Writing $a=d_{\\mathrm{alg}}(F^{-1})$ and $b=d_{\\mathrm{alg}}(G)$, the target is\n$$d_{\\mathrm{alg}}(G\\circ F)=n-\\left\\lceil\\frac{n-b}{a}\\right\\rceil.$$\nGive necessary and sufficient conditions covering all pairs, not only the known affine-$F$ and maximal-degree equality cases."
   },
   "scope": {
     "domain": "Algebraic degree of compositions of vectorial Boolean functions",

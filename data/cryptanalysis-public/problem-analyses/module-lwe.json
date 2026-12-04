@@ -8,7 +8,18 @@
     "mlwe-youmans2026-theorem-7",
     "mlwe-youmans2026-theorem-8",
     "mlwe-ghh2026-theorem-8-4",
-    "mlwe-bjrw2023-theorem-3-1"
+    "mlwe-bjrw2023-theorem-3-1",
+    "mlwe-ogilvie2026-kyber512-c0",
+    "mlwe-ogilvie2026-kyber768-c0",
+    "mlwe-ogilvie2026-kyber1024-c0",
+    "mlwe-ogilvie2026-kyber512-cc",
+    "mlwe-ogilvie2026-kyber768-cc",
+    "mlwe-ogilvie2026-kyber1024-cc",
+    "mlwe-ogilvie2026-kyber512-cn",
+    "mlwe-ogilvie2026-kyber768-cn",
+    "mlwe-ogilvie2026-kyber1024-cn",
+    "mlwe-bjtw2026-theorem-4-1-computational",
+    "mlwe-bjtw2026-theorem-4-1-statistical"
   ],
   "families": [
     {
@@ -630,6 +641,939 @@
         "success": "The selected theorem states a hardness reduction, not a numerical whole-reduction success probability. Its hybrid proof relates source and target advantages and includes statistical and Rényi-divergence losses.",
         "accounting": "Probabilistic polynomial-time reduction overhead under the stated polynomial parameter lengths; excludes running time of the required solver. No separate memory bound is stated for the selected theorem's complete reduction."
       }
+    },
+    {
+      "id": "mlwe-bjtw2026-theorem-4-1-computational-family",
+      "title": "General-Error MLWE · Computational",
+      "construction": "Theorem 4.1 transfers decision Module-LWE hardness with source error distribution D to search Module-LWE with an arbitrary efficiently sampleable bounded error distribution X, uniform residue-class secret, and the exact entropy-, norm- and sample-dependent advantage loss. Assume $\\varepsilon_{\\mathrm{MSIS}}$-hard Module-SIS of rank $m-d$, $m$ columns and norm bound $\\beta_p=\\max_{x,x'\\in\\mathcal X}\\|x-x'\\|_p$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "lambda",
+          "meaning": "Security parameter",
+          "domain": "Security parameter $\\lambda$, with negligible terms measured in $\\lambda$."
+        },
+        {
+          "name": "n",
+          "meaning": "Number field degree",
+          "domain": "$R$ is the ring of integers of a degree-$n$ number field."
+        },
+        {
+          "name": "m",
+          "meaning": "Target ring sample count",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "d",
+          "meaning": "Target module rank",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "k",
+          "meaning": "Source decision module rank",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "ell",
+          "meaning": "Source decision ring sample count",
+          "domain": "$\\ell=m-d+k$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime unramified modulus",
+          "domain": "Prime $q$ unramified in $R$, with $\\min_i\\mathrm N(\\mathfrak p_i)^{\\min(m-d,k)+1}\\ge\\lambda^{\\omega(1)}$ for the prime factors of $qR$."
+        },
+        {
+          "name": "D",
+          "meaning": "Source error distribution",
+          "domain": "Distribution $D$ on $R^\\ell$; $Y$ has $m-\\ell$ independent columns sampled from $D$."
+        },
+        {
+          "name": "X",
+          "meaning": "Target bounded error distribution",
+          "domain": "Efficiently sampleable distribution $X$ with bounded support $\\mathcal X\\subset R^m$."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Input operator norm exponent",
+          "domain": "$\\alpha\\in[1,\\infty]$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Output operator norm exponent",
+          "domain": "$\\beta\\in[1,\\infty]$."
+        },
+        {
+          "name": "Balpha",
+          "meaning": "Maximum target error norm",
+          "domain": "$B_\\alpha=\\max_{x\\in\\mathcal X}\\|x\\|_\\alpha$."
+        },
+        {
+          "name": "Boperator",
+          "meaning": "Induced operator norm threshold",
+          "domain": "$B_{\\alpha,\\beta}\\ge0$ and $\\Pr[\\|M_\\tau([I_\\ell\\mid Y])\\|_{\\alpha,\\beta}>B_{\\alpha,\\beta}]\\le p_{\\alpha,\\beta}$."
+        },
+        {
+          "name": "ptail",
+          "meaning": "Operator norm tail bound",
+          "domain": "$p_{\\alpha,\\beta}\\in[0,1]$ in the same induced-norm event."
+        },
+        {
+          "name": "H",
+          "meaning": "Target error min-entropy",
+          "domain": "$H=H_\\infty(X)$; meaningful hardness requires the displayed total bound to be small."
+        },
+        {
+          "name": "epsilonMLWE",
+          "meaning": "Source decision hardness bound",
+          "domain": "$\\varepsilon_{\\mathrm{MLWE}}$ bounds every PPT decision adversary's advantage for rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$."
+        },
+        {
+          "name": "p",
+          "meaning": "Module-SIS norm exponent",
+          "domain": "Positive integer $p$ as in Theorem 4.1."
+        },
+        {
+          "name": "betap",
+          "meaning": "Module-SIS solution norm bound",
+          "domain": "$\\beta_p=\\max_{x,x'\\in\\mathcal X}\\|x-x'\\|_p$."
+        },
+        {
+          "name": "epsilonMSIS",
+          "meaning": "Module-SIS hardness bound",
+          "domain": "$\\varepsilon_{\\mathrm{MSIS}}$ bounds PPT success for rank $m-d$, $m$ columns and norm $\\beta_p$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-bjtw2026-theorem-4-1-computational",
+          "values": {
+            "lambda": "lambda",
+            "n": "n",
+            "m": "m",
+            "d": "d",
+            "k": "k",
+            "ell": "m-d+k",
+            "q": "q",
+            "D": "D",
+            "X": "X",
+            "alpha": "alpha",
+            "beta": "beta",
+            "Balpha": "Balpha",
+            "Boperator": "B_alpha_beta",
+            "ptail": "p_alpha_beta",
+            "H": "H_infty(X)",
+            "epsilonMLWE": "epsilon_MLWE",
+            "p": "p",
+            "betap": "beta_p",
+            "epsilonMSIS": "epsilon_MSIS"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+          "locator": "PKC 2026 full version, PDF/printed pp. 17–19, Theorem 4.1, proof and statistical alternative; pp. 14–17, Lemmas 4.1–4.3; p. 9, hardness conventions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}(\\text{input length})$",
+            "unit": "oracle-reduction-steps"
+          }
+        },
+        "constraints": [
+          "Security parameter $\\lambda$, with negligible terms measured in $\\lambda$.",
+          "$R$ is the ring of integers of a degree-$n$ number field.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "$\\ell=m-d+k$.",
+          "Prime $q$ unramified in $R$, with $\\min_i\\mathrm N(\\mathfrak p_i)^{\\min(m-d,k)+1}\\ge\\lambda^{\\omega(1)}$ for the prime factors of $qR$.",
+          "Distribution $D$ on $R^\\ell$; $Y$ has $m-\\ell$ independent columns sampled from $D$.",
+          "Efficiently sampleable distribution $X$ with bounded support $\\mathcal X\\subset R^m$.",
+          "$\\alpha\\in[1,\\infty]$.",
+          "$\\beta\\in[1,\\infty]$.",
+          "$B_\\alpha=\\max_{x\\in\\mathcal X}\\|x\\|_\\alpha$.",
+          "$B_{\\alpha,\\beta}\\ge0$ and $\\Pr[\\|M_\\tau([I_\\ell\\mid Y])\\|_{\\alpha,\\beta}>B_{\\alpha,\\beta}]\\le p_{\\alpha,\\beta}$.",
+          "$p_{\\alpha,\\beta}\\in[0,1]$ in the same induced-norm event.",
+          "$H=H_\\infty(X)$; meaningful hardness requires the displayed total bound to be small.",
+          "$\\varepsilon_{\\mathrm{MLWE}}$ bounds every PPT decision adversary's advantage for rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$.",
+          "Positive integer $p$ as in Theorem 4.1.",
+          "$\\beta_p=\\max_{x,x'\\in\\mathcal X}\\|x-x'\\|_p$.",
+          "$\\varepsilon_{\\mathrm{MSIS}}$ bounds PPT success for rank $m-d$, $m$ columns and norm $\\beta_p$.",
+          "Decision Module-LWE with rank $k$, $\\ell$ ring samples, modulus $q$, uniform secret in $R_q^k$ and error distribution $D$ is $\\varepsilon_{\\mathrm{MLWE}}$-hard.",
+          "Assume $\\varepsilon_{\\mathrm{MSIS}}$-hard Module-SIS of rank $m-d$, $m$ columns and norm bound $\\beta_p=\\max_{x,x'\\in\\mathcal X}\\|x-x'\\|_p$.",
+          "The operator-norm tail, bounded support, min-entropy and prime-ideal conditions are coupled to the same parameter assignment; the theorem does not state hardness for every distribution or arbitrary sample count."
+        ],
+        "success": "The selected statement bounds every PPT target adversary advantage by epsilon. This hardness bound is not a numerical success probability of an end-to-end recovery algorithm; its exact expression is retained in the reduction guarantee.",
+        "accounting": "PPT reduction overhead in the stated polynomial parameter regime; excludes the target solver runtime and does not quantify a concrete attack cost. No separate complete-reduction memory bound is reported in the selected statement."
+      }
+    },
+    {
+      "id": "mlwe-bjtw2026-theorem-4-1-statistical-family",
+      "title": "General-Error MLWE · Statistical",
+      "construction": "Theorem 4.1 transfers decision Module-LWE hardness with source error distribution D to search Module-LWE with an arbitrary efficiently sampleable bounded error distribution X, uniform residue-class secret, and the exact entropy-, norm- and sample-dependent advantage loss. Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "lambda",
+          "meaning": "Security parameter",
+          "domain": "Security parameter $\\lambda$, with negligible terms measured in $\\lambda$."
+        },
+        {
+          "name": "n",
+          "meaning": "Number field degree",
+          "domain": "$R$ is the ring of integers of a degree-$n$ number field."
+        },
+        {
+          "name": "m",
+          "meaning": "Target ring sample count",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "d",
+          "meaning": "Target module rank",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "k",
+          "meaning": "Source decision module rank",
+          "domain": "Integers $m>d\\ge k\\ge1$."
+        },
+        {
+          "name": "ell",
+          "meaning": "Source decision ring sample count",
+          "domain": "$\\ell=m-d+k$."
+        },
+        {
+          "name": "q",
+          "meaning": "Prime unramified modulus",
+          "domain": "Prime $q$ unramified in $R$, with $\\min_i\\mathrm N(\\mathfrak p_i)^{\\min(m-d,k)+1}\\ge\\lambda^{\\omega(1)}$ for the prime factors of $qR$."
+        },
+        {
+          "name": "D",
+          "meaning": "Source error distribution",
+          "domain": "Distribution $D$ on $R^\\ell$; $Y$ has $m-\\ell$ independent columns sampled from $D$."
+        },
+        {
+          "name": "X",
+          "meaning": "Target bounded error distribution",
+          "domain": "Efficiently sampleable distribution $X$ with bounded support $\\mathcal X\\subset R^m$."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Input operator norm exponent",
+          "domain": "$\\alpha\\in[1,\\infty]$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Output operator norm exponent",
+          "domain": "$\\beta\\in[1,\\infty]$."
+        },
+        {
+          "name": "Balpha",
+          "meaning": "Maximum target error norm",
+          "domain": "$B_\\alpha=\\max_{x\\in\\mathcal X}\\|x\\|_\\alpha$."
+        },
+        {
+          "name": "Boperator",
+          "meaning": "Induced operator norm threshold",
+          "domain": "$B_{\\alpha,\\beta}\\ge0$ and $\\Pr[\\|M_\\tau([I_\\ell\\mid Y])\\|_{\\alpha,\\beta}>B_{\\alpha,\\beta}]\\le p_{\\alpha,\\beta}$."
+        },
+        {
+          "name": "ptail",
+          "meaning": "Operator norm tail bound",
+          "domain": "$p_{\\alpha,\\beta}\\in[0,1]$ in the same induced-norm event."
+        },
+        {
+          "name": "H",
+          "meaning": "Target error min-entropy",
+          "domain": "$H=H_\\infty(X)$; meaningful hardness requires the displayed total bound to be small."
+        },
+        {
+          "name": "epsilonMLWE",
+          "meaning": "Source decision hardness bound",
+          "domain": "$\\varepsilon_{\\mathrm{MLWE}}$ bounds every PPT decision adversary's advantage for rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$."
+        },
+        {
+          "name": "Nideal",
+          "meaning": "Largest difference-ideal norm",
+          "domain": "$N=\\max_{x\\ne x'\\in\\mathcal X}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$, as in Lemma 4.3."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-bjtw2026-theorem-4-1-statistical",
+          "values": {
+            "lambda": "lambda",
+            "n": "n",
+            "m": "m",
+            "d": "d",
+            "k": "k",
+            "ell": "m-d+k",
+            "q": "q",
+            "D": "D",
+            "X": "X",
+            "alpha": "alpha",
+            "beta": "beta",
+            "Balpha": "Balpha",
+            "Boperator": "B_alpha_beta",
+            "ptail": "p_alpha_beta",
+            "H": "H_infty(X)",
+            "epsilonMLWE": "epsilon_MLWE",
+            "Nideal": "N"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+          "locator": "PKC 2026 full version, PDF/printed pp. 17–19, Theorem 4.1, proof and statistical alternative; pp. 14–17, Lemmas 4.1–4.3; p. 9, hardness conventions."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\operatorname{poly}(\\text{input length})$",
+            "unit": "oracle-reduction-steps"
+          }
+        },
+        "constraints": [
+          "Security parameter $\\lambda$, with negligible terms measured in $\\lambda$.",
+          "$R$ is the ring of integers of a degree-$n$ number field.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "Integers $m>d\\ge k\\ge1$.",
+          "$\\ell=m-d+k$.",
+          "Prime $q$ unramified in $R$, with $\\min_i\\mathrm N(\\mathfrak p_i)^{\\min(m-d,k)+1}\\ge\\lambda^{\\omega(1)}$ for the prime factors of $qR$.",
+          "Distribution $D$ on $R^\\ell$; $Y$ has $m-\\ell$ independent columns sampled from $D$.",
+          "Efficiently sampleable distribution $X$ with bounded support $\\mathcal X\\subset R^m$.",
+          "$\\alpha\\in[1,\\infty]$.",
+          "$\\beta\\in[1,\\infty]$.",
+          "$B_\\alpha=\\max_{x\\in\\mathcal X}\\|x\\|_\\alpha$.",
+          "$B_{\\alpha,\\beta}\\ge0$ and $\\Pr[\\|M_\\tau([I_\\ell\\mid Y])\\|_{\\alpha,\\beta}>B_{\\alpha,\\beta}]\\le p_{\\alpha,\\beta}$.",
+          "$p_{\\alpha,\\beta}\\in[0,1]$ in the same induced-norm event.",
+          "$H=H_\\infty(X)$; meaningful hardness requires the displayed total bound to be small.",
+          "$\\varepsilon_{\\mathrm{MLWE}}$ bounds every PPT decision adversary's advantage for rank $k$, $\\ell$ samples, uniform $R_q^k$ secret and error $D$.",
+          "$N=\\max_{x\\ne x'\\in\\mathcal X}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$, as in Lemma 4.3.",
+          "Decision Module-LWE with rank $k$, $\\ell$ ring samples, modulus $q$, uniform secret in $R_q^k$ and error distribution $D$ is $\\varepsilon_{\\mathrm{MLWE}}$-hard.",
+          "Use the statistical penalty $\\varepsilon_{\\mathrm{spr}}=N^{m-d}(|\\mathcal X|-1)/q^{n(m-d)}$, where $N=\\max_{x\\ne x'}\\mathrm N(\\langle x_1-x'_1,\\ldots,x_m-x'_m,q\\rangle)$. No Module-SIS hardness premise is required for this branch.",
+          "The operator-norm tail, bounded support, min-entropy and prime-ideal conditions are coupled to the same parameter assignment; the theorem does not state hardness for every distribution or arbitrary sample count."
+        ],
+        "success": "The selected statement bounds every PPT target adversary advantage by epsilon. This hardness bound is not a numerical success probability of an end-to-end recovery algorithm; its exact expression is retained in the reduction guarantee.",
+        "accounting": "PPT reduction overhead in the stated polynomial parameter regime; excludes the target solver runtime and does not quantify a concrete attack cost. No separate complete-reduction memory bound is reported in the selected statement."
+      }
+    },
+    {
+      "id": "mlwe-ogilvie2026-kyber512-rotational-family",
+      "title": "Kyber512 Rotational Dual-Hybrid Estimates",
+      "construction": "RotDualHybrid (Algorithms 6–7) for one named Kyber/ML-KEM underlying MLWE instance. Each point chooses a different classical cost model and its coupled Table 4–5 tuning parameters. Costs and conditional success belong to that point; no shared time unit, cross-model ranking or whole-family frontier claim is inferred.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "scheme",
+          "meaning": "Named MLWE assumption",
+          "domain": "Fixed Kyber512/ML-KEM-512 parameter set of Section 5.2; not a complete KEM attack."
+        },
+        {
+          "name": "cost_model",
+          "meaning": "Classical lattice cost model",
+          "domain": "One of C0 (Core-SVP), CC (classical circuit cost), CN (classical query model)."
+        },
+        {
+          "name": "m_table",
+          "meaning": "Table 4 m, the scalar sample-count parameter of the inherited LWE cost estimator. It must not be confused with Algorithm 6's m counting ring samples before coefficient expansion. The table does not separately give a new MLWE ring-sample count or prove every scalar subset compatible with all rotations.",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_bkz",
+          "meaning": "BKZ block size",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_sieve",
+          "meaning": "Sieving block size",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_enu",
+          "meaning": "Number of secret coefficient positions guessed zero",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_fft",
+          "meaning": "Number of remaining secret coefficient positions handled by coded/FFT part",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "k_fft",
+          "meaning": "Code dimension, also exponent of the q^k_fft candidate union-bound factor",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_lat",
+          "meaning": "Number of secret coefficients retained in lattice part; n_enu+n_fft+n_lat equals the named scheme's scalar secret dimension",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "d_lat",
+          "meaning": "Noninteger lattice-vector norm/radius model parameter as printed; not a lattice dimension",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "mu_lsc",
+          "meaning": "Printed mean decoding-norm model statistic; not the recovery-stage failure probability mu",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "sigma_lsc",
+          "meaning": "Printed standard deviation of decoding norm",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_table",
+          "meaning": "Logarithm of the sampled short-vector list size N; distinct from the coefficient dimension N=nk in the general MLWE notation",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_threshold",
+          "meaning": "Logarithm of FFT score threshold T; not runtime",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_P_wrong",
+          "meaning": "Logarithm of conditional wrong-candidate threshold-crossing probability",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_R",
+          "meaning": "Logarithm of the number of trials, printed rounded; do not make an exact integer trial count by rounding 2^log2_R",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_sample",
+          "meaning": "Logarithm of initial short-vector-generation model cost",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_T_dec",
+          "meaning": "Logarithm of per-trial aggregate decoding cost N T_dec",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_fft",
+          "meaning": "Logarithm of per-trial FFT cost",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "eta",
+          "meaning": "Rounded rotational zero-pattern hit probability",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_epsilon",
+          "meaning": "Logarithm of the false-positive union-bound term",
+          "domain": "Discrete Kyber512 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-ogilvie2026-kyber512-c0",
+          "values": {
+            "scheme": "Kyber512",
+            "cost_model": "C0",
+            "m_table": 463,
+            "beta_bkz": 397,
+            "beta_sieve": 397,
+            "n_enu": 1,
+            "n_fft": 31,
+            "k_fft": 8,
+            "n_lat": 480,
+            "d_lat": 3096.22,
+            "mu_lsc": 601.98,
+            "sigma_lsc": 31.44,
+            "log2_N_table": 82.38,
+            "log2_T_threshold": 44.24,
+            "log2_P_wrong": -103.28,
+            "log2_R": 1.58,
+            "log2_T_sample": 116.92,
+            "log2_N_T_dec": 118.52,
+            "log2_T_fft": 112.13,
+            "eta": 0.67,
+            "log2_epsilon": -8.09
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber512-cc",
+          "values": {
+            "scheme": "Kyber512",
+            "cost_model": "CC",
+            "m_table": 473,
+            "beta_bkz": 381,
+            "beta_sieve": 385,
+            "n_enu": 7,
+            "n_fft": 48,
+            "k_fft": 9,
+            "n_lat": 457,
+            "d_lat": 2803.65,
+            "mu_lsc": 1295.17,
+            "sigma_lsc": 40.89,
+            "log2_N_table": 79.89,
+            "log2_T_threshold": 43.35,
+            "log2_P_wrong": -157.65,
+            "log2_R": 11.77,
+            "log2_T_sample": 138.81,
+            "log2_N_T_dec": 117.29,
+            "log2_T_fft": 124,
+            "eta": 0.6,
+            "log2_epsilon": -48.89
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber512-cn",
+          "values": {
+            "scheme": "Kyber512",
+            "cost_model": "CN",
+            "m_table": 457,
+            "beta_bkz": 384,
+            "beta_sieve": 388,
+            "n_enu": 4,
+            "n_fft": 48,
+            "k_fft": 9,
+            "n_lat": 460,
+            "d_lat": 2830.06,
+            "mu_lsc": 1295.17,
+            "sigma_lsc": 40.89,
+            "log2_N_table": 80.52,
+            "log2_T_threshold": 43.4,
+            "log2_P_wrong": -117.02,
+            "log2_R": 6.63,
+            "log2_T_sample": 134.3,
+            "log2_N_T_dec": 117.92,
+            "log2_T_fft": 124,
+            "eta": 0.6,
+            "log2_epsilon": -5.08
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "Corrected full version (a), PDF/printed p. 30, Section 5.2 and correction acknowledgment; p. 31, Table 2; p. 47, Appendix E.1, Tables 4–5."
+        },
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5."
+        }
+      ]
+    },
+    {
+      "id": "mlwe-ogilvie2026-kyber768-rotational-family",
+      "title": "Kyber768 Rotational Dual-Hybrid Estimates",
+      "construction": "RotDualHybrid (Algorithms 6–7) for one named Kyber/ML-KEM underlying MLWE instance. Each point chooses a different classical cost model and its coupled Table 4–5 tuning parameters. Costs and conditional success belong to that point; no shared time unit, cross-model ranking or whole-family frontier claim is inferred.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "scheme",
+          "meaning": "Named MLWE assumption",
+          "domain": "Fixed Kyber768/ML-KEM-768 parameter set of Section 5.2; not a complete KEM attack."
+        },
+        {
+          "name": "cost_model",
+          "meaning": "Classical lattice cost model",
+          "domain": "One of C0 (Core-SVP), CC (classical circuit cost), CN (classical query model)."
+        },
+        {
+          "name": "m_table",
+          "meaning": "Table 4 m, the scalar sample-count parameter of the inherited LWE cost estimator. It must not be confused with Algorithm 6's m counting ring samples before coefficient expansion. The table does not separately give a new MLWE ring-sample count or prove every scalar subset compatible with all rotations.",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_bkz",
+          "meaning": "BKZ block size",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_sieve",
+          "meaning": "Sieving block size",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_enu",
+          "meaning": "Number of secret coefficient positions guessed zero",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_fft",
+          "meaning": "Number of remaining secret coefficient positions handled by coded/FFT part",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "k_fft",
+          "meaning": "Code dimension, also exponent of the q^k_fft candidate union-bound factor",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_lat",
+          "meaning": "Number of secret coefficients retained in lattice part; n_enu+n_fft+n_lat equals the named scheme's scalar secret dimension",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "d_lat",
+          "meaning": "Noninteger lattice-vector norm/radius model parameter as printed; not a lattice dimension",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "mu_lsc",
+          "meaning": "Printed mean decoding-norm model statistic; not the recovery-stage failure probability mu",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "sigma_lsc",
+          "meaning": "Printed standard deviation of decoding norm",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_table",
+          "meaning": "Logarithm of the sampled short-vector list size N; distinct from the coefficient dimension N=nk in the general MLWE notation",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_threshold",
+          "meaning": "Logarithm of FFT score threshold T; not runtime",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_P_wrong",
+          "meaning": "Logarithm of conditional wrong-candidate threshold-crossing probability",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_R",
+          "meaning": "Logarithm of the number of trials, printed rounded; do not make an exact integer trial count by rounding 2^log2_R",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_sample",
+          "meaning": "Logarithm of initial short-vector-generation model cost",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_T_dec",
+          "meaning": "Logarithm of per-trial aggregate decoding cost N T_dec",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_fft",
+          "meaning": "Logarithm of per-trial FFT cost",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "eta",
+          "meaning": "Rounded rotational zero-pattern hit probability",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_epsilon",
+          "meaning": "Logarithm of the false-positive union-bound term",
+          "domain": "Discrete Kyber768 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-ogilvie2026-kyber768-c0",
+          "values": {
+            "scheme": "Kyber768",
+            "cost_model": "C0",
+            "m_table": 661,
+            "beta_bkz": 586,
+            "beta_sieve": 586,
+            "n_enu": 6,
+            "n_fft": 79,
+            "k_fft": 12,
+            "n_lat": 683,
+            "d_lat": 4188.39,
+            "mu_lsc": 2204.79,
+            "sigma_lsc": 53.03,
+            "log2_N_table": 121.61,
+            "log2_T_threshold": 64.31,
+            "log2_P_wrong": -193.04,
+            "log2_R": 8.42,
+            "log2_T_sample": 172.11,
+            "log2_N_T_dec": 160.23,
+            "log2_T_fft": 159.52,
+            "eta": 0.6,
+            "log2_epsilon": -44.21
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber768-cc",
+          "values": {
+            "scheme": "Kyber768",
+            "cost_model": "CC",
+            "m_table": 616,
+            "beta_bkz": 576,
+            "beta_sieve": 569,
+            "n_enu": 22,
+            "n_fft": 80,
+            "k_fft": 12,
+            "n_lat": 666,
+            "d_lat": 4055.91,
+            "mu_lsc": 2304.03,
+            "sigma_lsc": 60.54,
+            "log2_N_table": 118.08,
+            "log2_T_threshold": 62.49,
+            "log2_P_wrong": -177.24,
+            "log2_R": 31.81,
+            "log2_T_sample": 193.36,
+            "log2_N_T_dec": 156.7,
+            "log2_T_fft": 159.52,
+            "eta": 0.6,
+            "log2_epsilon": -5.02
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber768-cn",
+          "values": {
+            "scheme": "Kyber768",
+            "cost_model": "CN",
+            "m_table": 678,
+            "beta_bkz": 578,
+            "beta_sieve": 572,
+            "n_enu": 18,
+            "n_fft": 77,
+            "k_fft": 12,
+            "n_lat": 673,
+            "d_lat": 4163.19,
+            "mu_lsc": 2117.89,
+            "sigma_lsc": 54.5,
+            "log2_N_table": 118.7,
+            "log2_T_threshold": 62.91,
+            "log2_P_wrong": -207.09,
+            "log2_R": 25.87,
+            "log2_T_sample": 188.35,
+            "log2_N_T_dec": 157.32,
+            "log2_T_fft": 159.52,
+            "eta": 0.6,
+            "log2_epsilon": -40.81
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "Corrected full version (a), PDF/printed p. 30, Section 5.2 and correction acknowledgment; p. 31, Table 2; p. 47, Appendix E.1, Tables 4–5."
+        },
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5."
+        }
+      ]
+    },
+    {
+      "id": "mlwe-ogilvie2026-kyber1024-rotational-family",
+      "title": "Kyber1024 Rotational Dual-Hybrid Estimates",
+      "construction": "RotDualHybrid (Algorithms 6–7) for one named Kyber/ML-KEM underlying MLWE instance. Each point chooses a different classical cost model and its coupled Table 4–5 tuning parameters. Costs and conditional success belong to that point; no shared time unit, cross-model ranking or whole-family frontier claim is inferred.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "scheme",
+          "meaning": "Named MLWE assumption",
+          "domain": "Fixed Kyber1024/ML-KEM-1024 parameter set of Section 5.2; not a complete KEM attack."
+        },
+        {
+          "name": "cost_model",
+          "meaning": "Classical lattice cost model",
+          "domain": "One of C0 (Core-SVP), CC (classical circuit cost), CN (classical query model)."
+        },
+        {
+          "name": "m_table",
+          "meaning": "Table 4 m, the scalar sample-count parameter of the inherited LWE cost estimator. It must not be confused with Algorithm 6's m counting ring samples before coefficient expansion. The table does not separately give a new MLWE ring-sample count or prove every scalar subset compatible with all rotations.",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_bkz",
+          "meaning": "BKZ block size",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "beta_sieve",
+          "meaning": "Sieving block size",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_enu",
+          "meaning": "Number of secret coefficient positions guessed zero",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_fft",
+          "meaning": "Number of remaining secret coefficient positions handled by coded/FFT part",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "k_fft",
+          "meaning": "Code dimension, also exponent of the q^k_fft candidate union-bound factor",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "n_lat",
+          "meaning": "Number of secret coefficients retained in lattice part; n_enu+n_fft+n_lat equals the named scheme's scalar secret dimension",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "d_lat",
+          "meaning": "Noninteger lattice-vector norm/radius model parameter as printed; not a lattice dimension",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "mu_lsc",
+          "meaning": "Printed mean decoding-norm model statistic; not the recovery-stage failure probability mu",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "sigma_lsc",
+          "meaning": "Printed standard deviation of decoding norm",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_table",
+          "meaning": "Logarithm of the sampled short-vector list size N; distinct from the coefficient dimension N=nk in the general MLWE notation",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_threshold",
+          "meaning": "Logarithm of FFT score threshold T; not runtime",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_P_wrong",
+          "meaning": "Logarithm of conditional wrong-candidate threshold-crossing probability",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_R",
+          "meaning": "Logarithm of the number of trials, printed rounded; do not make an exact integer trial count by rounding 2^log2_R",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_sample",
+          "meaning": "Logarithm of initial short-vector-generation model cost",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_N_T_dec",
+          "meaning": "Logarithm of per-trial aggregate decoding cost N T_dec",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_T_fft",
+          "meaning": "Logarithm of per-trial FFT cost",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "eta",
+          "meaning": "Rounded rotational zero-pattern hit probability",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        },
+        {
+          "name": "log2_epsilon",
+          "meaning": "Logarithm of the false-positive union-bound term",
+          "domain": "Discrete Kyber1024 assignments reported in Appendix E.1 Tables 4–5, coupled to cost_model; printed rounding is retained."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "mlwe-ogilvie2026-kyber1024-c0",
+          "values": {
+            "scheme": "Kyber1024",
+            "cost_model": "C0",
+            "m_table": 894,
+            "beta_bkz": 806,
+            "beta_sieve": 806,
+            "n_enu": 19,
+            "n_fft": 109,
+            "k_fft": 16,
+            "n_lat": 896,
+            "d_lat": 4906.65,
+            "mu_lsc": 2656.09,
+            "sigma_lsc": 45.4,
+            "log2_N_table": 167.26,
+            "log2_T_threshold": 87.55,
+            "log2_P_wrong": -300.3,
+            "log2_R": 27.19,
+            "log2_T_sample": 236.35,
+            "log2_N_T_dec": 205.88,
+            "log2_T_fft": 206.74,
+            "eta": 0.6,
+            "log2_epsilon": -85.9
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber1024-cc",
+          "values": {
+            "scheme": "Kyber1024",
+            "cost_model": "CC",
+            "m_table": 782,
+            "beta_bkz": 802,
+            "beta_sieve": 784,
+            "n_enu": 33,
+            "n_fft": 111,
+            "k_fft": 16,
+            "n_lat": 880,
+            "d_lat": 4782.28,
+            "mu_lsc": 2732,
+            "sigma_lsc": 44.87,
+            "log2_N_table": 162.69,
+            "log2_T_threshold": 85.04,
+            "log2_P_wrong": -245.27,
+            "log2_R": 47.97,
+            "log2_T_sample": 256.9,
+            "log2_N_T_dec": 201.31,
+            "log2_T_fft": 206.74,
+            "eta": 0.6,
+            "log2_epsilon": -10.09
+          }
+        },
+        {
+          "result_id": "mlwe-ogilvie2026-kyber1024-cn",
+          "values": {
+            "scheme": "Kyber1024",
+            "cost_model": "CN",
+            "m_table": 809,
+            "beta_bkz": 806,
+            "beta_sieve": 787,
+            "n_enu": 29,
+            "n_fft": 112,
+            "k_fft": 16,
+            "n_lat": 883,
+            "d_lat": 4768.47,
+            "mu_lsc": 2782.58,
+            "sigma_lsc": 50.75,
+            "log2_N_table": 163.32,
+            "log2_T_threshold": 85.32,
+            "log2_P_wrong": -237.02,
+            "log2_R": 41.97,
+            "log2_T_sample": 251.61,
+            "log2_N_T_dec": 201.94,
+            "log2_T_fft": 206.74,
+            "eta": 0.6,
+            "log2_epsilon": -7.84
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "Corrected full version (a), PDF/printed p. 30, Section 5.2 and correction acknowledgment; p. 31, Table 2; p. 47, Appendix E.1, Tables 4–5."
+        },
+        {
+          "source_id": "ogilvie2026-concrete-mlwe-gap-full-a",
+          "locator": "PDF/printed pp. 24–25, Lemma 23; pp. 12–13, Lemmas 6–9 and Remark 1; p. 26, Lemma 25; pp. 40–41, Appendix B.4; p. 30, Section 5.2; p. 47, Table 5."
+        }
+      ]
     }
   ],
   "standalone_result_ids": [],
@@ -642,13 +1586,17 @@
       "langlois-stehle2015-module-lattices-manuscript",
       "youmans2026-module-sis-lwe",
       "gao-han-hu2026-lattice-families-v1",
-      "boudgoust-jeudy-roux-langlois-wen2023-short-distributions"
+      "boudgoust-jeudy-roux-langlois-wen2023-short-distributions",
+      "ogilvie2026-concrete-mlwe-gap-full-a",
+      "boudgoust-jeudy-tairi-wen2026-general-distributions"
     ],
     "exhaustive": false,
     "latest_or_best_known_claim": false,
     "not_yet_covered": [
       "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
-      "Next extract the short-distribution decision/bounded-error branches under explicit search-versus-decision contracts, then follow the low-sample decision-LWE predecessor chain. Keep fixed-rank and growing-rank hypotheses distinct."
+      "Next extract the short-distribution decision/bounded-error branches under explicit search-versus-decision contracts, then follow the low-sample decision-LWE predecessor chain. Keep fixed-rank and growing-rank hypotheses distinct.",
+      "Coverage includes corrected rotational dual-hybrid estimates in three distinct classical cost models and two general-error hardness branches. Complete memory and numerical whole-recovery success for those estimates are unreported.",
+      "HNF and leaky-variant branches, the companion CRYPTO full version, sparse-RLWE tables and the structured-EDCP source are not represented by these configurations."
     ],
     "exclusions": []
   }

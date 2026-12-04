@@ -62,6 +62,7 @@
 .hp-detail h2 { font-size: 1.3rem; }
 .hp-detail h3 { font-size: .95rem; }
 .hp-detail p { line-height: 1.7; }
+.hp-reduction > p { max-width: 100%; overflow-x: auto; }
 .hp-statement { max-width: 75ch; }
 .hp-parameters { display: grid; gap: 1rem; }
 .hp-parameters dd { margin: .3rem 0 0; line-height: 1.6; }

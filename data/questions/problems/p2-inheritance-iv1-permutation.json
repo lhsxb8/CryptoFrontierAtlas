@@ -4,6 +4,52 @@
   "group_id": "pasalic-msubspace-open-problems",
   "title": "P2 inheritance for the extended permutation construction",
   "summary": "Decide whether the source's one-bit extension of a permutation always preserves the P2 second-derivative property when the input permutation has P2.",
+  "context": {
+    "definitions": [
+      {
+        "id": "global-p2-property",
+        "kind": "definition",
+        "title": "The Full P2 Property",
+        "body": "For a permutation $\\rho:\\mathbb F_2^u\\to\\mathbb F_2^u$, set $D_a\\rho(y)=\\rho(y+a)+\\rho(y)$ coordinatewise. Consider every subspace $S\\le\\mathbb F_2^u$ of dimension $u-k$, where $1\\le k\\le u-1$, for which\n$$\\begin{gathered}\nD_aD_b\\rho(y)=0\\\\\n(a,b\\in S,\\ y\\in\\mathbb F_2^u).\n\\end{gathered}$$\nProperty (P2) requires that there be no $k$-dimensional subspace $V\\le\\mathbb F_2^u$ with\n$$\\begin{gathered}\nv\\cdot D_a\\rho(y)=0\\\\\n(v\\in V,\\ a\\in S,\\ y\\in\\mathbb F_2^u).\n\\end{gathered}$$\nThis exclusion must hold for every eligible $S$, not just a chosen one. Both displayed zero conditions mean identically zero as functions of $y$; a nonzero constant derivative does not count as zero. The dot product is over $\\mathbb F_2$.",
+        "references": [
+          {
+            "label": "Pasalic–Polujan–Kudin–Zhang, Design and Analysis of Bent Functions Using M-Subspaces",
+            "url": "https://doi.org/10.1109/TIT.2024.3352824",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024, pp. 4464–4477",
+            "locator": "Section III-B, Definition 13, p. 4469"
+          }
+        ]
+      },
+      {
+        "id": "binary-selector-permutation",
+        "kind": "construction",
+        "title": "Adding One Selector Bit",
+        "body": "Given a permutation $\\sigma$ of $\\mathbb F_2^m$, define\n$$\\begin{aligned}\n\\pi(y,t)&=(y+t(\\sigma(y)+y),t),\\\\\n\\pi(y,0)&=(y,0),\\\\\n\\pi(y,1)&=(\\sigma(y),1).\n\\end{aligned}$$\nThus $\\pi$ permutes $\\mathbb F_2^{m+1}$: it preserves the last bit and is a bijection on each of the two slices. The target applies the full (P2) definition with ambient dimension $u=m+1$, assuming it for $\\sigma$ with $u=m$. The premise is about $\\sigma$ itself, not the different map $\\mathrm{id}+\\sigma$.",
+        "references": [
+          {
+            "label": "Pasalic–Polujan–Kudin–Zhang, Design and Analysis of Bent Functions Using M-Subspaces",
+            "url": "https://doi.org/10.1109/TIT.2024.3352824",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024, pp. 4464–4477",
+            "locator": "Section IV, equation (IV.1), Corollary 23 and the P2 inheritance question after Remark 24, p. 4472"
+          }
+        ]
+      },
+      {
+        "id": "p2-small-dimension-boundary",
+        "kind": "definition",
+        "title": "The Minimum-Dimension Convention Needs Resolution",
+        "body": "The source's (P2) definition tests subspaces with dimensions between $1$ and $m-1$, but does not give a global minimum $m$ in the inheritance question. If $m=1$ is admitted literally, there are no such subspaces, so the identity $\\sigma$ satisfies the test vacuously. Its extension is the identity on $\\mathbb F_2^2$, which fails (P2): take $S=\\langle(1,0)\\rangle$ and $V=\\langle(0,1)\\rangle$.\n\nThe current question's word “admissible” therefore needs a separate dimension-scope audit. These definitions retain that boundary; they neither silently impose $m\\ge2$ nor change the recorded research status.",
+        "references": [
+          {
+            "label": "Pasalic–Polujan–Kudin–Zhang, Design and Analysis of Bent Functions Using M-Subspaces",
+            "url": "https://doi.org/10.1109/TIT.2024.3352824",
+            "edition": "IEEE Transactions on Information Theory 70(6), June 2024, pp. 4464–4477",
+            "locator": "Definition 13, p. 4469; equation (IV.1) and inheritance question, p. 4472; one-dimensional calculation by substitution"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\sigma:\\mathbb F_2^m\\to\\mathbb F_2^m$ be a permutation satisfying the source-defined property (P2), and define $\\pi(y,t)=(y+t(\\sigma(y)+y),t)$ on $\\mathbb F_2^m\\times\\mathbb F_2$. Must $\\pi$ satisfy the full (P2) property for every admissible $m$ and $\\sigma$? Prove the inheritance theorem or give a counterexample."

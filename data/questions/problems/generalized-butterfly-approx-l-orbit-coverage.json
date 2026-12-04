@@ -4,6 +4,52 @@
   "group_id": "gologlu-biprojective-butterfly-coverage",
   "title": "Fine orbit coverage of generalized butterflies",
   "summary": "Decide whether the source's natural left-right linear-equivalence orbit of generalized butterflies covers every relevant permutation-equivalent biprojective function.",
+  "context": {
+    "definitions": [
+      {
+        "id": "biprojective-polynomials-and-projective-roots",
+        "kind": "definition",
+        "title": "Biprojective Polynomials and the Set Pi One",
+        "body": "Put $L=\\mathbb F_{2^\\ell}$ and $q=2^k$, where $0<k<\\ell$. The space $V_{q,L}$ consists of polynomials\n$$\\begin{aligned}\nf(x,y)&=ax^{q+1}+bx^qy\\\\\n&\\quad+cxy^q+dy^{q+1}\n\\end{aligned}$$\nwith coefficients in $L$. A pair $F=(f,g)$ acts on $L^2$. Projective points $[x:y]$ identify nonzero pairs differing by a common nonzero scalar; they form $\\mathbb P^1(L)=L\\cup\\{\\infty\\}$. A projective zero is such a point with $f(x,y)=0$, and $\\infty=[1:0]$ is a zero exactly when $a=0$.\n\nExclude the degenerate set consisting of zero and all polynomials $\\lambda(ux+vy)^{q+1}$ with $\\lambda\\ne0$ and $(u,v)\\ne(0,0)$. The source's $\\Pi_1$ contains precisely the remaining polynomials having one projective zero. Thus “one root” alone does not define $\\Pi_1$: the excluded powers of linear forms also have one root.",
+        "references": [
+          {
+            "label": "Göloğlu, Classification of (q, q)-Biprojective APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3220724",
+            "edition": "IEEE Transactions on Information Theory 69(3), March 2023, pp. 1988–1999",
+            "locator": "Section II, Definition 2, p. 1990; Section III-A, Definition 8 and the sets D and Pi_j, p. 1993"
+          }
+        ]
+      },
+      {
+        "id": "generalized-butterfly-family",
+        "kind": "construction",
+        "title": "The Two Butterfly Components",
+        "body": "For nonzero $a,b\\in L$, the generalized butterfly pair is\n$$\\begin{gathered}\nB_{a,b}(x,y)=\\\\\n\\big((x+ay)^{q+1}+(by)^{q+1},\\\\\n(y+ax)^{q+1}+(bx)^{q+1}\\big).\n\\end{gathered}$$\nThe collection of these pairs is $\\mathcal B_{q,L}$. Remark 20 treats the butterfly structure for odd $\\ell$, in the surrounding classification with $\\gcd(k,\\ell)=1$. It places this family inside $\\Pi_1\\times\\Pi_1$ and asks whether its equivalence classes cover the relevant pairs that are CCZ-equivalent to permutations.\n\nThe phrase “source-relevant” in the existing question has not been replaced here by a newly asserted full parameter domain. These definitions spell out the family and actions, but do not settle that domain or require the eligible targets to be APN.",
+        "references": [
+          {
+            "label": "Göloğlu, Classification of (q, q)-Biprojective APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3220724",
+            "edition": "IEEE Transactions on Information Theory 69(3), March 2023, pp. 1988–1999",
+            "locator": "Section V, Proposition 18 and Remark 20, pp. 1996–1997"
+          }
+        ]
+      },
+      {
+        "id": "linear-actions-and-ccz-equivalence",
+        "kind": "definition",
+        "title": "Two Different Equivalence Relations",
+        "body": "For maps $F,G:L^2\\to L^2$, write $F\\approx_L G$ when\n$$\\begin{gathered}\nG=A\\circ F\\circ B,\\\\\nA,B\\in\\mathrm{GL}(2,L).\n\\end{gathered}$$\nBoth matrices are invertible and $L$-linear. This allows mixing the two output coordinates, not just rescaling each separately.\n\nThe graph of $F$ is $\\Gamma_F=\\{(z,F(z)):z\\in L^2\\}\\subseteq L^4$. The maps are CCZ-equivalent when one invertible affine transformation of $L^4$, regarded as a $4\\ell$-dimensional binary vector space, sends $\\Gamma_F$ onto $\\Gamma_G$. That transformation may mix inputs and outputs and need not be $L$-linear. “CCZ-equivalent to a permutation” means the class contains a bijection of $L^2$, not that $F$ itself is bijective.\n\nThe source counts only the smaller action consisting of independent nonzero output scalings and an input $\\mathrm{GL}(2,L)$ change. Failure of coverage under that smaller action does not answer either the $\\approx_L$ or full CCZ question.",
+        "references": [
+          {
+            "label": "Göloğlu, Classification of (q, q)-Biprojective APN Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3220724",
+            "edition": "IEEE Transactions on Information Theory 69(3), March 2023, pp. 1988–1999",
+            "locator": "Section II-C, equivalence definitions, p. 1991; Section III, left/right action, p. 1992; Remark 20, p. 1997"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "With $q=2^k$, $L=\\mathbb F_{2^\\ell}$ and the source-defined family $\\mathcal B_{q,L}\\subseteq\\Pi_1\\times\\Pi_1$, let $\\approx_L$ be equivalence under the natural left and right $\\mathrm{GL}(2,L)$ actions. Prove that every source-relevant $F\\in\\Pi_1\\times\\Pi_1$ that is CCZ-equivalent to a permutation satisfies $F\\approx_L B$ for some $B\\in\\mathcal B_{q,L}$, or exhibit a qualifying function outside this finer orbit."

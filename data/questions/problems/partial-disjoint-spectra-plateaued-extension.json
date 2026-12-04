@@ -4,9 +4,41 @@
   "group_id": "disjoint-spectra-plateaued-extension",
   "title": "Extension of partial disjoint-spectra plateaued families",
   "summary": "Determine whether every partial pairwise-disjoint family of nontrivial s-plateaued Boolean spectra can be completed to a family of size 2^s.",
+  "context": {
+    "setup": [
+      {
+        "id": "plateaued-supports",
+        "kind": "definition",
+        "title": "Nontrivial Means a Non-Affine Walsh Support",
+        "body": "For $f:\\mathbb F_2^n\\to\\mathbb F_2$, define\n$$\\begin{aligned}\nW_f(w)&=\\sum_x(-1)^{f(x)+w\\cdot x},\\\\\nS_f&=\\{w:W_f(w)\\ne0\\}.\n\\end{aligned}$$\nAn $s$-plateaued function has Walsh values in $\\{0,\\pm2^{(n+s)/2}\\}$. Here $1\\le s\\le n$ and $n-s$ is even; for even $n$ the source uses $s\\ge2$. Its support has $2^{n-s}$ elements. The source calls it nontrivial exactly when $S_f$ is not an affine subspace. This is stronger than merely saying that $f$ is nonlinear.",
+        "references": [
+          {
+            "label": "Hodžić et al., Designing Plateaued Boolean Functions in Spectral Domain and Their Classification",
+            "url": "https://doi.org/10.1109/TIT.2019.2909910",
+            "edition": "IEEE Transactions on Information Theory 65(9), September 2019; inspected journal edition",
+            "locator": "Section II-A, p. 5867; Definition 3.2, p. 5868"
+          }
+        ]
+      },
+      {
+        "id": "completion-by-realizable-spectra",
+        "kind": "definition",
+        "title": "Complete the Functions, Not Just a Partition of Frequencies",
+        "body": "Disjoint spectra means $S_{f_i}\\cap S_{f_j}=\\varnothing$ whenever $i\\ne j$. Each support occupies $2^{n-s}$ frequencies, so at most $2^s$ such supports can fit in $\\mathbb F_2^n$. The initial family has $r<2^s$ nontrivial members and must remain unchanged.\n\nThe added functions need only be $s$-plateaued; the question does not require them to be nontrivial. A completion must supply valid Boolean functions, including realizable Walsh signs. Partitioning the unused frequencies into sets of the right size does not alone meet that requirement.",
+        "references": [
+          {
+            "label": "Hodžić et al., Designing Plateaued Boolean Functions in Spectral Domain and Their Classification",
+            "url": "https://doi.org/10.1109/TIT.2019.2909910",
+            "edition": "IEEE Transactions on Information Theory 65(9), September 2019; inspected journal edition",
+            "locator": "Section IV, Open Problem 3, pp. 5875–5876"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $f_1,...,f_r$ be nontrivial $s$-plateaued Boolean functions on $F_2^n$ with pairwise disjoint Walsh spectra and $r<2^s$. Must there always exist $s$-plateaued functions $f_{r+1},...,f_{2^s}$ such that the full family has pairwise disjoint spectra? Prove this for every admissible partial family or exhibit one admissible nonextendable family."
+    "body": "Let $f_1,\\ldots,f_r$ be nontrivial $s$-plateaued Boolean functions on $\\mathbb F_2^n$ with pairwise disjoint Walsh supports and $r<2^s$. Must there exist $s$-plateaued functions $f_{r+1},\\ldots,f_{2^s}$ such that the full family still has pairwise disjoint supports? Prove this for every admissible partial family, or exhibit one that cannot be extended."
   },
   "scope": {
     "domain": "Plateaued Boolean functions, Walsh spectra, and disjoint-spectrum family extension",

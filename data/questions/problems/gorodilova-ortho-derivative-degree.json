@@ -4,6 +4,38 @@
   "group_id": "quadratic-apn-ortho-derivative-degree",
   "title": "Degree of quadratic-APN ortho-derivatives",
   "summary": "Prove that the ortho-derivative of every quadratic APN function has algebraic degree exactly two below the dimension.",
+  "context": {
+    "definitions": [
+      {
+        "id": "normalized-apn-ortho-derivative",
+        "kind": "definition",
+        "title": "A Normal Vector to Every Derivative Image",
+        "body": "Let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be quadratic and APN: for every $a\\ne0$ and $b$, the equation $F(x+a)+F(x)=b$ has at most two solutions. Define the linear map\n$$\\begin{aligned}\nL_a(x)&=F(x+a)+F(x)\\\\\n&\\quad+F(a)+F(0).\n\\end{aligned}$$\nFor $a\\ne0$, its image is a hyperplane. The normalized ortho-derivative $\\pi_F$ has $\\pi_F(0)=0$ and, for $a\\ne0$, is the unique nonzero vector satisfying\n$$\\pi_F(a)\\cdot L_a(x)=0\\quad\\text{for every }x.$$\nThe dot product is over $\\mathbb F_2$. The nonzero requirement away from zero is essential: without it the identically zero map would also satisfy the displayed orthogonality equation.",
+        "references": [
+          {
+            "label": "Canteaut–Couvreur–Perrin, Recovering or Testing Extended-Affine Equivalence",
+            "url": "https://doi.org/10.1109/TIT.2022.3166692",
+            "edition": "IEEE Transactions on Information Theory 68(9), September 2022, pp. 6187–6206",
+            "locator": "Section IV-A, Definition 33 and Lemma 34, pp. 6199–6200"
+          }
+        ]
+      },
+      {
+        "id": "vector-degree-and-componentwise-degree",
+        "kind": "definition",
+        "title": "Two Different Degree Statements",
+        "body": "For $v\\ne0$, the component $v\\cdot\\pi_F$ is a Boolean function of the input $a$. The vectorial degree is\n$$\\deg\\pi_F=\\max_{v\\ne0}\\deg(v\\cdot\\pi_F).$$\nConsequently, $\\deg\\pi_F=n-2$ asks for a maximum of $n-2$, while requiring every nonzero component to have degree $n-2$ is stronger. The TIT restatement discusses the vectorial degree and attributes the conjecture to Gorodilova; the current record also retains the componentwise formulation from that antecedent.\n\nThese formulations must not be treated as logically equivalent without an additional argument. This reading context defines both, retaining the recorded $n\\ge4$ scope; it does not revise the research-status or later-resolution claims.",
+        "references": [
+          {
+            "label": "Canteaut–Couvreur–Perrin, Recovering or Testing Extended-Affine Equivalence",
+            "url": "https://doi.org/10.1109/TIT.2022.3166692",
+            "edition": "IEEE Transactions on Information Theory 68(9), September 2022, pp. 6187–6206",
+            "locator": "Section II, Definition 5; Section IV-A, degree discussion, pp. 6200–6201"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $n\\ge4$, let $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ be quadratic and APN, and let $\\pi_F$ be its unique ortho-derivative normalized by $\\pi_F(0)=0$. Prove that $$\\deg(\\pi_F)=n-2$$ for every such $F$, or exhibit a valid counterexample. Under Gorodilova's componentwise formulation, this asks that every nonzero component $v\\cdot\\pi_F$ have degree $n-2$."

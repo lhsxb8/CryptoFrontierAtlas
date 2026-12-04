@@ -1,5 +1,97 @@
 [
   {
+    "id": "deboer-bombar-page-vanwoerden2026-special-genera",
+    "title": "Average-Case Hardness of Lattice Problems in Special Genera of Fixed Rank",
+    "authors": [
+      "Koen de Boer",
+      "Maxime Bombar",
+      "Aurel Page",
+      "Wessel van Woerden"
+    ],
+    "year": 2026,
+    "citation_label": "BBPW26",
+    "publication": {
+      "venue": "Author Preprint",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://maximebombar.fr/publication/10-primabuur/"
+    },
+    "inspected_version": "Author-hosted 2026 manuscript, inspected on December 1, 2026; no revision number or exact publication day asserted.",
+    "url": "https://maximebombar.fr/publication/10-primabuur/pdf/primabuur.pdf",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "64f6a5f46eb8eeba41c17f129c9e0e7aaed4f52fb3fa432e54508b1eaff3ef14",
+    "hash_note": "SHA-256 of the exact author-hosted PDF bytes inspected. The author page and bibliography establish 2026; website modification dates are not treated as PDF edition dates.",
+    "locators": [
+      "PDF p. 10, Definition 2.10: inverse-automorphism mass distribution.",
+      "PDF pp. 11-13, Section 2.5 and Definition 2.15: norm, covolume, finite representation and representative distribution.",
+      "PDF pp. 17-19, Algorithm 2, Lemma 3.6 and Theorem 3.9: coupled p/epsilon/determinant dependence and expected prime selection.",
+      "PDF p. 20, Section 4 conventions and Theorem 4.2: one oracle call and input-size complexity.",
+      "PDF pp. 21-22, Theorem 4.2 table, Definition 4.5 and Lemma 4.7: squared approximation loss and output mapping.",
+      "PDF pp. 20-21, Section 4 conventions, Theorem 4.2 and Remark 4.3.",
+      "PDF p. 23, Definition 4.11, reduction pseudocode and Lemma 4.12."
+    ]
+  },
+  {
+    "id": "ogilvie2026-concrete-mlwe-gap-full-a",
+    "title": "On the Concrete Hardness Gap Between MLWE and LWE",
+    "authors": [
+      "Tabitha Ogilvie"
+    ],
+    "year": 2026,
+    "citation_label": "HJO26",
+    "publication": {
+      "venue": "CRYPTO 2026",
+      "year": 2026,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-032-35377-1_15"
+    },
+    "inspected_version": "Corrected full version (a), ePrint 2026/279, inspected as the November 14, 2026 mirror snapshot. The first-page note associates this sole-authored edition with the merged Hou–Jiang–Ogilvie paper Careful with the Ring! Concrete Hardness Gaps Between LWE and MLWE; full version (b) is a separate edition of that same publication.",
+    "url": "https://opencryptology.org/2026/279/versions/20261114T034155Z.pdf",
+    "doi": "10.1007/978-3-032-35377-1_15",
+    "eprint": "2026/279",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "afeea943756d4216c2db3ec70c8430aa567102f696d5334793f6d4267bbbe8aa",
+    "hash_note": "SHA-256 of the inspected mirrored author PDF. The official ePrint PDF route returned HTTP 403; no byte-identity claim is made for a separately downloaded publisher edition. Publication identity is stated on PDF p. 1 and in reference [44], and confirmed by publisher-deposited DOI metadata.",
+    "locators": [
+      "PDF/printed p. 1, edition note and abstract; pp. 2–6, motivating claims and prior-work scope",
+      "PDF/printed pp. 7–13, Definitions 1–9, Algorithms 2–3 and Lemmas 6–9 with Remark 1",
+      "PDF/printed pp. 22–27, Section 4, Section 4.0.1, Section 4.1, Algorithms 6–7 and Lemmas 19–25",
+      "PDF/printed pp. 28–30, Sections 5.1–5.2 and corrections acknowledgment",
+      "PDF/printed p. 31, Table 2; p. 47, Appendix E.1 Tables 4–5",
+      "PDF/printed pp. 40–41, Appendix B.4 success accounting"
+    ]
+  },
+  {
+    "id": "boudgoust-jeudy-tairi-wen2026-general-distributions",
+    "title": "Hardness of M-LWE with General Distributions and Applications to Leaky Variants",
+    "authors": [
+      "Katharina Boudgoust",
+      "Corentin Jeudy",
+      "Erkan Tairi",
+      "Weiqiang Wen"
+    ],
+    "year": 2026,
+    "citation_label": "BJTW26",
+    "publication": {
+      "venue": "PKC 2026",
+      "year": 2026,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-032-26731-3_1"
+    },
+    "inspected_version": "Author full version of the PKC 2026 publication, ePrint 2025/1472, inspected on December 1, 2026. The ePrint registration year does not create a second paper.",
+    "url": "https://opencryptology.org/2025/1472.pdf",
+    "doi": "10.1007/978-3-032-26731-3_1",
+    "eprint": "2025/1472",
+    "accessed_on": "2026-12-01",
+    "content_sha256": "63d6367243af89b4f495ed9a720c64f424a54221cbb71e6f82d627c8a4a417cb",
+    "hash_note": "SHA-256 of the inspected mirrored author PDF, whose first page explicitly identifies the PKC 2026 full version. Official ePrint access returned HTTP 403; no mirror timestamp or publisher-PDF byte identity is inferred. The DOI association was checked against publisher-deposited metadata.",
+    "locators": [
+      "PDF/printed p. 1, authors and publication note; p. 9, Definitions 2.1–2.3 and hardness conventions.",
+      "PDF/printed pp. 14–18, Lemmas 4.1–4.3 and Theorem 4.1; p. 18, the statistical second-preimage alternative; p. 19, entropy/sample constraints.",
+      "PDF/printed pp. 19–21, Theorem 5.1 and regular-HNF proof: distinct unextracted branch with probability-notation and integer-lift questions."
+    ]
+  },
+  {
     "id": "youmans2026-module-sis-lwe",
     "title": "Provable Subexponential Algorithms for Module-SIS and Module-LWE",
     "authors": [

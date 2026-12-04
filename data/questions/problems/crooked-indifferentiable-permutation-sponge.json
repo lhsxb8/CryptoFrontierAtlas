@@ -4,9 +4,41 @@
   "group_id": "bhattacharyya-nandi-raychaudhuri-permutation-sponge",
   "title": "Crooked indifferentiability of a permutation-based sponge",
   "summary": "Determine whether the source sponge remains crooked-indifferentiable when its random-permutation primitive and distinguisher support inverse queries.",
+  "context": {
+    "definitions": [
+      {
+        "id": "subversion-before-public-iv",
+        "kind": "construction",
+        "title": "A Subverted Sponge with a Fresh Public IV",
+        "body": "Split the $n=r+c$ state bits into rate $r$ and capacity $c$. Starting from a fresh public $n$-bit IV $R$, absorb padded $r$-bit message blocks by XOR into the rate followed by a primitive call; squeeze rate bits between further calls. The malicious implementation is chosen before $R$ is sampled. For each honest primitive $P$, its forward implementation satisfies\n$$\\Pr_{x\\leftarrow\\{0,1\\}^n}[\\widetilde P^P(x)\\ne P(x)]\\le\\varepsilon.$$\nThe implementation has bounded internal primitive queries. Thus subversion is a deliberately chosen sparse disagreement, not independent random noise.",
+        "references": [
+          {
+            "label": "Bhattacharyya--Nandi--Raychaudhuri, crooked-indifferentiability future problem",
+            "url": "https://doi.org/10.1109/TIT.2023.3238115",
+            "edition": "TIT 69(5), May 2023; inspected primary text",
+            "locator": "Definitions 4 and 6, pp. 3306–3307; Section IV-A, sponge construction, p. 3309"
+          }
+        ]
+      },
+      {
+        "id": "permutation-inverse-extension",
+        "kind": "definition",
+        "title": "The Missing Permutation and Inverse-Oracle Argument",
+        "body": "Crooked indifferentiability compares the constructed hash together with the honest primitive against a random oracle together with a simulator, retaining the public IV and first-stage transcript. The source establishes a random-function sponge result. Its open extension replaces that primitive by a random permutation and allows forward and inverse queries, including within the malicious implementation. Inverse queries can reveal a predecessor that the random-function proof treats as hidden. The permutation-specific admissibility conditions and quantitative bounds remain part of this extension; the proved random-function theorem cannot be imported unchanged.",
+        "references": [
+          {
+            "label": "Bhattacharyya--Nandi--Raychaudhuri, crooked-indifferentiability future problem",
+            "url": "https://doi.org/10.1109/TIT.2023.3238115",
+            "edition": "TIT 69(5), May 2023; inspected primary text",
+            "locator": "Section VI-B, p. 3314"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $P$ be a random permutation and let $widetilde P$ be an admissible subverted implementation in the source crooked-indifferentiability game. For the source-compatible sponge construction using $widetilde P$, prove crooked indifferentiability from a random oracle for every efficient subversion and distinguisher with forward and inverse access under the source query, rate, capacity, and subversion bounds, or exhibit a compatible subversion and distinguisher that separates the construction."
+    "body": "Let $P$ be a random permutation and let $\\widetilde P$ be an admissible subverted implementation in the source crooked-indifferentiability game. For the source-compatible sponge construction using $\\widetilde P$, prove crooked indifferentiability from a random oracle for every efficient subversion and distinguisher with forward and inverse access under the source query, rate, capacity, and subversion bounds, or exhibit a compatible subversion and distinguisher that separates the construction."
   },
   "scope": {
     "domain": "Permutation-based sponge hash constructions under adversarial primitive subversion",

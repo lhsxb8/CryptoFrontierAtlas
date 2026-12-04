@@ -4,9 +4,41 @@
   "group_id": "ashur-khan-nyberg-multidimensional-linear",
   "title": "Chi-square law for multidimensional linear capacity",
   "summary": "Prove the conjectured chi-square distribution and degree of freedom for multidimensional linear approximations of a random permutation.",
+  "context": {
+    "definitions": [
+      {
+        "id": "mask-space-capacity",
+        "kind": "definition",
+        "title": "Squared Correlations over a Fixed Mask Space",
+        "body": "Fix a $t$-dimensional space $L\\le\\mathbb F_2^n\\times\\mathbb F_2^n$ of input/output mask pairs. For a permutation $F$ and uniform $x$ over its entire domain, define\n$$\\begin{aligned}\nc_F(a,b)&=2^{-n}\\sum_x(-1)^{a\\cdot x+b\\cdot F(x)},\\\\\n\\operatorname{Cap}(L)&=\\sum_{(a,b)\\in L\\setminus\\{(0,0)\\}}c_F(a,b)^2.\n\\end{aligned}$$\nA basis $(a_i,b_i)$ defines the vector approximation $\\Lambda(x)=(a_i\\cdot x+b_i\\cdot F(x))_{i=1}^t$. Writing $p_\\eta=\\Pr[\\Lambda(x)=\\eta]$ gives the same capacity as $2^t\\sum_\\eta(p_\\eta-2^{-t})^2$. The random experiment selects $F$ uniformly from all permutations; it does not sample a partial codebook of one fixed cipher.",
+        "references": [
+          {
+            "label": "Ashur--Khan--Nyberg, random-permutation capacity conjecture",
+            "url": "https://doi.org/10.1109/TIT.2021.3128618",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section II-A, equations (1)–(5), p. 1298; Section IV-A, p. 1301"
+          }
+        ]
+      },
+      {
+        "id": "trivial-masks-and-chi-square",
+        "kind": "definition",
+        "title": "Trivial Masks Remove Degrees of Freedom",
+        "body": "Let\n$$\\begin{aligned}\nU&=L\\cap(\\mathbb F_2^n\\times\\{0\\}),&u&=\\dim U,\\\\\nV&=L\\cap(\\{0\\}\\times\\mathbb F_2^n),&v&=\\dim V.\n\\end{aligned}$$\nTheir nonzero masks have zero correlation for every permutation. The proposed degrees of freedom are $\\nu=2^t-2^u-2^v+1$. For integer $\\nu>0$, $\\chi^2_\\nu$ is the law of a sum of squares of $\\nu$ independent standard normal variables. The finite statistic $2^n\\operatorname{Cap}(L)$ is discrete, whereas this law is continuous. The source uses a continuous approximation; an exact finite-size equality is not its mathematically valid interpretation. A precise limiting regime or error bound still needs specification.",
+        "references": [
+          {
+            "label": "Ashur--Khan--Nyberg, random-permutation capacity conjecture",
+            "url": "https://doi.org/10.1109/TIT.2021.3128618",
+            "edition": "TIT 68(2), February 2022; inspected primary text",
+            "locator": "Section III, continuous approximation, p. 1300; Section IV-B, Conjecture 1, p. 1302"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $F$ be uniformly random among permutations of $\\mathbb F_2^n$. For every source-admissible $t$-dimensional linear approximation $\\Lambda$ whose trivial input- and output-mask subspaces have dimensions $u$ and $v$, respectively, prove or refute $$2^n\\operatorname{Cap}(\\Lambda)\\sim\\chi^2_{2^t-2^u-2^v+1}.$$ A refutation must give an admissible approximation family with a different distribution or degree of freedom."
+    "body": "Let $F$ be uniformly random among permutations of $\\mathbb F_2^n$. For every source-admissible $t$-dimensional linear approximation $\\Lambda$ whose trivial input- and output-mask subspaces have dimensions $u$ and $v$, respectively, prove or refute $$2^n\\operatorname{Cap}(\\Lambda)\\sim\\chi^2_{2^t-2^u-2^v+1}.$$ A refutation must give an admissible approximation family with a different distribution or degree of freedom.\n\nSource-reading note: the paper uses a continuous approximation to a discrete finite-permutation statistic. The displayed distribution notation needs a limiting or quantitative-approximation interpretation; it cannot be literal equality to a continuous law at finite $n$."
   },
   "scope": {
     "domain": "Multidimensional linear approximations of uniformly random binary permutations",

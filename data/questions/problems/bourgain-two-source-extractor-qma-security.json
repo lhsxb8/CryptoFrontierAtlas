@@ -4,6 +4,38 @@
   "group_id": "aggarwal-boddu-jain-obremski-qma-open-questions",
   "title": "Quantum security of Bourgain's two-source extractor against qma",
   "summary": "Determine whether Bourgain's explicit two-source extractor remains secure against the quantum measurement adversary throughout its classical entropy regime.",
+  "context": {
+    "definitions": [
+      {
+        "id": "postselected-entangled-sources",
+        "kind": "construction",
+        "title": "The Quantum Measurement Adversary",
+        "body": "Start with independent uniform $n$-bit strings $X,Y$ and a shared entangled state on registers $N,M$. Alice applies a source-controlled isometry to $XN$, Bob to $YM$, preserving the classical source values. They obtain residual registers $N',M'$ and one-bit flags $A,B$. Condition on $A=B=1$; call the normalized state $\\Phi$ and put\n$$\\ell=\\log_2\\frac1{\\Pr[A=B=1]}.$$\nThis is the postselection cost of an $\\ell$-qma state. Eve may receive $XN'$ or $YM'$, not both. Postselection can correlate the sources. The entropy threshold $(1/2-\\delta)n$ of Bourgain's classical construction and the cost $\\ell$ are different parameters.",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain--Obremski, Quantum Measurement Adversary",
+            "url": "https://doi.org/10.1109/TIT.2023.3313149",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Definitions 3 and 5, pp. 319–320; Section VI-C, p. 334"
+          }
+        ]
+      },
+      {
+        "id": "qma-extraction-test",
+        "kind": "definition",
+        "title": "Uniform Output Against Either Residual Register",
+        "body": "Set $Z=\\operatorname{Ext}_{\\rm B}(X,Y)\\in\\{0,1\\}^m$. The source's non-strong extraction test requires both\n$$\\begin{aligned}\n\\|\\Phi_{ZN'}-U_m\\otimes\\Phi_{N'}\\|_1&\\le\\varepsilon,\\\\\n\\|\\Phi_{ZM'}-U_m\\otimes\\Phi_{M'}\\|_1&\\le\\varepsilon.\n\\end{aligned}$$\nHere $\\|T\\|_1=\\operatorname{Tr}\\sqrt{T^\\dagger T}$: the source uses the full trace norm, with no factor $1/2$. Strong extraction additionally retains the appropriate classical source. These definitions supply the adversary and test; the exact Bourgain construction and its admissible output/error parameters still require its cited original paper.",
+        "references": [
+          {
+            "label": "Aggarwal--Boddu--Jain--Obremski, Quantum Measurement Adversary",
+            "url": "https://doi.org/10.1109/TIT.2023.3313149",
+            "edition": "TIT 70(1), January 2024; inspected primary text",
+            "locator": "Definition 5, p. 320; Section VI-C, open question 1, p. 334"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $\\operatorname{Ext}_{\\mathrm{B}}$ be Bourgain's explicit two-source extractor cited by the source, with two $n$-bit sources of min-entropy at least $(1/2-\\delta)n$ for an admissible constant $\\delta>0$. Prove the source's Definition 5 trace-distance extraction guarantee for $\\operatorname{Ext}_{\\mathrm{B}}$ against every admissible $\\ell$-qma state, with explicit output length and error throughout the classical parameter regime, or exhibit a valid qma state that violates the guarantee."

@@ -4,9 +4,55 @@
   "group_id": "li-xiong-zeng-permutation-quadrinomials",
   "title": "Gold affine equivalence of the Gamma-zero quadrinomials",
   "summary": "Determine whether every admissible Gamma-zero permutation quadrinomial is affine equivalent to the corresponding Gold permutation; this is known for the closed-butterfly subfamily only.",
+  "context": {
+    "definitions": [
+      {
+        "id": "quadrinomial-and-conjugation",
+        "kind": "construction",
+        "title": "The Four-Term Field Map",
+        "body": "Let $m,k$ be positive odd integers with $\\gcd(m,k)=1$, and put $K=\\mathbb F_{2^{2m}}$. Its subfield is $\\mathbb F_{2^m}$; conjugation means $\\bar x=x^{2^m}$. For $\\mathbf c=(c_0,c_1,c_2,c_3)\\in K^4$, define\n$$\\begin{aligned}f_{\\mathbf c}(x)={}&c_0\\bar x^{2^k+1}\\\\&+c_1\\bar x^{2^k}x\\\\&+c_2\\bar x x^{2^k}\\\\&+c_3x^{2^k+1}.\\end{aligned}$$\nAll operations are in $K$. In particular, the coefficients may lie anywhere in $K$, not just in its subfield.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-B, p. 4846, Eq. (2)"
+          }
+        ]
+      },
+      {
+        "id": "gamma-zero-admissibility",
+        "kind": "proposition",
+        "title": "Admissible Coefficients Give a Permutation",
+        "body": "For the preceding field map, set\n$$\\begin{aligned}\\theta_1&=\\sum_{j=0}^{3}c_j\\bar c_j,\\\\\\theta_2&=\\bar c_0c_1+\\bar c_2c_3,\\\\\\theta_3&=c_0\\bar c_2+c_1\\bar c_3,\\\\\\theta_4&=c_1\\bar c_1+c_2\\bar c_2.\\end{aligned}$$\nWrite $T(z)=\\sum_{j=0}^{m-1}z^{2^j}$ for the absolute trace from $\\mathbb F_{2^m}$ to $\\mathbb F_2$. The admissible set $\\Gamma_0$ consists exactly of coefficient tuples satisfying all four conditions:\n$$\\begin{aligned}\\theta_1&\\ne0,\\\\T(\\theta_4/\\theta_1)&=1,\\\\(\\theta_2/\\theta_1)^{2^k}&=\\bar\\theta_3/\\theta_1,\\\\T(\\theta_2\\bar\\theta_2/\\theta_1^2)&=0.\\end{aligned}$$\nThe trace arguments lie in the subfield. Every $\\mathbf c\\in\\Gamma_0$ gives a permutation $f_{\\mathbf c}$ of $K$, so its compositional inverse exists. The conjugate on $\\theta_3$ is part of the admissibility condition.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-B, p. 4846, Eqs. (3)–(4) and Theorem 1(1)"
+          }
+        ]
+      },
+      {
+        "id": "affine-equivalence-and-gold-exponent",
+        "kind": "definition",
+        "title": "Affine Equivalence and the Printed Gold Exponent",
+        "body": "Maps $f,g:K\\to K$ are affine equivalent over $\\mathbb F_2$ if $g=A_1\\circ f\\circ A_2$, where each $A_i$ is an invertible binary affine map on the $2m$-dimensional vector space underlying $K$. Such equivalence preserves whether a map is a permutation.\n\nThe source's question prints the target $g(x)=x^{2^k+1}$ with the same odd $k$. Under the printed assumptions,\n$$3\\mid(2^k+1),\\qquad3\\mid(2^{2m}-1),$$\nso this monomial is not a permutation of $K$ and cannot be affine equivalent to any $f_{\\mathbf c}$ with $\\mathbf c\\in\\Gamma_0$. The paper's Table I instead lists Gold permutations $x^{2^t+1}$ with $\\gcd(2m,t)=2$ and odd $m$. The intended relation between $t$ and $k$ is not specified by the question. These conventions must be reconciled before using it as a permutation-equivalence problem; no replacement exponent is assumed here.",
+        "references": [
+          {
+            "label": "Li–Xiong–Zeng, On Permutation Quadrinomials and 4-Uniform BCT",
+            "url": "https://doi.org/10.1109/TIT.2021.3062681",
+            "edition": "IEEE TIT 67(7), July 2021",
+            "locator": "Section I-C, p. 4846; Table I, p. 4847; Conclusion, p. 4854, Question (2); divisibility check of the printed parameters"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Let $m$ and $k$ be odd with $\\gcd(m,k)=1$, and let $f_{\\mathbf c}$ be the source-defined permutation quadrinomial over $\\mathbb F_{2^{2m}}$ for an admissible coefficient tuple $\\mathbf c\\in\\Gamma_0$. Is every such $f_{\\mathbf c}$ affine equivalent to the Gold permutation $$x\\longmapsto x^{2^k+1}?$$ Prove the equivalence for all of $\\Gamma_0$, or exhibit an admissible counterexample. The closed-butterfly parameterized subfamily is already known to be linearly equivalent to Gold."
+    "body": "For the full coefficient family $\\mathbf c\\in\\Gamma_0$, the source asks whether every permutation $f_{\\mathbf c}$ over $\\mathbb F_{2^{2m}}$ is affine equivalent to the printed Gold target $x\\mapsto x^{2^k+1}$, where $m,k$ are odd and $\\gcd(m,k)=1$.\n\nThere is an unresolved notation conflict: with that same odd $k$, the printed Gold monomial is not a permutation on this field. The intended Gold exponent must be clarified before interpreting the requested equivalence; the definition below gives the exact conflict without substituting another exponent."
   },
   "scope": {
     "domain": "The full source-defined Gamma-zero family of permutation quadrinomials over $\\mathbb F_{2^{2m}}$",

@@ -4,6 +4,38 @@
   "group_id": "graves-secret-key-typical-authentication",
   "title": "Symbol-wise interloping in secret-key typical authentication",
   "summary": "Determine whether allowing an adversary to interlope one channel symbol at a time changes the typical authenticated-capacity region of a secret-key DM-AIC.",
+  "context": {
+    "definitions": [
+      {
+        "id": "authenticated-channel-rates",
+        "kind": "construction",
+        "title": "Messages, Shared Keys and Replacement Observations",
+        "body": "A discrete memoryless adversarial interlope channel consists of $p_{Y|X}$ to Bob and $p_{Z|X}$ to Eve. Alice encodes a uniform message $M$ and an independent uniform shared key $K$ into $X^n$. Without intervention Bob receives the honest channel output. With intervention Eve observes $Z^n$ and supplies a whole replacement according to $\\psi(\\widehat Y^n|Z^n)$. Bob outputs a message or rejects. The rate coordinates are\n$$\\begin{aligned}r&=n^{-1}\\log_2|\\mathcal M|,\\\\\\kappa&=n^{-1}\\log_2|\\mathcal K|,\\end{aligned}$$\ntogether with the typical-authentication exponent $\\alpha$ defined next.",
+        "references": [
+          {
+            "label": "Graves--Perazzone--Yu--Blum, Secret Key-Enabled Authenticated-Capacity Region, Part II",
+            "url": "https://doi.org/10.1109/TIT.2022.3186443",
+            "edition": "TIT 68(11), November 2022; inspected primary text",
+            "locator": "Section II-B/C, pp. 6984–6985"
+          }
+        ]
+      },
+      {
+        "id": "typical-authentication",
+        "kind": "definition",
+        "title": "A Typical Conditional Forgery Exponent",
+        "body": "For a strategy $\\psi$, let $\\omega(z,m,k\\mid\\psi)$ be its conditional probability that Bob accepts a message different from $m$. Correct decoding and rejection are not successful forgeries. Typical authentication at exponent $\\alpha$ and tolerance $\\epsilon$ requires\n$$\\begin{gathered}\nJ_\\psi=-n^{-1}\\log_2\\omega(Z^n,M,K\\mid\\psi),\\\\\n\\sup_\\psi\\Pr[J_\\psi\\le\\alpha]\\le\\epsilon.\n\\end{gathered}$$\nAchievability requires both honest decoding error and this tolerance to vanish as $n$ grows. This is not the exponent of average forgery probability. The source asks whether allowing selective symbol replacement changes the closure of achievable $(r,\\alpha,\\kappa)$; its remark leaves the detailed timing of that alternate adversary unspecified.",
+        "references": [
+          {
+            "label": "Graves--Perazzone--Yu--Blum, Secret Key-Enabled Authenticated-Capacity Region, Part II",
+            "url": "https://doi.org/10.1109/TIT.2022.3186443",
+            "edition": "TIT 68(11), November 2022; inspected primary text",
+            "locator": "Equation (1), Definitions 5 and 7, p. 6985; Remark 1, p. 6984"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every discrete memoryless adversarial interlope channel in the source model, compare two adversaries: one that either replaces the decoder's entire length-$n$ observation or leaves it unchanged, and one that may replace symbols individually. Prove that the closures of their achievable message-rate, typical-authentication-rate, and key-consumption-rate triples are equal, or exhibit a DM-AIC for which the two regions differ."

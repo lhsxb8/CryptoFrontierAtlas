@@ -4,9 +4,72 @@
   "group_id": "carlet-apn-differential-spectrum-open-problems",
   "title": "Repeated Walsh maxima for APN functions",
   "summary": "Determine whether every APN function satisfies the repeated-maximum Walsh condition used for the source nonlinearity bound.",
+  "context": {
+    "definitions": [
+      {
+        "id": "component-walsh-nonlinearity",
+        "kind": "definition",
+        "title": "Components, Walsh Coefficients and Nonlinearity",
+        "body": "For a map $F:\\mathbb F_2^n\\to\\mathbb F_2^m$, a nonzero output mask $v$ selects the Boolean component $x\\mapsto v\\cdot F(x)$. For $u\\in\\mathbb F_2^n$, define\n$$W_F(u,v)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{u\\cdot x+v\\cdot F(x)}.$$\nLet $L(F)$ be the maximum of $|W_F(u,v)|$ over all $u$ and all $v\\ne0$. Then\n$$\\operatorname{NL}(F)=2^{n-1}-\\tfrac12L(F).$$\nThis is the smallest Hamming distance of a nonzero component from any affine Boolean function $x\\mapsto u\\cdot x+c$. The input mask $u$ may be zero; only the output mask is excluded from zero.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Section II, Eqs. (1), (8)–(9), pp. 6927–6928"
+          }
+        ]
+      },
+      {
+        "id": "repeated-walsh-maximum",
+        "kind": "definition",
+        "title": "Two Distinct Maximizing Spectral Positions",
+        "body": "The repeated-maximum condition requires distinct pairs $(u_1,v_1)\\ne(u_2,v_2)$ with $v_1,v_2\\ne0$ such that\n$$\\begin{aligned}\n|W_F(u_1,v_1)|&=L(F),\\\\\n|W_F(u_2,v_2)|&=L(F).\n\\end{aligned}$$\nThe input masks may be zero, and the output masks need not differ. Opposite signs count through their absolute values. For the APN question $m=n$; the follow-up classification in the source allows general maps with $m$ output bits.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Corollary 3, pp. 6936–6937; Open problem 4, p. 6937"
+          }
+        ]
+      },
+      {
+        "id": "repeated-maximum-bound",
+        "kind": "proposition",
+        "title": "A Nonlinearity Bound Under Repeated Maxima",
+        "body": "If $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ is APN and satisfies the repeated-maximum condition, then\n$$\\begin{aligned}\n\\operatorname{NL}(F)\\ge{}&2^{n-1}\\\\\n&-\\tfrac12\\sqrt[4]{2^{4n-1}-2^{3n}}.\n\\end{aligned}$$\nThe repeated-maximum condition is a hypothesis of this bound, not a conclusion already known for every APN map.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Corollary 3 and proof, pp. 6936–6937"
+          }
+        ]
+      },
+      {
+        "id": "walsh-dimension-range",
+        "kind": "definition",
+        "title": "The Dimension Convention Still Needs Reconciliation",
+        "body": "The open statement does not specify a lower bound on $n$. Its discussion that known APN maps meet the condition uses properties with low-dimensional exceptions. The spectral condition above is exact; a nontrivial-dimension range for the universal question is not supplied by these definitions.",
+        "references": [
+          {
+            "label": "Carlet, Boolean Functions Associated to the Differential Spectrum",
+            "url": "https://doi.org/10.1109/TIT.2021.3081139",
+            "edition": "IEEE TIT 67(10), October 2021",
+            "locator": "Corollary 3 and Open problem 4, pp. 6936–6937"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn"
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "Does every APN function $F$ satisfy the condition of Corollary 3, namely that the maximum absolute value of its nonzero-component Walsh spectrum is attained for at least two distinct nonzero inputs? If not, characterize and, if possible, determine all source-defined $(n,m)$-functions that fail this condition."
+    "body": "Does every APN map $F:\\mathbb F_2^n\\to\\mathbb F_2^n$ satisfy the repeated-maximum condition defined in Definitions & Notation? If not, characterize and, if possible, determine all maps $F:\\mathbb F_2^n\\to\\mathbb F_2^m$ that fail it. The latter classification is not restricted to APN maps. The source's intended low-dimensional exclusions require a separate scope audit."
   },
   "scope": {
     "domain": "APN vectorial Boolean functions and component Walsh spectra",

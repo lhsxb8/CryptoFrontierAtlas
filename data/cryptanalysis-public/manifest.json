@@ -4,7 +4,7 @@
   "reviewed_on": "2026-12-01",
   "local_only": false,
   "record_count": 758,
-  "source_count": 236,
+  "source_count": 239,
   "scope": "Version-specific AES and block-cipher-compression results, plus a bounded twenty-paper SHA3/SHAKE and original-padding Keccak extraction from CRYPTO, EUROCRYPT, ASIACRYPT, FSE and ToSC. Small-width challenge hashes have explicit rate/capacity/digest and round conventions. Separate hard-problem catalogs retain their own scope. No exhaustive or global-best claim. The November 29 chronological continuation adds the four original-padding Keccak points of the 2026 DCC publisher paper. The next November 29 continuation adds 15 original-Keccak/SHAKE configurations from three research works, preserving weak-target, shifted-round and source-conflict qualifications. The November 30 continuation adds one SHA3-384 and eight exact original-padding Keccak collision configurations from two works, with pinned supplemental metadata and distinct theoretical/observed cost accounting. A second November 30 batch adds eleven source-qualified collision configurations from one 2026 SAT preprint and two separately identified official Keccak challenge submissions, including a nominal five-round preimage. A third November 30 batch adds nineteen source-qualified quantum/MQ/algebraic preimage configurations from three identified 2020–2022 author manuscripts; unresolved padding/applicability claims and native cost models remain explicit.",
   "verification_scope": "Primary-text transcription and targeted model checks, with existing independently checked AES collision witnesses. SHA3 attack searches are not reproduced; no full-paper/forward-literature audit completion is claimed.",
   "records": [

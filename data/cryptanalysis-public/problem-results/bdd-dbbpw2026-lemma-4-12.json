@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "id": "bdd-dbbpw2026-lemma-4-12",
+  "title": "Fixed-Genus Search BDD Worst-to-Average Reduction",
+  "method": "kneser-walk-worst-to-average-reduction",
+  "result_kind": "reduction",
+  "goal": "hardness_reduction",
+  "statement": "Under GRH, one average-case search $\\alpha$-BDD oracle call within the same special genus solves a worst-case search $(\\alpha/p^2)$-BDD instance for $0<\\alpha<1/2$, with expected polynomial non-oracle overhead and success at least $\\beta-\\varepsilon$.",
+  "presentation": {
+    "title": "Fixed-Genus Search BDD Worst-to-Average Reduction",
+    "conditions": [
+      "Fixed module rank $r\\ge2$, cyclotomic CM field, integral Hermitian lattice; GRH.",
+      "Same special genus; $0<\\alpha<1/2$, with input decoding radius $\\alpha/p^2$."
+    ],
+    "guarantee": "For $\\operatorname{dist}(t,\\Lambda)\\le(\\alpha/p^2)\\lambda_1(\\Lambda)$, recover the unique closest vector by returning $w/p$ from the oracle on $(\\Lambda_k,pt)$.",
+    "evidence": [
+      {
+        "source_id": "deboer-bombar-page-vanwoerden2026-special-genera",
+        "locator": "PDF pp. 20-21, Section 4 conventions, Theorem 4.2 and Remark 4.3. PDF p. 23, Definition 4.11, reduction pseudocode and Lemma 4.12. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "bdd",
+    "input_class": "module_lattice",
+    "description": "Average-case search $\\alpha$-BDD oracle on a randomized representative in the same special genus, together with a target satisfying the distance promise. This is search BDD, not distinguishing BDD or CVP.",
+    "parameters": [
+      {
+        "name": "d",
+        "meaning": "Cyclotomic field degree",
+        "domain": "$K=\\mathbb Q(\\zeta_M)$ is a cyclotomic CM field with $[K:\\mathbb Q]=d$.",
+        "value": "d"
+      },
+      {
+        "name": "r",
+        "meaning": "Fixed module rank",
+        "domain": "Fixed integer $r\\ge2$; integral positive-definite Hermitian $\\mathcal O_K$-lattice $\\Lambda$.",
+        "value": "r"
+      },
+      {
+        "name": "n",
+        "meaning": "Underlying integer lattice rank",
+        "domain": "$n=rd$.",
+        "value": "rd"
+      },
+      {
+        "name": "detLambda",
+        "meaning": "Euclidean lattice covolume",
+        "domain": "$\\det_{\\mathbb Q}(\\Lambda)$ for the traced Hermitian norm.",
+        "value": "det_Q(Lambda)"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Statistical-distance tolerance",
+        "domain": "$0<\\varepsilon<1$.",
+        "value": "epsilon"
+      },
+      {
+        "name": "beta",
+        "meaning": "Average-case oracle success",
+        "domain": "$0\\le\\beta\\le1$; the lower bound is positive when $\\beta>\\varepsilon$.",
+        "value": "beta"
+      },
+      {
+        "name": "p",
+        "meaning": "Totally split walk prime",
+        "domain": "$p=\\operatorname{poly}(d)\\det_{\\mathbb Q}(\\Lambda)^{O_r(1)/n}(1/\\varepsilon)^{2/d}$, totally split and coprime to $2\\det_{\\mathbb Q}(\\Lambda)^2$; Algorithm 2 uses auxiliary $Q=1$.",
+        "value": "p"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Oracle decoding radius factor",
+        "domain": "$0<\\alpha<1/2$.",
+        "value": "alpha"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "oracle_assisted",
+    "basis": "conditional",
+    "input_access": "public_lattice_basis",
+    "assumptions": [
+      "GRH, used for expected-efficient totally split prime selection; module rank is fixed, and hidden constants depend on it.",
+      "The same special genus $G(\\Lambda)$ is preserved. Its mass distribution weights each isometry class inversely to $|\\operatorname{Aut}(\\Lambda')|$, not uniformly over classes.",
+      "The average-case oracle receives a representative from the efficiently randomized distribution $\\mathcal D(H(G))$ of Definition 2.15 and Remark 4.3. This is not an arbitrary or q-ary module-lattice distribution."
+    ],
+    "auxiliary_information": [
+      "One average-case search $\\alpha$-BDD solver call with success $\\beta$ on the source-defined promised inputs."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}_r(\\text{input bits},\\log(1/\\varepsilon))$",
+      "unit": "oracle-reduction-steps",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Expected polynomial non-oracle overhead, including prime selection; excludes the runtime of the average-case solver."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No separate memory bound for the complete selected reduction is stated."
+    },
+    "oracle_calls": {
+      "status": "reported",
+      "reported": "1",
+      "unit": "average-case-solver-calls",
+      "log2": 0,
+      "qualifier": "exact",
+      "note": "One oracle call, not an inverse-success amplified count."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "recover-original-unique-closest-vector",
+    "value": null,
+    "expression": "$\\Pr[\\mathrm{success}]\\ge\\beta-\\varepsilon$",
+    "basis": "source_proof",
+    "description": "The average-case oracle succeeds with probability beta; the statistical-distance argument loses at most epsilon. This is a lower bound, not certainty, and is nontrivial only when beta exceeds epsilon.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-01",
+      "scope": "PDF pp. 20-21, Section 4 conventions, Theorem 4.2 and Remark 4.3. PDF p. 23, Definition 4.11, reduction pseudocode and Lemma 4.12. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10."
+    }
+  },
+  "reduction": {
+    "from": {
+      "problem_id": "bdd",
+      "variant": "Worst-case search (α/p²)-BDD",
+      "parameters": "$(\\Lambda,t)$ with $\\operatorname{dist}(t,\\Lambda)\\le(\\alpha/p^2)\\lambda_1(\\Lambda)$."
+    },
+    "to": {
+      "problem_id": "bdd",
+      "variant": "Average-case search α-BDD in the same special genus",
+      "parameters": "Representative distributed as $\\mathcal D(H(G))$; target with decoding radius $\\alpha$."
+    },
+    "oracle_model": "Run the Kneser walk, query the search-BDD oracle on the resulting lattice and scaled target pt, and divide its unique answer by p.",
+    "guarantee": "For $\\operatorname{dist}(t,\\Lambda)\\le(\\alpha/p^2)\\lambda_1(\\Lambda)$, recover the unique closest vector by returning $w/p$ from the oracle on $(\\Lambda_k,pt)$."
+  },
+  "evidence": [
+    {
+      "source_id": "deboer-bombar-page-vanwoerden2026-special-genera",
+      "locator": "PDF pp. 20-21, Section 4 conventions, Theorem 4.2 and Remark 4.3. PDF p. 23, Definition 4.11, reduction pseudocode and Lemma 4.12. Shared hypotheses: Theorem 3.9 and Theorem 4.2, PDF pp. 19–21; Definition 2.10, p. 10.",
+      "fields": [
+        "/statement",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/reduction"
+      ],
+      "interpretation": "Selected ordinary-SVP or search-BDD statement, mapping proof and shared distribution conventions; not a complete-paper audit."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-01",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "An oracle reduction, not a polynomial-time direct solver. The full solver runtime and memory are not supplied.",
+    "The selected rows do not establish SIVP, Hermite-SVP, Hermite-CVP, distinguishing BDD or discrete Gaussian sampling results under the current problem definitions."
+  ],
+  "related_result_ids": [
+    "svp-dbbpw2026-lemma-4-7",
+    "sivp-dbptw2025-theorem-1"
+  ]
+}

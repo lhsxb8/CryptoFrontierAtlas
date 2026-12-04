@@ -6,7 +6,7 @@
   "summary": "Prove that cases (i) and (iii) of the relative-trace construction yield exactly $\\varphi(m)$ pairwise CCZ-inequivalent APN classes.",
   "formal_statement": {
     "format": "markdown-latex",
-    "body": "For every admissible odd $m$, let $\\mathcal F_m$ be the union of the source-admissible APN functions in cases (i) and (iii) of Theorem 2 over $\\mathbb F_{2^{2m}}$. Prove that the quotient of $\\mathcal F_m$ by CCZ equivalence has cardinality exactly $\\varphi(m)$, or determine a counterexample and the resulting class count."
+    "body": "For every positive odd $m$, let $\\mathcal F_m$ be the union of the admissible case-(i) and case-(iii) functions defined above. Prove\n$$\\#\\bigl(\\mathcal F_m/{\\sim_{\\mathrm{CCZ}}}\\bigr)=\\varphi(m),$$\nor give a counterexample and determine its class count."
   },
   "scope": {
     "domain": "CCZ-equivalence classes of the source's relative-trace quadratic APN functions",
@@ -83,5 +83,70 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  "context": {
+    "setup": [
+      {
+        "id": "relative-trace-family",
+        "kind": "construction",
+        "title": "Relative-Trace Construction",
+        "body": "Let $m\\ge1$ be an odd integer, $n=2m$, $q=2^m$, $K=\\mathbb F_{2^n}$, and $K_0=\\mathbb F_q$. The relative trace is $T(z)=z+z^q$. Choose\n$$1\\le i\\le m,\\qquad \\gcd(i,n)=1,$$\na positive integer $s$, $a\\in K\\setminus K_0$, and $b,c\\in K^*$. Define\n$$\\begin{aligned}\nf_{i,s,a,b,c}(x)&=aT(bx^{2^i+1})\\\\\n&\\quad+a^qT(cx^{2^s+1}).\n\\end{aligned}$$\nAn admissible instance must also satisfy its case conditions below. A noncube in $K^*$ is an element outside $\\{u^3:u\\in K^*\\}$. These cases are sufficient APN constructions; the normalized range $i\\le m$ is the comparison convention in Remark 2.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-i",
+        "kind": "definition",
+        "title": "Case (i)",
+        "body": "Use $s=3i$, require $b$ to be a noncube in $K^*$, and impose\n$$\\frac{c}{b^{\\,2^{2i}-2^i+1}}\\in K_0^*.$$\nAll the common parameter and coefficient conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "relative-trace-case-iii",
+        "kind": "definition",
+        "title": "Case (iii)",
+        "body": "Use $s=m+2i$, require $b$ to be a noncube in $K^*$, and impose\n$$cb^{\\,2^i-1}\\in K_0^*.$$\nAll the common parameter and coefficient conditions remain in force.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Theorem 2, p. 7533; Remark 2, pp. 7534–7535"
+          }
+        ]
+      },
+      {
+        "id": "ccz-class-count",
+        "kind": "definition",
+        "title": "The Union and Its Quotient",
+        "body": "For a fixed $m$, let $\\mathcal F_m$ contain every admissible function in cases (i) and (iii), over all normalized indices and all coefficients. Count the equivalence classes in $\\mathcal F_m/{\\sim_{\\mathrm{CCZ}}}$, not the parameter tuples. Euler's totient is\n$$\\varphi(m)=\\#\\{1\\le r\\le m:\\gcd(r,m)=1\\}.$$\nThe proposed exact class count is $\\varphi(m)$. The source presents this count as the consequence sought from its within-case classification and cross-case separation assertions.",
+        "references": [
+          {
+            "label": "Zheng et al., Constructing New APN Functions Through Relative Trace Functions",
+            "url": "https://doi.org/10.1109/TIT.2022.3186899",
+            "edition": "IEEE TIT 68(11), 2022",
+            "locator": "Remark 2, final paragraph, p. 7535"
+          }
+        ]
+      }
+    ],
+    "concept_ids": [
+      "apn",
+      "ccz-equivalence",
+      "relative-trace"
+    ]
   }
 }

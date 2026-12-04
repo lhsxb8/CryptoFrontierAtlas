@@ -4,6 +4,38 @@
   "group_id": "kaleyski-conjecture21",
   "title": "The second identity in Kaleyski's Conjecture 21",
   "summary": "For even-dimensional APN monomials, determine whether the second distinguished DDT sum agrees with the cubic Gold-function benchmark.",
+  "context": {
+    "setup": [
+      {
+        "id": "apn-ddt-all-rows",
+        "kind": "definition",
+        "title": "The Difference Table Includes Its Zero Row",
+        "body": "Let $K=\\mathbb F_{2^n}$ for even $n\\ge4$. For $F:K\\to K$ define\n$$\\begin{aligned}\\operatorname{DDT}_F(a,b)=\\#\\{x\\in K:\\\\F(x+a)+F(x)=b\\}.\\end{aligned}$$\nAPN means every entry with $a\\ne0$ is at most two. The zero row is still defined: its $(0,0)$ entry is $2^n$ and its other entries are zero. A power function is $F_d(x)=x^d$ with $F_d(0)=0$. No permutation assumption is imposed. The sums in the question range over all $y\\in K$, including values causing a zero input difference.",
+        "references": [
+          {
+            "label": "Kaleyski, Conjecture 21",
+            "url": "https://doi.org/10.1007/s12095-019-00366-6",
+            "edition": "Cryptography and Communications; published article, DOI 10.1007/s12095-019-00366-6; inspected primary text",
+            "locator": "Differential-uniformity notation, p. 1167; Conjecture 21, p. 1179"
+          }
+        ]
+      },
+      {
+        "id": "cubic-reference-sum",
+        "kind": "proposition",
+        "title": "The Cubic Reference Value",
+        "body": "For $G(x)=x^3$, put\n$$B_n=\\sum_{y\\in K}\\operatorname{DDT}_G(y,y^3+1).$$\nFor even $n$, the source evaluates this as\n$$B_n=2^n-2-(-1)^{n/2}2^{n/2+1}.$$\nFor example the values at $n=4,6,8$ are $6,78,222$. The retained part of Conjecture 21 asks whether\n$$\\sum_{y\\in K}\\operatorname{DDT}_{F_d}(y+1,F_d(y))=B_n$$\nfor every APN power function in the stated even-dimensional range. The conjecture's other sum is a separate identity; matching it alone does not prove this one.",
+        "references": [
+          {
+            "label": "Kaleyski, Conjecture 21",
+            "url": "https://doi.org/10.1007/s12095-019-00366-6",
+            "edition": "Cryptography and Communications; published article, DOI 10.1007/s12095-019-00366-6; inspected primary text",
+            "locator": "Equation (34), Conjecture 21 and Table 2, p. 1179"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "Let $K=\\mathbb F_{2^n}$ with even $n\\ge4$, let $F_d(x)=x^d$ be APN, and write $\\operatorname{DDT}_F(a,b)=|\\{x\\in K:F(x+a)+F(x)=b\\}|$. Define $S_2(d)=\\sum_{y\\in K}\\operatorname{DDT}_{F_d}(y+1,F_d(y))$ and $B_n=\\sum_{y\\in K}\\operatorname{DDT}_{x^3}(y,y^3+1)$. Determine whether $S_2(d)=B_n$."

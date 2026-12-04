@@ -4,6 +4,44 @@
   "group_id": "ellingsen-felke-riera-stanica-tkachenko-c-differentials",
   "title": "Classification of planar monomials in odd characteristic",
   "summary": "Determine whether the known Dembowski-Ostrom and characteristic-three Coulter-Matthews families exhaust all planar monomials up to graph equivalence.",
+  "context": {
+    "definitions": [
+      {
+        "id": "ordinary-planarity-and-graphs",
+        "kind": "definition",
+        "title": "Planarity Uses Ordinary Additive Derivatives",
+        "body": "Let $K=\\mathbb F_{p^n}$ with odd prime $p$. A map $F:K\\to K$ is planar, or perfect nonlinear, when for every $a\\ne0$ the map\n$$D_aF(x)=F(x+a)-F(x)$$\npermutes $K$. Equivalently, $D_aF(x)=b$ has exactly one solution for every $b\\in K$. This is the ordinary $c=1$ notion, not the paper's more general $c$-nonlinearity.\n\nThe graph is $\\Gamma_F=\\{(x,F(x)):x\\in K\\}$ in the $2n$-dimensional space over $\\mathbb F_p$. Graph (CCZ) equivalence means that an invertible affine map of this ambient space sends one graph onto the other. It is not equality of polynomial coefficients or merely an output rescaling.",
+        "references": [
+          {
+            "label": "Ellingsen et al., c-Differentials, Multiplicative Uniformity, and (Almost) Perfect c-Nonlinearity",
+            "url": "https://doi.org/10.1109/TIT.2020.2971988",
+            "edition": "IEEE Transactions on Information Theory 66(9), September 2020; inspected journal edition",
+            "locator": "Section II, derivative definition, p. 5782; Section IV, planar-function discussion, p. 5785"
+          },
+          {
+            "label": "Fu et al., On the Derivative Imbalance and Ambiguity of Functions",
+            "url": "https://doi.org/10.1109/TIT.2019.2912196",
+            "edition": "IEEE Transactions on Information Theory 65(9), September 2019; inspected journal edition",
+            "locator": "Section II-D, affine graph equivalence for finite groups, p. 5837"
+          }
+        ]
+      },
+      {
+        "id": "planar-family-reading-boundary",
+        "kind": "definition",
+        "title": "Monomials, DO Polynomials, and the Family Boundary",
+        "body": "A Dembowski–Ostrom (DO) polynomial has the form $\\sum_{i,j}a_{ij}x^{p^i+p^j}$. A DO monomial has one such term. The source lists $x^2$ and $x^{p^k+1}$ among planar monomials, with $n/\\gcd(k,n)$ odd in the latter case. It also discusses ternary Coulter–Matthews powers $x^{(3^k+1)/2}$.\n\nThe same list includes a ternary polynomial $x^{10}-ux^6-u^2x^2$, which is generally not a monomial. The printed list and its parameter restrictions therefore cannot by themselves serve as a complete list of graph-equivalence classes for this question. These definitions explain the target families; a complete source-checked family catalogue and the exact classification convention remain to be supplied from the antecedents.",
+        "references": [
+          {
+            "label": "Ellingsen et al., c-Differentials, Multiplicative Uniformity, and (Almost) Perfect c-Nonlinearity",
+            "url": "https://doi.org/10.1109/TIT.2020.2971988",
+            "edition": "IEEE Transactions on Information Theory 66(9), September 2020; inspected journal edition",
+            "locator": "Section IV, Theorem 8 and following conjectural sentence, p. 5785"
+          }
+        ]
+      }
+    ]
+  },
   "formal_statement": {
     "format": "markdown-latex",
     "body": "For every odd prime $p$, positive integer $n$, and exponent $d$, suppose $x\\mapsto x^d$ is perfect nonlinear, equivalently planar, on $\\mathbb F_{p^n}$. Prove that it is graph-equivalent to a known Dembowski-Ostrom planar monomial or, when $p=3$, to a Coulter-Matthews monomial, or exhibit a planar monomial outside these graph-equivalence classes."
