@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present-8r-differential-linear-hde2024",
+  "title": "8-Round PRESENT Differential–Linear Distinguisher, |C|=2^{-6.43}",
+  "display": {
+    "name": "Differential–Linear · |C| = 2^-6.43",
+    "method": "differential_linear"
+  },
+  "result_kind": "distinguisher",
+  "goal": "distinguishing",
+  "target": {
+    "variant_ids": [
+      "present-80",
+      "present-128"
+    ],
+    "rounds": 8,
+    "full_round": false,
+    "round_convention": "hde2024-present-appendix-g-table12",
+    "description": "Appendix G, Table 12: 8 rounds with (r_u,r_m,r_l)=(0,8,0); source diagram endpoints in Figures 29–38. Both key sizes share this round-function claim, not independently verified key-size-specific experiments."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "chosen_plaintext_encryption"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown master key; no related-key oracle.",
+    "key_population": "PRESENT with either standard key size under the stated source model.",
+    "plaintext_model": "Source differential–linear chosen-pair statistic with reported absolute correlation 2^{-6.43}.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Source composition |C|=p*r*q^2; -log2(p)=0, -log2(r)=6.43, -log2(q^2)=0, giving -log2(|C|)=6.43.",
+      "The source models term correlations using round-independence approximations, random-key averaging and, for DDLCT, round-key independence.",
+      "The generalized framework addresses inter-segment dependencies; it does not prove the table estimate for every fixed standard master key."
+    ],
+    "reference_model": "Reduced PRESENT versus a random permutation; correlation is dimensionless and is not finite-budget decision success."
+  },
+  "techniques": [
+    "differential-linear",
+    "generalized-dlct",
+    "single-key-model"
+  ],
+  "resources": {
+    "time": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration time budget in the checked PRESENT passages."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration data budget in the checked PRESENT passages."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration memory budget in the checked PRESENT passages."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration preprocessing budget in the checked PRESENT passages."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "distinguishing-decision-probability",
+    "value": null,
+    "description": "Table 12 reports |C|=2^{-6.43}, not decision success, advantage or a false-positive rate. No exact per-point sample budget is provided; no inverse-squared-correlation budget is instantiated.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-09",
+      "scope": "Targeted primary definition, result table and success/model passages checked. No complete-attack reproduction."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "hde2024-differential-linear-hal-full",
+      "locator": "HAL full version, Appendix G, PDF pp. 64–75 / printed pp. 63–74; Table 12 on PDF p. 65 / printed p. 64; general model on PDF pp. 8–10, 14 and 29; experiment markers in Table 1, PDF p. 6.",
+      "fields": [
+        "/display",
+        "/bound",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations"
+      ],
+      "interpretation": "Targeted PRESENT extraction from this exact source edition; resources, model assumptions and primary success remain separately scoped."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-09",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted source transcription, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "No experimental verification is transferred from the separate 3- and 9-round table markers to this configuration."
+  ],
+  "related_problem_ids": []
+}

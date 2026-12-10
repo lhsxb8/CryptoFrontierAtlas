@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-10",
   "family_ids": [
     "aes",
     "aes-dm",
@@ -7,18 +7,19 @@
     "aes-mp",
     "sha3",
     "shake",
-    "keccak-hash"
+    "keccak-hash",
+    "present"
   ],
   "coverage_kind": "version-locked-primary-source-atlas-in-progress",
   "exhaustive": false,
   "latest_or_best_known_claim": false,
-  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date. The November 29 chronological continuation adds one 2026 DCC publisher paper and four original-padding Keccak preimage configurations, bringing the bounded collection to 21 papers and 139 points. The subsequent November 29 continuation adds three works and 15 configurations (including one disputed MITM cost), bringing the bounded SHA3-related collection to 24 papers and 154 points. The combined 2026 preprint is counted for its new contributions; predecessor attack points are not duplicated. The November 30 extraction adds two works and nine collision configurations, bringing the bounded SHA3-related collection to 26 papers and 163 points. Exact nominal windows and message domains are preserved; author artifacts and the official submission do not increase the paper count. The second November 30 batch adds one research paper and two non-paper challenge sources with thirteen configurations (one eight-point table family and five standalone points), bringing the bounded SHA3-related collection to 27 papers and 176 configurations. The third November 30 batch adds three papers and nineteen preimage configurations (one three-point solver family and sixteen standalone points), bringing the bounded SHA3-related collection to 30 papers and 195 configurations.",
+  "selection": "AES cryptanalytic results separated by instance, goal, setting, attack method and native resource coordinates, including classical and quantum algorithms, fault and side-channel models. New ingestion excludes quantum cipher/oracle implementations, circuit optimizations and implementation-resource estimates; existing logical-circuit records remain historical data. Mixed papers are screened by result. Bounded SHA3 batch: ten conference-associated primary manuscripts (2016–2025) with separate standard SHA3, exact-output-length SHAKE and original-padding Keccak targets. Search/review date2026-11-28 is not a claim of complete discovery through that date. The FSE/ToSC continuation adds ten distinct papers and42configurations, including explicitly separated small-width original-padding targets. All20papers are a bounded collection, not exhaustive coverage through the review date. The November 29 chronological continuation adds one 2026 DCC publisher paper and four original-padding Keccak preimage configurations, bringing the bounded collection to 21 papers and 139 points. The subsequent November 29 continuation adds three works and 15 configurations (including one disputed MITM cost), bringing the bounded SHA3-related collection to 24 papers and 154 points. The combined 2026 preprint is counted for its new contributions; predecessor attack points are not duplicated. The November 30 extraction adds two works and nine collision configurations, bringing the bounded SHA3-related collection to 26 papers and 163 points. Exact nominal windows and message domains are preserved; author artifacts and the official submission do not increase the paper count. The second November 30 batch adds one research paper and two non-paper challenge sources with thirteen configurations (one eight-point table family and five standalone points), bringing the bounded SHA3-related collection to 27 papers and 176 configurations. The third November 30 batch adds three papers and nineteen preimage configurations (one three-point solver family and sixteen standalone points), bringing the bounded SHA3-related collection to 30 papers and 195 configurations. Bounded PRESENT extraction: five works, 23 fixed-round configurations. Both key sizes share 21 configurations; only PRESENT-80 has the two integral-filter points. Known-key, secret-key, supporting bounds and compression targets are not conflated. The PRESENT continuation adds one new work and seven configurations, including two discrete data/time families. PRESENT now has six works and 30 configurations; recent inaccessible manuscripts remain unextracted and no current global-best claim is made.",
   "included_counts": {
-    "known_key_distinguisher": 30,
+    "known_key_distinguisher": 36,
     "structural_property": 83,
-    "secret_key_distinguisher": 51,
-    "single_key_partial_recovery": 64,
-    "other_key_recovery": 60,
+    "secret_key_distinguisher": 66,
+    "single_key_partial_recovery": 66,
+    "other_key_recovery": 66,
     "key_collision": 12,
     "single_key_mitm": 60,
     "compression_collision": 3,
@@ -35,7 +36,7 @@
     "related_key_distinguisher": 1,
     "hash_preimage": 110,
     "hash_collision": 85,
-    "structural_bound": 1
+    "structural_bound": 2
   },
   "not_yet_covered": [
     "Reduced-round impossible-differential, linear and algebraic attacks, and missing foundational/later differential and integral branches",
@@ -55,7 +56,9 @@
     "LJY+26: the complete 477-bit two-round preimage awaits method evidence; no runtime is transferred from its predecessor. Extended-window preimages at starts 93 and 73 require distinct round-function identities, not nominal Keccak-f targets. Raw internal states, partial digests and unexpanded companion/all-window claims are not counted as complete hash attacks.",
     "TSW+26: the theoretical full d=256 SHAKE128 headline 2^121 lacks an explicit matching connector assignment; its prose also places Phase 3 near 2^123–2^125. Retain the source claim for clarification, without treating the d=160 witness as a full 256-bit collision. Fixed-position near-collision tradeoffs are distinct goals, not complete hash collisions.",
     "The allocating-rotational 2022/977 manuscript does not identify a suffix/padding realization sufficiently to select a registered complete hash target. Its cost inventory remains pending; do not borrow 01 from 2022/013.",
-    "The MQ manuscript reports two 78/80-bit near-preimages; these are not complete-preimage records. Generic solver results and LIMY20 Xoodoo zero sums are outside this bounded hash-preimage extraction."
+    "The MQ manuscript reports two 78/80-bit near-preimages; these are not complete-preimage records. Generic solver results and LIMY20 Xoodoo zero sums are outside this bounded hash-preimage extraction.",
+    "PRESENT: this first batch does not establish exhaustive literature coverage or current secret-key best bounds; recent full-text access gaps and predecessor review remain.",
+    "PRESENT linear follow-up: recent primary manuscripts remain access-pending. FN20 has a preserved Set III storage arithmetic discrepancy; the BPW15 multiple-statistic peak memory is unquantified."
   ],
   "review_process": {
     "independence_limit": "These are assistant-assisted source/transcription checks, not independent human peer review or proofs of attack correctness.",

@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present-29r-known-key-bpw2015",
+  "title": "29-Round PRESENT Known-Key Distinguisher",
+  "display": {
+    "name": "Known-Key Truncated Differential",
+    "method": "differential"
+  },
+  "result_kind": "distinguisher",
+  "goal": "distinguishing",
+  "target": {
+    "variant_ids": [
+      "present-80",
+      "present-128"
+    ],
+    "rounds": 29,
+    "full_round": false,
+    "round_convention": "bpw2015-present-table3-keyed-permutation",
+    "description": "29-round PRESENT known-key permutation experiment in Table 3, with 7 rounds of extension and 22 rounds of the truncated-differential statistic. The final public linear layer can be absorbed into the observed output set. Final key addition is not a 32nd round; compression applications are distinct targets."
+  },
+  "setting": {
+    "key_model": "known_key",
+    "oracle_access": [
+      "offline_known_key_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "The complete key is known; no secret-key recovery is claimed.",
+    "key_population": "Both PRESENT-80 and PRESENT-128; the construction is described for any known key, with statistical estimates under the source model.",
+    "plaintext_model": "Approximately 2^56 internally generated known-key messages; the same message pool yields correlated pair statistics, not that many independent oracle queries.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Table 3 capacity C'=2^{-53.55}; primary success is the source conservative estimate at N_S=2^109 pairs, with the expected-pair estimate at N_S=2^111 retained separately.",
+      "The two pair counts are interpretations of the same variable-size generated sample, not independent time/data tradeoff configurations.",
+      "Equation (2) uses a Gaussian approximation and its balanced decision threshold; estimated success includes model and finite-precision assumptions."
+    ],
+    "reference_model": "Known-key structured-permutation distinguisher versus the source ideal permutation model."
+  },
+  "techniques": [
+    "truncated-differential",
+    "known-key",
+    "meet-in-the-middle-extension"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{56} table lookups + 2^{56} encryptions",
+      "log2": null,
+      "unit": "mixed-native-operations",
+      "qualifier": "estimate",
+      "note": "Section 4.3 and Table 3 retain both source terms; no normalization of table lookups to encryptions."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{56}",
+      "log2": 56,
+      "unit": "internally-generated-messages",
+      "qualifier": "estimate",
+      "note": "Expected message count, not secret-key oracle queries. Nominal 2^111 pairs and conservative 2^109 pairs refer to this generated sample."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2 \\cdot 2^{32} \\cdot 6 \\approx 2^{35.58}",
+      "log2": 35.58,
+      "unit": "bytes",
+      "qualifier": "estimate",
+      "note": "Two dominant source tables; 35.58 is the published rounded base-two exponent."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Construction work is included in the reported mixed time; no separate reusable preprocessing budget is quantified."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "known-key-distinguishing-decision-probability",
+    "value": 0.595,
+    "expression": "P_S(2^{109}) \\approx 59.5\\%",
+    "basis": "author_model",
+    "description": "Table 3 conservative Gaussian-model estimate: 59.5%. This is not secret-key recovery success. Printed 100% is rounded, not a proof of certainty.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-09",
+      "scope": "Checked Equation (2), Sections 4.3 and 5.2, Table 3 and the printed table image; numerical statement verified as an author model, not reproduced."
+    },
+    "components": [
+      {
+        "metric": "nominal-expected-pair-distinguishing-estimate",
+        "value": 0.686,
+        "expression": "P_S(2^{111}) \\approx 68.6\\%",
+        "basis": "author_model",
+        "description": "Same distinguishing event evaluated at the nominal expected pair count. This is an alternative sample-size interpretation, not a component to multiply into the conservative primary estimate."
+      }
+    ]
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "bpw2015-present-known-key-proceedings",
+      "locator": "Sections 4.1–4.3, PDF pp. 7–14 / printed pp. 461–468; Section 5.2 and Table 3, PDF pp. 15–16 / printed pp. 469–470.",
+      "fields": [
+        "/display",
+        "/bound",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted PRESENT extraction from this exact source edition; resources, model assumptions and primary success remain separately scoped."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-09",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted source transcription, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "SMALLPRESENT experiments are not full-size PRESENT attack reproduction. Additional multiple-truncated-differential and DM-PRESENT/H-PRESENT results are not included in this bounded extraction."
+  ],
+  "related_problem_ids": []
+}

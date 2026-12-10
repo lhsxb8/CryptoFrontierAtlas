@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present80-12r-integral-filter-blp2026-d60",
+  "title": "12-Round PRESENT-80 Integral Key Filtering, 2^60 Data",
+  "display": {
+    "name": "Integral Key Filtering · 2^60 CP",
+    "method": "integral"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "partial_key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-80"
+    ],
+    "rounds": 12,
+    "full_round": false,
+    "round_convention": "blp2026-present-nine-round-integral-three-round-filter",
+    "description": "Section 5.1 explicitly restricts this application to PRESENT-80: a 9-round integral extended by 3 rounds of partial-decryption filtering. The output is surviving equivalence classes of candidate round-key information, not a complete master key."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "chosen_plaintext_encryption"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown master key; no related-key oracle.",
+    "key_population": "PRESENT-80 only; the source key-filter analysis uses an independent-round-key framework.",
+    "plaintext_model": "Source integral structure of 2^60 chosen plaintexts for the 12-round filtering configuration.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Source ARKST completeness remains conjectural/model-qualified; the sampling argument includes average-case randomness assumptions.",
+      "Related-key subspace trails describe equivalent key guesses in the analysis, not related-key oracle access.",
+      "The 192 round-key coordinates have a reported 150-dimensional admissible subspace, leaving 42 relevant coordinates. These are not 42 recovered independent master-key bits.",
+      "Reported additions account for filtering, excluding acquisition/encryption of the full data set and master-key completion."
+    ],
+    "reference_model": "Filtering of candidate round-key information; comparison with complete master-key recovery is not justified."
+  },
+  "techniques": [
+    "integral",
+    "key-equivalence-classes",
+    "fft-key-filtering",
+    "meet-in-the-middle-technique-for-sums"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{28.3}",
+      "log2": 28.3,
+      "unit": "additions",
+      "qualifier": "estimate",
+      "note": "FFT/key-filtering phase only. Data acquisition, full-data encryption and complete master-key recovery are not included."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{60}",
+      "log2": 60,
+      "unit": "chosen-plaintexts",
+      "qualifier": "estimate",
+      "note": "Source data volume for this filtering point, not a free preprocessing resource."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration memory budget in the checked PRESENT passages."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration preprocessing budget in the checked PRESENT passages."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "unique-partial-key-recovery-probability",
+    "value": null,
+    "description": "Unique partial-key or master-key recovery is not quantified. Deterministic correct-candidate retention does not establish that only one candidate remains.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-09",
+      "scope": "Targeted primary definition, result table and success/model passages checked. No complete-attack reproduction."
+    },
+    "components": [
+      {
+        "metric": "correct-subkey-candidate-retention",
+        "value": 1,
+        "expression": "1",
+        "relation": "=",
+        "basis": "author_statement",
+        "description": "The correct candidate survives the deterministic integral test. This is not uniqueness or complete recovery."
+      }
+    ]
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "beierle-leander-perehuda2026-integral-wrong-key-proceedings",
+      "locator": "Table 1, PDF p. 5 / printed p. 37; Section 5.1, PDF pp. 23–25 / printed pp. 55–57; correct-candidate retention discussion, PDF pp. 2–3 / printed pp. 34–35.",
+      "fields": [
+        "/display",
+        "/bound",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations",
+        "/success/components"
+      ],
+      "interpretation": "Targeted PRESENT extraction from this exact source edition; resources, model assumptions and primary success remain separately scoped."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-09",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted source transcription, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "No PRESENT-128 projection; no PRESENT-specific memory, end-to-end cost or master-key-completion budget established by the checked passages."
+  ],
+  "related_problem_ids": []
+}

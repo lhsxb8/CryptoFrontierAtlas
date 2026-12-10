@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present128-28r-linear-fn2020-d64",
+  "title": "28-Round PRESENT-128 Multiple-Linear Key Recovery, N=2^{64}",
+  "display": {
+    "name": "Multiple Linear · Set III",
+    "method": "linear"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-128"
+    ],
+    "rounds": 28,
+    "full_round": false,
+    "round_convention": "fn2020-present-key-recovery-with-final-whitening",
+    "description": "24 inner rounds with two key-recovery rounds on each side and final key addition. The final whitening is not an additional round; source Table 3 configuration."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "known_plaintext"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown standard master key; standard PRESENT key-schedule relations are exploited, without related-key access.",
+    "key_population": "PRESENT-128 master keys under the source random-key statistical model; no weak-key restriction.",
+    "plaintext_model": "Distinct known plaintext-ciphertext pairs (DKP), without replacement; N=2^64 denotes the full codebook.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Approximation set III: M=448, signal capacity C=2^{-56.98} over 24 inner rounds; these are source model parameters, not success probabilities.",
+      "The 114 information bits k_T determine the required subkey material; remaining candidates are completed by exhaustive master-key search.",
+      "The linear approximations are not statistically independent; the success model nevertheless assumes independence. Reduced 10/12-round tests do not validate this 28-round attack."
+    ],
+    "reference_model": "Source multiple-linear random-key ranking model with conditional exhaustive completion; this is a secret-key recovery analysis, not a known-key distinguisher."
+  },
+  "techniques": [
+    "multiple-linear",
+    "fast-walsh-transform",
+    "key-schedule-dependencies",
+    "pruned-walsh-transform"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{122}",
+      "log2": 122,
+      "unit": "encryptions",
+      "qualifier": "estimate",
+      "note": "Source Table 3 total estimate in 28-round PRESENT-128 encryptions, including candidate completion; not the analysis-phase-only bound. Source operation-to-encryption estimates are retained, not independently calibrated."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{64}",
+      "log2": 64,
+      "unit": "distinct-known-plaintext-ciphertext-pairs",
+      "qualifier": "estimate",
+      "note": "The data and time are one coupled DKP assignment; no interpolation between the reported choices."
+    },
+    "memory": {
+      "status": "conflict",
+      "reported": "18 \\cdot 2^{80} \\simeq 2^{84.6}",
+      "log2": null,
+      "unit": "80-bit-memory-registers",
+      "qualifier": "estimate",
+      "note": "Section 4.3 and Table 3 print exponent 84.6; the literal 18*2^80 expression has exponent approximately 84.17. Preserve both, with no silent numerical correction. The partial-codebook point keeps the same construction storage."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separate reusable preprocessing budget is reported for this concrete configuration; the total source attack estimate is retained."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "correct-key-within-ranked-candidate-budget",
+    "value": 0.95,
+    "expression": "P_S = 1 - F_R(F_W^{-1}(1-2^{-a})) \\approx 0.95",
+    "basis": "author_model",
+    "description": "Table 3 reports 0.95 for the source key-ranking success event defined in Section 2.4. The correct partial key must lie in the retained candidate budget; the cost includes exhaustive completion. This is an author-model estimate, not observed full-round recovery or a guarantee for every master key.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-10",
+      "scope": "Checked Section 2.4 Equation (7), Section 4 statistical assumptions, Figure 3 convention, Table 3 and the partial-codebook paragraph; independent targeted review, no attack reproduction."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "fn2020-present-linear-proceedings",
+      "locator": "Publisher PDF pp. 7, 15–22 / printed pp. 227, 235–242; Section 2.4, Sections 4.1–4.3, Figures 3–4, Table 3 on PDF p. 22 / printed p. 242.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations",
+        "/field_conflicts",
+        "/bound"
+      ],
+      "interpretation": "Source-specific target, paired budgets and success convention transcribed together. Comparison rows attributed to older papers are not new results of this source."
+    }
+  ],
+  "assessment": {
+    "claim_status": "source_conflict",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-10",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted extraction, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "The statistical independence approximation is explicitly acknowledged by the source; small-round validation is not transferred to the reported long-round configurations.",
+    "An unresolved source memory arithmetic discrepancy prevents using a single normalized storage coordinate for dominance claims."
+  ],
+  "related_problem_ids": [],
+  "field_conflicts": [
+    {
+      "field": "/resources/memory",
+      "label": "Source memory arithmetic discrepancy",
+      "description": "The same paragraph gives 18*2^80 and approximately 2^84.6 80-bit registers. Log2(18)+80 is approximately 84.169925, not 84.6; no corrected peak storage is asserted.",
+      "observations": [
+        {
+          "source_id": "fn2020-present-linear-proceedings",
+          "locator": "PDF p. 22 / printed p. 242, Section 4.3 memory paragraph.",
+          "reported": "18 * 2^80 memory registers of 80 bits."
+        },
+        {
+          "source_id": "fn2020-present-linear-proceedings",
+          "locator": "PDF p. 22 / printed p. 242, same paragraph and Table 3.",
+          "reported": "Approximately 2^84.6 memory registers; Table 3 repeats exponent 84.6."
+        }
+      ]
+    }
+  ]
+}

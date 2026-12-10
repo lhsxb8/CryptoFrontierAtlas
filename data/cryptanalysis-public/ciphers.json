@@ -66,5 +66,15 @@
       "legacy Keccak"
     ],
     "description": "Original Keccak hash functions with pad10*1 and no SHA3 domain suffix. These are distinct from standardized SHA3 hashes."
+  },
+  {
+    "id": "present",
+    "name": "PRESENT",
+    "primitive_type": "block_cipher",
+    "aliases": [
+      "PRESENT-80",
+      "PRESENT-128"
+    ],
+    "description": "64-bit lightweight substitution-permutation block cipher with 80- and 128-bit keys. Both instances have 31 rounds followed by a final key addition."
   }
 ]

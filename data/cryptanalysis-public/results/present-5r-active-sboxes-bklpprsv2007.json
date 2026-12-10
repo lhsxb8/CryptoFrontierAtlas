@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present-5r-active-sboxes-bklpprsv2007",
+  "title": "Every Nonzero Five-Round PRESENT Differential Trail Has at Least Ten Active S-Boxes",
+  "display": {
+    "name": "Differential Trail · At Least 10 Active S-Boxes",
+    "method": "wide_trail"
+  },
+  "result_kind": "structural_bound",
+  "goal": "minimum_active_sboxes",
+  "target": {
+    "variant_ids": [
+      "present-80",
+      "present-128"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "present-five-consecutive-sp-rounds",
+    "description": "Any five consecutive standard PRESENT rounds within rounds 1–31; the nonzero differential uses the same fixed round-key sequence in its two executions."
+  },
+  "setting": {
+    "key_model": "fixed_round_keys",
+    "oracle_access": [
+      "none"
+    ],
+    "related_key_count": null,
+    "key_relation": "One arbitrary fixed round-key sequence; not related-key differential trails.",
+    "key_population": "Both standard key schedules, as covered by the key-independent round-function activity bound.",
+    "plaintext_model": "Nonzero individual differential characteristic; no attack data sample.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Nonzero trail and standard PRESENT S-box/permutation.",
+      "Trail activity is not a differential-hull probability bound or a complete-cipher security estimate."
+    ]
+  },
+  "techniques": [
+    "differential-trail",
+    "active-sbox-bound"
+  ],
+  "resources": {
+    "time": {
+      "status": "not_applicable",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "not_applicable",
+      "note": "Structural trail-activity theorem; no attack resource budget."
+    },
+    "data": {
+      "status": "not_applicable",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "not_applicable",
+      "note": "Structural trail-activity theorem; no attack resource budget."
+    },
+    "memory": {
+      "status": "not_applicable",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "not_applicable",
+      "note": "Structural trail-activity theorem; no attack resource budget."
+    },
+    "preprocessing": {
+      "status": "not_applicable",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "not_applicable",
+      "note": "Structural trail-activity theorem; no attack resource budget."
+    }
+  },
+  "success": {
+    "status": "not_applicable",
+    "metric": "none",
+    "value": null,
+    "description": "A universal structural statement, not an attack success probability."
+  },
+  "bound": {
+    "metric": "active_sboxes",
+    "relation": ">=",
+    "value": 10,
+    "quantifier": "Every nonzero differential characteristic through five consecutive standard PRESENT rounds under a fixed shared round-key sequence.",
+    "scope": "Individual differential trails only; not a hull bound, related-key bound or completed attack."
+  },
+  "evidence": [
+    {
+      "source_id": "bklpprsv2007-present-design",
+      "locator": "Section 3 and Appendix II, cipher and key schedules; Section 5.1, PDF pp. 7–8; Appendix III, PDF pp. 16–17, Theorem 1 and proof. Author-hosted 18-page layout, not publisher pagination.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/assessment",
+        "/limitations",
+        "/bound"
+      ],
+      "interpretation": "Targeted PRESENT extraction from this exact source edition; resources, model assumptions and primary success remain separately scoped."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-09",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted source transcription, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "The paper's separate original linear-security headline is not imported without reviewing later corrections."
+  ],
+  "related_problem_ids": []
+}

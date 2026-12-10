@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present-31r-multiple-known-key-bpw2015",
+  "title": "31-Round PRESENT Multiple-Truncated-Differential Known-Key Distinguisher",
+  "display": {
+    "name": "Known-Key Multiple Truncated Differential",
+    "method": "differential"
+  },
+  "result_kind": "distinguisher",
+  "goal": "distinguishing",
+  "target": {
+    "variant_ids": [
+      "present-80",
+      "present-128"
+    ],
+    "rounds": 31,
+    "full_round": true,
+    "round_convention": "bpw2015-present-section52-multiple-keyed-permutation",
+    "description": "Section 5.2 multiple-truncated-differential variant: 7-round extension followed by a 24-round statistic with four output-difference sets. It is not the simple Table 3 configuration and not a DM-PRESENT/H-PRESENT compression target."
+  },
+  "setting": {
+    "key_model": "known_key",
+    "oracle_access": [
+      "offline_known_key_evaluation"
+    ],
+    "related_key_count": null,
+    "key_relation": "The complete key is known; no secret-key recovery is claimed.",
+    "key_population": "Both PRESENT-80 and PRESENT-128; the construction is described for any known key, with statistical estimates under the source model.",
+    "plaintext_model": "Approximately 2^56 internally generated known-key messages; the same message pool yields correlated pair statistics, not that many independent oracle queries.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Four output-difference sets Gamma_5, Gamma_7, Gamma_13 and Gamma_15 are combined; the source uses the approximation p ≈ 4*2^-4*(1+C).",
+      "Source estimate at N_S=2^109 generated pairs is 50.5%; this is a multiple-statistic variant, not the Table 3 simple statistic evaluated at 2^111 pairs.",
+      "The source retains the same mixed total time with separate distribution tables/counters for the four sets. A separate numerical peak memory total for this variant is not provided."
+    ],
+    "reference_model": "Known-key structured-permutation distinguisher versus the source ideal permutation model."
+  },
+  "techniques": [
+    "multiple-truncated-differential",
+    "known-key",
+    "meet-in-the-middle-extension"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{56} table lookups + 2^{56} encryptions",
+      "log2": null,
+      "unit": "mixed-native-operations",
+      "qualifier": "estimate",
+      "note": "Section 5.2 explicitly retains the same total time as the simple distinguisher: both native terms are kept; no conversion of table lookups to encryptions."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{56}",
+      "log2": 56,
+      "unit": "internally-generated-messages",
+      "qualifier": "estimate",
+      "note": "Expected message count, not secret-key oracle queries. Nominal 2^111 pairs and conservative 2^109 pairs refer to this generated sample."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "The common MitM stage uses the original tables, but separate distribution tables/counters are added for four statistics. The checked multiple-variant passage does not give a separate peak-memory total; do not silently copy 2^35.58 bytes from the simple distinguisher."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "Construction work is included in the reported mixed time; no separate reusable preprocessing budget is quantified."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "known-key-distinguishing-decision-probability",
+    "value": 0.505,
+    "expression": "P_S(N_S=2^{109}) \\approx 50.5\\%",
+    "basis": "author_model",
+    "description": "Source Gaussian/statistical model for the four-output-set distinguishing statistic at 2^109 generated pairs. This is not secret-key recovery success, nor the simple distinguisher’s nominal-pair estimate.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-10",
+      "scope": "Checked Section 5.2 multiple-truncated-differential formula and success/time statement together with the common Sections 4.1–4.3 experiment; no attack reproduction."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "bpw2015-present-known-key-proceedings",
+      "locator": "Section 5.2, PDF p. 16 / printed p. 470, Using Multiple Truncated Differentials; Sections 4.1–4.3, PDF pp. 7–14 / printed pp. 461–468 for the common known-key experiment and mixed-cost accounting.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations",
+        "/bound"
+      ],
+      "interpretation": "Supplementary extraction from the already registered PDF. This four-statistic variant is distinct from the five previously ingested simple-statistic points."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-10",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted extraction from an existing source, not a new paper or a full-paper/forward-literature audit.",
+    "The near-random 50.5% figure is a source model prediction, not a practical secret-key break.",
+    "The multiple-statistic memory total is not separately reported; its distribution tables and counters are not assumed free. Compression applications remain separate targets."
+  ],
+  "related_problem_ids": []
+}
