@@ -7084,5 +7084,117 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hgse2024-improved-search-tosc",
+    "title": "Improved Search for Integral, Impossible Differential and Zero-Correlation Attacks: Application to Ascon, ForkSKINNY, SKINNY, MANTIS, PRESENT and QARMAv2",
+    "authors": [
+      "Hosein Hadipour",
+      "Simon Gerhalter",
+      "Sadegh Sadeghi",
+      "Maria Eichlseder"
+    ],
+    "year": 2024,
+    "citation_label": "HGS+24",
+    "publication": {
+      "venue": "ToSC",
+      "year": 2024,
+      "kind": "journal",
+      "url": "https://doi.org/10.46586/tosc.v2024.i1.234-325"
+    },
+    "doi": "10.46586/tosc.v2024.i1.234-325",
+    "eprint": "2023/1701",
+    "inspected_version": "Publisher journal PDF, ToSC 2024(1), pp. 234–325, published 2024-03-01. Targeted abstract, bit-wise model, limitations and PRESENT Appendix L checked; not a complete 92-page audit. The 2023 ePrint date is not the journal publication year.",
+    "url": "https://tosc.iacr.org/index.php/ToSC/article/download/11408/10906",
+    "accessed_on": "2026-12-09",
+    "content_sha256": "c49f8fdc81c5898a446a6a0e7726ce5d63b9a62b2a1dc155399a61b3052ad0c3",
+    "hash_note": "SHA-256 of the acquired original PDF bytes. No claim of byte identity with other editions or slides.",
+    "locators": [
+      "Sections 3.2–3.3, PDF pp. 15–17 / printed pp. 248–250; Appendix L, Figure 49, PDF p. 88 / printed p. 321."
+    ]
+  },
+  {
+    "id": "bpw2015-present-known-key-proceedings",
+    "title": "Known-Key Distinguisher on Full PRESENT",
+    "authors": [
+      "Céline Blondeau",
+      "Thomas Peyrin",
+      "Lei Wang"
+    ],
+    "year": 2015,
+    "citation_label": "BPW15",
+    "publication": {
+      "venue": "CRYPTO",
+      "year": 2015,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-662-47989-6_22"
+    },
+    "doi": "10.1007/978-3-662-47989-6_22",
+    "eprint": "2015/575",
+    "inspected_version": "Original 20-page CRYPTO 2015 proceedings, LNCS 9215, pp. 455–474. Targeted known-key model, cost/success arguments and Table 3 checked. Compression applications and additional multiple-differential configurations are outside this extraction.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-662-47989-6_22.pdf",
+    "accessed_on": "2026-12-09",
+    "content_sha256": "44a483a989b79f0adea1981165fb2eaf959a56a9280f158e9467409ae0443a20",
+    "hash_note": "SHA-256 of the acquired original PDF bytes. No claim of byte identity with other editions or slides.",
+    "locators": [
+      "Sections 4.1–4.3, PDF pp. 7–14 / printed pp. 461–468; Section 5.2 and Table 3, PDF pp. 15–16 / printed pp. 469–470."
+    ]
+  },
+  {
+    "id": "bklpprsv2007-present-design",
+    "title": "PRESENT: An Ultra-Lightweight Block Cipher",
+    "authors": [
+      "A. Bogdanov",
+      "L. R. Knudsen",
+      "G. Leander",
+      "C. Paar",
+      "A. Poschmann",
+      "M. J. B. Robshaw",
+      "Y. Seurin",
+      "C. Vikkelsoe"
+    ],
+    "year": 2007,
+    "citation_label": "BKL+07",
+    "publication": {
+      "venue": "CHES",
+      "year": 2007,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-540-74735-2_31"
+    },
+    "doi": "10.1007/978-3-540-74735-2_31",
+    "inspected_version": "Author-hosted 18-page version identifying CHES 2007, LNCS 4727, pp. 450–466. Targeted specification, both key schedules, differential Theorem 1 and Appendix III proof checked. Publisher page numbers are not inferred from this layout; the original linear-bound headline is not extracted.",
+    "url": "https://crypto.orange-labs.fr/papers/ches2007-450.pdf",
+    "accessed_on": "2026-12-09",
+    "content_sha256": "47a0c397c7e6cdaaa518ce0999e86925ac80c002801421ff7c07163566537d1c",
+    "hash_note": "SHA-256 of the acquired original PDF bytes. No claim of byte identity with other editions or slides.",
+    "locators": [
+      "Section 3 and Appendix II, cipher and key schedules; Section 5.1, PDF pp. 7–8; Appendix III, PDF pp. 16–17, Theorem 1 and proof. Author-hosted 18-page layout, not publisher pagination."
+    ]
+  },
+  {
+    "id": "fn2020-present-linear-proceedings",
+    "title": "Improving Key-Recovery in Linear Attacks: Application to 28-Round PRESENT",
+    "authors": [
+      "Antonio Flórez-Gutiérrez",
+      "María Naya-Plasencia"
+    ],
+    "year": 2020,
+    "citation_label": "FN20",
+    "publication": {
+      "venue": "EUROCRYPT",
+      "year": 2020,
+      "kind": "conference",
+      "url": "https://doi.org/10.1007/978-3-030-45721-1_9"
+    },
+    "inspected_version": "Publisher proceedings PDF, EUROCRYPT 2020 Part I, LNCS 12105, pp. 221–249 (29 PDF pages). Targeted PRESENT construction, costs and success passages checked; not a full-paper or forward-literature audit.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-45721-1_9.pdf",
+    "doi": "10.1007/978-3-030-45721-1_9",
+    "accessed_on": "2026-12-10",
+    "content_sha256": "a9ac711e3f0a049272f31c654e20a4694a33a566ef24c7b1f19c177ebfade13a",
+    "hash_note": "SHA-256 of the inspected original publisher PDF bytes; no paper PDF is distributed with the dataset.",
+    "locators": [
+      "Publisher PDF pp. 7, 15–22 / printed pp. 227, 235–242; Section 2.4, Sections 4.1–4.3, Figures 3–4, Table 3 on PDF p. 22 / printed p. 242.",
+      "PDF p. 22 / printed p. 242: explicit N=2^63.5 PRESENT-128 tradeoff and the conflicting 18*2^80 ≃ 2^84.6 memory expressions."
+    ]
   }
 ]

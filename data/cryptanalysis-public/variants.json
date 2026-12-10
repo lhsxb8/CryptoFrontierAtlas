@@ -556,5 +556,21 @@
       "name": "Keccak[b=1600, r=1440, c=160, d=80]",
       "definition": "Keccak[b=1600, r=1440, c=160, d=80](M)=SPONGE[Keccak-f[1600],pad10*1,1440](M,80)"
     }
+  },
+  {
+    "id": "present-80",
+    "family": "present",
+    "key_bits": 80,
+    "block_bits": 64,
+    "full_rounds": 31,
+    "specification_source": "bklpprsv2007-present-design"
+  },
+  {
+    "id": "present-128",
+    "family": "present",
+    "key_bits": 128,
+    "block_bits": 64,
+    "full_rounds": 31,
+    "specification_source": "bklpprsv2007-present-design"
   }
 ]

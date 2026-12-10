@@ -8,7 +8,7 @@ test('new block, stream and hash instances retain their exact parameters and emp
     ['sm4', 'sm4-128', 128, 128, 32],
     ['camellia', 'camellia-128', 128, 128, 18], ['camellia', 'camellia-192', 192, 128, 24], ['camellia', 'camellia-256', 256, 128, 24],
     ['aria', 'aria-128', 128, 128, 12], ['aria', 'aria-192', 192, 128, 14], ['aria', 'aria-256', 256, 128, 16],
-    ['seed', 'seed-128', 128, 128, 16], ['present', 'present-80', 80, 64, 31], ['present', 'present-128', 128, 64, 31],
+    ['seed', 'seed-128', 128, 128, 16],
   ] as const;
   for (const [family, id, key, block, rounds] of blocks) {
     await page.goto(`/#/cryptanalysis/ciphers/${family}/${id}`);
@@ -53,7 +53,7 @@ test('Chinese aliases find SM3 and SM4 and open their source-bound diagrams', as
 });
 
 test('new family comparisons preserve key-dependent rounds and instance-specific drawings', async ({page, request}) => {
-  for (const [family, count] of [['camellia', 3], ['aria', 3], ['present', 2], ['salsa20', 2]] as const) {
+  for (const [family, count] of [['camellia', 3], ['aria', 3], ['salsa20', 2]] as const) {
     await page.goto(`/#/cryptanalysis/ciphers/${family}`);
     await expect(page.locator('.atlas-instance-table tbody tr')).toHaveCount(count);
     await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target', family);

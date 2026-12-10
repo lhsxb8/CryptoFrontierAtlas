@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "present",
+  "reviewed_on": "2026-12-10",
+  "families": [
+    {
+      "id": "present80-26r-linear-fn2020-family",
+      "title": "26-Round PRESENT-80 Multiple-Linear Data Tradeoffs",
+      "construction": "Same Set I multiple-linear construction on 26-round PRESENT-80. Only the reported data budget N changes; the time includes the associated candidate completion. Costs and success stay bound to each point. No interpolation or whole-domain optimum is claimed.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "log2_N",
+          "meaning": "Base-two logarithm of the available plaintext-ciphertext pair count.",
+          "domain": "Only the explicitly reported choices: 61.1, 60.8."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "present80-26r-linear-fn2020-d61p1",
+          "values": {
+            "log2_N": 61.1
+          }
+        },
+        {
+          "result_id": "present80-26r-linear-fn2020-d60p8",
+          "values": {
+            "log2_N": 60.8
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "fn2020-present-linear-proceedings",
+          "locator": "PDF pp. 18–22 / printed pp. 238–242, Section 4.2 and Table 3."
+        }
+      ]
+    },
+    {
+      "id": "present128-28r-linear-fn2020-family",
+      "title": "28-Round PRESENT-128 Multiple-Linear Data Tradeoffs",
+      "construction": "Same Set III multiple-linear construction on 28-round PRESENT-128. Only the reported data budget N changes; the time includes the associated candidate completion. Costs and success stay bound to each point. No interpolation or whole-domain optimum is claimed.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "log2_N",
+          "meaning": "Base-two logarithm of the available plaintext-ciphertext pair count.",
+          "domain": "Only the explicitly reported choices: 64, 63.5."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "present128-28r-linear-fn2020-d64",
+          "values": {
+            "log2_N": 64
+          }
+        },
+        {
+          "result_id": "present128-28r-linear-fn2020-d63p5",
+          "values": {
+            "log2_N": 63.5
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "fn2020-present-linear-proceedings",
+          "locator": "PDF pp. 20–22 / printed pp. 240–242, Section 4.3, Table 3 and the partial-codebook paragraph."
+        }
+      ]
+    }
+  ],
+  "standalone_result_ids": [
+    "present-10r-differential-linear-hde2024",
+    "present-11r-differential-linear-hde2024",
+    "present-12r-differential-linear-hde2024",
+    "present-13r-differential-linear-hde2024",
+    "present-27r-known-key-bpw2015",
+    "present-28r-known-key-bpw2015",
+    "present-29r-known-key-bpw2015",
+    "present-30r-known-key-bpw2015",
+    "present-31r-known-key-bpw2015",
+    "present-31r-multiple-known-key-bpw2015",
+    "present-3r-differential-linear-hde2024",
+    "present-4r-differential-linear-hde2024",
+    "present-5r-active-sboxes-bklpprsv2007",
+    "present-5r-differential-linear-hde2024",
+    "present-5r-id-cluster-hgse2024",
+    "present-5r-zc-cluster-hgse2024",
+    "present-6r-differential-linear-hde2024",
+    "present-6r-id-cluster-hgse2024",
+    "present-6r-zc-cluster-hgse2024",
+    "present-7r-differential-linear-hde2024",
+    "present-8r-differential-linear-hde2024",
+    "present-9r-differential-linear-hde2024",
+    "present80-12r-integral-filter-blp2026-d60",
+    "present80-12r-integral-filter-blp2026-d63",
+    "present80-27r-linear-fn2020-d63p4",
+    "present80-28r-linear-fn2020-d64"
+  ],
+  "excluded_results": []
+}

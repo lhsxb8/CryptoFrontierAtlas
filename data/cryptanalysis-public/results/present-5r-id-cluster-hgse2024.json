@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present-5r-id-cluster-hgse2024",
+  "title": "5-Round PRESENT Impossible Differential Distinguisher Cluster",
+  "display": {
+    "name": "Impossible Differential Cluster",
+    "method": "differential"
+  },
+  "result_kind": "distinguisher",
+  "goal": "distinguishing",
+  "target": {
+    "variant_ids": [
+      "present-80",
+      "present-128"
+    ],
+    "rounds": 5,
+    "full_round": false,
+    "round_convention": "hgse2024-present-figure49",
+    "description": "Appendix L, Figure 49(a), a cluster of 5-round impossible differential distinguishers. This is one published cluster, not an enumeration of its individual masks/differences."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "chosen_plaintext_encryption"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown master key; no related-key oracle.",
+    "key_population": "PRESENT with either standard key size under the stated source model.",
+    "plaintext_model": "Secret-key reduced-round distinguishing based on the cluster illustrated in the cited Figure 49 panel; no finite sample budget stated.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "reference_model": "Source-defined reduced-round PRESENT cluster versus an ideal random permutation; no finite-budget decision experiment is quantified.",
+    "assumptions": [
+      "Bit-wise deterministic forward/backward propagation in the source constraint model; the source discusses round- and round-key-independence limitations.",
+      "The source says these PRESENT results recover previously known round reach. No new global best-round or complete-recovery claim is made.",
+      "The reported UNSATISFIABLE 7-round model is not a general nonexistence proof for all impossible differentials."
+    ]
+  },
+  "techniques": [
+    "impossible-differential",
+    "bitwise-constraint-model",
+    "distinguisher-cluster"
+  ],
+  "resources": {
+    "time": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration time budget in the checked PRESENT passages."
+    },
+    "data": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration data budget in the checked PRESENT passages."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration memory budget in the checked PRESENT passages."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No per-configuration preprocessing budget in the checked PRESENT passages."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "distinguishing-decision-probability",
+    "value": null,
+    "description": "The zero transition probability defining the illustrated cluster is not an overall distinguishing success probability. No decision threshold, fixed data budget or false-positive rate is reported for these PRESENT clusters.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-09",
+      "scope": "Targeted primary definition, result table and success/model passages checked. No complete-attack reproduction."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "hgse2024-improved-search-tosc",
+      "locator": "Sections 3.2–3.3, PDF pp. 15–17 / printed pp. 248–250; Appendix L, Figure 49, PDF p. 88 / printed p. 321.",
+      "fields": [
+        "/display",
+        "/bound",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations"
+      ],
+      "interpretation": "Targeted PRESENT extraction from this exact source edition; resources, model assumptions and primary success remain separately scoped."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-09",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted source transcription, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "Solver discovery runtime is not attack complexity. No PRESENT key-recovery or integral-attack configuration is inferred from the paper title."
+  ],
+  "related_problem_ids": []
+}

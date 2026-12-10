@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present80-26r-linear-fn2020-d60p8",
+  "title": "26-Round PRESENT-80 Multiple-Linear Key Recovery, N=2^{60.8}",
+  "display": {
+    "name": "Multiple Linear · Set I",
+    "method": "linear"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-80"
+    ],
+    "rounds": 26,
+    "full_round": false,
+    "round_convention": "fn2020-present-key-recovery-with-final-whitening",
+    "description": "22 inner rounds with two key-recovery rounds on each side and final key addition. The final whitening is not an additional round; source Table 3 configuration."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "known_plaintext"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown standard master key; standard PRESENT key-schedule relations are exploited, without related-key access.",
+    "key_population": "PRESENT-80 master keys under the source random-key statistical model; no weak-key restriction.",
+    "plaintext_model": "Known plaintext-ciphertext pairs (KP in Table 3); do not silently impose the distinct-sample model.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Approximation set I: M=128, signal capacity C=2^{-54.11} over 22 inner rounds; these are source model parameters, not success probabilities.",
+      "The 61 information bits k_T determine the required subkey material; remaining candidates are completed by exhaustive master-key search.",
+      "The linear approximations are not statistically independent; the success model nevertheless assumes independence. Reduced 10/12-round tests do not validate this 26-round attack."
+    ],
+    "reference_model": "Source multiple-linear random-key ranking model with conditional exhaustive completion; this is a secret-key recovery analysis, not a known-key distinguisher."
+  },
+  "techniques": [
+    "multiple-linear",
+    "fast-walsh-transform",
+    "key-schedule-dependencies"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{71.8}",
+      "log2": 71.8,
+      "unit": "encryptions",
+      "qualifier": "estimate",
+      "note": "Source Table 3 total estimate in 26-round PRESENT-80 encryptions, including candidate completion; not the analysis-phase-only bound. Source operation-to-encryption estimates are retained, not independently calibrated."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{60.8}",
+      "log2": 60.8,
+      "unit": "known-plaintext-ciphertext-pairs",
+      "qualifier": "estimate",
+      "note": "The data and time are one coupled KP assignment; no interpolation between the reported choices."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{44}",
+      "log2": 44,
+      "unit": "memory-registers",
+      "qualifier": "estimate",
+      "note": "Source table reports memory-register counts, not bytes or encryptions. No word-width conversion is imposed on the tabulated value."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separate reusable preprocessing budget is reported for this concrete configuration; the total source attack estimate is retained."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "correct-key-within-ranked-candidate-budget",
+    "value": 0.95,
+    "expression": "P_S = 1 - F_R(F_W^{-1}(1-2^{-a})) \\approx 0.95",
+    "basis": "author_model",
+    "description": "Table 3 reports 0.95 for the source key-ranking success event defined in Section 2.4. The correct partial key must lie in the retained candidate budget; the cost includes exhaustive completion. This is an author-model estimate, not observed full-round recovery or a guarantee for every master key.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-10",
+      "scope": "Checked Section 2.4 Equation (7), Section 4 statistical assumptions, Figure 3 convention, Table 3 and the partial-codebook paragraph; independent targeted review, no attack reproduction."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "fn2020-present-linear-proceedings",
+      "locator": "Publisher PDF pp. 7, 15–22 / printed pp. 227, 235–242; Section 2.4, Sections 4.1–4.3, Figures 3–4, Table 3 on PDF p. 22 / printed p. 242.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/assessment",
+        "/limitations",
+        "/bound"
+      ],
+      "interpretation": "Source-specific target, paired budgets and success convention transcribed together. Comparison rows attributed to older papers are not new results of this source."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-10",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted extraction, not a full-paper/forward-literature audit or independent attack reproduction.",
+    "The statistical independence approximation is explicitly acknowledged by the source; small-round validation is not transferred to the reported long-round configurations."
+  ],
+  "related_problem_ids": []
+}
