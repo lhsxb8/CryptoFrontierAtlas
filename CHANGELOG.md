@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Decouple standard-search membership checks from coverage-driven ordering; add synthetic desktop/mobile regressions for newly populated families, alphabetical ties and standard/withdrawal priority without changing the directory behavior.
 - Add six PRESENT multiple-linear key-recovery configurations from EUROCRYPT 2020 and a distinct CRYPTO 2015 multiple-truncated-differential known-key configuration. Group paired data/time choices, retain statistical-success scope and a source storage discrepancy, and preserve all earlier records.
 - Add 23 source-checked PRESENT configurations from five papers, preserving 80/128-bit applicability, partial integral filtering, differential–linear correlations, known-key success estimates, impossible/zero-correlation clusters and a differential-trail activity bound. Keep mixed native costs, unknown budgets and limited review scope explicit.
 

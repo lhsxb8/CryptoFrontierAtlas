@@ -1,5 +1,6 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
+import {surfaceResult} from '../helpers/attack-surface-fixtures.mjs';
 
 test.use({locale: 'en-US'});
 const standards = catalog.standardization.standards;
@@ -10,35 +11,70 @@ const rankFor = (id: string) => {
   return statuses.includes('withdrawn') ? 2 : statuses.includes('published') ? 0 : 1;
 };
 
-test('standards precede unverified families and withdrawn targets come last across pagination', async ({page}) => {
-  await page.goto('/#/cryptanalysis?primitive=block_cipher');
-  await expect(page.locator('.atlas-family-card').first()).toBeVisible();
-  const totalPages = Math.ceil(catalog.primitives.filter(primitive => primitive.category === 'block_cipher').length / 24);
-  const ranks: number[] = [];
-  const familyIds: string[] = [];
-  let currentPage = 1;
-  while (true) {
-    const hrefs = await page.locator('.atlas-family-card').evaluateAll(cards => cards.map(card => card.getAttribute('href')!));
-    const ids = hrefs.map(href => href.split('/').at(-1)!);
-    familyIds.push(...ids);
-    ranks.push(...ids.map(rankFor));
-    const next = page.getByRole('button', {name: 'Next', exact: true});
-    if (await next.isDisabled()) break;
-    await next.click();
-    await expect(page.getByRole('navigation', {name: 'Directory Pagination'}).getByRole('status')).toHaveText(`${++currentPage} / ${totalPages}`);
-  }
-  expect(ranks.length).toBe(catalog.primitives.filter(primitive => primitive.category === 'block_cipher').length);
-  expect(ranks).toEqual([...ranks].sort());
-  expect(ranks).toContain(1); expect(ranks).toContain(2);
-  expect(new Set(familyIds.slice(-2))).toEqual(new Set(['des', 'tdea']));
-  const tdea = page.locator('.atlas-family-card[href$="/tdea"]');
-  await expect(tdea.getByRole('img', {name: /^International Standard:/})).toBeVisible();
-  await expect(tdea.getByRole('img', {name: /^Withdrawn Standard:/})).toBeVisible();
-  await expect(tdea).not.toContainText('Withdrawn');
-  await page.goto('/#/asymmetric-cryptanalysis');
-  await expect(page.locator('.atlas-family-group').first()).toHaveAttribute('data-category', 'hard_problem');
-  await expect(page.locator('[data-category="hard_problem"] .atlas-standard-badge')).toHaveCount(0);
-});
+async function syntheticDirectoryCoverage(page: Page, instanceIds: readonly string[]) {
+  const records = instanceIds.map(instanceId => {
+    expect(catalog.instances.some(instance => instance.id === instanceId)).toBe(true);
+    const record = surfaceResult({id: `synthetic-directory-${instanceId}`, source: 'synthetic-directory-source'});
+    record.target.variant_ids = [instanceId];
+    record.target.description = 'Synthetic directory-order fixture; not a cryptanalytic claim.';
+    return record;
+  });
+  // Replace only this browser's read model; never write synthetic claims to the corpus.
+  await page.route(/\/analysis-[a-f0-9]{64}\.json$/, async route => {
+    const data = await (await route.fetch()).json();
+    data.results = records; data.compactResults = []; data.familyCatalogs = []; data.coverage = null;
+    data.sources = [{id: 'synthetic-directory-source', title: 'Synthetic directory-order fixture',
+      authors: ['Synthetic test fixture'], year: 2026, citation_label: 'Syn26'}];
+    data.manifest = {...data.manifest, records: records.map(record => record.id), record_count: records.length, source_count: 1};
+    await route.fulfill({json: data});
+  });
+}
+
+for (const coverage of ['published', 'synthetic nonstandard and withdrawn'] as const) {
+  test(`standards precede unverified families and withdrawn targets come last across pagination (${coverage} coverage)`, async ({page}) => {
+    if (coverage !== 'published') await syntheticDirectoryCoverage(page, ['aradi-128-256', 'des-56', 'tdea-3key']);
+    await page.goto('/#/cryptanalysis?primitive=block_cipher');
+    await expect(page.locator('.atlas-family-card').first()).toBeVisible();
+    const totalPages = Math.ceil(catalog.primitives.filter(primitive => primitive.category === 'block_cipher').length / 24);
+    const ranks: number[] = [];
+    const familyIds: string[] = [];
+    let currentPage = 1;
+    while (true) {
+      const hrefs = await page.locator('.atlas-family-card').evaluateAll(cards => cards.map(card => card.getAttribute('href')!));
+      const ids = hrefs.map(href => href.split('/').at(-1)!);
+      familyIds.push(...ids);
+      ranks.push(...ids.map(rankFor));
+      const next = page.getByRole('button', {name: 'Next', exact: true});
+      if (await next.isDisabled()) break;
+      await next.click();
+      await expect(page.getByRole('navigation', {name: 'Directory Pagination'}).getByRole('status')).toHaveText(`${++currentPage} / ${totalPages}`);
+    }
+    expect(ranks.length).toBe(catalog.primitives.filter(primitive => primitive.category === 'block_cipher').length);
+    expect(ranks).toEqual([...ranks].sort());
+    expect(ranks).toContain(1); expect(ranks).toContain(2);
+    expect(new Set(familyIds.slice(-2))).toEqual(new Set(['des', 'tdea']));
+    const tdea = page.locator('.atlas-family-card[href$="/tdea"]');
+    await expect(tdea.getByRole('img', {name: /^International Standard:/})).toBeVisible();
+    await expect(tdea.getByRole('img', {name: /^Withdrawn Standard:/})).toBeVisible();
+    await expect(tdea).not.toContainText('Withdrawn');
+    await page.goto('/#/asymmetric-cryptanalysis');
+    await expect(page.locator('.atlas-family-group').first()).toHaveAttribute('data-category', 'hard_problem');
+    await expect(page.locator('[data-category="hard_problem"] .atlas-standard-badge')).toHaveCount(0);
+  });
+}
+
+for (const scenario of [
+  {name: 'no coverage', instances: [], names: ['CLEFIA', 'LEA', 'PRESENT']},
+  {name: 'new PRESENT coverage', instances: ['present-80'], names: ['PRESENT', 'CLEFIA', 'LEA']},
+  {name: 'coverage presence, not result volume', instances: ['present-80', 'present-128', 'lea-128'], names: ['LEA', 'PRESENT', 'CLEFIA']},
+  {name: 'all peers covered', instances: ['present-80', 'lea-128', 'clefia-128'], names: ['CLEFIA', 'LEA', 'PRESENT']},
+]) {
+  test(`equally standardized families prioritize analysis coverage with alphabetical ties: ${scenario.name}`, async ({page}) => {
+    await syntheticDirectoryCoverage(page, scenario.instances);
+    await page.goto('/#/cryptanalysis?primitive=block_cipher&q=ISO%2FIEC%2029192-2');
+    await expect(page.locator('.atlas-family-card h3')).toHaveText(scenario.names);
+  });
+}
 
 test('AES shows verifiable badges but its compression constructions and special research variants do not inherit them', async ({page}) => {
   await page.goto('/#/cryptanalysis/ciphers/aes/aes-128');
@@ -79,9 +115,13 @@ test('partial-family badges bind the ISO RFID variants exactly, including 96/96 
   }
 });
 
-test('standards search and national, recommendation and withdrawn icons remain distinct', async ({page}) => {
+test('standards search returns exactly the bound families regardless of coverage-driven order', async ({page}) => {
   await page.goto('/#/cryptanalysis?primitive=block_cipher&q=ISO%2FIEC%2029192-2');
-  await expect(page.locator('.atlas-family-card h3')).toHaveText(['CLEFIA', 'LEA', 'PRESENT']);
+  await expect.poll(async () => (await page.locator('.atlas-family-card h3').allTextContents()).sort())
+    .toEqual(['CLEFIA', 'LEA', 'PRESENT']);
+});
+
+test('national, recommendation and withdrawn icons remain distinct', async ({page}) => {
   await page.goto('/#/cryptanalysis/ciphers/aria/aria-128');
   await expect(page.locator('.atlas-standard-panel [data-standard-kind="national"]')).toBeVisible();
   await expect(page.locator('.atlas-standard-panel [data-standard-kind="international"]')).toHaveCount(0);
