@@ -1,3 +1,4 @@
+import {expandSections} from '../helpers/analysis-browser';
 import {test, expect, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import manifest from '../../data/cryptanalysis-public/manifest.json' with {type:'json'};
@@ -5,6 +6,50 @@ import variants from '../../data/cryptanalysis-public/variants.json' with {type:
 import type {AnalysisResult} from '../../src/features/cryptanalysis/types';
 
 test.use({locale:'en-US'});
+
+test('slice-merging predecessor shows native list costs and the padding conflict',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  const id='keccak-hash-384-2r-preimage-kms2018-slice-merging';
+  await page.goto(`/#/cryptanalysis/results/${id}?variant=keccak-hash-384`);
+  await expect(page.getByRole('heading',{level:1})).toContainText('Keccak-384');
+  await expect(page.locator('main')).toContainText('KMS18');
+  await expect(page.locator('main')).toContainText('list operations');
+  await expect(page.locator('main')).toContainText('list entries');
+  await expect(page.locator('.a-field-conflicts')).toContainText('Final-padding lane differs between diagram and remark');
+  await expect(page.locator('main')).toContainText('not complete-preimage success');
+  const memory=page.locator('.a-resource-card').filter({has:page.getByRole('heading',{level:3,name:'Memory',exact:true})});
+  await expect(memory.locator('.a-resource-note')).toContainText(/this is not[\s\S]*bytes or bits/);
+  await expect(memory.locator('annotation').filter({hasText:'2^{87}'}).first()).toHaveText('2^{87}');
+  await expect(page.locator('[data-model-tag="q1"],[data-model-tag="q2"],[data-model-tag="qram"]')).toHaveCount(0);
+  await noOverflow(page);expect(errors).toEqual([]);
+});
+
+test('original-source nonlinear preimages retain native costs and visible conflicts',async({page})=>{
+  test.setTimeout(90_000);
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [bits,rounds,code,needle] of [
+    [384,2,'nonlinear','Printed gain exponent is inconsistent'],
+    [384,4,'nonlinear','Original and later guessing exponents disagree'],
+    [512,2,'columns134','linear system trials'],
+    [512,3,'basic','first-block generation cost is not separately quantified'],
+  ] as const){
+    await page.goto(`/#/cryptanalysis/results/keccak-hash-${bits}-${rounds}r-preimage-raj2019-${code}?variant=keccak-hash-${bits}`);
+    await expect(page.getByRole('heading',{level:1})).toContainText(`Keccak-${bits}`);
+    await expect(page.locator('main')).toContainText(needle);
+    await noOverflow(page);
+  }
+  await page.goto('/#/cryptanalysis/ciphers/keccak-hash/keccak-hash-512');
+  await expandSections(page);
+  const family=page.locator('[data-family-id="raj2019-keccak512-3r-linearization-choices"]');
+  // Locate through the paginated algebraic section, without assuming a fixed row order.
+  const section=page.locator('.a-result-section[data-section-id="algorithmic-algebraic"]');
+  for(let i=0;i<20&&!await family.count();i++){
+    const next=section.getByRole('button',{name:/^Next .* page$/});
+    if(!await next.count()||!await next.isEnabled())break;
+    await next.click();
+  }
+  await expect(family.first()).toBeVisible();await noOverflow(page);expect(errors).toEqual([]);
+});
 
 test('SAT tradeoffs and official contest results show exact outputs, costs and conflicts',async({page})=>{
   test.setTimeout(90_000);
@@ -20,7 +65,7 @@ test('SAT tradeoffs and official contest results show exact outputs, costs and c
     await noOverflow(page);
   }
   await page.goto('/#/cryptanalysis/ciphers/shake/shake128');
-  await page.getByRole('button',{name:'Expand all',exact:true}).click();
+  await expandSections(page);
   await expect(page.locator('[data-family-id="tsw2026-shake128-6r-d160-connector-tradeoff"]').first()).toBeVisible();
   await noOverflow(page);
 });
@@ -38,7 +83,7 @@ for(const family of ['sha3','shake','keccak-hash'])test(`${family} preserves eve
   for(const variant of variants.filter(v=>v.family===family)){
     await page.goto(`/#/cryptanalysis/ciphers/${family}/${variant.id}`);
     await expect(page.getByRole('heading',{level:1})).toHaveText(variant.name!);
-    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expandSections(page);
     const seen:string[]=[];
     for(const section of await page.locator('.a-result-section').all()){
       for(;;){
@@ -86,12 +131,12 @@ test('quantum and algebraic preimages expose model tags, solver budgets and sour
       await noOverflow(page);
     }
     await page.goto('/#/cryptanalysis/ciphers/sha3/sha3-384');
-    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expandSections(page);
     await expect(page.locator('.a-result-section[data-section-id^="quantum-"] [data-model-tag="qram"]').first()).toBeVisible();
     await expect(page.locator('.a-result-section[data-section-id^="classical-"] [data-model-tag="qram"]')).toHaveCount(0);
     await noOverflow(page);
     await page.goto('/#/cryptanalysis/ciphers/keccak-hash/keccak-hash-b800-r640-c160-d80');
-    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expandSections(page);
     await expect(page.locator('[data-family-id="wwf2021-keccak800-4r-preimage-mq-solvers"]').first()).toBeVisible();
     await noOverflow(page);
   }
@@ -181,7 +226,7 @@ test('details expose exact digest length, public-function tags and source discre
   }
   await page.setViewportSize({width:320,height:740});
   await page.goto('/#/cryptanalysis/ciphers/shake/shake128');
-  await page.getByRole('button',{name:'Expand all',exact:true}).click();
+  await expandSections(page);
   await noOverflow(page);
 });
 
@@ -222,6 +267,6 @@ test('continued extraction exposes challenge scope, native stage costs and new s
   await expect(page.locator('#a-detail-heading')).toBeVisible();
   await noOverflow(page);
   await page.goto('/#/cryptanalysis/ciphers/keccak-hash/keccak-hash-b200-r40-c160-d160');
-  await page.getByRole('button',{name:'Expand all',exact:true}).click();
+  await expandSections(page);
   await noOverflow(page);expect(errors).toEqual([]);
 });

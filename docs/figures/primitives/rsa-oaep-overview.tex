@@ -1,9 +1,15 @@
-\begin{tikzpicture}[node distance=.55cm]
-  \node[phase] (title) {RSAES-OAEP};
-  \node[box,below=of title] (message) {Message $M$, label $L$, random seed};
-  \node[accent,below=of message] (encode) {OAEP encoding\\$\mathrm{EM}=\operatorname{OAEP}(M,L)$};
-  \node[box,below=of encode] (rsa) {Public key $(n,e)$\\$m=\operatorname{OS2IP}(\mathrm{EM})$\\$c=m^e\bmod n$};
-  \node[accent,below=of rsa] (cipher) {Ciphertext $C=\operatorname{I2OSP}(c)$};
-  \draw[wire] (message) -- (encode); \draw[wire] (encode) -- (rsa); \draw[wire] (rsa) -- (cipher);
-  \node[note,below=.5cm of cipher,text width=6cm] {Private exponentiation, then OAEP decoding:\\recover $M$ or reject the encoding.\\Modulus: $\AtlasModulusBits$ bits;\quad hash: $\AtlasHash$.};
+\begin{tikzpicture}
+  \node[phase] at (-2.44,.59) {Random seed}; \node[phase] at (1.89,.59) {Data block};
+  \node (seed) at (-2.44,-.14) {$s$}; \node (db) at (1.89,-.14) {$H(L)\parallel PS\parallel\mathtt{01}\parallel M$};
+  \node[xor] (x) at (1.89,-1.33) {$+$}; \node[xor] (y) at (-2.44,-2.63) {$+$};
+  \node[focus] (f) at (-.28,-1.33) {MGF};
+  \node[focus] (g) at (-.28,-2.63) {MGF};
+  \node[junction] (u) at (-2.44,-1.33) {}; \node[junction] (v) at (1.89,-2.63) {};
+  \draw (seed) -- (u); \draw (x) -- (v);
+  \links{db/x,u/f,f/x,u/y,v/g,g/y}
+  \node[op,minimum width=6.7cm] (em) at (0,-3.75) {$EM=\mathtt{00}\parallel\mathrm{maskedSeed}\parallel\mathrm{maskedDB}$};
+  \foreach \n in {v,y}\draw[wire] (\n) -- (em.north -| \n);
+  \node[port] (c) at (0,-4.92) {$C=\mathrm{I2OSP}(\mathrm{OS2IP}(EM)^e\bmod n)$};
+  \draw[wire] (em) -- (c);
+  \AtlasFoot{c}{7.65cm}{RSAES-OAEP, $\AtlasModulusBits$-bit modulus with $\AtlasHash$. Private exponentiation and OAEP decoding recover $M$ or reject.}
 \end{tikzpicture}

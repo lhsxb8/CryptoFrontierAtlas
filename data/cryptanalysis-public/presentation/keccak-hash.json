@@ -168,6 +168,23 @@
           }
         }
       }
+    },
+    "raj2019-keccak512-3r-linearization-choices": {
+      "display_name": "Nonlinear-Structure Linearization",
+      "parameters": {
+        "linearized_digest_equations": {
+          "short_meaning": "digest equations before padding",
+          "short_domain": "32 / 38"
+        }
+      },
+      "model": {
+        "resources": {
+          "time": {
+            "display_expression": "2^{513-h}",
+            "note": "Linear-system trials, h=32 or 38; unpriced solving and first-block work remain explicit."
+          }
+        }
+      }
     }
   }
 }

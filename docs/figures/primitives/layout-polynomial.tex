@@ -1,0 +1,19 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\PolynomialTag}[3]{%
+\begin{tikzpicture}
+  \node[port] at (0,.76) {#1};
+  \node[add] (a) at (-1.54,-.86) {$+$};
+  \node[focus] (g) at (1.55,-.86) {$\times r$};
+  \node[secret] (r) at (1.55,.04) {Clamp $r$};
+  \node (m) at (-1.54,.04) {$n_i$};
+  \draw[keywire] (r) -- (g); \links{m/a,a/g}
+  \node[junction] (t) at (1.55,-1.93) {};
+  \draw (g) -- (t);
+  \draw[wire] (t) -| node[pos=.25,below,note] {$a_i$ modulo $2^{130}-5$} (a);
+  \node[add] (x) at (1.55,-3.26) {$+$};
+  \node[secret] (pad) at (-1.54,-3.26) {#2};
+  \draw[keywire] (pad) -- (x);
+  \draw[wire] (t) -- node[right,note] {$a_\ell$} (x);
+  \draw[wire] (x) -- ++(0,-.54) node[below] {$T=(a_\ell+s)\bmod 2^{128}$};
+  \legendline{-4.52}{$a_0=0$. Encode each block of at most 16 bytes in little-endian order with an appended 1 bit. #3}
+\end{tikzpicture}}

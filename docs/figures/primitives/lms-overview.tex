@@ -1,8 +1,10 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 8554, Sections 4–5 (LM-OTS and LMS).
-\AtlasFlow{$M, \text{persistent leaf index }q$}
-  {LM-OTS signature with randomizer $C$}
-  {Reconstruct LM-OTS public key\\Hash the leaf and its $\AtlasTreeHeight$-level authentication path}
-  {Compare the recovered root with the LMS public key}
-  {Signature: index, LM-OTS, tree type, path}
-  {Stateful; LM-OTS uses width $w=8$ in these profiles.}
+% layout: merkle
+\MerkleSection
+  {LMS \quad height $\AtlasTreeHeight$}
+  {LM-OTS leaf}
+  {Persistent index $q$}
+  {Randomizer $C$\\LM-OTS signature\\Rebuild LM-OTS key}
+  {Compare rebuilt root with the LMS public key}
+  {Send index, LM-OTS signature, tree type and path. The catalog uses width $w=8$. Tree detail shown.}

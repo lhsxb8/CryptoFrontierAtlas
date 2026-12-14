@@ -1,0 +1,17 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\FeedForward}[6]{%
+\begin{tikzpicture}
+  \node[port] (m) at (0,0) {#1};
+  \node[focus,minimum width=3.6cm] (f) at (0,-2.12) {#2};
+  \node[port] (h) at (-3.42,-2.12) {$h_i$};
+  \node[#3] (x) at (0,-3.8) {$+$};
+  \node[junction] (t) at (-2.77,-2.12) {};
+  \draw (h) -- (t);
+  \links{t/f,m/f,f/x}
+  \draw[wire] (t) |- (x);
+  #4
+  \node[port] (end) at (0,-4.71) {$h_{i+1}$};
+  \draw[wire] (x) -- (end);
+  \node[tag] (final) at (0,-5.43) {#5};
+  \AtlasFoot{final}{7.55cm}{#6}
+\end{tikzpicture}}

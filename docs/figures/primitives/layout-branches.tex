@@ -1,0 +1,24 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\PairNetwork}[7]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.57) {#1};
+  \foreach \offset/\i/\j/\fn in {-2/0/1/{#2},2/2/3/{#3}}{
+    \begin{scope}[shift={(\offset,0)}]
+      \node (a\i) at (-1.45,0) {$X_{\i}$};
+      \node (a\j) at (1.45,0) {$X_{\j}$};
+      \node[junction] (d\i) at (-1.45,-1.56) {};
+      \node[focus] (f\i) at (0,-1.56) {\fn};
+      \node[secret] (k\i) at (0,-.46) {#4};
+      \node[xor] (x\j) at (1.45,-1.56) {$+$};
+      \draw (a\i) -- (d\i);
+      \draw[keywire] (k\i) -- (f\i);
+      \links{d\i/f\i,f\i/x\j,a\j/x\j}
+    \end{scope}
+  }
+  \node[op,minimum width=7.5cm] (swap) at (0,-2.79) {#5};
+  \foreach \name in {d0,x1,d2,x3}
+    \draw[wire] (\name) -- (swap.north -| \name);
+  \node[port,below=.45cm of swap] (end) {#6};
+  \draw[wire] (swap) -- (end);
+  \AtlasFoot{end}{7.65cm}{#7}
+\end{tikzpicture}}

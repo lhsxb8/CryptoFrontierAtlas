@@ -1,0 +1,18 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\CiphertextMac}[5]{%
+\begin{tikzpicture}
+  \node[secret,minimum width=5.6cm] (init) at (0,0) {#1};
+  \node[op] (enc) at (-2.04,-1.53) {#2};
+  \node[focus,minimum width=3cm] (auth) at (2.04,-2.83) {#3};
+  \draw[wire] (init.south -| enc) -- (enc);
+  \draw[wire] (init.south -| auth) -- (auth);
+  \node (a) at (3.2,-1.54) {$A$};
+  \draw[wire] (a) -- (auth.north -| a);
+  \node[junction] (t) at (-2.04,-2.83) {};
+  \draw (enc) -- (t); \draw[wire] (t) -- node[above] {$C$} (auth);
+  \node[op] (fin) at (2.04,-4.48) {#4};
+  \node (c) at (-2.04,-5.54) {$C$};
+  \node (tag) at (2.04,-5.54) {$T$};
+  \links{t/c,auth/fin,fin/tag}
+  \legendline{-5.86}{#5}
+\end{tikzpicture}}

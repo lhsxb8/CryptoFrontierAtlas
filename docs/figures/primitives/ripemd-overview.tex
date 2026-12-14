@@ -1,6 +1,14 @@
 % Original Atlas structure overview. Apache-2.0.
 % Bosselaers, RIPEMD-160 and RIPEMD-128/256/320 specifications and pseudocode.
-\AtlasCompression{Two parallel compression lines\\Variant-specific line recombination\\and feed-forward}
-  {512-bit blocks\\Little-endian message/length encoding}
-  {Little-endian serialization\\$\AtlasOutputBits$-bit digest}
-  {128/160 merge the lines; 256/320 also exchange registers\\between rounds and use a wider chaining value.}
+\begin{tikzpicture}
+  \node (m) at (0,0) {512-bit block $m_i$ and chaining value $h_i$};
+  \node[junction] (t) at (0,-.57) {}; \draw (m) -- (t);
+  \node[op,minimum width=6cm] (g) at (0,-3.12) {Line recombination and feed-forward};
+  \foreach \x/\name in {-2/Left,2/Right}{
+    \node[focus] (f) at (\x,-1.63) {\name\ line};
+    \draw[wire] (t) -| (f); \draw[wire] (f) -- (g.north -| f);
+  }
+  \draw[<->,dashed,draw=atlasAccent] (-1.19,-1.63) -- node[above,stage] {256/320} (1.19,-1.63);
+  \node (o) at (0,-4.13) {$h_{i+1}$}; \draw[wire] (g) -- (o);
+  \AtlasFoot{o}{7.6cm}{RIPEMD-128/160 merge the lines. The wider 256/320 variants exchange registers between rounds. Message, length and $\AtlasOutputBits$-bit digest use little-endian encoding.}
+\end{tikzpicture}

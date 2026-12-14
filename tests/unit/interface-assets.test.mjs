@@ -6,11 +6,16 @@ import test from 'node:test';
 const asset = name => readFileSync(new URL('../../public/fonts/source-serif/' + name, import.meta.url));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('the self-hosted heading font is the unmodified pinned upstream WOFF2', () => {
-  const font = asset('SourceSerif4-Semibold.otf.woff2');
-  assert.equal(font.subarray(0, 4).toString(), 'wOF2');
-  assert.equal(font.length, 112092);
-  assert.equal(digest(font), '7eff2d2fde32c42992e723eb24dcc6dc5b640ef0da97ce373cd38e0604202e30');
+test('both self-hosted heading weights are the pinned upstream WOFF2 files', () => {
+  for (const [weight, bytes, checksum] of [
+    ['Semibold', 112092, '7eff2d2fde32c42992e723eb24dcc6dc5b640ef0da97ce373cd38e0604202e30'],
+    ['Bold', 112824, 'c1c3741a0292062e9694c927cf483fa24d725b4e5a64b5af73f411e2a0a631ce'],
+  ]) {
+    const font = asset(`SourceSerif4-${weight}.otf.woff2`);
+    assert.equal(font.subarray(0, 4).toString(), 'wOF2');
+    assert.equal(font.length, bytes);
+    assert.equal(digest(font), checksum);
+  }
 });
 
 test('the complete upstream font license accompanies the font and distribution notices', () => {

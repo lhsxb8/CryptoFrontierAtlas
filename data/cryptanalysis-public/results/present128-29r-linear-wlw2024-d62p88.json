@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present128-29r-linear-wlw2024-d62p88",
+  "title": "29-Round PRESENT-128 Affine-Pruned Linear Key Recovery",
+  "display": {
+    "name": "Multiple Linear · Affine-Pruned Walsh",
+    "method": "linear"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-128"
+    ],
+    "rounds": 29,
+    "full_round": false,
+    "round_convention": "wlw2024-standard-rounds-with-final-whitening",
+    "description": "Two input-recovery and three output-recovery rounds surround a 24-round linear core, with final whitening; the source attack targets 29 standard rounds, not a 30-round target."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "known_plaintext"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown standard PRESENT master key; no related-key access.",
+    "key_population": "Standard master keys under the source statistical model; no weak-key restriction.",
+    "plaintext_model": "N=2^62.88 distinct known plaintext-ciphertext pairs before the source artificial rejection step; not full-codebook or replacement sampling.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Threshold false-positive parameter alpha_1=2^{-2.26}; success and resource estimates belong to this same data/threshold assignment.",
+      "Multiple-hull independence and mean/variance approximations are source model assumptions. Reported success is not a measured full-size key-recovery frequency.",
+      "WLW24 uses restricted-trail ELP*. BFT26 explains that adding the random-trail background ELP≈ELP*+2^-64 cancels its sampling-model variance correction in these PRESENT instances; the earlier numerical attacks are not invalidated."
+    ]
+  },
+  "techniques": [
+    "multiple-linear",
+    "affine-pruned-walsh-transform",
+    "plaintext-rejection",
+    "key-schedule-dependencies"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "≤2^{126.33}",
+      "log2": 126.33,
+      "unit": "encryptions",
+      "qualifier": "upper_bound",
+      "note": "Source model upper estimate in 29-round encryptions, including final completion. Native accounting: 2^121.39 additions + 2^102.07 multiplications + 2^126.32 encryptions. Source normalization uses 3776 binary operations per encryption, 128 per addition and 2143 per multiplication; these are source prices, not independently measured implementation costs."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{62.88}",
+      "log2": 62.88,
+      "unit": "distinct-known-plaintext-ciphertext-pairs",
+      "qualifier": "estimate",
+      "note": "Coupled source assignment; retain distinct sampling and rejection model."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "2^{97.91}",
+      "log2": 97.91,
+      "unit": "memory-registers",
+      "qualifier": "estimate",
+      "note": "Source storage count for 40 tables; retain native registers without an invented byte width."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified complete reusable preprocessing budget in the checked concrete configuration."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "correct-key-retained-by-linear-threshold",
+    "value": 0.6283,
+    "expression": "P_success ≈ 0.6283",
+    "basis": "author_model",
+    "description": "Source statistical-model estimate at N=2^62.88 and alpha_1=2^{-2.26} for retaining the correct key material before exhaustive completion. SmallPRESENT experiments assess the statistical model and are not full-size attack demonstrations.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-11",
+      "scope": "Checked original Table 1, Sections 3.2 and 4–5, and BFT26 Section 4.2; primary event and quoted value checked without certifying the model."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "wlw2024-present-linear-author",
+      "locator": "PDF/printed pp. 16–20, Section 4; PDF p. 3, Table 1. PDF/printed pp. 13–14, Section 3.2, statistical decision event.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/assessment",
+        "/limitations"
+      ],
+      "interpretation": "The target, coupled budgets, success event and author-model qualifications are retained together from this inspected edition."
+    },
+    {
+      "source_id": "bft2026-punctured-estimates-cic",
+      "locator": "PDF p. 15, final paragraph of Section 4.2; p. 16, PRESENT paragraph in Section 5.",
+      "fields": [
+        "/setting/assumptions",
+        "/success",
+        "/success/review",
+        "/limitations"
+      ],
+      "interpretation": "The later source explicitly says the WLW24 PRESENT attacks are not invalidated after reconciling the restricted-trail ELP and random-background convention. Its changed Serpent probabilities do not apply here."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-11",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted primary-text extraction, not a completed whole-paper/forward-literature audit or an independent attack reproduction.",
+    "The inspected 57-page author manuscript is associated with the 2024 journal paper, not asserted byte-identical to the publisher edition; its mirror revision date is not a new publication year."
+  ],
+  "related_problem_ids": []
+}

@@ -1,7 +1,14 @@
 \begin{tikzpicture}
-  \node[box,minimum width=4.8cm] (in) at (0,0) {$P=(X_0,X_1,X_2,X_3)$\\$\AtlasBlockBits$-bit block};
-  \node[accent,minimum width=4.8cm] (rounds) at (0,-1.8) {$\AtlasRounds$ rounds\\$X_{i+4}=X_i\oplus T(X_{i+1}\oplus X_{i+2}$\\$\oplus X_{i+3}\oplus rk_i)$};
-  \node[box,minimum width=4.8cm] (reverse) at (0,-4) {Reverse four output words\\$C=(X_{35},X_{34},X_{33},X_{32})$};
-  \draw[wire] (in) -- (rounds); \draw[wire] (rounds) -- (reverse);
-  \node[note,text width=5.6cm] at (0,-5.4) {$\AtlasKeyBits$-bit key supplies $rk_0,\ldots,rk_{\AtlasPriorRounds}$.\\$T=L\circ\tau$; each state word has $32$ bits.};
+  \node[phase] at (0,.64) {$\AtlasRounds$ rounds on four 32-bit words};
+  \foreach \i/\labeltext in {0/i,1/{i+1},2/{i+2},3/{i+3}}\node[op] (w\i) at ({(\i-1.5)*1.59},0) {$X_{\labeltext}$};
+  \node[xor] (sum) at (.795,-1.37) {$+$};
+  \node[secret] (k) at (2.6,-2.18) {$rk_i$};
+  \draw[keywire] (k.west) -- (sum.south east);
+  \draw[wire] (w1) |- (sum); \draw[wire] (w3) |- (sum); \draw[wire] (w2) -- (sum);
+  \node[focus] (t) at (-1.31,-2.44) {$T$};
+  \node[xor] (x) at (-2.385,-3.33) {$+$};
+  \draw[wire] (sum.south) -- ++(0,-.46) -| (t.north);
+  \draw[wire] (t) -- (-1.31,-3.01) -- (x.north east); \draw[wire] (w0) -- (x);
+  \node (out) at (.67,-3.33) {$X_{i+4}$}; \draw[wire] (x) -- (out);
+  \legendline{-3.86}{$T=L\circ\tau$. The $\AtlasKeyBits$-bit key supplies $rk_0,\dots,rk_{\AtlasPriorRounds}$.\\Reverse the final words to obtain $C=(X_{35},X_{34},X_{33},X_{32})$.}
 \end{tikzpicture}

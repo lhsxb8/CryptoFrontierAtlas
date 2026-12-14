@@ -5,6 +5,7 @@ import { problems } from '../features/questions/data';
 import { analysisEnabled, ciphers, resultPoints, variants, problemAnalyses } from '../features/cryptanalysis/data';
 import { ProblemResultDetail } from '../features/cryptanalysis/ProblemAnalysis';
 import { problemResultTitle } from '../../lib/cryptanalysis/problem-results.cjs';
+import { followResultLink } from '../features/cryptanalysis/result-navigation';
 import { ResultsPage, ResultDetail, ComparePage } from '../features/cryptanalysis';
 import { PortalPage, CipherDirectory, SourcesPage, CoveragePage, NotFound, PlannedCollection } from './atlas/pages';
 import { PrimitiveDirectory, PrimitivePage } from '../features/primitives/pages';
@@ -37,11 +38,13 @@ const parseRoute = (hash: string) => {
 export default function App() {
   const { text } = useLocale();
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
+  const [entry, setEntry] = useState(0);
   useEffect(() => {
     const sync = () => setRoute(parseRoute(window.location.hash));
+    const restore = () => {setEntry(value => value + 1); sync();};
     window.addEventListener('hashchange', sync);
-    window.addEventListener('popstate', sync);
-    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', sync); };
+    window.addEventListener('popstate', restore);
+    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', restore); };
   }, []);
 
   useEffect(() => {
@@ -60,7 +63,7 @@ export default function App() {
 
   useLayoutEffect(() => {
     // ProblemExplorer preserves the original question-list focus/scroll contract.
-    if (route.page !== 'questions') {
+    if (route.page !== 'questions' && !document.getElementById('a-results-heading')) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
     }
@@ -99,7 +102,7 @@ export default function App() {
         : route.page === 'implementation' ? <PlannedCollection />
       : route.page === 'ciphers' ? <CipherDirectory {...pageProps} />
         : route.page === 'cipher' || route.page === 'instance' ? scientificTarget
-          ? <ResultsPage cipherId={route.cipherId!} variantId={route.variantId} {...pageProps} />
+          ? <ResultsPage key={entry} cipherId={route.cipherId!} variantId={route.variantId} {...pageProps} />
           : <PrimitivePage cipherId={route.cipherId!} variantId={route.variantId} domain={route.domain} />
           : route.page === 'result' ? <ResultDetail id={route.id!} searchParams={route.params} />
             : route.page === 'compare' ? <ComparePage variantId={route.variantId} {...pageProps} />
@@ -128,7 +131,7 @@ export default function App() {
       <HeaderTools />
     </div></header>
     {sectionNavigation.length > 0 && <div className={'atlas-section-bar is-' + section}><nav aria-label={text.collectionNavigation}>{sectionNavigation.map(item => <a key={item.href} href={item.href} className={item.active ? 'is-active' : ''} aria-current={item.active ? 'page' : undefined}>{item.label}</a>)}</nav></div>}
-    <main id="atlas-main" tabIndex={-1} lang={section === 'questions' || scientificTarget || analysisEnabled && ['result', 'compare', 'analysis-sources', 'coverage'].includes(route.page) ? 'en' : undefined}>{content}</main>
+    <main id="atlas-main" onClick={event => followResultLink(event, hash => setRoute(parseRoute(hash)))} tabIndex={-1} lang={section === 'questions' || scientificTarget || analysisEnabled && ['result', 'compare', 'analysis-sources', 'coverage'].includes(route.page) ? 'en' : undefined}>{content}</main>
     <footer className="atlas-footer"><div><strong>CryptoFrontierAtlas</strong><span>v{appVersion}</span></div>{REPOSITORY_URL && <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">{text.repository} <ArrowUpRight size={13} /></a>}</footer>
   </div>;
 }

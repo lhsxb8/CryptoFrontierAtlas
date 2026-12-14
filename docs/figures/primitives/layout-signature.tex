@@ -1,0 +1,17 @@
+% Original Atlas drawing. Apache-2.0.
+% Message representative, signing secret and public verification data are
+% separate inputs. Only the encoded signature crosses the central rule.
+\newcommand{\SignaturePair}[7]{%
+\begin{tikzpicture}
+  \node[phase] at (-2.32,.56) {Sign};
+  \node[phase] at (2.32,.56) {Verify};
+  \draw[rule,dashed] (0,.82) -- (0,-4.56);
+  \node[secret] (key) at (-2.32,-.36) {#1};
+  \node[op] (pk) at (2.32,-.36) {#2};
+  \node[focus] (sign) at (-2.32,-2.1) {#3};
+  \node[op] (check) at (2.32,-2.1) {#4};
+  \draw[keywire] (key) -- (sign); \draw[wire] (pk) -- (check);
+  \draw[trace] (sign.south) -- (-2.32,-3.6) -- node[above,fill=white] {#5} (2.32,-3.6) -- (check.south);
+  \node[tag] (accept) at (0,-4.26) {#6};
+  \AtlasFoot{accept}{8.5cm}{#7}
+\end{tikzpicture}}

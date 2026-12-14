@@ -1,7 +1,16 @@
 % Original Atlas structure overview. Apache-2.0.
 % Grøstl specification, Sections 2–3 (compression, output transformation and permutations).
-\AtlasCompression{$P(h_i\oplus m_i)\oplus Q(m_i)\oplus h_i$}
-  {Padded $\AtlasBlockBits$-bit message block $m_i$}
-  {Output transform\\$\operatorname{trunc}_{\AtlasOutputBits}(P(h_\ell)\oplus h_\ell)$}
-  {Two different AES-like permutations $P,Q$;\\$\AtlasCompressionRounds$ rounds per permutation.}
+\begin{tikzpicture}
+  \node (h) at (-2,0) {$h_i$}; \node (m) at (2,0) {$m_i$};
+  \node[xor] (x) at (-2,-1.12) {$+$};
+  \node[junction] (t) at (2,-1.12) {}; \draw (m) -- (t);
+  \node[junction] (u) at (-2,-.57) {}; \draw (h) -- (u);
+  \node[accent] (p) at (-2,-2.28) {$P$}; \node[accent] (q) at (2,-2.28) {$Q$};
+  \node[xor] (g) at (0,-3.53) {$+$};
+  \links{u/x,t/x,t/q,x/p}
+  \draw[wire] (p) |- (g); \draw[wire] (q) |- (g);
+  \draw[wire,bridge] (u) -- (-3.5,-.57) -- (-3.5,-2.97) -| (g);
+  \node (out) at (0,-4.34) {$h_{i+1}$}; \draw[wire] (g) -- (out);
+  \AtlasFoot{out}{7.52cm}{$\AtlasBlockBits$-bit message block. Both permutations have $\AtlasCompressionRounds$ rounds.\\Output $\operatorname{trunc}_{\AtlasOutputBits}(P(h_\ell)\oplus h_\ell)$.}
+\end{tikzpicture}
 

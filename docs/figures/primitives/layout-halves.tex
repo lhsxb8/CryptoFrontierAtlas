@@ -1,0 +1,23 @@
+% Original Atlas drawing. Apache-2.0.
+% The right branch drives the left in this diagram's (L,R) coordinates.
+\newcommand{\HalfRound}[7]{%
+\begin{tikzpicture}
+  \node[phase] at (0,0) {#1};
+  \node[port] (left) at (-3.12,-.47) {$L_i$};
+  \node[port] (right) at (3.12,-.47) {$R_i$};
+  \node[secret] (k) at (0,-1.01) {#2};
+  \node[focus] (core) at (0,-2.26) {#3};
+  \node[xor] (x) at (-3.12,-2.26) {$+$};
+  \node[junction] (r) at (3.12,-2.26) {};
+  \draw[keywire] (k) -- (core);
+  \draw (right) -- (r);
+  \links{r/core,core/x}
+  #4
+  \node[port] (lo) at (-3.12,-4.35) {$L_{i+1}$};
+  \node[port] (ro) at (3.12,-4.35) {$R_{i+1}$};
+  \draw[wire] (x) -- ++(0,-.67) -- (3.12,-3.92) -- (ro);
+  \draw[wire,bridge] (r) -- (3.12,-3.14) -- (-3.12,-3.92) -- (lo);
+  \node[tag] at (0,-4.36) {#5};
+  \node[port] (last) at (0,-5.11) {#6};
+  \AtlasFoot{last}{7.65cm}{#7}
+\end{tikzpicture}}

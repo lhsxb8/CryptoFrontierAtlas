@@ -1,0 +1,14 @@
+% Original Atlas drawing. Apache-2.0.
+% A state slice and its action in one step, with the round count in the header.
+\newcommand{\Permutation}[7]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.43) {#1};
+  #2
+  \node[op,minimum width=4.58cm] (a) at (1.36,-.61) {#3};
+  \node[focus,minimum width=4.58cm] (b) at (1.36,-1.97) {#4};
+  \node[op,minimum width=4.58cm] (c) at (1.36,-3.33) {#5};
+  \links{a/b,b/c}
+  \draw[rule] (-1.15,-.22) -- (-1.33,-.22) -- (-1.33,-3.73) -- (-1.15,-3.73);
+  \node[tag] (end) at (0,-4.27) {#6};
+  \AtlasFoot{end}{7.7cm}{#7}
+\end{tikzpicture}}

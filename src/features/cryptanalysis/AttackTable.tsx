@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import type { AnalysisResult, AnalysisSource, CipherVariant } from './types';
 import { MathText } from '../../components/MathText';
 import { CitationLabel } from './CitationLabel';
@@ -8,15 +8,14 @@ import { ResourceValue } from './ResourceValue';
 import { SuccessContext, SuccessValue, successConflicts, successPercentage } from './SuccessValue';
 import { ModelDomain, ModelResource, ModelSuccess, ResultTitle, complexityTitle, parameterChoice, parameterSummary } from './ComplexityModels';
 import { ExperimentDefinition } from './TargetSemantics';
-import { goalLabels, humanize, isCostResult, MAX_COMPARISON_RECORDS, primaryCostDimensions, publicationsForResult, publicationLabel, resourceEntries, resourceLabels, resultCitationLabel, resultHref, roundLabel, roundScopeLabel, sourceHref } from './model';
-import type { ResultFamilyView } from './model';
+import { goalLabels, humanize, MAX_COMPARISON_RECORDS, primaryCostDimensions, publicationsForResult, publicationLabel, resourceEntries, resourceLabels, resultCitationLabel, resultHref, roundLabel, roundScopeLabel, sourceHref } from './model';
+import { toggleId, type TableState } from './result-list';
 import { attackName, readerText, recoveryScopeLabel, settingSummary } from './presentation';
 import { Conditions } from './Conditions';
 import { QuantumModelTags } from './QuantumModelTags';
 import { ResearchTags } from './ResearchTags';
-import { attackBlocks, attackRows, type AttackRow } from './attack-rows';
+import type { AttackBlock, AttackRow } from './attack-rows';
 import { useWideCosts } from './use-wide-costs';
-export { attackRows, attackBlocks, type AttackRow } from './attack-rows';
 
 type CostDimension = keyof AnalysisResult['resources'] | 'success';
 const costColumns = ['Time', 'Data', 'Memory', 'Preprocessing', 'Success Probability'];
@@ -75,26 +74,26 @@ function AttackDetails({ row, sources, params }: { row: AttackRow; sources: Anal
   </div>;
 }
 
-export function AttackTable({ views = [], rows: suppliedRows, sources, variant, params, selected, onToggle }: {
-  views?: ResultFamilyView[]; rows?: AttackRow[]; sources: AnalysisSource[]; variant: CipherVariant; params: URLSearchParams;
+export function AttackTable({ blocks, sources, variant, params, selected, onToggle, state, update }: {
+  blocks: AttackBlock[]; sources: AnalysisSource[]; variant: CipherVariant; params: URLSearchParams;
   selected: string[]; onToggle: (id: string) => void;
+  state: TableState; update: (change: Partial<TableState>) => void;
 }) {
-  const [opened, setOpened] = useState<Set<string>>(new Set());
-  const [choices, setChoices] = useState<Record<string, string>>({});
-  const rows = (suppliedRows ?? attackRows(views, params.get('q') || '')).filter(row => isCostResult(row.view.records[0]));
+  const { details, choices } = state;
+  const choose = (row: string, value: string) => update({ choices: { ...choices, [row]: value } });
+  const rows = blocks.flatMap(block => block.rows);
   const { container, wide } = useWideCosts(rows.map(row => row.id).join('|'));
   const widths = [2.5, 16, 4.5, 8, 14, 12, 10, 10, 9, 14];
-  const toggleDetails = (id: string) => setOpened(current => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   return <div ref={container} className="a-attack-table-wrap" role="region" aria-label={`${variant.name || variant.id} results`}>
     <table className="a-attack-table">
       <caption className="sr-only">Attacks. Formulas and complete reported parameter choices, in source-native units.</caption>
       <colgroup>{widths.map((width, index) => <col key={index} style={{ width: `${width}%` }} />)}</colgroup>
       <thead><tr><th scope="col"><span className="sr-only">Compare selection</span></th>{['Paper / Attack', 'Rounds', 'Goal', 'Setting', 'Time', 'Data', 'Memory', 'Preprocessing', 'Success Probability'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
-      <tbody>{attackBlocks(rows).map(block => {
+      <tbody>{blocks.map(block => {
         const { view, id } = block;
         const first = view.records[0], formula = block.rows[0].formula;
         const title = formula ? complexityTitle(view) : first.title;
-        const open = opened.has(id);
+        const open = details.includes(id);
         const publications = publicationsForResult({ evidence: view.records.flatMap(item => item.evidence) }, sources);
         return <Fragment key={id}>{block.rows.map((row, rowIndex) => {
           const record = row.view.records[0];
@@ -103,7 +102,7 @@ export function AttackTable({ views = [], rows: suppliedRows, sources, variant, 
           const selectionId = formula ? row.id : choice;
           const checked = selected.includes(selectionId);
           return <tr key={row.id} className={`a-attack-row${rowIndex ? ' a-attack-continuation' : ''}${checked ? ' a-row-selected' : ''}`} data-attack-block={id} data-record-id={formula ? undefined : record.id} data-record-ids={formula ? undefined : row.view.records.map(item => item.id).join(' ')} data-model-id={formula ? row.id : undefined} data-family-id={view.family?.id}>
-            <td className="a-attack-select"><label className="a-checkbox"><input type="checkbox" aria-label={formula ? `Compare ${title}` : `Compare ${parameterChoice(row.view, row.view.records.find(item => item.id === selectionId)!)} at ${attackName(view)}`} checked={checked} disabled={selected.length >= MAX_COMPARISON_RECORDS && !checked} onChange={() => { setChoices(current => ({ ...current, [row.id]: selectionId })); onToggle(selectionId); }} /></label></td>
+            <td className="a-attack-select"><label className="a-checkbox"><input type="checkbox" aria-label={formula ? `Compare ${title}` : `Compare ${parameterChoice(row.view, row.view.records.find(item => item.id === selectionId)!)} at ${attackName(view)}`} checked={checked} disabled={selected.length >= MAX_COMPARISON_RECORDS && !checked} onChange={() => { choose(row.id, selectionId); onToggle(selectionId); }} /></label></td>
             {rowIndex === 0 && <>
               <td data-label="Paper / Attack" className="a-attack-identity" rowSpan={block.rows.length}>
                 <a className="a-result-title" href={resultHref(first.id, params)} title={title}><CitationLabel label={resultCitationLabel({ evidence: view.records.flatMap(item => item.evidence) }, sources)} /></a>
@@ -112,7 +111,7 @@ export function AttackTable({ views = [], rows: suppliedRows, sources, variant, 
                 <ResearchTags sources={publications.map(p => p.source)} resultIds={view.records.map(r => r.id)} />
                 {view.records.some(item => item.assessment.claim_status === 'source_conflict') && <span className="a-badge a-badge-warning">Source conflict</span>}
                 {view.records.some(item => item.assessment.primary_text !== 'checked') && <span className="a-badge">Review pending</span>}
-                <button className="a-text-button a-attack-detail-toggle" aria-expanded={open} aria-controls={`attack-details-${id}`} onClick={() => toggleDetails(id)}>{open ? 'Hide details' : 'Details'}</button>
+                <button className="a-text-button a-attack-detail-toggle" aria-expanded={open} aria-controls={`attack-details-${id}`} onClick={() => update({ details: toggleId(details, id) })}>{open ? 'Hide details' : 'Details'}</button>
               </td>
               <td data-label="Rounds" className="a-attack-rounds" rowSpan={block.rows.length}><strong><Formula expression={roundLabel(first)} /></strong><span>{roundScopeLabel(first)}</span></td>
               <td data-label="Goal" rowSpan={block.rows.length}><span className="a-attack-goal">{goalLabels[first.goal]}</span>{first.experiment?.output.scope === 'partial' && first.experiment.output.bits && <span className="a-small">{first.experiment.output.bits}-bit output</span>}{recoveryScopeLabel(first) && <span className="a-small">{recoveryScopeLabel(first)}</span>}</td>
@@ -127,7 +126,7 @@ export function AttackTable({ views = [], rows: suppliedRows, sources, variant, 
               </div>
               {!formula && index === 0 && view.family && <>
                 <span className="a-attack-assignment"><Formula expression={block.rows.length === 1 && row.view.records.length === 1 ? parameterChoice(view, record) : parameterSummary(view, row.view.records)} /></span>
-                {row.view.records.length > 1 && <select className="a-attack-choice" aria-label={`Parameters to compare for ${attackName(view)}`} title={parameterChoice(view, row.view.records.find(item => item.id === choice)!)} value={choice} onChange={event => setChoices(current => ({ ...current, [row.id]: event.target.value }))}>
+                {row.view.records.length > 1 && <select className="a-attack-choice" aria-label={`Parameters to compare for ${attackName(view)}`} title={parameterChoice(view, row.view.records.find(item => item.id === choice)!)} value={choice} onChange={event => choose(row.id, event.target.value)}>
                   {row.view.records.map(item => <option value={item.id} key={item.id}>Compare: {parameterSummary(view, [item])}</option>)}
                 </select>}
               </>}

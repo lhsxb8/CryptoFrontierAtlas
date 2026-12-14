@@ -1,6 +1,6 @@
 # SHA3 Analysis Coverage
 
-Extraction date: **November 30, 2026**. This is a bounded collection of thirty
+Extraction date: **December 12, 2026**. This is a bounded collection of thirty-two
 papers from CRYPTO, EUROCRYPT, ASIACRYPT, FSE, ToSC and Designs, Codes and
 Cryptography, together with an SAC author full version and identified ePrint/arXiv works
 (2012–2026), not an
@@ -36,7 +36,9 @@ standalone results cite official challenge submissions, which are not counted as
 | Heim Boissier, Noûs, Rotella, *Algebraic Collision Attacks on Keccak* | ToSC 2021(1) | 12 |
 | Dinur, *Cryptanalytic Applications of the Polynomial Method for Solving Multivariate Equation Systems over GF(2)* | EUROCRYPT 2021 | 5 |
 | Liu, Isobe, Meier, Yang, *Algebraic Attacks on Round-Reduced Keccak/Xoodoo* | ePrint 2020/346, inspected author manuscript | 5 |
+| Rajasree, *Cryptanalysis of Round-Reduced KECCAK using Non-Linear Structures* | ePrint 2019/884, inspected author manuscript | 7 |
 | Li, Sun, *Preimage Attacks on Round-reduced Keccak-224/256 via an Allocating Approach* | EUROCRYPT 2019 | 19 |
+| Kumar, Mittal, Singh, *Cryptanalysis of 2-round KECCAK-384* | ePrint 2018/1191, inspected author manuscript | 1 |
 | Li, Sun, Liao, Wang, *Preimage Attacks on the Round-reduced Keccak with Cross-linear Structures* | ToSC 2017(4) | 6 |
 | Qiao, Song, Liu, Guo, *New Collision Attacks on Round-Reduced Keccak* | EUROCRYPT 2017 | 4 |
 | Song, Liao, Guo, *Non-Full Sbox Linearization: Applications to Collision Attacks on Round-Reduced Keccak* | CRYPTO 2017 | 2 |
@@ -50,14 +52,16 @@ configurations. The November 29 continuations add nineteen configurations from
 four research works. The first November 30 continuation adds nine collision
 configurations from two works. The second adds eleven configurations from one
 paper and two from official challenge submissions. The third adds nineteen
-preimage configurations from three author manuscripts. The cumulative 195
-configurations comprise 40 SHA3, 49 SHAKE and 106 original-padding Keccak results.
-Twelve explicit parameterized families retain 44 points; the other 151 points
-are standalone configurations. All 195 have detailed records and
+preimage configurations from three author manuscripts. The December 11 continuation
+adds seven original-source preimage configurations. The December 12 continuation
+adds the original two-round slice-merging preimage claim. The cumulative 203
+configurations comprise 40 SHA3, 49 SHAKE and 114 original-padding Keccak results.
+Thirteen explicit parameterized families retain 46 points; the other 157 points
+are standalone configurations. All 203 have detailed records and
 reference-only index entries. The source registry in
 `data/cryptanalysis-public/sources.json` carries publication identifiers, primary
 locations and inspected-version hashes; NIST FIPS 202 is an additional definition
-source, not one of the thirty research papers. The Weng et al. article and
+source, not one of the thirty-two research papers. The Weng et al. article and
 its separately fingerprinted supplement count as one work. The combined 2026
 extension counts separately for its new contributions: equating it with both
 predecessors would incorrectly merge two distinct conference works. Repeated
@@ -110,7 +114,7 @@ quantum memory. Classical and quantum results occupy separate sections.
 
 ## Evidence status and open work
 
-Primary success is unquantified for 183 configurations. Ten retain the first
+Primary success is unquantified for 191 configurations. Ten retain the first
 batch's 2025 conditional author-model probability; one additional configuration
 retains the 2026 paper's approximately 80% random-graph extrapolation, explicitly
 distinguished from a proved bound or repeated full-size experiment. One retains
@@ -118,7 +122,7 @@ a pending, disputed 2023 birthday-model claim. Component filter
 probabilities and smaller-width experiments do not fill unknown whole-attack
 success fields.
 
-Thirty-nine records carry explicit field conflicts. In addition to the initial
+Forty-two records carry explicit field conflicts. In addition to the initial
 batch's nine discrepancies, twelve algebraic inner-collision configurations
 retain the 2021 source's birthday-budget normalization issue; the 2022 SHA3-384
 record retains memory, experimental-denominator and padding-indexing discrepancies;
@@ -131,6 +135,9 @@ discrepancy, and a challenge submission has an extra displayed witness byte.
 Six rotational preimage claims retain target/applicability issues; three MQ
 solver choices retain padding, accounting and experimental-denominator conflicts;
 one algebraic result retains a printed base-three/base-two discrepancy.
+Two original-source Rajasree records retain the gain-exponent typo and the
+four-round discrepancy with later accounting. The KMS18 slice-merging claim
+retains a disagreement between its input-state diagram and final-padding remark.
 Author clarification or a corrected edition remains
 the next step where the source is unresolved.
 
@@ -147,9 +154,9 @@ QHD23 characteristic and both primary sources. Rounded 504 versus 504.58 time
 exponents are not treated as a demonstrated additional speedup.
 
 Same-instance, same-goal, same-setting and same-method checks certify no Pareto
-frontier or dominance in this collection: all 195 points retain unresolved comparison
+frontier or dominance in this collection: all 203 points retain unresolved comparison
 status. Missing normalized resources, symbolic models and success qualifications
-remain visible. The method inventory is 85 algebraic, 74 differential, 23
+remain visible. The method inventory is 93 algebraic, 74 differential, 23
 meet-in-the-middle, six quantum-search and seven broadly classified collision-based configurations.
 The latter preserve reported experiments without guessing a finer attack method.
 
@@ -356,3 +363,45 @@ changing their original `linear-system-solves` units or counting them twice.
 All nineteen primary fixed-budget success probabilities remain unquantified.
 Independent targeted reviews checked the consequential conflicts; no full-paper
 audit, attack reproduction or certified frontier improvement was completed.
+
+## December 11 Original-Source Preimage Continuation
+
+Rajasree's ePrint 2019/884 contributes seven original-padding Keccak configurations,
+including two intermediate constructions absent from its summary table:
+
+| Target | Rounds | Source trial counts |
+| --- | ---: | --- |
+| Keccak-512 | 2 | `2^337`, `2^321` — different variable-column layouts |
+| Keccak-384 | 2 | `2^113` — printed intermediate arithmetic is inconsistent |
+| Keccak-384 | 3 | `2^321`, with separate `2^256` first-block work |
+| Keccak-512 | 3 | `2^481`, `2^475` — two linearization choices in one family |
+| Keccak-384 | 4 | `2^371`, with separate `2^128` first-block work; later-source discrepancy |
+
+These exponents count structure/linear-system trials, not normalized hash evaluations.
+LIMY20 Table 1 separately calibrates equation-solving costs for five headline points;
+those views do not create five additional results. In particular, LIMY20 attributes
+`2^375` guessing trials to the four-round Keccak-384 construction, while the inspected
+original states `2^371`. The difference remains an explicit source conflict, not a
+silent correction or a certified improvement over the later work.
+
+The original manuscript uses the fixed zero IV and `pad10*1` without the SHA3 suffix.
+It does not pin an absolute round-constant interval. Its constant-space description
+is preserved without inventing a concrete peak-memory amount. Conditional single-trial
+probabilities remain separate from unquantified fixed-budget whole-preimage success.
+Independent targeted review checked the consequential conflicts; extraction does not
+claim a completed full-paper audit or reproduced attacks.
+
+## December 12 Slice-Merging Predecessor
+
+Kumar, Mittal and Singh's ePrint 2018/1191 contributes one two-round Keccak-384
+preimage claim: `2^89` source-native list work and `2^87` stored partial-solution
+entries. The `2^88` core estimate precedes the author's padding adjustment; it is
+not a second configuration. Neither cost is converted to hash evaluations or bytes.
+
+The target has a fixed zero IV, one padded rate block and a complete 384-bit
+digest. Figure 6 places `c2` in the final rate lane, but the final remark checks
+`c1[63]` for padding. The record retains this discrepancy and the unknown absolute
+round interval. Its conditional padding probability `1/2` is not a quantified
+whole-attack success rate. The intended original Keccak claim is not relabeled
+as a standard SHA3-384 attack. Suggested smaller-width adaptations remain future
+work rather than extracted configurations.

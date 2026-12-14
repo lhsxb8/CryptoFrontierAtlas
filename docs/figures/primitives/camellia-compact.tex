@@ -1,11 +1,14 @@
 \begin{tikzpicture}
-  \node[box,minimum width=4.8cm] (pre) at (0,0) {$P$: $\AtlasBlockBits$ bits\\Input whitening};
-  \node[accent,minimum width=4.8cm] (six) at (0,-1.8) {$6$ Feistel rounds};
-  \node[box,minimum width=4.8cm] (fl) at (0,-3.3) {$\mathrm{FL}$ / $\mathrm{FL}^{-1}$ on the halves};
-  \node[group,fit=(six)(fl)] {};
-  \node[note] at (0,-4.2) {Repeat the group $\AtlasFLGroups$ times};
-  \node[accent,minimum width=4.8cm] (last) at (0,-5.2) {Final $6$ Feistel rounds};
-  \node[box,minimum width=4.8cm] (out) at (0,-6.8) {Output whitening $+$ half swap\\$C$};
-  \draw[wire] (pre) -- (six); \draw[wire] (six) -- (fl); \draw[wire] (fl) -- (last); \draw[wire] (last) -- (out);
-  \node[note,text width=5.5cm] at (0,-8.1) {$\AtlasKeyBits$-bit key; $\AtlasRounds$ Feistel rounds in total.\\The key schedule also supplies FL and whitening keys.};
+  \node[op,minimum width=5.56cm] (p) at (0,0) {Input whitening};
+  \node[focus,minimum width=5.56cm] (a) at (0,-1.27) {Six Feistel rounds};
+  \node[op] (l) at (-1.63,-2.46) {$\mathrm{FL}$}; \node[op] (r) at (1.63,-2.46) {$\mathrm{FL}^{-1}$};
+  \node[focus,minimum width=5.56cm] (b) at (0,-3.99) {Final six Feistel rounds};
+  \node[op,minimum width=5.56cm] (c) at (0,-5.7) {Output whitening and final order};
+  \draw[wire] (p) -- (a);
+  \foreach \v in {l,r}{\draw[wire] (a.south -| \v) -- (\v);\draw[wire] (\v) -- (b.north -| \v);}
+  \draw[wire] (-1.63,-4.31) -- (1.63,-5.38);
+  \draw[wire,bridge] (1.63,-4.31) -- (-1.63,-5.38);
+  \node[group,fit=(a)(l)(r)] (rep) {};
+  \node[stage,fill=white] at (rep.south) {$\times(\AtlasFLGroups)$};
+  \AtlasFoot{c}{6.61cm}{$\AtlasKeyBits$-bit key, $\AtlasBlockBits$-bit block, $\AtlasRounds$ rounds. The key schedule also supplies FL and whitening keys.}
 \end{tikzpicture}

@@ -1,8 +1,10 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 8391, Section 4.2 (XMSSMT), signature generation and verification.
-\AtlasFlow{$M, \text{persistent index }i$}
-  {Bottom-layer WOTS+ signs the message digest}
-  {XMSS authentication path\\Each upper WOTS+ signs the lower tree's root}
-  {Repeat across $\AtlasTreeLayers$ layers\\Compare with the top public root}
-  {Total height: $\AtlasTreeHeight$}
-  {XMSSMT hypertree; each layer has height $h/d$.\\Never reuse a signing index.}
+% layout: merkle
+\MerkleSection
+  {XMSSMT \quad $\AtlasTreeLayers$ layers}
+  {WOTS+}
+  {Total height $\AtlasTreeHeight$}
+  {Each upper WOTS+\\signs the root of\\the tree below}
+  {Compare with the public root of the top tree}
+  {The bottom layer signs the message digest. One section of a height-$h/d$ tree is shown. Persist the index and never reuse it.}

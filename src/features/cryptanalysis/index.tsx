@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { QuantumModelTags } from './QuantumModelTags';
 import { ResearchTags, ResearchEvidence } from './ResearchTags';
 import { quantumModelValue } from './quantum-model';
-import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, ExternalLink, Filter, Layers3, Search, TriangleAlert, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, ExternalLink, Layers3, Search, TriangleAlert, X } from 'lucide-react';
 import { analysisEnabled, ciphers, resultPoints, familyCatalogs, sources, variants, comparability, compareReportedCosts } from './data';
 import type { AnalysisResult, AnalysisSource, CipherVariant } from './types';
 import { problems } from '../questions/data';
@@ -12,9 +12,11 @@ import { StructurePanel } from '../primitives/StructurePanel';
 import {PrimitiveRelations} from '../primitives/PrimitiveRelations';
 import {PrimitiveStandards} from '../primitives/PrimitiveStandards';
 import {standardInstanceOrder} from '../primitives/standards';
-import { primitiveStructures, primitiveCatalog } from '../primitives/data';
-import { structureBinding } from '../primitives/model';
-import { citationLabel, comparisonHref, comparisonSelection, filterResults, goalLabels, humanize, instanceHref, isCostResult, keyModelLabels, methodLabels, MAX_COMPARISON_RECORDS, publicationLabel, resolveInstance, resultCitationLabel, resultFilterKeys, resultHref, resultsForVariant, sourceHref, sourcesForResult, switchInstanceParams, uniqueResults, updateResultFilter, withSelectedResults, withVariantContext } from './model';
+import { primitiveCatalog } from '../primitives/data';
+import { ResultFilters } from './ResultFilters';
+import { resultList } from './result-list';
+import { listQuery, useResultView } from './result-navigation';
+import { citationLabel, comparisonHref, comparisonSelection, filterResults, goalLabels, humanize, instanceHref, isCostResult, keyModelLabels, methodLabels, MAX_COMPARISON_RECORDS, publicationLabel, resolveInstance, resultCitationLabel, resultHref, resultsForVariant, sourceHref, sourcesForResult, switchInstanceParams, uniqueResults, updateResultFilter, withSelectedResults, withVariantContext } from './model';
 import type { ComparisonSelection } from './model';
 import { computationLabels, surfaceLabels, resourceEntries, resourceLabels } from './model';
 import { ResourceValue } from './ResourceValue';
@@ -29,8 +31,8 @@ import { complexityTitle, ModelConditions, ModelDomain, ModelResource, ModelSucc
 import { CitationLabel } from './CitationLabel';
 import { ExperimentDefinition, ExperimentSummary, TheoremValue } from './TargetSemantics';
 import { roundLabel, roundScopeLabel } from './model';
-import { attackSurfaces, clearResultFilters, resultPageParams } from './model';
-import { attackRows, attackBlocks, type AttackRow } from './AttackTable';
+import { attackSurfaces, resultPageParams } from './model';
+import { attackRows, type AttackRow } from './attack-rows';
 import { ResultSections } from './ResultSections';
 import { Conditions } from './Conditions';
 import { readerNotes, recoveryScopeLabel } from './presentation';
@@ -97,16 +99,6 @@ function VerificationDetails({ record }: { record: AnalysisResult }) {
   ]} />;
 }
 
-function SelectFilter({ label, value, onChange, options, any = 'All' }: {
-  label: string; value: string; onChange: (value: string) => void; options: { value: string; label: string }[]; any?: string;
-}) {
-  const unknown = Boolean(value) && !options.some((option) => option.value === value);
-  return <label className="a-filter"><span>{label}</span><select value={value} onChange={(event) => onChange(event.target.value)}>
-    <option value="">{any}</option>{unknown && <option value={value}>{humanize(value)}</option>}
-    {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-  </select></label>;
-}
-
 function SelectionNotice({ selection, name }: { selection: ComparisonSelection; name: string }) {
   const notices = [
     ...(selection.staleContext ? ['The selection belongs to a different instance and has been cleared.'] : []),
@@ -133,63 +125,56 @@ export function ResultsPage({ cipherId, variantId, searchParams, onParamsChange 
   if (!family) return <section className="a-page a-empty"><h1 tabIndex={-1}>Cipher Not Found</h1><a className="a-button" href="#/cryptanalysis">Cipher Directory</a></section>;
   const instance = resolveInstance(cipherId, variantId, ciphers, variants);
   if (!instance) return variantId !== undefined ? <InvalidInstance /> : <section className="a-page a-empty"><h1 tabIndex={-1}>{family.name}</h1><p>No instances are catalogued for this cipher yet.</p><a className="a-button" href="#/cryptanalysis">All Ciphers</a></section>;
-  const { cipher, variant } = instance;
-  const applicable = resultsForVariant(browseResults, variant.id);
+  return <InstanceResults key={instance.variant.id} instance={instance} searchParams={searchParams} onParamsChange={onParamsChange} />;
+}
+
+function InstanceResults({instance: {cipher, variant}, searchParams, onParamsChange}: SearchProps & {
+  instance: NonNullable<ReturnType<typeof resolveInstance>>;
+}) {
+  const {locale} = useLocale();
+  const zh = locale === 'zh';
+  const applicable = useMemo(() => resultsForVariant(browseResults, variant.id), [variant.id]);
   const listParams = resultPageParams(searchParams);
-  const filtered = filterResults(applicable, variant.id, listParams, sources, familyCatalogs);
+  const query = listQuery(listParams);
+  const list = useMemo(() => {
+    const params = new URLSearchParams(query);
+    const filtered = filterResults(applicable, variant.id, params, sources, familyCatalogs);
+    return resultList(resultFamilyViews(filtered, familyCatalogs), params.get('q') ?? '', sources);
+  }, [applicable, query, variant.id]);
+  const {state, update} = useResultView(variant.id, query, list.sections);
   const selection = comparisonSelection(searchParams, registryResults, variant.id, familyCatalogs);
   const selected = selection.ids;
-  const contextParams = withVariantContext(withSelectedResults(listParams, selected), variant.id);
+  const filterParams = withSelectedResults(listParams, selected);
+  filterParams.delete('variant');
   // Legacy ?view=points is accepted, but has no separate presentation.
-  contextParams.delete('view');
-  contextParams.delete('compare');
-  const comparisonParams = new URLSearchParams(contextParams);
-  const views = resultFamilyViews(filtered, familyCatalogs);
-  const rowCount = attackBlocks(attackRows(views, searchParams.get('q') || '')).length;
-  const activeFilterCount = resultFilterKeys.filter((key) => Boolean(listParams.get(key))).length;
-  const changeFilter = (key: string, value: string, replace = false) => onParamsChange(updateResultFilter(contextParams, key, value), replace);
+  filterParams.delete('view');
+  filterParams.delete('compare');
+  const contextParams = withVariantContext(filterParams, variant.id);
   const toggleSelected = (id: string) => {
     if (!selected.includes(id) && selected.length >= MAX_COMPARISON_RECORDS) return;
-    onParamsChange(withSelectedResults(contextParams, selected.includes(id) ? selected.filter((entry) => entry !== id) : [...selected, id]), true);
+    onParamsChange(withSelectedResults(filterParams, selected.includes(id) ? selected.filter((entry) => entry !== id) : [...selected, id]), true);
   };
-  const reset = () => onParamsChange(clearResultFilters(contextParams));
-  const rounds = [...new Set(applicable.flatMap((record) => record.target.rounds === null ? [] : [record.target.rounds]))].sort((a, b) => a - b);
-  const methods = [...new Set(applicable.map((record) => record.display.method))].sort();
-  const techniques = [...new Set(applicable.flatMap((record) => record.techniques))].sort();
-  const oracles = [...new Set(applicable.flatMap((record) => record.setting.oracle_access))].sort();
-  const select = (key: string, label: string, options: { value: string; label: string }[], any?: string) => <SelectFilter label={label} value={searchParams.get(key) || ''} onChange={(value) => changeFilter(key, value)} options={options} any={any} />;
-  return <section className="a-page" aria-labelledby="a-results-heading">
-    <div className="a-breadcrumbs"><a href="#/cryptanalysis">Primitive Directory</a>{variant.compression && <><span>/</span><a href="#/cryptanalysis?primitive=hash_function">Hash</a></>}<span>/</span><span>{cipher.name}</span><span>/</span><span>{variantName(variant)}</span></div>
-    <header className="a-page-heading"><div><h1 id="a-results-heading" tabIndex={-1}>{variantName(variant)}</h1>{variant.compression && <span className="atlas-construction-kind">Compression Function</span>}{!structureBinding(primitiveStructures, cipher.id, variant.id) && <p>{variantParameters(variant)}</p>}</div></header>
-    <PrimitiveStandards familyId={cipher.id} instanceId={variant.id} />
+  return <section className="a-page a-instance-results" aria-labelledby="a-results-heading">
+    <div className="a-breadcrumbs"><a href="#/cryptanalysis" lang={locale}>{zh ? '原语与构造目录' : 'Primitive Directory'}</a>{variant.compression && <><span>/</span><a href="#/cryptanalysis?primitive=hash_function">Hash</a></>}<span>/</span><span>{cipher.name}</span><span>/</span><span>{variantName(variant)}</span></div>
+    <header className="a-page-heading"><div><h1 id="a-results-heading" tabIndex={-1}>{variantName(variant)}</h1>{variant.compression && <span className="atlas-construction-kind">Compression Function</span>}<PrimitiveStandards familyId={cipher.id} instanceId={variant.id} /></div>
+      <p lang={locale}>{variantParameters(variant, locale)}</p></header>
     <PrimitiveRelations familyId={cipher.id} instanceId={variant.id} />
     <InstanceNavigation variants={standardInstanceOrder(primitiveCatalog, variants.filter(entry => entry.family === cipher.id))} activeId={variant.id}
       href={entry => instanceHref(cipher.id, entry.id, entry.id === variant.id ? contextParams : switchInstanceParams(contextParams))} />
-    <StructurePanel key={`structure:${variant.id}`} familyId={cipher.id} instanceId={variant.id} resultsId="a-analysis-results" />
-    <div className="a-results-intro" id="a-analysis-results" tabIndex={-1}><h2>Analysis Results</h2><div className="a-result-actions">
-      <a className="a-text-link" href={`#/cryptanalysis/coverage?variant=${variant.id}`}>Coverage &amp; Audit</a>
-      <a className="a-text-link" id="a-compare-results" aria-label="Compare Results" href={comparisonHref(variant.id, selected, comparisonParams)}><Columns3 size={15} aria-hidden="true" />Compare</a>
+    <StructurePanel panel={{collapsed: state.collapsed, structureView: state.structureView, update}} familyId={cipher.id} instanceId={variant.id} resultsId="a-analysis-results" />
+    <div className="a-results-intro" id="a-analysis-results" tabIndex={-1}><h2 lang={locale}>{zh ? '分析结果' : 'Analysis Results'}{query && <span> · {variantName(variant)}</span>}</h2><div className="a-result-actions" lang={locale}>
+      <a className="a-text-link" href={`#/cryptanalysis/coverage?variant=${variant.id}`}>{zh ? '覆盖与审计' : 'Coverage & Audit'}</a>
+      <a className="a-text-link" id="a-compare-results" aria-label={zh ? '比较结果' : 'Compare Results'} href={comparisonHref(variant.id, selected, contextParams)}><Columns3 size={15} aria-hidden="true" />{zh ? '比较' : 'Compare'}</a>
     </div></div>
     <SelectionNotice selection={selection} name={variantName(variant)} />
-    <div className="a-search-row"><label className="a-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search analysis results</span><input type="search" value={searchParams.get('q') || ''} placeholder={`Search within ${variantName(variant)}…`} onChange={(event) => changeFilter('q', event.target.value, true)} /></label><SelectFilter label="Sort" value={searchParams.get('sort') || 'rounds-desc'} onChange={(value) => changeFilter('sort', value)} options={[{ value: 'rounds-desc', label: 'Rounds · method · year' }, { value: 'source-year-desc', label: 'Source year' }, { value: 'reviewed-desc', label: 'Latest review' }, { value: 'title', label: 'Title' }]} /></div>
-    <div className="a-filters" aria-label="Analysis filters">
-      {select('rounds', 'Rounds', rounds.map((round) => ({ value: String(round), label: `${round} rounds` })), 'Any round count')}
-      {select('goal', 'Goal', Object.entries(goalLabels).map(([value, label]) => ({ value, label })), 'All goals')}
-      {select('key_model', 'Key model', Object.entries(keyModelLabels).map(([value, label]) => ({ value, label })), 'All key models')}
-      {select('method', 'Attack method', methods.map((value) => ({ value, label: methodLabels[value] })), 'All methods')}
-    </div>
-    <details className="a-more-filters" open={Boolean(searchParams.get('scope') || searchParams.get('computation') || searchParams.get('technique') || searchParams.get('oracle') || searchParams.get('assessment')) || undefined}><summary><Filter size={14} aria-hidden="true" /> More Filters</summary><div className="a-filters a-secondary-filters">
-      {select('scope', 'Round scope', [{ value: 'full', label: 'Full round' }, { value: 'reduced', label: 'Reduced round' }, { value: 'variable', label: 'Variable round' }], 'All round scopes')}
-      {select('computation', 'Computation', Object.entries(computationLabels).map(([value, label]) => ({ value, label })), 'All computation models')}
-      {select('technique', 'Specific technique', techniques.map((value) => ({ value, label: humanize(value) })), 'All techniques')}
-      {select('oracle', 'Oracle access', oracles.map((value) => ({ value, label: humanize(value) })), 'All access models')}
-      {select('assessment', 'Evidence', [{ value: 'author_reported', label: 'Author reported' }, { value: 'source_conflict', label: 'Source conflict' }, { value: 'witness_checked', label: 'Collision witness checked only' }, { value: 'not_reproduced', label: 'Reproduction not attempted' }], 'All evidence states')}
-    </div></details>
-    <div className="a-list-toolbar"><span role="status">{countLabel(rowCount, 'result')}{activeFilterCount ? ` · ${countLabel(activeFilterCount, 'active filter')}` : ''}</span>{activeFilterCount > 0 && <button className="a-text-button" onClick={reset}>Clear filters <X size={13} aria-hidden="true" /></button>}</div>
-    {views.length > 0 ? <ResultSections key={variant.id} views={views} sources={sources} variant={variant} params={contextParams} selected={selected} onToggle={toggleSelected}
+    <ResultFilters name={variantName(variant)} records={applicable} params={filterParams} open={state.filtersOpen}
+      moreOpen={state.moreOpen} update={update} onChange={onParamsChange} />
+    <ResultSections list={list} locale={locale} state={state} update={update} sources={sources} variant={variant}
+      params={contextParams} selected={selected} onToggle={toggleSelected}
       renderStructural={record => record.result_kind === 'structural_bound' ? <BoundValue record={record} /> : <PropertyValue record={record} />} />
-      : <div className="a-empty a-compact-empty"><Search size={24} aria-hidden="true" /><h2>{applicable.length ? 'No Matching Results' : 'No Catalogued Results'}</h2>{activeFilterCount > 0 && <button className="a-button" onClick={reset}>Clear filters</button>}</div>}
-    {selected.length > 0 && <div className="a-selection-bar a-selection-active" aria-label="Comparison selection"><Columns3 size={18} aria-hidden="true" /><div><strong role="status">{selected.length}/{MAX_COMPARISON_RECORDS} selected</strong></div><button className="a-text-button" onClick={() => {document.getElementById('a-compare-results')?.focus(); onParamsChange(withSelectedResults(contextParams, []), true);}}>Clear</button>{selected.length >= 2 ? <a className="a-button" href={comparisonHref(variant.id, selected, comparisonParams)}>Compare <ArrowRight size={15} aria-hidden="true" /></a> : <span className="a-button a-button-disabled" aria-disabled="true">Select one more</span>}</div>}
+    {!list.configurations && <div className="a-empty a-compact-empty" lang={locale}><Search size={24} aria-hidden="true" />
+      <h2>{applicable.length ? (zh ? '无匹配结果' : 'No Matching Results') : (zh ? '尚无收录结果' : 'No Catalogued Results')}</h2></div>}
+    {selected.length > 0 && <div className="a-selection-bar a-selection-active" aria-label="Comparison selection"><Columns3 size={18} aria-hidden="true" /><div><strong role="status">{selected.length}/{MAX_COMPARISON_RECORDS} selected</strong></div><button className="a-text-button" onClick={() => {document.getElementById('a-compare-results')?.focus(); onParamsChange(withSelectedResults(filterParams, []), true);}}>Clear</button>{selected.length >= 2 ? <a className="a-button" href={comparisonHref(variant.id, selected, contextParams)}>Compare <ArrowRight size={15} aria-hidden="true" /></a> : <span className="a-button a-button-disabled" aria-disabled="true">Select one more</span>}</div>}
     {selected.length > 0 && <div className="a-selected-chips">{selected.map((id) => {
       const title = complexityTitle(comparisonView(id, registryResults, familyCatalogs)!);
       return <button key={id} onClick={() => toggleSelected(id)} aria-label={`Remove ${title} from comparison`}><span><ResultTitle title={title} recordId={id} /></span><X size={13} aria-hidden="true" /></button>;

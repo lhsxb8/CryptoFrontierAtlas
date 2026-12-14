@@ -1,0 +1,14 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\PadMac}[6]{%
+\begin{tikzpicture}
+  \node[secret] (key) at (0,0) {#1};
+  \node[focus] (h) at (-2.14,-2.01) {#2};
+  \node[op] (mask) at (2.14,-2.01) {#3};
+  \draw[keywire] (key.south) -- ++(0,-.38) -| (h);
+  \draw[keywire] (key.south) -- ++(0,-.38) -| (mask);
+  \node[xor] (x) at (0,-3.44) {$+$};
+  \draw[wire] (h) |- (x); \draw[wire] (mask) |- (x);
+  \node[port] (t) at (0,-4.37) {#4};
+  \draw[wire] (x) -- (t);
+  \AtlasFoot{t}{7.68cm}{#5\\#6}
+\end{tikzpicture}}

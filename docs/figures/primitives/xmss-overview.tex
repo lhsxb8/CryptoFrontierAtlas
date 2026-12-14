@@ -1,8 +1,10 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 8391, Sections 3–4 (WOTS+, L-tree and XMSS), Algorithms 12–14.
-\AtlasFlow{$M, \text{persistent leaf index }i$}
-  {Randomized message hash\\WOTS+ signature at unused leaf $i$}
-  {WOTS+ public key $\to$ L-tree leaf\\Authentication path of height $\AtlasTreeHeight$}
-  {Reconstruct and compare the Merkle root}
-  {Signature: index, randomizer, WOTS+, path}
-  {Stateful: advance and persist the index; never reuse a leaf.}
+% layout: merkle
+\MerkleSection
+  {XMSS \quad height $\AtlasTreeHeight$}
+  {L-tree leaf}
+  {Unused index $i$}
+  {Randomized digest\\WOTS+ signature\\Rebuild WOTS+ key}
+  {Compare rebuilt root with the public root}
+  {Send index, randomizer, WOTS+ signature and path. Advance and persist the leaf index. Tree detail shown.}

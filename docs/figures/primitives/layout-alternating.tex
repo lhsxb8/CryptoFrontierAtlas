@@ -1,0 +1,23 @@
+% Original Atlas drawing. Apache-2.0.
+% Two halves updated in sequence. The second step sees the updated first half.
+\newcommand{\Alternating}[8]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.58) {#1};
+  \node[port] (l) at (-3,0) {$A$};
+  \node[port] (r) at (3,0) {$B$};
+  \node[secret] (k) at (0,-.22) {#2};
+  \node[focus] (f) at (0,-1.57) {#3};
+  \node[focus] (g) at (0,-3.17) {#4};
+  \node[#5] (x) at (-3,-1.57) {$+$};
+  \node[#5] (y) at (3,-3.17) {$+$};
+  \node[junction] (t) at (3,-1.57) {};
+  \node[junction] (u) at (-3,-3.17) {};
+  \node (a) at (-3,-4.36) {$A'$}; \node (b) at (3,-4.36) {$B'$};
+  \draw (r) -- (t); \draw (x) -- (u);
+  \links{l/x,t/f,f/x,u/g,g/y,t/y,u/a,y/b}
+  \draw[keywire] (k) -- (f);
+  \node[tag,text=atlasKey] (aux) at (0,-4.32) {#6};
+  \draw[keywire] (aux) -- (g);
+  \node[port] (out) at (0,-5) {#7};
+  \AtlasFoot{out}{7.65cm}{#8}
+\end{tikzpicture}}

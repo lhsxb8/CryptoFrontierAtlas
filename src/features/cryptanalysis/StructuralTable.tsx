@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { AnalysisResult, AnalysisSource, CipherVariant } from './types';
 import { MathText } from '../../components/MathText';
-import { SettingValue, type AttackRow } from './AttackTable';
+import { SettingValue } from './AttackTable';
+import type { AttackRow } from './attack-rows';
 import { CitationLabel } from './CitationLabel';
 import { Formula } from './Formula';
 import { kindLabels, methodLabel, publicationsForResult, publicationLabel, resultCitationLabel, resultHref, roundLabel, roundScopeLabel, sourceHref } from './model';

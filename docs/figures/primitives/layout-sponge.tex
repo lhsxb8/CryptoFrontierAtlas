@@ -1,0 +1,27 @@
+% Original Atlas drawing. Apache-2.0.
+% One representative absorb step and the first two squeeze positions.
+\newcommand{\RatePath}[7]{%
+\begin{tikzpicture}
+  \node[port] at (0,0) {#1};
+  \node[stage] at (-1.86,-.93) {Absorb};
+  \node[stage] at (1.81,-.93) {Squeeze};
+  \draw[rule,dashed] (.16,-.76) -- (.16,-3.95);
+  \node[port] (r) at (-3.71,-2.38) {$r$};
+  \node[port] (c) at (-3.71,-3.42) {$c$};
+  \node[xor] (x) at (-2.59,-2.38) {$+$};
+  \node (m) at (-2.59,-1.56) {$m_i$};
+  \node[focus,minimum height=1.79cm] (f) at (-1.23,-2.9) {$#2$};
+  \node[focus,minimum height=1.79cm] (g) at (2.08,-2.9) {$#2$};
+  \links{r/x,m/x}
+  \foreach \n in {x,c}{
+    \draw[wire] (\n) -- (f.west |- \n);
+    \draw[wire] (f.east |- \n) -- (g.west |- \n);
+  }
+  \draw (g.east |- c) -- (3.39,-3.42);
+  \draw[wire] (g.east |- x) -- (3.39,-2.38) -- (3.39,-1.82) node[above] {$Z_1$};
+  \node[junction] at (.91,-2.38) {};
+  \draw[wire] (.91,-2.38) -- (.91,-1.82) node[above] {$Z_0$};
+  \node[tag] at (0,-4.23) {Rate $\AtlasRate$\quad Capacity $\AtlasCapacity$\quad #3};
+  \node[port] (out) at (0,-5.03) {#4\\#5};
+  \AtlasFoot{out}{7.7cm}{#6\\#7}
+\end{tikzpicture}}

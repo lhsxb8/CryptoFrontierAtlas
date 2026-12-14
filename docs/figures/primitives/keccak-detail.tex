@@ -1,15 +1,41 @@
 \begin{tikzpicture}
-  \foreach \x/\name/\label in {0/theta/\theta,2.8/rho/\rho,5.6/pi/\pi,8.4/chi/\chi,11.2/iota/\iota} {
-    \node[accent,minimum width=1.6cm] (\name) at (\x,1.5) {$\label$};
+  % Illustrative lane coordinates. Each square is one 64-bit lane.
+  \foreach \idx/\op/\label in {0/\theta/{Column parity},1/\rho/{Lane rotation},2/\pi/{Lane relocation},3/\chi/{Nonlinearity},4/\iota/{Round constant}}{
+    \begin{scope}[shift={(3.2*\idx,2)}]
+      \node[phase] at (0,1.23) {\large$\op$};
+      \node[note] at (0,-1.31) {\label};
+      \fill[atlasPaper] (-.85,-.85) rectangle (.85,.85);
+      \ifnum\idx=0
+        \fill[atlasGold] (-.51,-.85) rectangle (-.17,.85);
+        \fill[atlasGold] (.17,-.85) rectangle (.51,.85);
+        \fill[atlasAccent] (-.17,-.85) rectangle (.17,.85);
+      \else\ifnum\idx=3
+        \fill[atlasGold] (-.17,-.17) rectangle (.51,.17);
+        \fill[atlasAccent] (-.51,-.17) rectangle (-.17,.17);
+      \else\ifnum\idx=4
+        \fill[atlasAccent] (-.85,-.85) rectangle (-.51,-.51);
+      \else
+        \fill[atlasAccent] (-.51,-.85) rectangle (-.17,-.51);
+      \fi\fi\fi
+      \foreach \k in {-2.5,-1.5,...,2.5}{
+        \draw[rule] (.34*\k,-.85) -- ++(0,1.7);
+        \draw[rule] (-.85,.34*\k) -- ++(1.7,0);
+      }
+      \draw (-.85,-.85) rectangle (.85,.85);
+      \ifnum\idx=1
+        \draw[wire,draw=atlasAccent] (-.34,-.68) .. controls (-.95,-.09) and (.18,-.09) .. (-.12,-.66);
+      \fi
+      \ifnum\idx=2
+        \fill[atlasGold] (-.84,-.16) rectangle (-.52,.16);
+        \draw[wire,draw=atlasAccent] (-.34,-.56) to[bend right=26] (-.68,0);
+      \fi
+    \end{scope}
   }
-  \draw[wire] (theta) -- (rho); \draw[wire] (rho) -- (pi);
-  \draw[wire] (pi) -- (chi); \draw[wire] (chi) -- (iota);
-  \node[note] at (0,.65) {Column parity}; \node[note] at (2.8,.65) {Lane rotation};
-  \node[note] at (5.6,.65) {Lane relocation}; \node[note] at (8.4,.65) {Nonlinearity};
-  \node[note] at (11.2,.65) {Round constant};
+  \foreach \x in {0,3.2,6.4,9.6} \draw[wire] (\x+.85,2) -- ++(1.5,0);
+  \draw[rule] (-.85,.21) -- (13.65,.21);
   \node[anchor=west] at (-.7,-.3) {$\theta:\ C_x=\bigoplus_y A[x,y],\quad D_x=C_{x-1}\oplus(C_{x+1}\rotl1),\quad A[x,y]\gets A[x,y]\oplus D_x$};
   \node[anchor=west] at (-.7,-1.15) {$\rho,\pi:\ B[y,2x+3y]=A[x,y]\rotl r[x,y]$};
   \node[anchor=west] at (-.7,-2) {$\chi:\ A[x,y]=B[x,y]\oplus\bigl(\neg B[x+1,y]\mathbin{\land}B[x+2,y]\bigr)$};
   \node[anchor=west] at (-.7,-2.85) {$\iota:\ A[0,0]\gets A[0,0]\oplus\mathrm{RC}[i_r]$};
-  \node[note] at (5.6,-3.65) {Coordinates modulo $5$\quad Lanes contain $64$ bits\quad Rotation offsets and constants follow FIPS 202.};
+  \node[note] at (6.4,-3.65) {Origin at lower left; coordinates modulo $5$\quad Lanes contain $64$ bits\quad Rotation offsets and constants follow FIPS 202.};
 \end{tikzpicture}

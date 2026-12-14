@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Zhang et al., RECTANGLE, Sections 2.1–2.3 and Figures 3–4.
-\AtlasCipher{Four rows of sixteen bits}
-  {25 rounds\\AddRoundKey $\to$ SubColumn\\$\to$ ShiftRow}
-  {Final key XOR}
-  {80/128-bit\\schedule}
-  {Column S-boxes; row rotations $(0,1,12,13)$.}
+% layout: layers
+\LayerNetwork
+  {$P$ \quad $4\times16$ bits}
+  {$25$ rounds}
+  {$\AtlasKeyBits$-bit\\schedule}
+  {AddRoundKey/op/2,SubColumn/focus/0,ShiftRow/op/0}
+  {\foreach \y in {0,...,3}{\begin{scope}[shift={(-3.88,{-1-.34*\y})},x=.115cm]\fill[atlasAccent] (4,0) rectangle (5,-.29);\draw[line width=.32pt] (0,0) rectangle (16,-.29);\foreach \i in {1,...,15}\draw[rule] (\i,0) -- ++(0,-.29);\end{scope}}\node[tag] at (-2.96,-2.66) {One $S$-box};}
+  {Final key XOR $\to C$}
+  {A column supplies four input bits. Rows rotate by $(0,1,12,13)$ bits.}
 

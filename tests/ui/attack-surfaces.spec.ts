@@ -1,3 +1,4 @@
+import {expandSections as expand, showFilters} from '../helpers/analysis-browser';
 import {expect, test, type Page} from '@playwright/test';
 import {surfaceResult} from '../helpers/attack-surface-fixtures.mjs';
 
@@ -25,11 +26,6 @@ test.beforeEach(async ({page}) => {
   });
 });
 
-async function expand(page: Page) {
-  const button = page.getByRole('button', {name: 'Expand all', exact: true});
-  await expect(button).toBeVisible();
-  if (await button.isEnabled()) await button.click();
-}
 async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await expect(page.locator('.katex-error')).toHaveCount(0);
@@ -57,6 +53,7 @@ test('default browsing shows every surface without tabs and keeps methods and pr
 
 test('filters span surfaces while expansion and comparison selections stay independent', async ({page}) => {
   await page.goto(base + '?method=differential&ids=' + records[0].id);
+  await showFilters(page);
   const methods = page.getByRole('combobox', {name: 'Attack method', exact: true});
   await expect(methods).toHaveValue('differential');
   await expect(page.locator('.a-surface-heading')).toHaveText(['Classical Cryptanalysis', 'Side-Channel Analysis']);
@@ -116,6 +113,7 @@ test('legacy direct links and cross-surface comparisons retain context and rejec
   await page.goto(base + '?method=fault');
   await expect(page.locator('.a-surface-heading')).toHaveText(['Fault-Injection Analysis']);
   await expect(page.locator('[data-section-id="fault_injection-fault"]')).toHaveCount(1);
+  await showFilters(page);
   await expect(page.getByRole('combobox', {name: 'Attack method', exact: true})).toHaveValue('fault');
   await page.goto('/#/cryptanalysis/results/' + side.id + '?variant=aes-128&attack_surface=side_channel');
   await expect(page.locator('.a-detail-topbar .a-back-link')).toHaveAttribute('href', '#/cryptanalysis/ciphers/aes/aes-128');
@@ -152,6 +150,7 @@ test('pagination is independent for equal methods on distinct surfaces', async (
   await leakage.getByRole('button', {name: /^Next Side-Channel/}).click();
   await expect(leakage.locator('.a-attack-row')).toHaveCount(1);
   await expect(algorithmic.locator('.a-attack-row')).toHaveCount(1);
+  await showFilters(page);
   await page.getByRole('combobox', {name: 'Sort', exact: true}).selectOption('title');
   await expect(algorithmic.locator('.a-attack-row')).toHaveCount(24);
   await expect(leakage.locator('.a-attack-row')).toHaveCount(24);

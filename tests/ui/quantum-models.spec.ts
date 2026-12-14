@@ -1,3 +1,4 @@
+import {expandSections} from '../helpers/analysis-browser';
 import {expect, test, type Page} from '@playwright/test';
 import {surfaceResult, quantumResult} from '../helpers/attack-surface-fixtures.mjs';
 
@@ -28,7 +29,7 @@ test('one quantum collection contains every model with source-specific tags and 
   await expect(page.locator('.a-surface-heading')).toHaveText(['Classical Cryptanalysis', 'Quantum Cryptanalysis']);
   await expect(page.locator('.a-result-sections').getByRole('tab')).toHaveCount(0);
   await expect(page.getByRole('heading', {name: /^(Q1|Q2)$/})).toHaveCount(0);
-  await page.getByRole('button', {name: 'Expand all', exact: true}).click();
+  await expandSections(page);
   const quantum = page.locator('[data-result-collection="quantum"]');
   await expect(quantum.locator('table')).toHaveCount(1);
   await expect(quantum.locator('tr[data-record-id]')).toHaveCount(4);
@@ -47,7 +48,7 @@ test('one quantum collection contains every model with source-specific tags and 
 test('tags survive direct result links, model search and cross-model comparisons', async ({page}) => {
   await syntheticData(page); await page.goto(base + '?q=Q2');
   await expect(page.locator('.a-surface-heading')).toHaveText(['Quantum Cryptanalysis']);
-  await page.getByRole('button', {name: 'Expand all', exact: true}).click();
+  await expandSections(page);
   await expect(page.locator('tr[data-record-id]')).toHaveCount(1);
   await page.locator(`[data-record-id="${q2.id}"] .a-result-title`).click();
   await expect(page.locator('.a-detail-heading .a-model-tag')).toHaveText(['Q2', 'QRAQM']);
@@ -60,7 +61,7 @@ test('tags survive direct result links, model search and cross-model comparisons
 
 test('classical and quantum tables paginate and collapse independently', async ({page}) => {
   await syntheticData(page, Array.from({length: 25}, (_, i) => [surfaceResult({id: `synthetic-classical-${i}`}), quantumResult({id: `synthetic-quantum-${i}`})]).flat());
-  await page.goto(base); await page.getByRole('button', {name: 'Expand all', exact: true}).click();
+  await page.goto(base); await expandSections(page);
   const classical = page.locator('[data-section-id="algorithmic-differential"]');
   const quantum = page.locator('[data-section-id="quantum-differential"]');
   await quantum.getByRole('button', {name: /^Next Quantum/}).click();

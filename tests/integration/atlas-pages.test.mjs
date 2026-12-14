@@ -196,7 +196,7 @@ test('compression pages isolate records, link the exact dependency and normalize
   const hash = render(pages.ResultsPage, {cipherId: cipher.id, variantId: variant.id});
   assert.match(hash, /Compression Function/);
   assert.match(hash, /href="#\/cryptanalysis\/ciphers\/aes\/aes-128">AES-128/);
-  assert.match(hash, /role="status">1 result<\/span>/);
+  assert.match(hash, /role="status">1 configuration · 1 group<\/span>/);
   assert.doesNotMatch(hash, /128-bit key|data-record-id="aes-only-fixture"/);
   const detail = render(pages.ResultDetail, {id: point.id, searchParams: new URLSearchParams({variant: 'aes-128', ids: results[0].id, q: 'preserved'})});
   assert.match(detail, /a-back-link" href="#\/cryptanalysis\/ciphers\/synthetic-dm\/synthetic-dm-128\?q=preserved/);
@@ -241,7 +241,7 @@ test('result pages directly show every surface with separate method and property
   assert.equal((initial.match(/data-attack-surface=/g) ?? []).length, 3);
   assert.equal((initial.match(/class="a-surface-heading"/g) ?? []).length, 3);
   assert.equal((initial.match(/class="a-result-section-toggle"/g) ?? []).length, 6);
-  assert.match(initial, /role="status">6 results<\/span>/);
+  assert.match(initial, /role="status">6 configurations · 6 groups<\/span>/);
   assert.doesNotMatch(initial, /aria-label="Attack surface"|role="tab|a-surface-nav|attack_surface=/);
   for (const surface of ['algorithmic', 'side_channel', 'fault_injection']) {
     assert.ok(initial.includes(`data-section-id="${surface}-${surface === 'fault_injection' ? 'fault' : 'differential'}"`));
@@ -253,7 +253,12 @@ test('exact-ID and citation searches find side-channel records directly', () => 
   const side = surfaceRecords.find(r => r.setting.attack_surface === 'side_channel' && r.goal === 'key_recovery');
   for (const q of [side.id, sources[0].citation_label]) {
     const html = render(surfacePages.ResultsPage, {cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams({q})});
-    assert.ok(recordRow(html, side.id));
+    if (q === side.id) assert.ok(recordRow(html, side.id));
+    else {
+      assert.match(html, /6 configurations · 6 groups/);
+      assert.match(html, /data-section-id="side_channel-differential"/);
+      assert.doesNotMatch(html, /<table\b/);
+    }
     assert.match(html, /<h3 class="a-surface-heading">Side-Channel Analysis<\/h3>/);
     assert.doesNotMatch(html, /Matching results on other attack surfaces|attack_surface=/);
     const legacy = render(surfacePages.ResultsPage, {cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams({q, attack_surface: 'algorithmic'})});
@@ -301,12 +306,11 @@ test('retired surface values, including unknown values, cannot leave a hidden li
   }
 });
 
-test('structure and results have distinct sibling keys across filter rerenders', () => {
+test('the instance subtree keeps its identity across filters and resets for an instance switch', () => {
   for (const search of ['', 'rounds=1', 'q=fixture']) {
     const tree = ResultsPage({cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams(search), onParamsChange() {}});
-    const keys = tree.props.children.flat(Infinity).filter(child => child && typeof child === 'object' && child.key !== null).map(child => child.key);
-    assert.equal(new Set(keys).size, keys.length, 'Sibling components must not reuse the instance key');
-    assert(keys.includes('structure:aes-128'));
+    assert.equal(tree.key, 'aes-128');
+    assert.notEqual(tree.key, ResultsPage({cipherId: 'test-cipher', variantId: 'test-cipher-20'}).key);
   }
 });
 
@@ -326,9 +330,13 @@ test('real pages show extended experiments and theorem round domains with separa
   assert.match(theoremDetail, /Synthetic product model/);
   const list = render(extended.ResultsPage, { cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams({ q: 'synthetic', view: 'points' }) });
   assert.match(list, /Compression-function preimage/);
-  assert.match(list, /a-attack-table/);
-  assert.match(list, /data-label="Type">Theoretical bound/);
-  const row = recordRow(list, theorem.id);
+  assert.match(list, /data-section-id="algorithmic-structural"/);
+  assert.doesNotMatch(list, /<table\b/);
+  const cost = render(extended.ResultsPage, {cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams({q: experiment.id})});
+  assert.ok(recordRow(cost, experiment.id));
+  const structural = render(extended.ResultsPage, {cipherId: 'aes', variantId: 'aes-128', searchParams: new URLSearchParams({q: theorem.id})});
+  assert.match(structural, /data-label="Type">Theoretical bound/);
+  const row = recordRow(structural, theorem.id);
   assert.ok(row); assert.doesNotMatch(row, /data-label="Time"|data-label="Memory"|type="checkbox"/);
   const coverage = render(extended.CoveragePage, { searchParams: new URLSearchParams({ variant: 'aes-128', goal: theorem.goal }) });
   assert.match(coverage, /Variable-round theorems/);
@@ -340,7 +348,7 @@ test('the real cipher directory exposes a second family without rendering result
   const html = render(CipherDirectory);
   assert.match(html, /href="#\/cryptanalysis\/ciphers\/aes"/);
   assert.match(html, /href="#\/cryptanalysis\/ciphers\/test-cipher"/);
-  assert.match(html, /<span>2 instances<\/span><span>3 results · 3 reported points<\/span>/);
+  assert.match(html, /<span>2 instances<\/span><span>3 configurations<\/span>/);
   assert.doesNotMatch(html, /<table\b|Twenty-round fixture result|AES-only fixture result/);
   const filtered = render(CipherDirectory, { searchParams: new URLSearchParams({ q: 'Temporary family' }) });
   assert.match(filtered, /href="#\/cryptanalysis\/ciphers\/test-cipher"/);
@@ -393,7 +401,7 @@ test('a family opens its first registered instance directly with in-page instanc
   const html = render(ResultsPage, { cipherId: 'test-cipher' });
   assert.match(html, /<h1[^>]*>Test Cipher 20<\/h1>/);
   assert.match(html, /<table\b/);
-  assert.match(html, /role="status">2 results(?: · \d+ active filters?)?<\/span>/);
+  assert.match(html, /role="status">2 configurations · 2 groups<\/span>/);
   assert.match(html, /Twenty-round fixture result/);
   assert.match(html, /Shared fixture result/);
   assert.match(html, /data-native-expression="20"/);
@@ -427,7 +435,7 @@ test('a registered family without instances shows the catalogue empty state', ()
 test('the real instance page renders only applicable second-family records', () => {
   const html = render(ResultsPage, { cipherId: 'test-cipher', variantId: 'test-cipher-20' });
   assert.match(html, /<h1[^>]*>Test Cipher 20<\/h1>/);
-  assert.match(html, /role="status">2 results(?: · \d+ active filters?)?<\/span>/);
+  assert.match(html, /role="status">2 configurations · 2 groups<\/span>/);
   assert.match(html, /Twenty-round fixture result/);
   assert.match(html, /Shared fixture result/);
   assert.doesNotMatch(recordRow(html, 'shared-fixture'), /Shared result/);
@@ -437,7 +445,7 @@ test('the real instance page renders only applicable second-family records', () 
   assert.doesNotMatch(html, /AES-only fixture result|Sibling-only fixture result/);
   const filtered = render(ResultsPage, { cipherId: 'test-cipher', variantId: 'test-cipher-20', searchParams: new URLSearchParams({ variant: 'aes-128', rounds: '20' }) });
   assert.match(filtered, /Twenty-round fixture result/);
-  assert.match(filtered, /role="status">1 result(?: · \d+ active filters?)?<\/span>/);
+  assert.match(filtered, /role="status">1 configuration · 1 group<\/span>/);
   assert.doesNotMatch(filtered, /AES-only fixture result|Sibling-only fixture result|Shared fixture result/);
 });
 
@@ -470,7 +478,7 @@ test('unified rows retain scoped result links and deduplicated citations alongsi
 test('citation-label searches preserve instance isolation and match all same-paper rows', () => {
   for (const q of ['TFA+26', '[TFA+26]']) {
     const html = render(ResultsPage, { cipherId: 'test-cipher', variantId: 'test-cipher-20', searchParams: new URLSearchParams({ q, view: 'points' }) });
-    assert.match(html, /role="status">2 results(?: · \d+ active filters?)?<\/span>/);
+    assert.match(html, /role="status">2 configurations · 2 groups<\/span>/);
     assert.ok(recordRow(html, 'twenty-round-fixture'));
     assert.ok(recordRow(html, 'shared-fixture'));
     assert.equal(recordRow(html, 'sibling-only-fixture'), undefined);
@@ -496,23 +504,23 @@ test('the real second-family coverage matrix reaches twenty rounds and does not 
   const header = html.match(/<thead>([\s\S]*?)<\/thead>/)?.[1];
   assert(header, 'The actual coverage table is rendered');
   assert.deepEqual([...header.matchAll(/<th scope="col">(\d+)<\/th>/g)].map(match => Number(match[1])), Array.from({ length: 20 }, (_, index) => index + 1));
-  assert.match(html, /aria-label="1 result, Single-key, 20 rounds"/);
-  assert.match(html, /href="#\/cryptanalysis\/ciphers\/test-cipher\/test-cipher-20\?key_model=single_secret_key&amp;rounds=20"/);
-  assert.match(html, /<strong>2<\/strong> reported points in Test Cipher 20/);
+  assert.match(html, /aria-label="1 configuration, Single-key, 20 rounds"/);
+  assert.match(html, /href="#\/cryptanalysis\/ciphers\/test-cipher\/test-cipher-20\?result_scope=cost&amp;key_model=single_secret_key&amp;rounds=20"/);
+  assert.match(html, /<strong>2 configurations<\/strong> · Test Cipher 20/);
   noLedger(html);
 });
 
 test('family-level coverage requires an instance and keeps the AES-only audit isolated', () => {
   const html = render(CoveragePage, { searchParams: new URLSearchParams({ family: 'test-cipher' }) });
   assert.match(html, /Select an instance for coverage/);
-  assert.match(html, /<strong>3<\/strong> reported points in Test Cipher/);
+  assert.match(html, /<strong>3 configurations<\/strong> · Test Cipher/);
   assert.doesNotMatch(html, /<table\b/);
   noLedger(html);
 });
 
 test('AES audit totals remain separate from whole-directory record totals', () => {
   const html = render(CoveragePage);
-  assert.match(html, /<strong>4<\/strong> reported points in the directory/);
+  assert.match(html, /<strong>4 configurations<\/strong> · All instances/);
   assert.match(html, /Ledger Totals · AES/);
   assert.match(html, /<dt>other key recovery<\/dt><dd>1<\/dd>/);
   assert.match(html, /AES audit selection sentinel/);
@@ -754,11 +762,11 @@ test('counts live in the directory and results, not the portal, and include comp
   assert.doesNotMatch(portal, /atlas-portal-count|reported points|<p\b|<strong\b/);
   assert.match(portal, /<h1[^>]*>CryptoFrontier<wbr\/><span>Atlas<\/span><\/h1>/);
   const directory = render(extended.CipherDirectory);
-  assert.match(directory, /<span>1 instance<\/span><span>2 results · 3 reported points<\/span>/);
-  assert.match(directory, /<span>2 instances<\/span><span>3 results · 3 reported points<\/span>/);
+  assert.match(directory, /<span>1 instance<\/span><span>3 configurations<\/span>/);
+  assert.match(directory, /<span>2 instances<\/span><span>3 configurations<\/span>/);
   assert.doesNotMatch(directory, /unique results|historical-fixture/);
   const instance = render(extended.ResultsPage, { cipherId: 'aes', variantId: 'aes-128' });
-  assert.match(instance, /role="status">2 results(?: · \d+ active filters?)?<\/span>/);
+  assert.match(instance, /role="status">3 configurations · 2 groups<\/span>/);
   assert.ok(recordRow(instance, compactPoints[0].id));
   assert.ok(recordRow(instance, compactPoints[1].id));
   assert.equal(recordRow(instance, historicalPoint.id), undefined);
@@ -795,11 +803,11 @@ test('scoped source pages include compact-only and retained historical citations
 
 test('coverage counts active compact configurations while its detailed-record ledger retains historical evidence', () => {
   const html = render(extended.CoveragePage, { searchParams: new URLSearchParams({ variant: 'aes-128' }) });
-  assert.match(html, /<strong>3<\/strong> reported points in AES-128/);
-  assert.match(html, /<strong>2<\/strong> results/);
-  assert.match(html, /aria-label="2 results, Single-key, 9 rounds"/);
-  assert.match(html, /aria-label="1 result, Single-key, 10 rounds"/);
-  assert.doesNotMatch(html, /aria-label="2 results, Single-key, 10 rounds"/);
+  assert.match(html, /<strong>3 configurations<\/strong> · AES-128/);
+  assert.match(html, /Cost results only/);
+  assert.match(html, /aria-label="2 configurations, Single-key, 9 rounds"/);
+  assert.match(html, /aria-label="1 configuration, Single-key, 10 rounds"/);
+  assert.doesNotMatch(html, /aria-label="2 configurations, Single-key, 10 rounds"/);
   assert.match(html, /<dt>other key recovery<\/dt><dd>2<\/dd>/);
   assert.match(html, /Ledger Totals/);
   assert.match(html, /Includes historical records/);

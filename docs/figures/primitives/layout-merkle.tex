@@ -1,0 +1,29 @@
+% Original Atlas drawing. Apache-2.0.
+% A two-level section is illustrative. Heights and layer counts are bound
+% separately from the catalog and are never inferred from the drawing.
+\newcommand{\MerkleSection}[6]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.48) {#1};
+  \node[dot,fill=atlasAccent] (root) at (-2.1,-.14) {};
+  \foreach \x/\i in {-3/0,-1.2/1}{
+    \node[dot] (p\i) at (\x,-1.03) {};
+    \draw (root) -- (p\i);
+    \foreach \dx/\k in {-.45/a,.45/b}{
+      \node[dot] (l\i\k) at (\x+\dx,-1.94) {};
+      \draw (p\i) -- (l\i\k);
+    }
+  }
+  \draw[draw=atlasAccent,line width=1.18pt] (l0b) -- (p0) -- (root);
+  \foreach \n in {p1,l0a}\node[dot,rectangle,fill=atlasGold,draw=atlasKey] at (\n) {};
+  \node[dot,fill=atlasAccent] at (l0b) {};
+  \node[port] (leaf) at (-2.55,-2.94) {#2};
+  \draw[trace] (leaf) -- (l0b);
+  \node[tag] at (1.82,-.27) {#3};
+  \node[port] at (1.82,-1.42) {#4};
+  \node[note,anchor=west] at (.13,-2.5) {Authentication siblings};
+  \node[dot,rectangle,fill=atlasGold,draw=atlasKey] at (0,-2.5) {};
+  \node[note,anchor=west] at (.13,-2.98) {Reconstructed path};
+  \node[dot,fill=atlasAccent] at (0,-2.98) {};
+  \node[op] (check) at (0,-4.16) {#5};
+  \AtlasFoot{check}{7.82cm}{#6}
+\end{tikzpicture}}

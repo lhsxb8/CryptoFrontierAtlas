@@ -1,13 +1,30 @@
+% The 64 wires are drawn in increasing bit order, from left to right.
 \begin{tikzpicture}
-  \node (in) at (0,0) {$P$};
-  \node[accent,minimum width=6cm] (rounds) at (4.3,0) {AddRoundKey $\to$ S-box layer $\to$ bit permutation};
-  \node[xor] (last) at (8.8,0) {$+$};
-  \node (out) at (10.7,0) {$C$};
-  \draw[wire] (in) -- (rounds); \draw[wire] (rounds) -- (last); \draw[wire] (last) -- (out);
-  \node[box] (schedule) at (5.5,2) {$\AtlasKeyBits$-bit key $\to$ key schedule};
-  \draw[keywire] (schedule.south) -- (5.5,1.1) -| node[left,note,pos=.8] {$K_1,\ldots,K_{\AtlasRounds}$} (rounds.north);
-  \draw[keywire] (5.5,1.1) -- (8.8,1.1) -- node[right,note] {$K_{\AtlasRoundKeys}$} (last.north);
-  \node[note] at (4.3,-1.1) {$\AtlasRounds$ substitution-permutation rounds};
-  \node[note] at (8.8,-1.1) {Final key addition};
-  \node[note] at (5.5,-1.9) {$\AtlasBlockBits$-bit state\qquad $16$ parallel $4$-bit S-boxes\qquad $\oplus$: XOR};
+  \node (input) at (6.4,3.4) {$P\in\{0,1\}^{\AtlasBlockBits}$};
+  \node[xor] (x) at (6.4,2.52) {$+$};
+  \draw[wire] (input) -- (x);
+  \node[keybox] (schedule) at (14.8,2.52) {$\AtlasKeyBits$-bit key\\Key schedule};
+  \draw[keywire] (schedule) -- node[above,text=atlasKey] {$K_i$} (x);
+  \draw (x) -- (6.4,1.9);
+  \draw (.4,1.9) -- (12.4,1.9);
+  \foreach \j in {0,...,15}{
+    \node[box,minimum width=.72cm,minimum height=.55cm,inner sep=0pt] (s\j) at (.4+.8*\j,1.23) {$S$};
+    \draw[wire] (.4+.8*\j,1.9) -- (s\j);
+  }
+  \foreach \i in {0,...,63}{
+    \pgfmathtruncatemacro{\dst}{ifthenelse(\i==63,63,mod(16*\i,63))}
+    \draw[draw=atlasLine,line width=.35pt] (.1+.2*\i,.95) -- ++(0,-.2) -- (.1+.2*\dst,-1.35) -- ++(0,-.25);
+  }
+  \foreach \i in {0,...,3}
+    \draw[draw=atlasAccent,line width=.9pt] (.1+.2*\i,.95) -- ++(0,-.2) -- (.1+3.2*\i,-1.35) -- ++(0,-.25);
+  \draw (.1,-1.6) -- (12.7,-1.6);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},draw=atlasAccent] (-.25,2.85) -- (-.25,-1.65);
+  \node[phase,rotate=90] at (-.82,.6) {Rounds $i=1,\ldots,\AtlasRounds$};
+  \node[stage] at (14.8,1.23) {$16$ S-boxes};
+  \node[stage] at (14.8,.1) {Permutation};
+  \node[xor] (final) at (6.4,-2.36) {$+$};
+  \draw[wire] (6.4,-1.6) -- (final);
+  \draw[keywire] (schedule.east) -- ++(.44,0) |- node[above,pos=.86,text=atlasKey] {$K_{\AtlasRoundKeys}$} (final);
+  \draw[wire] (final) -- ++(0,-.55) node[below] {$C$};
+  \node[note,anchor=west,align=left] at (0,-2.6) {Bits $0$ through $63$ from left to right\\Highlighted: outputs of the first S-box};
 \end{tikzpicture}

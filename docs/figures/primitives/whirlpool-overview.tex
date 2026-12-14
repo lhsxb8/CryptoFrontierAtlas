@@ -1,7 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Barreto and Rijmen, Whirlpool revised specification (2003), hash function and W block cipher.
-\AtlasCompression{$h_{i+1}=W_{h_i}(m_i)\oplus h_i\oplus m_i$}
-  {Padded 512-bit message block $m_i$}
-  {After the final block:\\512-bit chaining value is the digest}
-  {Miyaguchi--Preneel compression; final Whirlpool\\uses the revised diffusion matrix, not Whirlpool-0/T.}
+% layout: feed-forward
+\FeedForward
+  {$m_i$\quad padded 512-bit block}
+  {$W_{h_i}(m_i)$}
+  {xor}
+  {\node[junction] (u) at (0,-.82) {};\draw[wire] (u) -- (2.8,-.82) node[above] {$m_i$} |- (x);}
+  {$h_\ell$ is the 512-bit digest}
+  {Miyaguchi--Preneel compression. The final Whirlpool specification uses the revised diffusion matrix.}
 

@@ -1,9 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 10032, Sections 3.1–3.2 and 4.1–4.2.
-\AtlasFlow{$K,N,A,M$}
-  {Initialize AES-round state\\$\AtlasStateBits$ bits}
-  {Absorb padded AD\\Encrypt and absorb plaintext at rate $\AtlasRate$}
-  {Inject encoded AD/message lengths\\Final state updates and tag extraction}
-  {$(C,T),\quad |T|=\AtlasTagBits$}
-  {AEGIS-128L: 8 blocks; AEGIS-256: 6 blocks.\\AESRound is a component, not full AES encryption.}
+% layout: duplex
+\Duplex
+  {$K,N\to\AtlasStateBits$-bit AES-round state}
+  {Absorb padded data}
+  {Encrypt and absorb $M$\\Rate $\AtlasRate$ bits}
+  {Inject encoded lengths\\Final state updates}
+  {$\AtlasTagBits$ bits}
+  {AD}
+  {AEGIS-128L uses eight blocks and AEGIS-256 uses six. The update uses the AES round function.}
 

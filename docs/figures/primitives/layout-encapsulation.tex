@@ -1,0 +1,25 @@
+% Original Atlas drawing. Apache-2.0.
+% Ciphertext goes from the encapsulator to the holder of the secret key.
+% The two local key outputs stay outside the ciphertext channel.
+\newcommand{\Encapsulation}[8]{%
+\begin{tikzpicture}
+  \node[phase] at (-2.21,.47) {Encapsulate};
+  \node[phase] at (2.21,.47) {Decapsulate};
+  \draw[rule,dashed] (0,.62) -- (0,-4.91);
+  \node[port] (pk) at (-2.21,-.19) {#1};
+  \node[secret] (sk) at (2.21,-.19) {#2};
+  \node[focus,minimum width=3.27cm] (enc) at (-2.21,-1.65) {#3};
+  \node[op,minimum width=3.27cm] (dec) at (2.21,-1.65) {#4};
+  \draw[wire] (pk) -- (enc);
+  \draw[keywire] (sk) -- (dec);
+  \node[junction] (t) at (-2.21,-2.85) {};
+  \draw (enc) -- (t);
+  \draw[trace] (t) -- node[above,fill=white,inner sep=2pt] {$#5$} (2.21,-2.85) -- (dec);
+  \node[op] (key) at (-2.21,-3.97) {#6};
+  \node[focus] (sel) at (2.21,-3.97) {#7};
+  \draw[wire] (t) -- (key);
+  \draw[wire] (dec.east) -- (4.48,-1.65) |- (sel);
+  \node[port,below=.36cm of key] (k) {$K$}; \draw[wire] (key) -- (k);
+  \node[port,below=.36cm of sel] (kp) {$K'$}; \draw[wire] (sel) -- (kp);
+  \legendline{-5.21}{#8}
+\end{tikzpicture}}

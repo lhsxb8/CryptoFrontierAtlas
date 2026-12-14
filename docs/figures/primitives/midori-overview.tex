@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Banik et al., Midori, Sections 3.2–3.3, MidoriCore algorithm.
-\AtlasCipher{Whitening key XOR}
-  {$\AtlasPriorRounds$ rounds\\SubCell $\to$ ShuffleCell\\$\to$ MixColumn $\to$ KeyAdd}
-  {Final SubCell and whitening key XOR}
-  {Round\\keys}
-  {Midori-$\AtlasBlockBits$; last round omits shuffle and mixing.}
+% layout: layers
+\LayerNetwork
+  {$P\oplus\mathrm{WK}$}
+  {$\AtlasPriorRounds$ rounds}
+  {Round keys}
+  {SubCell/focus/0,ShuffleCell/op/0,MixColumn/op/0,KeyAdd/op/1}
+  {\lanes{-2.96}{-1.1}{4}{1,5,9,13}{MixColumn}}
+  {$\mathrm{SubCell}\to\oplus\mathrm{WK}\to C$}
+  {Midori-$\AtlasBlockBits$. The last round omits shuffle and mixing.}
 

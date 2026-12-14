@@ -1,9 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % NIST SP 800-38D, Sections 5.2.1 and 7.1 (GCM with empty plaintext).
-\AtlasFlow{$K,\ N,\ A$}
-  {$H=\operatorname{AES}_K(0^{128})$\\$J_0=N\parallel 0^{31}\parallel 1$}
-  {$S=\operatorname{GHASH}_H(A\parallel\text{padding}\parallel\text{lengths})$}
-  {$T=\operatorname{MSB}_{\AtlasTagBits}(S\oplus\operatorname{AES}_K(J_0))$}
-  {$T$}
-  {Empty plaintext; the catalog binds 96-bit nonces.}
+% layout: pad
+\PadMac
+  {AES key $K$}
+  {$H=E_K(0^{128})$\\$\mathrm{GHASH}_H(A,\ldots)$}
+  {$J_0=N\parallel0^{31}\parallel1$\\$E_K(J_0)$}
+  {$T=\mathrm{MSB}_{\AtlasTagBits}$ of the sum}
+  {GHASH includes padding and lengths. Plaintext is empty.}
+  {The catalog uses 96-bit nonces.}
 

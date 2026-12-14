@@ -1,3 +1,4 @@
+import {expandSections, expectStructureOverview} from '../helpers/analysis-browser';
 import {test, expect, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import catalog from '../../data/cryptanalysis-public/result-families/present.json' with {type:'json'};
@@ -17,9 +18,10 @@ test('PRESENT preserves both instance definitions and every applicable result wi
     const variant=`present-${bits}`;
     await page.goto(`/#/cryptanalysis/ciphers/present/${variant}`);
     await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target',variant);
+    await expectStructureOverview(page);
     await expect(page.locator('.atlas-structure-parameters dl')).toHaveText(`Key material${bits} bitsBlock size64 bitsRounds31`);
     await expect(page.locator('.atlas-catalog-empty')).toHaveCount(0);
-    await page.getByRole('button',{name:'Expand all',exact:true}).click();
+    await expandSections(page);
     const seen:string[]=[];
     for(const section of await page.locator('.a-result-section').all()){
       for(;;){
@@ -77,7 +79,7 @@ test('PRESENT result details expose cost/success scope and exact source navigati
 
 test('PRESENT-128 preserves coupled tradeoffs, source storage conflict and unquantified prose success',async({page})=>{
   await page.goto('/#/cryptanalysis/ciphers/present/present-128?q=present128-28r-linear-fn2020-family');
-  await page.getByRole('button',{name:'Expand all',exact:true}).click();
+  await expandSections(page);
   for(const id of ['present128-28r-linear-fn2020-d64','present128-28r-linear-fn2020-d63p5']){
     await expect(page.locator(`[data-record-id="${id}"]`)).toBeVisible();
   }
@@ -87,4 +89,29 @@ test('PRESENT-128 preserves coupled tradeoffs, source storage conflict and unqua
   await expect(page.locator('main')).toContainText('Source memory arithmetic discrepancy');
   await expect(page.locator('main')).toContainText('84.169925');
   await noOverflow(page);
+});
+
+test('new PRESENT entries distinguish conditional full-round models, complete recovery and source clarification',async({page})=>{
+  test.setTimeout(60_000);
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [id,variant,needles] of [
+    ['present128-31r-linear-nhw2026-d64','present-128',['not an observed full-size recovery rate','54.496667%']],
+    ['present128-30r-linear-nhw2026-d63p9','present-128',['not a total peak bound']],
+    ['present80-13r-integral-blnpv2026','present-80',['heuristic wrong-key filter','complete master-key recovery']],
+    ['present80-29r-linear-wlw2024-d63p93','present-80',['not invalidated','2143 per multiplication']],
+  ] as const){
+    await page.goto(`/#/cryptanalysis/results/${id}?variant=${variant}`);
+    await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    for(const text of needles)await expect(page.locator('main')).toContainText(text);
+    if(id.includes('nhw2026')){
+      const math=page.locator('main annotation[encoding="application/x-tex"]');
+      await expect(math.filter({hasText:String.raw`c_{\mathrm{ver}} = 1`}).first()).toHaveCount(1);
+      if(id.endsWith('d63p9'))await expect(math.filter({hasText:String.raw`\left\lfloor 2^{63.9}\right\rfloor`}).first()).toHaveCount(1);
+    }
+    await noOverflow(page);
+  }
+  await page.getByRole('link',{name:/BFT26/}).first().click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Source Details');
+  await expect(page.locator('main')).toContainText('Accurate Parameter Estimates');
+  await noOverflow(page);expect(errors).toEqual([]);
 });

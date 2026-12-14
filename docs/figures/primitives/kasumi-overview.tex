@@ -1,8 +1,13 @@
 % Original Atlas structure overview. Apache-2.0.
 % ETSI TS 135 202 V17.0.0, Sections 3–4.
-\AtlasCipher{Two 32-bit halves}
-  {8 Feistel rounds\\Odd rounds: FL then FO\\Even rounds: FO then FL}
-  {Concatenate the final halves}
-  {KL, KO\\and KI}
-  {FO contains FI; related to, but distinct from, MISTY1.}
+% layout: alternating
+\Alternating
+  {Four pairs of Feistel rounds}
+  {Odd KL, KO, KI}
+  {$\mathrm{FO}(\mathrm{FL}(B))$}
+  {$\mathrm{FL}(\mathrm{FO}(A'))$}
+  {xor}
+  {Even KO, KI, KL}
+  {$P=L_0\parallel R_0,\quad (A,B)=(R_i,L_i)$}
+  {Each half has 32 bits. FO contains FI. Output the two halves in the specified order.}
 

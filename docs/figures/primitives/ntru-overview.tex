@@ -1,9 +1,13 @@
 % Original Atlas structure overview. Apache-2.0.
 % NTRU submission 2019-03-30, Sections 1.9–1.12 (Lift, sampling, DPKE and KEM).
-\AtlasFlow{$\mathrm{pk},\ (r,m)$}
-  {Sample valid short polynomials\\Apply the profile-specific Lift$(m)$}
-  {NTRU deterministic encryption\\$c=rh+\operatorname{Lift}(m)\pmod q$}
-  {Decapsulate: recover and validate $(r,m)$\\Hash their encoding or use the secret rejection path}
-  {Shared secret; degree $\AtlasPolynomialDegree$}
-  {HPS and HRSS differ in sampling and Lift.\\Their polynomial ring differs from NTRU Prime's.}
+% layout: encapsulation
+\Encapsulation
+  {$\mathrm{pk}$, short $(r,m)$}
+  {Secret polynomial}
+  {$rh+\mathrm{Lift}(m)$\\modulo $q$}
+  {Recover $(r',m')$\\Validate both}
+  {c}
+  {Hash encoding\\of $(r,m)$}
+  {Hash encoding or use\\secret rejection path}
+  {Degree $\AtlasPolynomialDegree$. HPS and HRSS have distinct sampling and Lift rules.}
 

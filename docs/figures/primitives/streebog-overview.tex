@@ -1,7 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 6986, Sections 6–9 (transformations, compression and hash algorithm).
-\AtlasCompression{$g_N(h,m)=E_{LPS(h\oplus N)}(m)\oplus h\oplus m$}
-  {512-bit block $m$\\Maintain bit length $N$ and block sum $\Sigma$}
-  {Final padded block; then $g_0(h,N)$ and $g_0(h,\Sigma)$\\Select $\AtlasOutputBits$ output bits}
-  {Distinct 256/512 IVs; $E$ uses the S/P/L transformations.}
+% layout: feed-forward
+\FeedForward
+  {$m$\quad 512-bit block}
+  {$E_{LPS(h_i\oplus N)}(m)$}
+  {xor}
+  {\node[junction] (u) at (0,-.82) {};\draw[wire] (u) -- (2.97,-.82) node[above] {$m$} |- (x);}
+  {After padding, $g_0(h,N)$ then $g_0(h,\Sigma)$}
+  {Maintain bit length $N$ and block sum $\Sigma$. Distinct IVs select the 256/512 profiles. Return $\AtlasOutputBits$ bits.}
 

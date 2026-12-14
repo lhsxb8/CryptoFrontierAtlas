@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Suzaki et al., TWINE specification, Section 2.1 and data-processing algorithm.
-\AtlasCipher{Sixteen 4-bit branches}
-  {35 rounds\\Keyed S-box/XOR pair updates\\Nibble permutation}
-  {Final pair update\\Omit the last nibble permutation}
-  {36 nibble\\subkeys}
-  {36-round generalized Feistel; key $\AtlasKeyBits$ bits.}
+% layout: branches
+\PairNetwork
+  {16 nibbles \quad first two of eight pairs}
+  {$S(X_0\oplus k)$}
+  {$S(X_2\oplus k)$}
+  {$k$}
+  {Permute the 16 nibbles in rounds 1--35}
+  {Round 36 ends after the pair updates}
+  {$\AtlasKeyBits$-bit key. Each pair takes a separate nibble from the current round key.}
 

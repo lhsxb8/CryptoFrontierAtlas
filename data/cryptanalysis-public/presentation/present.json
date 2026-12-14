@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "cipher_family_id": "present",
+  "families": {
+    "present80-26r-linear-fn2020-family": {
+      "display_name": "Multiple Linear · Set I",
+      "parameters": {
+        "log2_N": {
+          "short_meaning": "log2 data pairs",
+          "short_domain": "log2_N in {61.1,60.8}"
+        }
+      }
+    },
+    "present128-28r-linear-fn2020-family": {
+      "display_name": "Multiple Linear · Set III",
+      "parameters": {
+        "log2_N": {
+          "short_meaning": "log2 data pairs",
+          "short_domain": "log2_N in {64,63.5}"
+        }
+      }
+    },
+    "present128-31r-linear-nhw2026-family": {
+      "display_name": "Spectral Puncturing · 31 Rounds",
+      "parameters": {
+        "log2_N": {
+          "short_meaning": "log2 sample budget",
+          "short_domain": "N in {2^64,floor(2^63.9)}"
+        }
+      }
+    },
+    "present128-30r-linear-nhw2026-family": {
+      "display_name": "Spectral Puncturing · 30 Rounds",
+      "parameters": {
+        "log2_N": {
+          "short_meaning": "log2 sample budget",
+          "short_domain": "N in {2^64,floor(2^63.9)}"
+        }
+      }
+    }
+  }
+}

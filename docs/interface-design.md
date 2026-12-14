@@ -15,38 +15,52 @@ counts. Detail pages pair the definition with a parameter panel, stacked on smal
 screens, followed by related entries and source references.
 
 The interface combines an editorial heading hierarchy with compact research
-controls. English page and chapter headings use the self-hosted Source Serif 4
-Semibold face. Primitive names, controls, metadata and scientific body text use
-the existing system sans-serif stack. Chinese headings use the system UI stack
-with a separate size scale. Mathematical typography remains unchanged.
+controls. The masthead, English cover titles, page and chapter headings and
+question titles use self-hosted Source Serif 4 Bold (700). Plate numbers and
+secondary reading headings use Semibold (600). Navigation uses 600 and marks
+the active page with 700 and an underline. Chinese headings use a separate size
+scale and system sans-serif fonts, with weight synthesis available on devices
+with only regular CJK glyphs. Body text stays at regular weight. KaTeX keeps its
+own fonts with synthesis disabled.
 
-The home masthead contains only the project title and a divider, followed by three
-primary collection cards and an implementation entrance marked TBD. Collection artwork is
-decorative and hidden from assistive technology.
-The four locally bundled WebP illustrations in `src/assets/home/` share muted
-colors, fine contours and shallow, matte dimensionality. Open questions uses a
-folded mathematical surface; symmetric cryptanalysis uses a Feistel-round motif;
-asymmetric cryptanalysis uses a lattice with an off-lattice target; implementation
-uses an exploded chip. These are thematic illustrations, not theorem statements,
-measured results or complete cipher specifications.
+The interface uses warm paper (`#FBF9F5`), charcoal headings (`#252225`), deep
+gray body text (`#393433`), muted labels (`#59524F`) and crimson
+accents (`#A32638`) for links, focus, active navigation and the Atlas wordmark.
+Tables use neutral rules and pale headers. Amber flags qualifications and brick
+marks conflicts. Labels and icons carry the meaning independently of color.
+The question reader uses the same paper and text colors as the index.
 
-Artwork occupies a separate upper-right area, clear of the HTML heading and TBD
-badge. Planned cards keep smaller, quieter illustrations and remain labelled TBD.
-Primary artwork lifts slightly on hover or keyboard focus; reduced-motion mode
-disables the movement. Every image has empty alt text and ignores pointer input;
-the link's real heading remains its accessible label. No promotional paragraphs
-or aggregate research statistics are added to the home page.
+The home masthead contains only the project title and a double rule. Three
+illustrated covers follow it, with a smaller implementation row marked TBD.
+Collection artwork and plate numbers are decorative and hidden from assistive
+technology.
+The three illustrated links share a fine drafting grid and circular scale. Open
+Questions shows a trefoil mesh. Symmetric Cryptanalysis traces the four bytes
+of one column through a row shift. Asymmetric Cryptanalysis highlights one
+lattice cell and an off-lattice target. The smaller Implementation row uses a
+layered chip. These illustrations serve as navigation motifs.
 
-Images are generated offline, with transparent backgrounds and a common 1200 by
-800 canvas. No image API or credential is used in the website. The user's original
-upload is retained but not imported; replaced generated art and generation
-records remain local. Browser checks verify all four assets load and their visible
-pixels stay clear of headings at narrow and wide viewport sizes.
+Each link layers its live HTML heading over the artwork on garnet
+(`#932837`), wheat (`#F4CE8B`) and plum (`#50324E`) grounds. Below 761 CSS
+pixels the covers stack and the artwork moves to the right of the title.
+Keyboard focus and hover enlarge the primary illustrations slightly. Reduced
+motion disables the movement. Each image has empty alt text and ignores pointer
+input. The heading provides the link's accessible name in either language.
+
+Run `node scripts/build-covers.mjs` with Playwright Chromium installed to
+regenerate the four transparent 1200 by 800 WebP images in `src/assets/home/`.
+The script draws the geometry at twice the export resolution. The website
+loads only the exports. The original upload stays outside the application.
+Browser checks verify that all four assets load, the
+primary headings sit inside the artwork bounds and the planned row stays
+clear of the chip. They sample the rendered pixels behind each primary title
+line with the text hidden and require a contrast ratio of at least 4.5 to 1.
 
 The primitive directory uses section rules and larger chapter headings, two
 columns on wide screens and one on narrow screens. A singleton category uses a
-horizontal entry on desktop. Instance and result counts remain distinct; a
-withdrawal badge carries text and retains its full label as a title.
+horizontal entry on desktop. Symmetric cards give the number of instances and
+count each browsable configuration ID once across those instances. A withdrawal
+badge carries text and retains its full label as a title.
 
 Directories with more than 48 entries use a compact layout. The unfiltered
 overview shows at most six families per category, a quiet category index and
@@ -91,6 +105,34 @@ authored mathematical alignment. Horizontal scrolling is a single-equation
 fallback, never a default rectangle around every symbol. Do not mask overflow
 by clipping content or hiding required scrolling controls. Formula layout checks
 include narrow screens, text zoom, font loading and expanded definitions.
+
+## Analysis instance pages
+
+The heading summarizes the instance using parameters appropriate to its target.
+Family and instance pages open with the structure overview expanded, including
+instances with browsable results. Readers can jump straight to the results or
+collapse the diagram. Filtering and returning from a result or comparison
+preserve the reader's choice.
+
+Directory counts, matrix cells and result lists use the same active record IDs.
+A default matrix link carries `result_scope=cost` alongside the key model and
+either `rounds` or `scope=variable`. A specific goal uses `goal` instead.
+An unfiltered instance URL includes structural properties and bounds. Historical
+records remain accessible through their detail URLs and audit coverage remains
+separate. Section publication counts use distinct publication URLs.
+
+The list reports matching configurations and display groups separately. A family
+can split across groups when conditions differ. Pagination keeps each group
+intact. Only the current 24-group page of each open section mounts a table.
+A single matching section opens automatically. Changing filters or sorting resets
+pages and retains matching open sections. Narrow screens keep search and active
+conditions visible while the filter controls are closed.
+
+History entries store section pages, open rows, parameter choices and structure
+views. Detail and comparison links carry the originating view through browser
+history. Restoration checks the data revision, instance and filter scope before
+placing focus on the originating link. If the link is unavailable, focus falls
+back to its section or the results heading.
 
 ## Analysis attack surfaces
 
@@ -148,12 +190,15 @@ No cross-model winner or automatic complexity class is inferred.
 ## Font provenance
 
 Source Serif 4 is distributed unmodified under its bundled SIL Open Font License
-1.1. The upstream file is `WOFF2/OTF/SourceSerif4-Semibold.otf.woff2` at
-`adobe-fonts/source-serif`, commit
+1.1. Both files come from `WOFF2/OTF/` in `adobe-fonts/source-serif`, commit
 `80d3f8894c09c937bebfa9011247d2e1c79fd6f4` (font version 4.327).
-The font and complete upstream license live in `public/fonts/source-serif/`.
-The font SHA-256 is
-`7eff2d2fde32c42992e723eb24dcc6dc5b640ef0da97ce373cd38e0604202e30`;
-unit tests verify both the original font and license bytes.
+The fonts and complete upstream license live in `public/fonts/source-serif/`.
+Unit tests verify the license bytes and both font checksums.
+
+| Font | SHA-256 |
+| --- | --- |
+| `SourceSerif4-Semibold.otf.woff2` | `7eff2d2fde32c42992e723eb24dcc6dc5b640ef0da97ce373cd38e0604202e30` |
+| `SourceSerif4-Bold.otf.woff2` | `c1c3741a0292062e9694c927cf483fa24d725b4e5a64b5af73f411e2a0a631ce` |
+
 The license is also included in the generated distribution notices. Browsing
 and ordinary builds never download a font from a third-party service.

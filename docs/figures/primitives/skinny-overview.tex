@@ -1,7 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Beierle et al., The SKINNY Family, Section 2 (SKINNY specification).
-\AtlasCipher{Sixteen cells; load tweakey state}
-  {$\AtlasRounds$ rounds\\SubCells $\to$ AddConstants\\$\to$ AddRoundTweakey\\$\to$ ShiftRows $\to$ MixColumns}
-  {Output after the final MixColumns}
-  {Tweakey\\routing\\and LFSRs}
-  {Catalog profiles use key-only tweakeys; no whitening layer.}
+% layout: layers
+\LayerNetwork
+  {$P$ \quad $16$ cells}
+  {$\AtlasRounds$ rounds}
+  {Tweakey\\LFSRs}
+  {SubCells/focus/0,AddConstants/op/0,AddRoundTweakey/op/1,ShiftRows/op/0,MixColumns/focus/0}
+  {\lanes{-2.96}{-1.7}{4}{0,1,2,3,4,5,6,7}{Keyed cells}}
+  {$C$}
+  {The catalog binds key-only tweakeys. The last round ends with MixColumns.}

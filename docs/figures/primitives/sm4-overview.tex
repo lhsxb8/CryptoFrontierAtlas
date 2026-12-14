@@ -1,10 +1,19 @@
 \begin{tikzpicture}
-  \node[box] (in) at (0,0) {$P=(X_0,X_1,X_2,X_3)$\\$\AtlasBlockBits$ bits};
-  \node[accent,minimum width=4.5cm] (rounds) at (5.1,0) {$X_{i+4}=X_i\oplus T(X_{i+1}\oplus X_{i+2}$\\$\phantom{X_{i+4}={}}\oplus X_{i+3}\oplus rk_i)$};
-  \node[box] (reverse) at (9.7,0) {Reverse word order\\$C=(X_{35},X_{34},X_{33},X_{32})$};
-  \draw[wire] (in) -- (rounds); \draw[wire] (rounds) -- (reverse);
-  \node[box] (schedule) at (5.1,2) {$\AtlasKeyBits$-bit key $\to$ key expansion};
-  \draw[keywire] (schedule) -- node[right,note] {$rk_0,\ldots,rk_{\AtlasPriorRounds}$} (rounds);
-  \node[note] at (5,-1.3) {$i=0,\ldots,\AtlasPriorRounds$; $\AtlasRounds$ rounds\qquad Four $32$-bit words\qquad $T=L\circ\tau$};
-  \node[note] at (5,-1.9) {Decryption uses the same structure with the round keys in reverse order.};
+  \foreach \i/\x in {0/0,1/3,2/6,3/9}{
+    \node[box,minimum width=2.15cm] (w\i) at (\x,1.7) {\ifnum\i=0 $X_i$\else $X_{i+\i}$\fi};
+  }
+  \node[xor] (mix) at (6,.16) {$+$};
+  \draw[wire] (w1) |- (mix); \draw[wire] (w2) -- (mix); \node[xor] (addkey) at (9,.16) {$+$};
+  \draw[wire] (w3) -- (addkey); \draw[wire] (addkey) -- (mix);
+  \node[keybox,minimum width=2.7cm] (keys) at (12.1,1.7) {$\AtlasKeyBits$-bit key\\Key expansion};
+  \draw[keywire] (keys) |- node[above,pos=.76,text=atlasKey] {$rk_i$} (addkey.east);
+  \node[accent,minimum width=4.4cm] (t) at (6,-1.24) {$T=L\circ\tau$};
+  \node[xor] (next) at (0,-1.24) {$+$};
+  \draw[wire] (mix) -- (t); \draw[wire] (t) -- (next); \draw[wire] (w0) -- (next);
+  \node[box,minimum width=2.15cm] (new) at (0,-2.75) {$X_{i+4}$};
+  \draw[wire] (next) -- (new);
+  \node[phase] at (5.76,-2.75) {$\AtlasRounds$ rounds\qquad $i=0,\ldots,\AtlasPriorRounds$};
+  \node[box] at (11.8,-1.79) {Reverse final words\\$C=(X_{35},X_{34},X_{33},X_{32})$};
+  \draw[rule] (-1.1,-3.63) -- (13.65,-3.63);
+  \node[note] at (6.25,-4.11) {Four $32$-bit words\qquad $P=(X_0,X_1,X_2,X_3)$\qquad Decryption reverses the round keys.};
 \end{tikzpicture}

@@ -1,7 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Gong, Nikova and Law, KLEIN, Section 2 (algorithm specification and final key addition).
-\AtlasCipher{Sixteen 4-bit cells}
-  {$\AtlasRounds$ rounds\\AddRoundKey $\to$ SubNibbles\\$\to$ RotateNibbles $\to$ MixNibbles}
-  {Final key XOR}
-  {Nibble\\and byte\\schedule}
-  {Nibble substitution with byte-oriented diffusion.}
+% layout: layers
+\LayerNetwork
+  {$P$ \quad $16$ nibbles}
+  {$\AtlasRounds$ rounds}
+  {Nibble/byte\\schedule}
+  {AddRoundKey/op/2,SubNibbles/focus/0,RotateNibbles/op/0,MixNibbles/op/0}
+  {\foreach \y in {-1.68,-2.4}\cells{-2.96}{\y}{1.8}{8}{}\node[tag] at (-2.96,-3) {16 nibbles};}
+  {Final key XOR $\to C$}
+  {Substitution acts on nibbles, diffusion on bytes.}

@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % NIST SP 800-185, Section 3 (cSHAKE128 and cSHAKE256).
-\AtlasSponge{If $N=S=\epsilon$: use SHAKE\\Otherwise encode function name $N$ and customization $S$}
-  {bytepad prefix $\parallel M\parallel 00$\\Keccak-$f[1600]$ absorption with pad10*1}
-  {Read rate bits; permute for more output}
-  {Requested $L$ output bits}
+% layout: sponge
+\RatePath
+  {If $N=S=\epsilon$: use SHAKE\\Otherwise encode function name $N$ and customization $S$}
+  {f}
+  {$r$ output bits per read}
+  {Keccak-$f[1600]$ $\longrightarrow$ Requested $L$ output bits}
+  {Permute between output blocks}
+  {Custom branch: bytepad prefix $\parallel M\parallel 00$, then pad10*1}
   {The empty-customization branch has SHAKE's domain suffix.}
 

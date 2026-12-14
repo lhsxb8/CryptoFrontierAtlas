@@ -1,8 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Rivest et al., The RC6 Block Cipher, Section 2 and encryption pseudocode.
-\AtlasCipher{Four 32-bit words\\Pre-whiten $B,D$}
-  {20 rounds\\$x(2x+1)$ mixing; data-dependent rotations\\Subkey additions and word rotation}
-  {Post-whiten $A,C$}
-  {44-word\\schedule}
-  {Multiplication operates modulo $2^{32}$.}
+% layout: word-rounds
+\WordRounds
+  {RC6 \quad pre-whiten $B,D$}
+  {A,B,C,D}
+  {{$B,D\ \to\ x(2x+1)\bmod 2^{32}$}/focus,Rotate and mix with $A$ and $C$/op,Add two subkeys/secret,{$(A',B,C',D)\to(B,C',D,A')$}/op}
+  {Post-whiten $A,C\to C_{\rm out}$}
+  {20 rounds}
+  {Four 32-bit words. The 44-word schedule supplies whitening and round additions. Rotations depend on the data.}
 

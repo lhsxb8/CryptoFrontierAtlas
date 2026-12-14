@@ -1,7 +1,22 @@
 % Original Atlas structure overview. Apache-2.0.
 % Beaulieu et al., The SIMON and SPECK Families, Section 2, SIMON round function and parameter table.
-\AtlasCipher{Two $\AtlasHalfBlock$-bit words $(x,y)$}
-  {$f(x)=(x\rotl1)\land(x\rotl8)$\\$x'=y\oplus f(x)\oplus(x\rotl2)\oplus k_i$\\$y'=x$}
-  {Repeat $\AtlasRounds$ rounds; output both words}
-  {XOR\\rotations}
-  {SIMON uses AND, rotations and XOR; no modular addition.}
+\begin{tikzpicture}
+  \node[phase] at (3.6,1.05) {$\AtlasRounds$ rounds on two $\AtlasHalfBlock$-bit words};
+  \node (x) at (0,0) {$x_i$}; \node (y) at (7.2,0) {$y_i$};
+  \foreach \j/\y in {1/-1,8/-2.36,2/-3.72}{
+    \node[accent] (r\j) at (1.95,\y) {$\rotl\j$};
+    \draw[wire] (0,\y) node[junction] {} -- (r\j);
+  }
+  \node[box,minimum width=1cm] (and) at (4.43,-1.68) {$\land$};
+  \draw[wire] (r1.east) -| (and.north); \draw[wire] (r8.east) -| (and.south);
+  \node[xor] (a) at (7.2,-1.68) {$+$};
+  \node[xor] (b) at (7.2,-3.72) {$+$};
+  \node[xor] (c) at (7.2,-4.78) {$+$};
+  \node[text=atlasKey] (k) at (4.43,-4.78) {$k_i$};
+  \foreach \u/\v in {y/a,a/b,b/c,and/a,r2/b} \draw[wire] (\u) -- (\v);
+  \draw[keywire] (k) -- (c);
+  \node (xx) at (0,-6.76) {$x_{i+1}$}; \node (yy) at (7.2,-6.76) {$y_{i+1}=x_i$};
+  \draw[wire] (x) -- (0,-5.32) -- (7.2,-6.1) -- (yy);
+  \draw[wire,bridge] (c) -- (7.2,-5.32) -- (0,-6.1) -- (xx);
+  \node[note] at (3.6,-7.54) {$\rotl$ left rotation\qquad $\land$ bitwise AND\qquad $\oplus$ bitwise XOR};
+\end{tikzpicture}
