@@ -1,0 +1,20 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\TagFirst}[7]{%
+\begin{tikzpicture}
+  \node[port] at (0,.45) {#1};
+  \node[phase] at (-2.27,-.27) {Authenticate};
+  \node[phase] at (2.27,-.27) {Encrypt};
+  \node[focus] (mac) at (-2.27,-1.45) {#2};
+  \node[op] (enc) at (2.27,-1.45) {#3};
+  \node[junction] (iv) at (-2.27,-2.94) {};
+  \node[secret] (mask) at (2.27,-2.94) {#4};
+  \draw (mac) -- (iv);
+  \draw[wire] (iv) -- node[above] {$#5$} (mask);
+  \draw[wire] (mask) -- (enc);
+  \node[port] (tag) at (-2.27,-4.17) {$#5$};
+  \node[port] (c) at (2.27,-4.17) {$C$};
+  \draw[wire] (iv) -- (tag);
+  \draw[trace] (enc.east) -- (4.33,-1.45) |- (c);
+  \node[tag] (out) at (0,-4.8) {#6};
+  \AtlasFoot{out}{8.3cm}{#7}
+\end{tikzpicture}}

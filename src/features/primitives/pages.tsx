@@ -5,8 +5,8 @@ import { SUBMISSION_GUIDE_URL } from '../../app/reporting';
 import { instanceGroups, matchesSearch, pageNumber, routeHref } from '../../app/atlas/model';
 import type { QueryPageProps } from '../../app/atlas/pages';
 import { ciphers, variants, resultPoints, familyCatalogs, problemAnalyses } from '../cryptanalysis/data';
-import { activeResultPoints, resultFamilyViews } from '../cryptanalysis/model';
-import { countLabel, resultCounts } from '../cryptanalysis/copy';
+import { activeResultPoints } from '../cryptanalysis/model';
+import { countLabel, configurationCount } from '../cryptanalysis/copy';
 import { primitiveCatalog, primitiveStructures } from './data';
 import { directoryEntries, directoryRoutes, parameterRows, primitiveDomain, primitivePath, directoryPath, hardProblemPath, structureBinding, isCompressionFamily } from './model';
 import {PrimitiveRelations} from './PrimitiveRelations';
@@ -47,7 +47,7 @@ export function PrimitiveDirectory({searchParams, onParamsChange, domain = 'symm
   const familyStats = useMemo(() => new Map(entries.filter(p => p.kind === 'primitive').map(p => {
     const ids = new Set(routes.filter(i => i.family === p.id).map(i => i.id));
     const records = domain === 'symmetric' ? points.filter(r => r.target.variant_ids.some(id => ids.has(id))) : [];
-    return [p.id, {ids, records, families: resultFamilyViews(records, familyCatalogs).length}];
+    return [p.id, {ids, records}];
   })), [domain]); // The imported catalog and analysis projection are immutable for this module lifetime.
   const ordered = [...filtered].sort((a, b) =>
     categories.findIndex(c => c.id === a.category) - categories.findIndex(c => c.id === b.category)
@@ -94,7 +94,7 @@ export function PrimitiveDirectory({searchParams, onParamsChange, domain = 'symm
             <div className="atlas-family-stats"><span>{p.formulations.map(f => f.kind === 'search' ? text.searchFormulation : text.decisionFormulation).join(' · ')}</span>
               {problemAnalyses.some(c => c.problem_id === p.id) && <span>{countLabel(problemAnalyses.find(c => c.problem_id === p.id)!.results.length, 'result')}</span>}</div>
           </a>;
-          const {ids, records, families} = familyStats.get(p.id)!;
+          const {ids, records} = familyStats.get(p.id)!;
           const otherCount = domain === 'symmetric' ? instanceGroups(variants.filter(v => v.family === p.id)).others.length : 0;
           const instanceCount = locale === 'zh' ? `${ids.size} ${text.instancesLabel}` : otherCount
             ? `${ids.size - otherCount} standard + ${otherCount} other instances` : countLabel(ids.size, 'instance');
@@ -104,7 +104,7 @@ export function PrimitiveDirectory({searchParams, onParamsChange, domain = 'symm
               <StandardBadges {...familyStandards.get(p.id)!} /></div>
             <ArrowUpRight className="atlas-family-arrow" size={18} aria-hidden="true" />
             <div className="atlas-family-stats"><span>{ids.size ? instanceCount : (locale === 'zh' ? '参数化算法族' : 'Parameterized Family')}</span>{domain === 'symmetric' && (records.length > 0 || !largeDirectory) && <span>{records.length
-              ? resultCounts(families, records.length) : text.noCataloguedResults}</span>}</div>
+              ? configurationCount(records.length, locale) : text.noCataloguedResults}</span>}</div>
           </a>;
         })}
       </div></section>)}

@@ -1,8 +1,13 @@
 % Original Atlas structure overview. Apache-2.0.
 % Needham and Wheeler, Tea extensions, XTEA encryption routine.
-\AtlasCipher{Two 32-bit words}
-  {32 cycles of two alternating half-rounds\\Shift/XOR mix; sum-dependent key selection}
-  {Concatenate the two words}
-  {Four key\\words}
-  {64 half-rounds; key indices depend on different sum bits.}
+% layout: alternating
+\Alternating
+  {32 cycles of two half-rounds}
+  {Sum-indexed key word}
+  {Shift, XOR and add\\Mix with sum and key}
+  {Shift, XOR and add\\Mix with updated sum and key}
+  {add}
+  {New sum-indexed key word}
+  {$C=A_{32}\parallel B_{32}$}
+  {64 half-rounds on 32-bit words. Different sum bits select one of four key words in each half-round.}
 

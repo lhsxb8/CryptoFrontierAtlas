@@ -1,11 +1,17 @@
 % Original Atlas structure overview. Apache-2.0.
 % De Cannière and Preneel, Trivium specifications, Sections 2.1–2.2 and Figure 1.
-\begin{tikzpicture}[node distance=.4cm]
-\node[box,text width=5.5cm] (init) {$K,N$ loading; $\AtlasInitSteps$ blank clocks};
-\node[accent,below=.55cm of init,text width=5.5cm] (regs) {Three coupled shift registers\\93 bits $\mid$ 84 bits $\mid$ 111 bits\\Linear taps + nonlinear AND feedback};
-\node[box,below=of regs,text width=5.5cm] (out) {XOR the three linear tap pairs\\One keystream bit per clock};
-\draw[wire] (init)--(regs); \draw[wire] (regs)--(out);
-\draw[wire] (regs.east)--++(.5,0)|- ($(regs.north)+(0,.2)$)--(regs.north);
-\node[note,below=.3cm of out,text width=5.7cm] {288-bit state; $C=M\oplus Z$.\\Feedback includes nonlinear terms; output uses linear taps.};
+\begin{tikzpicture}
+  \node[port] at (0,.48) {$K,N$ \quad $\AtlasInitSteps$ blank clocks};
+  \foreach \y/\w/\bits/\i in {-.74/3.72/93/1,-2.17/3.36/84/2,-3.6/4.44/111/3}{
+    \node[op,minimum width=\w cm] (s\i) at (-.5,\y) {$\bits$-bit register};
+    \node[xor] (g\i) at (3.21,\y) {$+$};
+    \draw[wire] (s\i) -- node[above,note] {taps} (g\i);
+  }
+  \draw[wire] (s1) -- node[right,note] {feedback} (s2);
+  \draw[wire] (s2) -- node[right,note] {feedback} (s3);
+  \draw[wire] (s3) -| (-3.66,-.74) -- (s1);
+  \draw[wire] (g1) -- (g2); \draw[wire] (g2) -- (g3);
+  \node (z) at (3.21,-4.46) {$z_t$}; \draw[wire] (g3) -- (z);
+  \legendline{-4.71}{Three linear tap pairs contribute to one output bit per clock. Nonlinear AND terms enter only the feedback. $C=M\oplus Z$.}
 \end{tikzpicture}
 

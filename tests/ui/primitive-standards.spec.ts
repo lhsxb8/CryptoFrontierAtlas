@@ -89,7 +89,9 @@ test('AES shows verifiable badges but its compression constructions and special 
   await expect(panel.locator('.atlas-standard-evidence')).toContainText('National Standard');
   await expect(panel.getByRole('link', {name: 'FIPS 197', exact: true})).toHaveAttribute('href', 'https://csrc.nist.gov/pubs/fips/197/final');
   await expect(page.getByRole('heading', {name: 'Analysis Results', exact: true})).toBeVisible();
-  expect(await page.locator('.a-attack-table').count()).toBeGreaterThan(0);
+  await expect(page.locator('.a-result-section-body[hidden] table')).toHaveCount(0);
+  await page.locator('.a-result-section-toggle').first().click();
+  await expect(page.locator('.a-attack-table').first()).toBeVisible();
   for (const [family, instance] of [['aes-dm','aes-dm-128'],['aes-mmo','aes-mmo-128'],['aes-mp','aes-mp-128'],['aes','aes-128-secret-sbox']]) {
     await page.goto(`/#/cryptanalysis/ciphers/${family}/${instance}`);
     await expect(page.locator('h1')).toBeVisible();

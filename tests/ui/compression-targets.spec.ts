@@ -1,3 +1,4 @@
+import {expectStructureOverview} from '../helpers/analysis-browser';
 import {test, expect, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
@@ -28,6 +29,8 @@ test('Hash exposes three compression constructions with exact instance diagrams 
     const panel = page.locator('.atlas-structure');
     await expect(panel).toHaveAttribute('data-structure-target', target.id);
     await expect(panel.getByRole('tab')).toHaveCount(0);
+    await expect(page.locator('.a-page-heading > p')).toContainText('compression output');
+    await expectStructureOverview(page);
     const image = panel.locator('img');
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(page.locator('.atlas-primitive-relations a')).toHaveAttribute('href', '#/cryptanalysis/ciphers/aes/' + target.compression!.cipher_variant_id);
@@ -66,7 +69,7 @@ test('legacy details normalize to compression targets while ordinary AES and inv
 test('compression drawings and dependency navigation fit 320px screens', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto('/#/cryptanalysis/ciphers/aes-mp/aes-mp-128');
-  await expect(page.locator('.atlas-structure-image img')).toBeVisible();
+  await expectStructureOverview(page);
   await noOverflow(page);
   await page.locator('.atlas-primitive-relations a').click();
   await expect(page.getByRole('heading', {level: 1})).toHaveText('AES-128');

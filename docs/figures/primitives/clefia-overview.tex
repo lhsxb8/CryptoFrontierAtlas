@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 6114, Sections 3–6 (F functions, GFN, encryption and key schedule).
-\AtlasCipher{Four 32-bit branches\\Input whitening}
-  {$\AtlasRounds$ GFN rounds\\Alternating $F_0,F_1$ and branch rotation}
-  {Final branch convention\\Output whitening}
-  {GFN-based\\schedule}
-  {The two $F$ functions use different S-box/MDS arrangements.}
+% layout: branches
+\PairNetwork
+  {$\AtlasRounds$ rounds \quad input whitening}
+  {$F_0$}
+  {$F_1$}
+  {$RK$}
+  {Rotate the four 32-bit branches between rounds}
+  {Final branch order $\to$ output whitening}
+  {$F_0$ and $F_1$ have different S-box and MDS arrangements. A GFN-based schedule supplies the subkeys.}
 

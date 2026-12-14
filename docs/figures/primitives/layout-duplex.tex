@@ -1,0 +1,17 @@
+% Original Atlas drawing. Apache-2.0.
+% An evolving state with distinct data inputs, ciphertext output and tag.
+\newcommand{\Duplex}[7]{%
+\begin{tikzpicture}
+  \node[secret] (init) at (0,0) {#1};
+  \node[op,below=.46cm of init,minimum width=4.74cm] (ad) {#2};
+  \node[focus,below=.51cm of ad,minimum width=4.74cm] (body) {#3};
+  \node[op,below=.51cm of body,minimum width=4.74cm] (last) {#4};
+  \node[port,below=.38cm of last] (tag) {$T$ \quad #5};
+  \node (a) at (-3.6,0 |- ad) {$A$};
+  \node (m) at (-3.6,0 |- body) {$M$};
+  \node (c) at (3.6,0 |- body) {$C$};
+  \links{init/ad,ad/body,body/last,last/tag,a/ad,m/body}
+  \draw[trace] (body) -- (c);
+  \node[tag,anchor=west] at ([xshift=.12cm]ad.east) {#6};
+  \AtlasFoot{tag}{7.79cm}{#7}
+\end{tikzpicture}}

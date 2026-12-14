@@ -1,11 +1,21 @@
 \begin{tikzpicture}
-  \node[box] (msg) at (1.8,2) {Message block\\$\AtlasBlockBits$ bits};
-  \node[accent] (sched) at (6,2) {Message expansion\\$W_0,\ldots,W_{\AtlasLastStep}$};
-  \draw[wire] (msg) -- (sched);
-  \node[box,minimum width=11cm,minimum height=1.5cm] (step) at (6,-.1) {$T_1=h\boxplus\Sigma_1(e)\boxplus\operatorname{Ch}(e,f,g)\boxplus K_t\boxplus W_t$\\[4pt]
-    $T_2=\Sigma_0(a)\boxplus\operatorname{Maj}(a,b,c)$};
-  \draw[wire] (sched) -- (step);
-  \node at (6,-1.5) {$(a,b,c,d,e,f,g,h)\gets(T_1\boxplus T_2,a,b,c,d\boxplus T_1,e,f,g)$};
-  \draw[wire] (step.south) -- (6,-1.2);
-  \node[note] at (6,-2.3) {$\AtlasWordBits$-bit words\quad $t=0,\ldots,\AtlasLastStep$\quad $\boxplus$: addition modulo $2^{\AtlasWordBits}$};
+  \node[phase] at (0,.62) {Step $t=0,\ldots,\AtlasLastStep$};
+  \foreach \i/\w/\v in {0/a/{T_1\boxplus T_2},1/b/a,2/c/b,3/d/c,4/e/{d\boxplus T_1},5/f/e,6/g/f,7/h/g}{
+    \node[op,minimum width=1.45cm] (i\i) at ({1.69*(\i-3.5)},0) {$\w$};
+    \node[op,minimum width=1.45cm] (o\i) at ({1.69*(\i-3.5)},-3.96) {$\v$};
+  }
+  \node[focus,minimum width=5.19cm] (l) at (-3.91,-1.92) {$T_2=\Sigma_0(a)\boxplus\operatorname{Maj}(a,b,c)$};
+  \node[focus,minimum width=6.73cm] (r) at (3.43,-1.92) {$T_1=h\boxplus\Sigma_1(e)\boxplus\operatorname{Ch}(e,f,g)\boxplus K_t\boxplus W_t$};
+  \foreach \i in {4,5,6,7}\draw[wire] (i\i) -- (r.north -| i\i);
+  \foreach \i in {0,1,2}\draw[wire] (i\i) -- (l.north -| i\i);
+  \node[add] (x) at (-5.915,-3.03) {$+$};
+  \node[add] (y) at (.845,-3.03) {$+$};
+  \draw[wire] (l.south -| x) -- (x);
+  \draw[wire] (i3.south) -- (-.845,-3.03) -- (y);
+  \node[junction] (t) at (3.43,-2.62) {};
+  \draw (r.south) -- (t);
+  \draw[wire] (t) |- (y);
+  \draw[wire,bridge] (t) -- (-4.7,-2.62) |- (x);
+  \links{x/o0,y/o4}
+  \node[note] at (0,-4.97) {Expand each $\AtlasBlockBits$-bit block into $W_0,\dots,W_{\AtlasLastStep}$. Add words modulo $2^{\AtlasWordBits}$.\\The lower row shows the new values. Unchanged word transfers are implicit.};
 \end{tikzpicture}

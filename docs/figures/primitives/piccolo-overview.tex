@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Shibutani et al., Piccolo, Section 2 (encryption, F function and key schedule).
-\AtlasCipher{Four 16-bit branches\\Input whitening}
-  {$\AtlasRounds$ generalized-Feistel rounds\\Two $F$ calls, key XORs and byte permutation}
-  {Omit final round permutation\\Output whitening}
-  {Whitening\\and round\\subkeys}
-  {$F$: S-boxes $\to$ MDS mixing $\to$ S-boxes.}
+% layout: branches
+\PairNetwork
+  {$\AtlasRounds$ rounds \quad input whitening}
+  {$F\oplus RK$}
+  {$F\oplus RK$}
+  {$RK$}
+  {Byte permutation between rounds}
+  {Omit the last permutation $\to$ output whitening}
+  {Four 16-bit branches. Each $F$ applies S-boxes, MDS mixing and a second substitution layer.}
 

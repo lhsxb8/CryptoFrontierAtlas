@@ -1,7 +1,10 @@
 % Original Atlas structure overview. Apache-2.0.
 % LEA's four-word ARX construction; encryption and key schedule cross-checked against Crypto++ 8.9.0, lea.cpp, LEA::Enc::ProcessAndXorBlock and SetKey128/192/256, adapted from KISA lea_core.c.
-\AtlasCipher{Four 32-bit words}
-  {$\AtlasRounds$ ARX rounds\\Three pairs of key XORs and additions\\Fixed rotations; cyclic word movement}
-  {Concatenate four output words}
-  {Six subkeys\\per round}
-  {128-bit block; key $\AtlasKeyBits$ bits; no S-box layer.}
+% layout: word-rounds
+\WordRounds
+  {LEA \quad four 32-bit words}
+  {X_0,X_1,X_2,X_3}
+  {Six key XORs on adjacent pairs/secret,Three sums modulo $2^{32}$/op,$\rotl9\qquad\quad\rotr5\qquad\quad\rotr3$/focus}
+  {$(Y_0,Y_1,Y_2,X_0)$}
+  {$\AtlasRounds$ rounds}
+  {Fixed rotations yield the first three output words. The first input word moves to the last position. $\AtlasKeyBits$-bit key.}

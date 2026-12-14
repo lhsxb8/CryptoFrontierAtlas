@@ -1,7 +1,22 @@
 % Original Atlas structure overview. Apache-2.0.
 % The Block Cipher uBlock (2019), algorithm specification, pp. 692–698.
-\AtlasCipher{Split the $\AtlasBlockBits$-bit state into two halves}
-  {$\AtlasRounds$ keyed SPN rounds\\Key XOR; parallel 4-bit substitutions\\$P_X$ mixing; $P_L,P_R$ byte permutations}
-  {Final round-key addition}
-  {$\AtlasKeyBits$-bit\\key schedule}
-  {uBlock-128/128, 128/256 and 256/256 use their own\\round counts and linear/key-schedule parameters.}
+\begin{tikzpicture}
+  \node[phase] at (0,.6) {$\AtlasRounds$ rounds};
+  \foreach \x/\i in {-1.93/L,1.93/R}{
+    \node (a\i) at (\x,0) {$X_\i$};
+    \node[xor] (g\i) at (\x,-.8) {$+$};
+    \node[focus] (s\i) at (\x,-1.73) {4-bit S-boxes};
+    \node[op] (p\i) at (\x,-3.93) {$P_\i$ on bytes};
+    \links{a\i/g\i,g\i/s\i}
+  }
+  \node[secret] (k) at (0,-.8) {$K_i$};
+  \node[op,minimum width=6.2cm] (mix) at (0,-2.83) {$P_X$ mixing};
+  \node[secret,minimum width=6.2cm] (end) at (0,-5.03) {Final round-key addition $\to C$};
+  \foreach \i in {L,R}{
+    \draw[keywire] (k) -- (g\i);
+    \draw[wire] (s\i) -- (mix.north -| s\i);
+    \draw[wire] (mix.south -| p\i) -- (p\i);
+    \draw[wire] (p\i) -- (end.north -| p\i);
+  }
+  \AtlasFoot{end}{7.4cm}{$\AtlasBlockBits$-bit block and $\AtlasKeyBits$-bit key. The profile determines the mixing, permutations and key schedule.}
+\end{tikzpicture}

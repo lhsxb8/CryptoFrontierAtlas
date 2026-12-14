@@ -10,7 +10,7 @@ import {surfaceResult, quantumResult} from '../helpers/attack-surface-fixtures.m
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const bundle = await build({stdin: {contents: "export * from './src/features/cryptanalysis/model'; export * from './src/features/cryptanalysis/quantum-model'; export * from './src/features/cryptanalysis/QuantumModelTags'; export * from './src/features/cryptanalysis/ResultSections';", resolveDir: root, loader: 'ts'},
+const bundle = await build({stdin: {contents: "export * from './src/features/cryptanalysis/model'; export * from './src/features/cryptanalysis/quantum-model'; export * from './src/features/cryptanalysis/QuantumModelTags'; export * from './src/features/cryptanalysis/ResultSections'; export * from './src/features/cryptanalysis/result-list'; export * from './src/features/cryptanalysis/attack-rows';", resolveDir: root, loader: 'ts'},
   bundle: true, write: false, platform: 'node', format: 'cjs', packages: 'external', jsx: 'automatic'});
 const compiled = {exports: {}};
 new Function('require', 'module', 'exports', bundle.outputFiles[0].text)(require, compiled, compiled.exports);
@@ -98,7 +98,8 @@ test('query and memory model differences remain incomparable despite sharing one
 });
 
 test('the page has one quantum heading, no Q1/Q2 subheadings or tabs, and unique DOM IDs', () => {
-  const html = renderToStaticMarkup(createElement(ui.ResultSections, {views: ui.resultFamilyViews([...points, quantumResult({structural: true, id: 'synthetic-quantum-property'})]),
+  const html = renderToStaticMarkup(createElement(ui.ResultSections, {locale: 'en', state: {opened: [], pages: {}}, update() {},
+    list: ui.resultList(ui.resultFamilyViews([...points, quantumResult({structural: true, id: 'synthetic-quantum-property'})]), '', []),
     sources: [], variant: {id: 'aes-128', name: 'AES-128'}, params: new URLSearchParams(), selected: [], onToggle() {}, renderStructural: () => 'Synthetic property'}));
   assert.equal((html.match(/<h3 class="a-surface-heading">Quantum Cryptanalysis<\/h3>/g) ?? []).length, 1);
   assert(html.includes('data-section-id="quantum-structural"'));

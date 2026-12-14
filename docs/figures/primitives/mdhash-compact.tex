@@ -1,8 +1,12 @@
 \begin{tikzpicture}
-  \node[box,minimum width=4cm] (pad) at (0,0) {Message $M$\\$1\,0^*\,\|\,\operatorname{len}_{64}(M)$};
-  \node[box,minimum width=4cm] (blocks) at (0,-1.65) {$M_1,\ldots,M_m$\\$\AtlasBlockBits$ bits per block};
-  \node[accent,minimum width=4cm] (compress) at (0,-3.4) {Compression \& feed-forward\\$\AtlasSteps$ steps per block};
-  \node[box,minimum width=4cm] (out) at (0,-5.15) {Serialize $H_m$: $\AtlasOutputBits$ bits};
-  \draw[wire] (pad) -- (blocks); \draw[wire] (blocks) -- (compress); \draw[wire] (compress) -- (out);
-  \node[note,text width=6.3cm] at (0,-6.5) {$H_i=H_{i-1}\AtlasFeedForward F(H_{i-1},M_i)$\\$H_0=\mathrm{IV}$; $\AtlasHashWords\times32$-bit state; \AtlasByteOrder\\$\oplus$: XOR; $\boxplus$: wordwise addition modulo $2^{32}$};
+  \node[port] (m) at (0,0) {$M\parallel 1\,0^*\parallel\mathrm{len}_{64}(M)$};
+  \node[op] (b) at (0,-1) {$M_i$ \quad $\AtlasBlockBits$ bits};
+  \node[focus] (f) at (0,-2.25) {Compression $F$\\$\AtlasSteps$ steps};
+  \node[op] (x) at (0,-3.66) {$\AtlasFeedForward$};
+  \node (h) at (-2.86,-1) {$H_{i-1}$};
+  \node[junction] (t) at (-2.86,-2.25) {};
+  \draw (h) -- (t); \draw[wire] (t) |- (x);
+  \node (out) at (0,-4.71) {$H_i$};
+  \links{m/b,b/f,f/x,t/f,x/out}
+  \AtlasFoot{out}{6.5cm}{$H_0=\mathrm{IV}$ with $\AtlasHashWords$ words of 32 bits. Serialize the $\AtlasOutputBits$-bit digest in \AtlasByteOrder\ order.}
 \end{tikzpicture}

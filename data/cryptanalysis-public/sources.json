@@ -7196,5 +7196,202 @@
       "Publisher PDF pp. 7, 15–22 / printed pp. 227, 235–242; Section 2.4, Sections 4.1–4.3, Figures 3–4, Table 3 on PDF p. 22 / printed p. 242.",
       "PDF p. 22 / printed p. 242: explicit N=2^63.5 PRESENT-128 tradeoff and the conflicting 18*2^80 ≃ 2^84.6 memory expressions."
     ]
+  },
+  {
+    "id": "nhw2026-present-spectral-preprint",
+    "title": "Spectral Puncturing: Statistical Theory and Key Recovery for Full-Round PRESENT",
+    "authors": [
+      "Zhongfeng Niu",
+      "Kai Hu",
+      "Meiqin Wang"
+    ],
+    "year": 2026,
+    "citation_label": "NHW26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/3128"
+    },
+    "eprint": "2026/3128",
+    "url": "https://opencryptology.org/2026/3128/versions/20261203T170602Z.pdf",
+    "inspected_version": "117-page author preprint, exact mirror version timestamp 2026-12-03T17:06:02Z. Targeted Table 1, definitions and Sections 10–11 / Appendices B–E checked. No venue acceptance, complete-paper audit or attack reproduction inferred.",
+    "locators": [
+      "PDF p. 3, Table 1; pp. 32–33, Section 10.1; pp. 60–71, cost, success and small-cipher experiment; pp. 79–108, Appendices B–E."
+    ],
+    "accessed_on": "2026-12-11",
+    "content_sha256": "3b206f980fde8508e8164a7fddbb5e519971df3593591fbbb245038fc9b65c9e",
+    "hash_note": "SHA-256 of the exact inspected mirror PDF. Original-host access returned HTTP 403; byte identity with an original-host or publisher edition is not asserted."
+  },
+  {
+    "id": "blnpv2026-what-to-guess-preprint",
+    "title": "What to Guess in Key-Recovery Attacks?",
+    "authors": [
+      "Tim Beyne",
+      "Gregor Leander",
+      "Patrick Neumann",
+      "Yevhen Perehuda",
+      "Michiel Verbauwhede"
+    ],
+    "year": 2026,
+    "citation_label": "BLN+26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/1897"
+    },
+    "eprint": "2026/1897",
+    "url": "https://opencryptology.org/2026/1897/versions/20261114T032700Z.pdf",
+    "inspected_version": "36-page author preprint, exact mirror version timestamp 2026-11-14T03:27:00Z. Targeted PRESENT Section 6.2, summary tables, Appendix B and AI disclosure checked; other cipher results are not extracted in this batch.",
+    "locators": [
+      "PDF pp. 4–5, Tables 1–2; pp. 23–25, Section 6.2; pp. 35–36, Appendix B; p. 30, Generative AI disclosure."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "ChatGPT"
+      ],
+      "scope": "Authors disclose assistance with preliminary drafts of selected sections and parts of experimental code, followed by substantial author editing and revision; research ideas and scientific contributions remain the authors’ own. PDF p. 30.",
+      "evidence_url": "https://opencryptology.org/2026/1897/versions/20261114T032700Z.pdf"
+    },
+    "accessed_on": "2026-12-11",
+    "content_sha256": "8df67f5ec4c33c61c828691a6dbe5376b6c299e443d7ddf4555942930e51c031",
+    "hash_note": "SHA-256 of the exact inspected mirror PDF. Original-host access returned HTTP 403; byte identity with an original-host or publisher edition is not asserted."
+  },
+  {
+    "id": "wlw2024-present-linear-author",
+    "title": "Improved Linear Key Recovery Attacks on PRESENT",
+    "authors": [
+      "Wenhui Wu",
+      "Muzhou Li",
+      "Meiqin Wang"
+    ],
+    "year": 2024,
+    "citation_label": "WLW24",
+    "publication": {
+      "venue": "IEEE Transactions on Information Theory",
+      "year": 2024,
+      "kind": "journal",
+      "url": "https://doi.org/10.1109/TIT.2024.3474701"
+    },
+    "doi": "10.1109/TIT.2024.3474701",
+    "eprint": "2024/113",
+    "url": "https://opencryptology.org/2024/113/versions/20260428T172000Z.pdf",
+    "inspected_version": "57-page author manuscript mirrored with version timestamp 2026-04-28T17:20:00Z, associated with IEEE TIT 70(12), 9195–9213 (2024). This is not the inspected publisher layout; source locators use physical PDF pages verified with page-specific extraction and rendering. Targeted two original PRESENT configurations and later statistical clarification checked.",
+    "locators": [
+      "PDF p. 3, Table 1; PDF/printed pp. 13–14, Section 3.2; PDF/printed pp. 16–22, Sections 4–5, especially PDF pp. 20 and 22."
+    ],
+    "accessed_on": "2026-12-11",
+    "content_sha256": "1e21efe0f2c07bfd952be02f33f723ad967b9e69c10aefea4423b78a6c80d85b",
+    "hash_note": "SHA-256 of the exact inspected mirror PDF. Original-host access returned HTTP 403; byte identity with an original-host or publisher edition is not asserted."
+  },
+  {
+    "id": "bft2026-punctured-estimates-cic",
+    "title": "Accurate Parameter Estimates for Punctured Key Recovery Linear Attacks",
+    "authors": [
+      "Tim Beyne",
+      "Antonio Flórez-Gutiérrez",
+      "Yosuke Todo"
+    ],
+    "year": 2026,
+    "citation_label": "BFT26",
+    "publication": {
+      "venue": "IACR Communications in Cryptology",
+      "year": 2026,
+      "kind": "journal",
+      "url": "https://cic.iacr.org/p/3/2/41"
+    },
+    "doi": "10.62056/ava3z11w9p",
+    "url": "https://cic.iacr.org/p/3/2/41/pdf",
+    "inspected_version": "18-page publisher article, CiC 3(2), article 41 (2026), accepted 2026-06-30. Targeted sampling/model correction and PRESENT-specific conclusions, not a full article audit or an extraction of the Serpent table.",
+    "locators": [
+      "PDF pp. 13–15, Section 4.2, especially the final PRESENT paragraph on p. 15; pp. 15–16, Section 5; p. 18, WLW24 publication reference."
+    ],
+    "accessed_on": "2026-12-11",
+    "content_sha256": "5f7f7c32243671612e754226c58cf53ef3c993799a992d6463706400abd28244",
+    "hash_note": "SHA-256 of the inspected original publisher/author-hosted PDF bytes; no paper PDF is distributed with the dataset."
+  },
+  {
+    "id": "phhw2026-integral-resistance-author",
+    "title": "Delving Deep into Security Guarantees against Integral Distinguishers with Applications to PRESENT, TWINE and LBLOCK",
+    "authors": [
+      "Shuo Peng",
+      "Jiahui He",
+      "Kai Hu",
+      "Meiqin Wang"
+    ],
+    "year": 2026,
+    "citation_label": "PHH+26",
+    "publication": {
+      "venue": "Designs, Codes and Cryptography",
+      "year": 2026,
+      "kind": "journal",
+      "url": "https://doi.org/10.1007/s10623-026-01871-5"
+    },
+    "doi": "10.1007/s10623-026-01871-5",
+    "eprint": "2026/961",
+    "url": "https://hukaisdu.github.io/files/papers/2026-961-delving-integral-distinguishers.pdf",
+    "inspected_version": "33-page author-hosted manuscript associated with the DCC journal article. Targeted independent-round-key definition and PRESENT Section 4.2 inspected; target registration and the ten-round output-coordinate mapping remain pending, so no standard-key PRESENT resistance point is inferred.",
+    "locators": [
+      "PDF p. 7, Theorem 1 and independent key assumptions; pp. 15–17, Section 4.2; pp. 26–27, Appendix B affine-equivalent boundary S-boxes."
+    ],
+    "accessed_on": "2026-12-11",
+    "content_sha256": "7386e8669ae16cafd2192f63a7aae962147fbb683f8a44dbf6830a4fd0bd74b8",
+    "hash_note": "SHA-256 of the inspected original publisher/author-hosted PDF bytes; no paper PDF is distributed with the dataset."
+  },
+  {
+    "id": "rajasree2019-nonlinear-preimages",
+    "title": "Cryptanalysis of Round-Reduced KECCAK using Non-Linear Structures",
+    "authors": [
+      "Mahesh Sreekumar Rajasree"
+    ],
+    "year": 2019,
+    "citation_label": "Raj19",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2019,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2019/884"
+    },
+    "inspected_version": "17-page author manuscript, ePrint 2019/884; inspected mirrored PDF captured April 17, 2020. The capture date is not a new publication year; no publisher-edition equivalence is asserted.",
+    "url": "https://opencryptology.org/2019/884/versions/20200417T103614Z.pdf",
+    "eprint": "2019/884",
+    "accessed_on": "2026-12-11",
+    "content_sha256": "8ef1cc185829fa103a3d8cf22103c6c15979594ec9b6685fa8b3aa42303dc75f",
+    "hash_note": "SHA-256 of the complete inspected author PDF from the public mirror after the original ePrint PDF returned HTTP 403. Targeted extraction with independent conflict review, not completed full-paper audit or attack reproduction.",
+    "locators": [
+      "PDF/printed pp. 2–4, Table 1 and Sections 2.1–2.2: original padding, zero IV and round description.",
+      "PDF/printed pp. 6–10, Sections 3.1–3.2, Figures 3–5: both two-round Keccak-512 constructions and Keccak-384 arithmetic.",
+      "PDF/printed pp. 11–16, Sections 3.4–3.6, Figures 6–8: two-block setup, both Keccak-512 linearization choices and four-round Keccak-384 claim."
+    ]
+  },
+  {
+    "id": "kms2018-two-round-preimages",
+    "title": "Cryptanalysis of 2-round KECCAK-384",
+    "authors": [
+      "Rajendra Kumar",
+      "Nikhil Mittal",
+      "Shashank Singh"
+    ],
+    "year": 2018,
+    "citation_label": "KMS18",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2018,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2018/1191"
+    },
+    "inspected_version": "14-page author manuscript, ePrint 2018/1191, publicly mirrored capture of February 25, 2019. The manuscript acknowledges INDOCRYPT 2018; no byte-equivalence with the proceedings edition is asserted. The mirror capture date is not a publication year.",
+    "url": "https://opencryptology.org/2018/1191/versions/20190225T180307Z.pdf",
+    "eprint": "2018/1191",
+    "accessed_on": "2026-12-12",
+    "content_sha256": "3ae8623e2434d53b598a7fbd148bcb71ee4c920f4e93684ab8ce452526a9f68c",
+    "hash_note": "SHA-256 of the complete inspected author PDF from a public mirror after the original ePrint PDF returned HTTP 403. Targeted source and independent conflict review, not completed full-paper audit or reproduction.",
+    "locators": [
+      "PDF pp. 1–5, abstract, contribution and Section 2: one Keccak-384 target, sponge definition and rate/capacity.",
+      "PDF pp. 6–9, Section 3.2, Eq. (8), Figures 5–8: prescribed full digest, initial state and slice construction.",
+      "PDF pp. 10–13, Section 3.3 and final remark: native list costs, memory, final padding adjustment and solution-count argument.",
+      "PDF p. 13, Section 4: small-width variants are future work, not additional achieved configurations."
+    ]
   }
 ]

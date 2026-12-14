@@ -7,116 +7,76 @@
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,matrix}
-\definecolor{atlasInk}{HTML}{172235}
-\definecolor{atlasTeal}{HTML}{0D7B7D}
-\definecolor{atlasMuted}{HTML}{637278}
-\definecolor{atlasFill}{HTML}{EAF4F2}
-\definecolor{atlasLine}{HTML}{B6C8C7}
+\definecolor{atlasInk}{HTML}{2B2529}
+\definecolor{atlasAccent}{HTML}{96223A}
+\definecolor{atlasKey}{HTML}{88450E}
+\definecolor{atlasMuted}{HTML}{50494C}
+\definecolor{atlasFill}{HTML}{FBEDEF}
+\definecolor{atlasGold}{HTML}{F9E9CC}
+\definecolor{atlasLine}{HTML}{A59992}
+\definecolor{atlasPaper}{HTML}{FAF8F4}
+\color{atlasInk}
 \tikzset{
-  every picture/.style={line width=.65pt,draw=atlasInk,>=Latex},
-  every node/.style={text=atlasInk,font=\sffamily\small},
-  box/.style={draw,rounded corners=1.5pt,minimum height=.9cm,minimum width=1.6cm,align=center,inner sep=6pt,fill=white},
-  accent/.style={box,draw=atlasTeal,fill=atlasFill},
-  wire/.style={->,line width=.7pt},
-  keywire/.style={wire,draw=atlasTeal,dashed},
-  xor/.style={draw,circle,fill=white,inner sep=0pt,minimum size=.38cm},
-  add/.style={draw,rectangle,fill=white,inner sep=0pt,minimum size=.38cm},
+  every picture/.style={line width=.65pt,draw=atlasInk,>={Stealth[length=4.2pt,width=3.35pt]}},
+  every node/.style={text=atlasInk,font=\small},
+  box/.style={draw=atlasInk,minimum height=.9cm,minimum width=1.6cm,align=center,inner xsep=5pt,inner ysep=4.5pt,fill=atlasPaper},
+  accent/.style={box,draw=atlasAccent,fill=atlasFill,line width=.85pt},
+  keybox/.style={box,draw=atlasKey,fill=atlasGold},
+  wire/.style={->,line width=.72pt},
+  keypath/.style={draw=atlasKey,dash pattern=on 3pt off 1.8pt,line width=.75pt},
+  keywire/.style={wire,keypath},
+  junction/.style={circle,fill=atlasInk,inner sep=1.15pt},
+  keytap/.style={junction,fill=atlasKey},
+  xor/.style={draw,circle,fill=white,inner sep=0pt,minimum size=.42cm,outer sep=0pt},
+  add/.style={xor,rectangle},
   note/.style={font=\sffamily\scriptsize,text=atlasMuted,align=center},
-  phase/.style={font=\sffamily\small\bfseries,text=atlasTeal},
-  group/.style={draw=atlasLine,dashed,rounded corners=2pt,inner sep=8pt}
+  phase/.style={font=\sffamily\small\bfseries,text=atlasAccent},
+  group/.style={draw=atlasLine,densely dashed,inner sep=7pt},
+  rule/.style={draw=atlasLine,line width=.45pt},
+  bridge/.style={preaction={draw=white,line width=3pt,-}},
+  stage/.style={font=\sffamily\bfseries\footnotesize,text=atlasAccent,inner sep=2pt},
+  port/.style={font=\small,align=center,inner ysep=2pt}
 }
 \newcommand{\rotl}{\mathbin{\lll}}
 \newcommand{\rotr}{\mathbin{\ggg}}
 \newcommand{\kx}{\operatorname{Keccak}\!\text{-}\!f[1600]}
-% Reusable layouts, not generic algorithm definitions. Each checked template
-% supplies its own operations, boundaries and source-specific qualifications.
-\newcommand{\AtlasFlow}[6]{%
-\begin{tikzpicture}[node distance=.38cm]
-  \node (input) {#1};
-  \node[box,below=of input,text width=5.7cm] (first) {#2};
-  \node[accent,below=of first,text width=5.7cm] (core) {#3};
-  \node[box,below=of core,text width=5.7cm] (last) {#4};
-  \node[below=of last] (output) {#5};
-  \draw[wire] (input) -- (first); \draw[wire] (first) -- (core);
-  \draw[wire] (core) -- (last); \draw[wire] (last) -- (output);
-  \node[note,below=.18cm of output,text width=6.2cm] {#6};
-\end{tikzpicture}}
-\newcommand{\AtlasCipher}[5]{%
-\begin{tikzpicture}[node distance=.4cm]
-  \node (input) {$P$};
-  \node[box,below=of input,text width=4.8cm] (first) {#1};
-  \node[accent,below=of first,text width=4.8cm] (core) {#2};
-  \node[box,below=of core,text width=4.8cm] (last) {#3};
-  \node[below=of last] (output) {$C$};
-  \node[box,left=1cm of core,text width=1.4cm] (key) {$K$\\#4};
-  \draw[keywire] (key.east) -- node[above,note] {$K_i$} (core.west);
-  \draw[wire] (input) -- (first); \draw[wire] (first) -- (core);
-  \draw[wire] (core) -- (last); \draw[wire] (last) -- (output);
-  \node[note,below=.18cm of output,text width=6.6cm,xshift=-.6cm] {#5};
-\end{tikzpicture}}
-\newcommand{\AtlasStream}[6]{%
-\begin{tikzpicture}[node distance=.42cm]
-  \node[box,text width=5.7cm] (init) {#1};
-  \node[accent,below=of init,text width=2.35cm,xshift=-1.55cm] (left) {#2};
-  \node[accent,right=.45cm of left,text width=2.35cm] (right) {#3};
-  \coordinate (mid) at ($(left.south)!.5!(right.south)$);
-  \node[box,below=.55cm of mid,text width=5.7cm] (filter) {#4};
-  \draw[wire] (init.south) -- ++(0,-.18) -| (left.north);
-  \draw[wire] (init.south) -- ++(0,-.18) -| (right.north);
-  \draw[wire] (left.south) -- ++(0,-.2) -| (filter.north);
-  \draw[wire] (right.south) -- ++(0,-.2) -| (filter.north);
-  \node[below=of filter] (out) {#5}; \draw[wire] (filter) -- (out);
-  \node[note,below=.15cm of out,text width=6.3cm] {#6};
-\end{tikzpicture}}
-\newcommand{\AtlasCompression}[4]{%
-\begin{tikzpicture}[node distance=.6cm]
-  \node[box,text width=4.8cm] (m) {#2};
-  \node[accent,below=of m,text width=4.4cm] (f) {#1};
-  \node[left=.55cm of f] (h) {$h_i$};
-  \node[right=.55cm of f] (out) {$h_{i+1}$};
-  \draw[wire] (h) -- (f); \draw[wire] (m) -- (f); \draw[wire] (f) -- (out);
-  \node[box,below=.7cm of f,text width=5.7cm] (final) {#3};
-  \draw[wire] (out.south) -- node[right,note,text width=.8cm] {last\\block}
-    (out.south |- final.east) -- (final.east);
-  \node[note,below=.3cm of final,text width=6.5cm] {#4};
-\end{tikzpicture}}
-\newcommand{\AtlasSponge}[5]{%
-\begin{tikzpicture}[node distance=.42cm]
-  \node[box,text width=5.7cm] (init) {#1};
-  \node[accent,below=of init,text width=5.7cm] (absorb) {#2};
-  \node[box,below=of absorb,text width=2.25cm,xshift=-1.6cm] (rate) {Rate\\$\AtlasRate$ bits};
-  \node[box,right=.55cm of rate,text width=2.25cm] (cap) {Capacity\\$\AtlasCapacity$ bits};
-  \node[accent,below=.55cm of rate,xshift=1.6cm,text width=5.7cm] (squeeze) {#3};
-  \draw[wire] (init) -- (absorb);
-  \draw[wire] (absorb.south) -- ++(0,-.18) -| (rate.north);
-  \draw[wire] (absorb.south) -- ++(0,-.18) -| (cap.north);
-  \draw[wire] (rate.south) -- ++(0,-.2) -| (squeeze.north);
-  \draw[wire] (cap.south) -- ++(0,-.2) -| (squeeze.north);
-  \node[below=of squeeze] (out) {#4}; \draw[wire] (squeeze) -- (out);
-  \node[note,below=.15cm of out,text width=6.3cm] {#5};
-\end{tikzpicture}}
-\newcommand{\AtlasFeistel}[4]{%
-\begin{tikzpicture}
-  \node[note,text width=6cm] at (1.6,1.6) {#1};
-  \node (l) at (0,.6) {$L_i$}; \node (r) at (3.2,.6) {$R_i$};
-  \node[xor] (x) at (0,-1.1) {$+$};
-  \node[accent,text width=1.5cm] (f) at (1.65,-1.1) {#2};
-  \draw[wire] (l)--(x); \draw[wire] (r)--(3.2,-1.1)--(f);
-  \draw[wire] (f)--(x);
-  \node (k) at (1.65,.25) {$K_i$}; \draw[keywire] (k)--(f);
-  \coordinate (low) at ($(f.south)+(0,-.4cm)$);
-  \coordinate (leftturn) at (l |- low);
-  \coordinate (rightturn) at (r |- low);
-  \coordinate (leftend) at ($(leftturn)+(0,-.75cm)$);
-  \coordinate (rightend) at ($(rightturn)+(0,-.75cm)$);
-  \draw[wire] (x)--(leftturn)--(rightend);
-  \draw[wire] (3.2,-1.1)--(rightturn)--(leftend);
-  \node[below=.12cm of leftend] (lo) {$L_{i+1}=R_i$};
-  \node[below=.12cm of rightend,align=center] (ro) {$R_{i+1}=L_i$\\$\oplus F(R_i,K_i)$};
-  \coordinate (outputs) at ($(lo.south)!.5!(ro.south)$);
-  \node[box,below=.45cm of outputs,text width=5.7cm] (last) {#3};
-  \node[note,below=.3cm of last,text width=6.5cm] {#4};
-\end{tikzpicture}}
+% Each checked template supplies the operations and their scope.
+\newcommand{\AtlasFoot}[3]{%
+  \draw[rule] ([xshift=-#2/2,yshift=-.28cm]#1.south) -- ++(#2,0);
+  \node[note,below=.36cm of #1,text width=#2,inner sep=1pt] {#3};}
+
+% Compact operations, annotation rules and marks shared by the plates.
+\tikzset{
+  op/.style={box,minimum width=.76cm,minimum height=.64cm,inner sep=3pt},
+  focus/.style={op,draw=atlasAccent,fill=atlasFill,line width=.85pt},
+  secret/.style={op,draw=atlasKey,fill=atlasGold},
+  trace/.style={wire,draw=atlasAccent,line width=1pt},
+  tag/.style={stage,text=atlasInk},
+  dot/.style={draw,circle,minimum size=.18cm,inner sep=0pt,fill=white}
+}
+\newcommand{\legendline}[2]{%
+  \coordinate (legendanchor) at (0,#1);
+  \AtlasFoot{legendanchor}{7.6cm}{#2}}
+\newcommand{\links}[1]{\foreach \src/\dest in {#1} \draw[wire] (\src) -- (\dest);}
+% A word or register with actual subdivisions. Coordinates denote its centre.
+\newcommand{\cells}[5]{%
+  \begin{scope}[shift={(#1,#2)},x=#3cm]
+    \fill[atlasPaper] (-.5,-.19) rectangle (.5,.19);
+    \fill[atlasFill] (-.5,-.19) rectangle ({1/#4-.5},.19);
+    \draw[draw=atlasMuted,line width=.48pt] (-.5,-.19) rectangle (.5,.19);
+    \foreach \i in {1,...,#4} \draw[rule] ({\i/#4-.5},-.19) -- ++(0,.38);
+    \node[tag,above=1pt] at (0,.19) {#5};
+  \end{scope}}
+% Highlight one lane group of a four-column working array.
+\newcommand{\lanes}[5]{%
+  \begin{scope}[shift={(#1,#2)},x=.37cm,y=-.37cm]
+    \fill[atlasPaper] (-2,0) rectangle (2,#3);
+    \foreach \i in {#4} {
+      \fill[atlasAccent] ({mod(\i,4)-2},{int(\i/4)}) rectangle ++(1,1);}
+    \draw[draw=atlasMuted,line width=.4pt] (-2,0) grid (2,#3);
+    \draw (-2,0) rectangle (2,#3);
+    \node[tag,below=2pt] at (0,#3) {#5};
+  \end{scope}}
 
 \newcommand{\AtlasKeyBits}{64}
 \newcommand{\AtlasKeyWords}{2}
@@ -165,10 +125,25 @@
 \begin{document}
 % Original Atlas structure overview. Apache-2.0.
 % Beaulieu et al., The SIMON and SPECK Families, Section 2, SIMON round function and parameter table.
-\AtlasCipher{Two $\AtlasHalfBlock$-bit words $(x,y)$}
-  {$f(x)=(x\rotl1)\land(x\rotl8)$\\$x'=y\oplus f(x)\oplus(x\rotl2)\oplus k_i$\\$y'=x$}
-  {Repeat $\AtlasRounds$ rounds; output both words}
-  {XOR\\rotations}
-  {SIMON uses AND, rotations and XOR; no modular addition.}
+\begin{tikzpicture}
+  \node[phase] at (3.6,1.05) {$\AtlasRounds$ rounds on two $\AtlasHalfBlock$-bit words};
+  \node (x) at (0,0) {$x_i$}; \node (y) at (7.2,0) {$y_i$};
+  \foreach \j/\y in {1/-1,8/-2.36,2/-3.72}{
+    \node[accent] (r\j) at (1.95,\y) {$\rotl\j$};
+    \draw[wire] (0,\y) node[junction] {} -- (r\j);
+  }
+  \node[box,minimum width=1cm] (and) at (4.43,-1.68) {$\land$};
+  \draw[wire] (r1.east) -| (and.north); \draw[wire] (r8.east) -| (and.south);
+  \node[xor] (a) at (7.2,-1.68) {$+$};
+  \node[xor] (b) at (7.2,-3.72) {$+$};
+  \node[xor] (c) at (7.2,-4.78) {$+$};
+  \node[text=atlasKey] (k) at (4.43,-4.78) {$k_i$};
+  \foreach \u/\v in {y/a,a/b,b/c,and/a,r2/b} \draw[wire] (\u) -- (\v);
+  \draw[keywire] (k) -- (c);
+  \node (xx) at (0,-6.76) {$x_{i+1}$}; \node (yy) at (7.2,-6.76) {$y_{i+1}=x_i$};
+  \draw[wire] (x) -- (0,-5.32) -- (7.2,-6.1) -- (yy);
+  \draw[wire,bridge] (c) -- (7.2,-5.32) -- (0,-6.1) -- (xx);
+  \node[note] at (3.6,-7.54) {$\rotl$ left rotation\qquad $\land$ bitwise AND\qquad $\oplus$ bitwise XOR};
+\end{tikzpicture}
 
 \end{document}

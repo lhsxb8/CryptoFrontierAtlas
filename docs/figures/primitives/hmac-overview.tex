@@ -1,9 +1,17 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 2104, Sections 2 and 5.
-\AtlasFlow{$K,\ M$}
-  {Normalize $K$ to a $\AtlasBlockBits$-bit block $K'$}
-  {Inner hash\\$u=H((K'\oplus\mathrm{ipad})\parallel M)$}
-  {Outer hash\\$T=H((K'\oplus\mathrm{opad})\parallel u)$}
-  {$T\in\{0,1\}^{\AtlasTagBits}$}
-  {$H$: the selected SHA-2 instance; distinct inner/outer pads.}
+\begin{tikzpicture}
+  \node[secret] (k) at (-2.08,0) {$K\to K'$};
+  \node (m) at (1.84,0) {$M$};
+  \foreach \y/\n/\pad in {-1.36/i/ipad,-3.16/o/opad}{
+    \node[secret] (p\n) at (-2.08,\y) {$K'\oplus\mathrm{\pad}$};
+    \node[focus] (h\n) at (1.84,\y) {$H$};
+    \draw[keywire] (p\n) -- node[above,note] {prefix} (h\n);
+  }
+  \draw[keywire] (k) -- (pi);
+  \draw[keywire] (k.west) -- (-3.67,0) |- (po);
+  \draw[wire] (m) -- (hi); \draw[wire] (hi) -- node[right] {$u$} (ho);
+  \draw[wire] (ho) -- ++(0,-.57) node[below] {$T$};
+  \legendline{-4.54}{Normalize the key to $\AtlasBlockBits$ bits. The inner and outer calls use the selected SHA-2 instance. Tag length $\AtlasTagBits$ bits.}
+\end{tikzpicture}
 

@@ -1,0 +1,27 @@
+% Original Atlas drawing. Apache-2.0.
+% A substitution network. Each row specifies operation / style / key input.
+% Tap 0 has no wire. Tap 1 descends from the schedule, 2 enters the top layer.
+\newcommand{\LayerNetwork}[7]{%
+\begin{tikzpicture}
+  \node[port] (initial) at (0,.4) {#1};
+  \node[phase] at (-2.96,-.45) {#2};
+  \node[secret] (schedule) at (3.14,-.63) {#3};
+  \node[tag,text=atlasKey] (key) at (3.14,.39) {$K$};
+  \draw[keywire] (key) -- (schedule);
+  \coordinate (step0) at (initial.south);
+  \foreach \labeltext/\style/\tap [count=\i,remember=\i as \prev (initially 0)] in {#4}{
+    \node[\style,minimum width=3.05cm] (step\i) at (0,{.25-1.03*\i}) {\labeltext};
+    \draw[wire] (step\prev.south) -- (step\i.north);
+    \ifnum\tap=1
+      \draw[keywire] (schedule.south) |- (step\i.east);
+    \else\ifnum\tap=2
+      \draw[keywire] (schedule.west) -- (step\i.east);
+    \fi\fi
+    \coordinate (floor) at (step\i.south);
+  }
+  \draw[rule] (-1.64,-.32) -- (-1.83,-.32) |- (floor -| -1.64,0);
+  #5
+  \node[port,below=.46cm of floor] (last) {#6};
+  \draw[wire] (floor) -- (last);
+  \AtlasFoot{last}{8.1cm}{#7}
+\end{tikzpicture}}

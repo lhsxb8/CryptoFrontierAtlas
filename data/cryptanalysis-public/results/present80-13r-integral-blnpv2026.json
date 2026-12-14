@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present80-13r-integral-blnpv2026",
+  "title": "13-Round PRESENT-80 Integral Key Recovery with Exhaustive Completion",
+  "display": {
+    "name": "Integral · Complete Recovery",
+    "method": "integral"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-80"
+    ],
+    "rounds": 13,
+    "full_round": false,
+    "round_convention": "blnpv2026-present-nine-round-core-four-round-recovery",
+    "description": "Nine-round divisibility distinguisher followed by four key-recovery rounds; the final addition k13 is included in the source convention, not a fourteenth round."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "chosen_plaintext_encryption"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown standard PRESENT master key; no related-key access.",
+    "key_population": "Standard master keys under the source statistical model; no weak-key restriction.",
+    "plaintext_model": "A source nine-round integral/divisibility structure of 2^63 chosen plaintexts; not independent random known plaintexts.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "The key-equivalence computation reduces 148 locally suggested round-key dependencies to 108 independent-round-key coordinates; actual PRESENT-80 affine copy relations reduce the guessed space to 67 bits. The nonlinear master-key schedule is not assumed globally linear.",
+      "The four tested nibble bits have divisibility exponents (2,1,1,1); their product 2^-5 is a heuristic wrong-key filter under independence, not whole-attack success.",
+      "The retained candidates are completed over 13 additional master-key bits. The 67-bit guessed space is not 67 independently recovered master-key bits."
+    ]
+  },
+  "techniques": [
+    "integral",
+    "divisibility",
+    "key-equivalence",
+    "linear-trail-enumeration",
+    "fft-key-recovery"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{75} encryptions + (2^{63} + 3·64·2^{67}) additions",
+      "log2": null,
+      "unit": "mixed-native-costs",
+      "qualifier": "estimate",
+      "note": "Section 6.2 charges approximately 2^74.6 additions for filtering and 2^75 encryptions for final candidate completion. Table 2 reports the dominant 2^75-encryption headline; no unsupported conversion of additions into encryptions is applied."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "2^{63}",
+      "log2": 63,
+      "unit": "chosen-plaintexts",
+      "qualifier": "estimate",
+      "note": "Source nine-round divisibility structure used for this thirteen-round configuration."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "The checked PRESENT section gives the guessing dimension and transform cost, but no full-attack peak-storage budget."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "No separately quantified total reusable preprocessing budget in the checked PRESENT passages."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "complete-master-key-recovery",
+    "value": null,
+    "description": "The checked source gives a 2^-5 heuristic wrong-key filter and complete-key work estimate, but no numeric probability for complete master-key recovery under this budget.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-11",
+      "scope": "Checked Table 2, Section 6.2 and the explicit exhaustive-completion paragraph; filter acceptance is not promoted to primary success."
+    },
+    "components": [
+      {
+        "metric": "heuristic-wrong-key-filter-acceptance",
+        "value": 0.03125,
+        "expression": "2^{-2}·2^{-1}·2^{-1}·2^{-1}=2^{-5}",
+        "relation": "=",
+        "basis": "author_model",
+        "description": "Joint divisibility filter under the stated independent-filter heuristic; not a complete recovery probability."
+      }
+    ]
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "blnpv2026-what-to-guess-preprint",
+      "locator": "PDF pp. 4–5, Tables 1–2; pp. 23–25, Section 6.2 and Figure 4; Appendix B, pp. 35–36.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/assessment",
+        "/limitations",
+        "/success/components/0"
+      ],
+      "interpretation": "The target, coupled budgets, success event and author-model qualifications are retained together from this inspected edition."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-11",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted primary-text extraction, not a completed whole-paper/forward-literature audit or an independent attack reproduction.",
+    "The existing BLP26 twelve-round records measure filtering only. This thirteen-round result includes completion and must not be compared as if those earlier filtering costs were complete master-key recovery."
+  ],
+  "related_problem_ids": []
+}

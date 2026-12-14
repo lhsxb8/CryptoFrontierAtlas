@@ -39,10 +39,25 @@ data-only updates keep it. Schema versions identify separate contracts.
 
 ## Analysis tables
 
+The structure diagram opens by default. Use **Results** to jump to the analysis
+list or **Collapse** to hide the diagram. **Show** brings back the selected view.
+Open **Sources** for references and downloads. On narrow screens, **Filters** opens sorting
+and filtering options. Remove a single condition below the search box or use
+**Clear filters** to keep sorting and comparison selections.
+
+Coverage cells count browsable configurations. The default matrix links include
+**Costs only**. Remove this condition to include matching structural properties
+and bounds. Selecting a specific goal on the coverage page carries that goal
+into the list. A configuration corresponds to a single record ID. A display
+group can include several configurations. **How we count** explains the totals.
+
 Results are grouped by attack class, with structural properties in their own
 section. Expand a section to inspect results. Formula families show the cost
 expression and parameter meanings together. Discrete configurations remain
-available where they represent distinct choices.
+available where they represent distinct choices. Each section has its own pages
+of up to 24 groups. Return from a result or comparison to resume reading in the
+same section. Shared links retain filters, sorting and selected IDs. Open
+sections and positions belong to the current browser history entry.
 
 Compare the same cipher instance, rounds, goal, key/oracle setting, method and
 cost model. Time, data, memory, preprocessing and success belong to the same

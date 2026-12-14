@@ -1,9 +1,19 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 9861, Section 3 (KangarooTwelve / KT128 / KT256).
-\AtlasFlow{$M,\ S,\ L$}
-  {Append encoded customization\\Split into $\AtlasChunkBytes$-byte chunks}
-  {Short input: direct root hashing\\Long input: TurboSHAKE leaves $\to$ chaining values}
-  {Root absorbs first chunk, framed chaining values\\and final node-count encoding}
-  {Requested $L$ output bits}
-  {KT128 / KT256 use distinct chaining-value lengths.\\Leaf and root domains are different.}
+\begin{tikzpicture}
+  \node[phase] at (0,.44) {Message and encoded customization};
+  \foreach \x/\i in {-2.86/0,-.76/1,2.46/n}{
+    \node[op] (c\i) at (\x,-.4) {Chunk $\i$};
+  }
+  \foreach \i in {1,n}{
+    \node[focus,below=.55cm of c\i] (f\i) {TurboSHAKE};
+    \draw[wire] (c\i) -- (f\i);
+  }
+  \node at (.85,-1.64) {$\cdots$};
+  \node[op,minimum width=7.26cm] (root) at (0,-3.25) {Root with framed CVs and encoded count};
+  \foreach \i in {1,n}\draw[wire] (f\i) -- node[right] {$CV_{\i}$} (root.north -| f\i);
+  \draw[wire] (c0) -- (root.north -| c0);
+  \node (out) at (0,-4.42) {$L$ output bits}; \draw[wire] (root) -- (out);
+  \AtlasFoot{out}{7.62cm}{Long input uses $\AtlasChunkBytes$-byte chunks and separate leaf and root domains. Short input goes directly to the root. KT128 and KT256 use different CV lengths.}
+\end{tikzpicture}
 

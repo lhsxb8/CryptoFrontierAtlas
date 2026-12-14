@@ -3,7 +3,7 @@ import test from 'node:test';
 import {createRequire} from 'node:module';
 import {readFileSync, readdirSync} from 'node:fs';
 import {diagramFixture} from '../helpers/diagram-fixtures.mjs';
-const {validateDiagramSvg, validateDiagramAssets, loadDiagramRegistry, diagramJobs, parameterMacros, digest} = createRequire(import.meta.url)('../../lib/node/primitive-diagrams.cjs');
+const {validateDiagramSvg, validateDiagramAssets, loadDiagramRegistry, diagramJobs, diagramTex, parameterMacros, digest} = createRequire(import.meta.url)('../../lib/node/primitive-diagrams.cjs');
 
 test('drawing sources do not contain damaged TeX commands or string-escape control characters', () => {
   const directory = new URL('../../docs/figures/primitives/', import.meta.url);
@@ -17,6 +17,37 @@ test('drawing sources do not contain damaged TeX commands or string-escape contr
 test('synthetic structure registry and assets validate without a TeX toolchain', t => {
   const {root, catalog, manifest} = diagramFixture(t);
   assert.deepEqual(validateDiagramAssets(root, catalog).manifest, manifest);
+});
+
+test('shared layouts are included in the source digest and the standalone download', t => {
+  const {root, catalog, registry, write} = diagramFixture(t);
+  const job = () => diagramJobs(root, catalog, registry)[0];
+  const dir = 'docs/figures/primitives/';
+  write(dir + 'fixture.tex', '% Source note\n% layout: word-lanes\n% Individual operations\n');
+  write(dir + 'layout-word-lanes.tex', '% Two lanes\n');
+  const first = job();
+  assert.match(diagramTex(root, first), /% Source note\n% Two lanes\n% Individual operations/);
+  write(dir + 'layout-unrelated.tex', '% Irrelevant\n');
+  assert.equal(job().source_sha256, first.source_sha256);
+  write(dir + 'layout-word-lanes.tex', '% Three lanes\n');
+  assert.notEqual(job().source_sha256, first.source_sha256);
+  assert.match(diagramTex(root, job()), /% Three lanes/);
+});
+
+test('shared layout directives accept one local layout name and no paths or nesting', t => {
+  const {root, catalog, registry, write} = diagramFixture(t);
+  const dir = 'docs/figures/primitives/';
+  const jobs = () => diagramJobs(root, catalog, registry);
+  for (const name of ['../fixture', '/fixture', 'a/b', 'fixture.tex', 'bad name', '']) {
+    write(dir + 'fixture.tex', '% layout: ' + name + '\n');
+    assert.throws(jobs, /Invalid drawing layout/);
+  }
+  write(dir + 'layout-branch.tex', '% Branch\n');
+  write(dir + 'fixture.tex', '% layout: branch\n% layout: branch\n');
+  assert.throws(jobs, /Duplicate or nested/);
+  write(dir + 'fixture.tex', '% layout: branch\n');
+  write(dir + 'layout-branch.tex', '% layout: branch\n');
+  assert.throws(jobs, /Duplicate or nested/);
 });
 
 test('registry requires exact instances, sources and closed metadata', async t => {

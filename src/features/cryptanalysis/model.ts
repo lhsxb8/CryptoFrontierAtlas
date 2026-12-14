@@ -7,7 +7,7 @@ import { publicationLabel } from '../../../lib/cryptanalysis/publication.mjs';
 
 export const RESULT_PAGE_SIZE = 24;
 export const MAX_COMPARISON_RECORDS = 4;
-export const resultFilterKeys = ['q', 'rounds', 'scope', 'goal', 'key_model', 'computation', 'attack_surface', 'method', 'technique', 'oracle', 'assessment'] as const;
+export const resultFilterKeys = ['q', 'rounds', 'scope', 'result_scope', 'goal', 'key_model', 'computation', 'attack_surface', 'method', 'technique', 'oracle', 'assessment'] as const;
 
 export const computationLabels = { classical: 'Classical', quantum: 'Quantum' };
 export const surfaceLabels = resultTaxonomy.attack_surfaces;
@@ -179,6 +179,17 @@ export function isCostResult(record: AnalysisResult): boolean {
   return resultTaxonomy.kinds[record.result_kind]?.section === 'costs';
 }
 
+/** The matrix defaults to cost configurations. Explicit goals also cover structural records. */
+export function coverageParams(goal: string) {
+  return new URLSearchParams(goal ? { goal } : { result_scope: 'cost' });
+}
+
+export function matchesResultScope(record: AnalysisResult, params: URLSearchParams) {
+  const scope = params.get('result_scope');
+  const goal = params.get('goal');
+  return (!scope || (scope === 'cost' && isCostResult(record))) && (!goal || record.goal === goal);
+}
+
 export interface ResultGroup {
   key: string;
   goal: AnalysisResult['goal'];
@@ -326,7 +337,7 @@ export function filterResults(records: readonly AnalysisResult[], variantId: str
     if (params.get('scope') === 'full' && !record.target.full_round) return false;
     if (params.get('scope') === 'reduced' && record.target.full_round !== false) return false;
     if (params.get('scope') === 'variable' && !record.target.round_domain) return false;
-    if (params.get('goal') && params.get('goal') !== record.goal) return false;
+    if (!matchesResultScope(record, params)) return false;
     if (params.get('key_model') && params.get('key_model') !== record.setting.key_model) return false;
     if (params.get('computation') && params.get('computation') !== record.setting.computation) return false;
     if (params.get('attack_surface') && params.get('attack_surface') !== 'all' && params.get('attack_surface') !== record.setting.attack_surface) return false;

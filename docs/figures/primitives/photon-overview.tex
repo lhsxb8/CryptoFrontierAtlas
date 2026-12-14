@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Guo, Peyrin and Poschmann, The PHOTON Family, Section 3.1 and Figure 1.
-\AtlasSponge{IV encodes output length, $r$ and $r'$\\Pad $M$ with $1\,0^*$}
-  {XOR $r$ input bits; apply PHOTON-$P_{\AtlasStateBits}$}
-  {Extract $r'=\AtlasSqueezeBits$ bits per squeeze\\Permute between output blocks}
-  {$\AtlasOutputBits$-bit digest}
+% layout: sponge
+\RatePath
+  {IV encodes output length, $r$ and $r'$\\Pad $M$ with $1\,0^*$}
+  {P}
+  {$r'=\AtlasSqueezeBits$ output bits}
+  {PHOTON-$P_{\AtlasStateBits}$ $\longrightarrow$ $\AtlasOutputBits$-bit digest}
+  {Permute between output blocks}
+  {The digest concatenates the extracted blocks and truncates.}
   {Absorption and squeezing rates need not be equal.}
 

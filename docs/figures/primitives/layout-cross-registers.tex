@@ -1,0 +1,17 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\CrossRegisters}[2]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.57) {254 rounds \quad $\AtlasBlockBits$-bit state};
+  \node[secret] (k) at (0,-.3) {#1};
+  \foreach \x/\n/\fn in {-2.16/1/a,2.16/2/b}{
+    \node[focus] (f\n) at (\x,-1.37) {$f_{\fn}$};
+    \node[op,minimum width=2.87cm] (l\n) at (\x,-2.68) {Shift register $L_\n$};
+    \draw[keywire] (k.south) -- ++(0,-.19) -| (f\n);
+    \draw[wire] (l\n) -- (f\n);
+
+  }
+  \draw[wire] (f1.west) -- (-3.96,-1.37) -- (-3.96,-3.4) -- (2.16,-3.4) -- (l2);
+  \draw[wire,bridge] (f2.east) -- (3.96,-1.37) -- (3.96,-3.93) -- (-2.16,-3.93) -- (l1);
+  \node[tag] at (0,-1.38) {Nonlinear};
+  \legendline{-4}{#2\\The two registers have unequal lengths. Clocks per round depend on block size.}
+\end{tikzpicture}}

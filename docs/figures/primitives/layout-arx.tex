@@ -1,0 +1,19 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\StreamBlock}[4]{%
+\begin{tikzpicture}
+  \node[op] (s) at (0,-.74) {State $X$\\$16\times32$ bits};
+  \lanes{2.84}{0}{4}{0,4,8,12}{Column}
+  \lanes{5.17}{0}{4}{#1}{#2}
+  \draw[wire] (s) -- (2.1,-.74);
+  \draw[wire] (3.58,-.74) -- (4.43,-.74);
+  \node[add] (g) at (6.99,-.74) {$+$};
+  \node[op] (ser) at (8.96,-.74) {Little-endian\\serialization};
+  \node[xor] (x) at (11,-.74) {$+$};
+  \node (p) at (11,.57) {$P$}; \node (c) at (12.24,-.74) {$C$};
+  \draw[wire] (5.91,-.74) -- (g);
+  \draw[wire] (s.north) -- (0,.94) -| node[pos=.24,above,note] {Original state, wordwise addition modulo $2^{32}$} (g);
+  \links{g/ser,ser/x,p/x,x/c}
+  \node[stage] at (4.01,-2.45) {$\AtlasDoubleRounds$ double rounds};
+  \node[note] at (9.26,-1.98) {#3};
+  \node[note] at (5.8,-3.13) {#4\quad One group of four words is highlighted in each pass.};
+\end{tikzpicture}}

@@ -69,6 +69,9 @@ test('every public instance deep link resolves, including hash, XOF and permutat
     if (analysisVariant) {
       await expect(page.getByRole('searchbox', {name: 'Search analysis results', exact:true})).toBeVisible();
       await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target',instance.id);
+      if (instance.parameters.type === 'permutation') {
+        await expect(page.locator('.a-page-heading > p')).toHaveText(`${analysisVariant.state_bits}-bit state · ${analysisVariant.full_rounds} permutation rounds`);
+      }
     } else {
       await expect(page.locator('main')).toContainText(instance.locator);
       await expect(page.locator('.a-selection-bar, main table')).toHaveCount(0);

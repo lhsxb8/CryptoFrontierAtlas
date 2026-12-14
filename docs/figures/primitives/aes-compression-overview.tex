@@ -16,8 +16,8 @@
   \ifnum\AtlasCompressionMP=1
     \node[xor] (extra) at (6.3,0) {$+$};
     \draw[wire] (feed) -- (extra);
-    \fill[atlasTeal] (2.8,1.15) circle (1.2pt);
-    \draw[wire,draw=atlasTeal] (2.8,1.15) -- (6.3,1.15) -- (extra.north);
+    \fill[atlasKey] (2.8,1.15) circle (1.2pt);
+    \draw[wire,draw=atlasKey] (2.8,1.15) -- (6.3,1.15) -- (extra.north);
     \node (out) at (7.6,0) {$h'$};
     \draw[wire] (extra) -- (out);
     \node[note,anchor=north] at (7.6,-.2) {$\AtlasCompressionOutputBits$ bits};

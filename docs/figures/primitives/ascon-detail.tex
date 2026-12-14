@@ -1,13 +1,23 @@
 \begin{tikzpicture}
-  \node[box] (s) at (0,1.1) {$S_0,\ldots,S_4$};
-  \node[accent] (c) at (3.5,1.1) {$p_C$\\$S_2\gets S_2\oplus c_i$};
-  \node[accent] (sb) at (7,1.1) {$p_S$\\$64\times$ parallel S-box};
-  \node[accent] (l) at (10.5,1.1) {$p_L$\\Wordwise diffusion};
-  \draw[wire] (s) -- (c); \draw[wire] (c) -- (sb); \draw[wire] (sb) -- (l);
-  \node at (5.5,-.2) {$S_j\gets S_j\oplus(S_j\rotr a_j)\oplus(S_j\rotr b_j)$};
-  \node at (5.5,-1.35) {$\begin{array}{c|ccccc}
-    j&0&1&2&3&4\\\hline
-    a_j&19&61&1&10&7\\ b_j&28&39&6&17&41
-  \end{array}$};
-  \node[note] at (5.5,-2.65) {Each $S_j$ contains $64$ bits; $\rotr$ denotes right rotation.\\$p[8]$ uses the last eight round constants of $p[12]$.};
+  \node[phase] at (-4.38,.64) {$p_C$};
+  \node[phase] at (0,.64) {$p_S$};
+  \node[phase] at (4.46,.64) {$p_L$};
+  \foreach \i/\a/\b in {0/19/28,1/61/39,2/1/6,3/10/17,4/7/41}{
+    \node[op] (s\i) at (-5.73,{-1*\i}) {$S_\i$};
+    \node[op,minimum width=2.9cm] (w\i) at (0,{-1*\i}) {};
+    \node[op] (l\i) at (4.49,{-1*\i}) {$S_\i\oplus(S_\i\rotr\a)\oplus(S_\i\rotr\b)$};
+    \draw[wire] (w\i) -- (l\i);
+    \ifnum\i=2
+      \node[xor] (x) at (-3.54,-2) {$+$};
+      \draw[wire] (s2) -- (x); \draw[wire] (x) -- (w2);
+      \node (c) at (-3.54,-1.46) {$c_i$}; \draw[wire] (c) -- (x);
+    \else
+      \draw[wire] (s\i) -- (w\i);
+    \fi
+  }
+  \foreach \i in {0,...,4}{
+    \fill[atlasAccent] (-.65,{-1*\i+.3}) rectangle ++(.28,-.6);
+    \foreach \x in {-1.01,-.16,.23,.62,1.01}\draw[rule] (\x,{-1*\i+.3}) -- ++(0,-.6);
+  }
+  \node[note] at (0,-5.1) {One of 64 parallel 5-bit S-boxes is highlighted. Each row holds 64 bits.\\The linear layer uses two right rotations. $p[8]$ uses the last eight constants of $p[12]$.};
 \end{tikzpicture}

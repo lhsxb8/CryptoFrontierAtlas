@@ -1,9 +1,10 @@
 \begin{tikzpicture}
-  \node at (0,1) {$P$};
-  \node[accent,minimum width=3.4cm] (e1) at (0,0) {DES encryption $E_{K_1}$};
-  \node[box,minimum width=3.4cm] (d) at (0,-1.7) {DES decryption $D_{K_2}$};
-  \node[accent,minimum width=3.4cm] (e2) at (0,-3.4) {DES encryption $E_{K_3}$};
-  \draw[wire] (0,.8) -- (e1); \draw[wire] (e1) -- (d); \draw[wire] (d) -- (e2);
-  \draw[wire] (e2) -- (0,-4.4) node[below] {$C$};
-  \node[note,text width=5.2cm] at (0,-5.6) {Each DES stage:\\IP $\to$ 16 rounds $\to$ swap $\to$ IP$^{-1}$\\$64$-bit blocks, three independent DES keys};
+  \node (in) at (-.83,.03) {$P$};
+  \foreach \i/\fn/\style in {1/E/focus,2/D/op,3/E/focus}{
+    \node[\style,minimum width=2.66cm] (s\i) at (-.83,{-1.28*\i}) {DES $\fn_{K_\i}$};
+    \node[secret] (k\i) at (1.77,{-1.28*\i}) {$K_\i$};
+    \draw[keywire] (k\i) -- (s\i);
+  }
+  \node (out) at (-.83,-4.96) {$C$}; \links{in/s1,s1/s2,s2/s3,s3/out}
+  \legendline{-5.29}{64-bit blocks, three independent keys. Each stage applies IP, 16 Feistel rounds, the half swap and $\mathrm{IP}^{-1}$.}
 \end{tikzpicture}

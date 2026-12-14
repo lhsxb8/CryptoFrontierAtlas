@@ -1,19 +1,20 @@
 \begin{tikzpicture}
-  \node (p) at (2.2,1.2) {$P$};
-  \node[xor] (initial) at (2.2,.4) {$+$};
-  \node[accent,minimum width=3.7cm] (rounds) at (2.2,-1) {SubBytes $\to$ ShiftRows\\MixColumns $\to$ AddRoundKey};
-  \node[note] at (2.2,-1.9) {Rounds $1,\ldots,\AtlasPriorRounds$};
-  \node[box,minimum width=3.7cm] (final) at (2.2,-3) {SubBytes $\to$ ShiftRows\\AddRoundKey};
-  \node[note] at (2.2,-3.9) {Round $\AtlasRounds$: no MixColumns};
-  \node (c) at (2.2,-4.65) {$C$};
-  \draw[wire] (p) -- (initial); \draw[wire] (initial) -- (rounds);
-  \draw[wire] (rounds.south) -- (2.2,-1.65);
-  \draw[wire] (2.2,-2.1) -- (final); \draw[wire] (final.south) -- (2.2,-3.65);
-  \draw[wire] (2.2,-4.1) -- (c);
-  \node[box,minimum width=1cm,font=\sffamily\scriptsize] (schedule) at (-1,1) {$K$\\Key expansion};
-  \draw[draw=atlasTeal,dashed] (schedule.south) -- (-1,-3);
-  \draw[keywire] (-1,.4) -- node[above,note] {$K_0$} (initial);
-  \draw[keywire] (-1,-1) -- node[above,note] {$K_i$} (rounds);
-  \draw[keywire] (-1,-3) -- node[above,note] {$K_{\AtlasRounds}$} (final);
-  \node[note] at (1.5,-5.35) {$128$-bit state\quad $\AtlasKeyBits$-bit key};
+  \node[keybox,minimum width=1.9cm] (schedule) at (0,0) {$K$\\Key schedule};
+  \node (p) at (3.3,0) {$P$};
+  \node[xor] (start) at (3.3,-1.03) {$+$};
+  \node[accent,minimum width=3.55cm] (round) at (3.3,-2.55)
+    {\textbf{Rounds $1$ to $\AtlasPriorRounds$}\\SubBytes\\ShiftRows\\MixColumns};
+  \node[xor] (add) at (3.3,-4.08) {$+$};
+  \node[box,minimum width=3.55cm] (last) at (3.3,-5.51)
+    {\textbf{Round $\AtlasRounds$}\\SubBytes\\ShiftRows};
+  \node[xor] (end) at (3.3,-6.95) {$+$};
+  \node (c) at (3.3,-7.85) {$C$};
+  \foreach \a/\b in {p/start,start/round,round/add,add/last,last/end,end/c}
+    \draw[wire] (\a) -- (\b);
+  \draw[keypath] (schedule) -- (schedule |- end);
+  \foreach \gate/\idx in {start/0,add/i,end/{\AtlasRounds}}{
+    \path (schedule |- \gate) node[keytap] {};
+    \draw[keywire] (schedule |- \gate) -- node[above,text=atlasKey] {$K_{\idx}$} (\gate);
+  }
+  \node[note] at (1.98,-8.49) {$128$-bit state\quad $\AtlasKeyBits$-bit key\quad $\oplus$ AddRoundKey};
 \end{tikzpicture}

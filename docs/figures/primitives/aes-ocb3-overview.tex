@@ -1,9 +1,17 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 7253, Section 4.2 (HASH) and Section 4.3 (OCB-ENCRYPT).
-\AtlasFlow{$K,\ N,\ A,\ P$}
-  {Nonce-derived initial offset\\Derive $L_*,L_\$,L_i$ from AES}
-  {Full blocks: $C_i=E_K(P_i\oplus\Delta_i)\oplus\Delta_i$\\Separate pad for a partial final block}
-  {Encrypt the plaintext checksum with its final offset\\XOR the independent HASH$(A)$}
-  {$(C,T)$}
-  {$E=\text{AES-}\AtlasKeyBits$; offset and final-block rules follow OCB3.}
+\begin{tikzpicture}
+  \node (p) at (-2.29,0) {$P_i$}; \node[secret] (d) at (.18,-1.96) {$\Delta_i$};
+  \node[xor] (a) at (-2.29,-.78) {$+$}; \node[xor] (b) at (-2.29,-3.14) {$+$};
+  \node[focus] (f) at (-2.29,-1.96) {$E_K$};
+  \draw[keywire] (d.west) -- (-1,-1.96) |- (a); \draw[keywire] (d.west) -- (-1,-1.96) |- (b);
+  \node[op] (s) at (2.52,-.4) {Plaintext\\checksum};
+  \node[focus] (g) at (2.52,-1.96) {$E_K$ with\\final offset};
+  \node[xor] (x) at (2.52,-3.14) {$+$};
+  \node (ad) at (.68,-3.14) {$\mathrm{HASH}(A)$};
+  \links{p/a,a/f,f/b,s/g,g/x,ad/x}
+  \draw[trace] (b) -- ++(0,-.63) node[below] {$C_i$};
+  \draw[wire] (x) -- ++(0,-.63) node[below] {$T$};
+  \legendline{-4.42}{AES-$\AtlasKeyBits$ derives $L_*,L_\$,L_i$. The nonce sets the initial offset. The left path shows full blocks. A partial block uses a separate pad.}
+\end{tikzpicture}
 

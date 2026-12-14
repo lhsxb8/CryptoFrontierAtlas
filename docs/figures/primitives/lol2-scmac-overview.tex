@@ -1,14 +1,21 @@
 % Original Atlas structure overview. Apache-2.0.
 % SCMAC and LOL2.0, Section III.A, Algorithms 2–3; Sections V.B–V.C, Algorithms 5–6.
-\begin{tikzpicture}[node distance=.45cm]
-\node[box,text width=5.7cm] (init) {LOL2.0 initialization with $(K,N)$\\Copy selected stream registers into MacState};
-\node[accent,below=.6cm of init,xshift=-1.6cm,text width=2.25cm] (sc) {ScState\\$\AtlasStreamStateBits$ bits\\$M\oplus Z\to C$};
-\node[accent,right=.5cm of sc,text width=2.25cm] (mac) {MacState\\$\AtlasMacStateBits$ bits\\Absorb $A,M$};
-\node[box,below=.6cm of sc,xshift=1.6cm,text width=5.7cm] (final) {Absorb encoded lengths into MacState\\Feedback into ScState; diffuse; output tag};
-\draw[wire] (init.south)--++(0,-.2)-|(sc.north);
-\draw[wire] (init.south)--++(0,-.2)-|(mac.north);
-\draw[wire] (sc.south)--++(0,-.2)-|(final.north);
-\draw[wire] (mac.south)--++(0,-.2)-|(final.north);
-\node[note,below=.3cm of final,text width=6cm] {Mini / Double LFSR2 profiles; tag $\AtlasTagBits$ bits.\\Stream and authentication states are distinct.};
+\begin{tikzpicture}
+  \node[phase] at (-2.04,.59) {Stream}; \node[phase] at (2.04,.59) {Authentication};
+  \node[secret] (init) at (-2.04,-.28) {Load $K,N$};
+  \node[op] (s) at (-2.04,-1.65) {ScState\\$\AtlasStreamStateBits$ bits};
+  \node[op] (m) at (2.04,-1.65) {MacState\\$\AtlasMacStateBits$ bits};
+  \draw[keywire] (init) -- (s); \draw[keywire] (init) -| node[pos=.32,above,note] {Copy selected registers} (m);
+  \node[focus] (ad) at (2.04,-3.12) {Absorb $A,M$\\and lengths};
+  \node[xor] (x) at (0,-3.12) {$+$};
+  \node[junction] (t) at (-2.04,-3.12) {};
+  \draw (s) -- (t); \draw[wire] (t) -- node[above] {$Z$} (x);
+  \draw[wire] (0,-2.21) node[above] {$M$} -- (x);
+  \draw[trace] (x) -- ++(0,-.61) node[below] {$C$};
+  \node[focus] (diff) at (-2.04,-4.89) {Diffuse};
+  \links{m/ad,t/diff}
+  \draw[wire] (ad) |- node[pos=.68,below,note] {Feedback} (diff);
+  \draw[wire] (diff) -- ++(0,-.57) node[below] {$T$};
+  \legendline{-6.02}{LOL2.0 Mini and Double use LFSR2. The two states remain distinct. Tag length $\AtlasTagBits$ bits.}
 \end{tikzpicture}
 

@@ -1,8 +1,13 @@
 % Original Atlas structure overview. Apache-2.0.
 % NIST SP 800-185, Section 4.3 (KMAC128 and KMAC256).
-\AtlasFlow{$K,\ M,\ S,\ L=\AtlasTagBits$}
-  {$X=\operatorname{bytepad}(\operatorname{encode\_string}(K),r/8)$\\$\parallel M\parallel\operatorname{right\_encode}(L)$}
-  {$\operatorname{cSHAKE}(X,L,\texttt{KMAC},S)$\\Keccak-$f[1600]$ sponge}
-  {Squeeze $L$ bits}
-  {$T$}
-  {Rate: $\AtlasRate$ bits; capacity: $\AtlasCapacity$ bits.\\Fixed-output KMAC.}
+\begin{tikzpicture}
+  \node[secret] (key) at (-2.59,0) {Encode $K$\\and bytepad};
+  \node[op] (m) at (0,0) {$M$};
+  \node[op] (l) at (2.59,0) {right\_encode\\$(L)$};
+  \node[op,minimum width=6.8cm] (x) at (0,-1.35) {Concatenate as $X$};
+  \foreach \n in {key,m,l}\draw[wire] (\n) -- (x.north -| \n);
+  \node[focus] (s) at (0,-2.63) {$\mathrm{cSHAKE}(X,L,\texttt{KMAC},S)$};
+  \node (o) at (0,-3.67) {$T$\quad $L=\AtlasTagBits$ bits};
+  \links{x/s,s/o}
+  \AtlasFoot{o}{7.5cm}{Fixed-output KMAC uses Keccak-$f[1600]$. The rate is $\AtlasRate$ bits and the capacity is $\AtlasCapacity$ bits. The key prefix is padded to a multiple of $r/8$ bytes.}
+\end{tikzpicture}

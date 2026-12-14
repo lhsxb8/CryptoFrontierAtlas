@@ -10,9 +10,10 @@ no explanatory subtitle. Family views omit the parameter sidebar; instance views
 show their parameters once, alongside the figure. Full definitions remain
 available on demand. Sources and drawing attribution share one disclosure.
 Where a separate compact layout is registered, narrow screens receive a vertical
-overview SVG through `picture`; other overviews scale directly. Complex detail
-views remain scrollable at a readable size. A scroll
-hint appears only when the active detail image actually overflows its container.
+overview SVG through `picture`. The panel uses the intrinsic dimensions of each
+figure to limit magnification and keep formula text readable. When a figure
+overflows, its viewport supports keyboard scrolling and displays a scroll hint.
+Figure numbers follow the order of the registered views for the current target.
 
 ## Sources and scope
 
@@ -65,8 +66,9 @@ the drawings are explanatory, not executable protocol implementations.
 
 The expanded library adds reviewed single-view overviews for block and stream
 ciphers, hashes, permutations, AEAD, MACs, signatures and KEMs. Each template
-specifies its own operations and boundaries. Shared layout commands in the theme
-provide typography, boxes and connections, not inherited algorithm definitions.
+specifies its own operations and boundaries. Drawings with the same construction
+can share a layout for a round, feedback path, authentication tree or exchange.
+The common theme supplies typography, lane grids, register cells and paths.
 The registry identifies inspected specifications and supplementary implementation
 cross-checks separately; external text and code are not copied into the figures.
 
@@ -94,9 +96,29 @@ on public definitions, never analysis records.
 ## Authoring and generation
 
 Authored sources and the common theme are in `docs/figures/primitives/`.
-The theme uses restrained teal, thin lines and standard mathematical operators.
-Shapes and labels carry meaning independently of color. Fonts are outlined in
-SVG; the HTML caption supplies a readable alternative.
+The theme uses charcoal data paths, dashed ochre key paths, crimson highlights
+and standard mathematical operators. A dot marks a branch and a white break
+separates crossing paths. The AES overview distinguishes the regular and final
+rounds. Its detail view tracks one byte across the column-major state. PRESENT
+shows all 64 bit destinations, with one S-box's outputs in heavier strokes.
+Keccak uses lane grids to illustrate the five operations. Fonts are outlined
+in SVG and HTML captions supply readable alternatives.
+
+The ChaCha20 and Salsa20 views highlight one group per pass in the working
+array. Hash diagrams show where message words enter and which values feed
+forward. In the AEAD views, trace the ciphertext port to distinguish
+ciphertext authentication, a parallel MAC and tag-derived encryption. The
+signature and KEM layouts put the two parties on opposite sides of a rule.
+Square markers on the Merkle views identify authentication siblings. A tree
+section illustrates a path, with heights and layer counts taken from the
+selected profile.
+
+An authored template can request a shared drawing with one line such as
+`% layout: word-rounds`. This references `layout-word-rounds.tex` in the
+same source directory. The generator accepts lowercase words separated by
+hyphens, rejects paths and nested directives, and inlines the selected drawing
+in the standalone TeX. Its contents participate in that template's source
+hash. Use a dedicated drawing when the inputs, outputs or ordering differ.
 
 ```sh
 npm run diagrams:build

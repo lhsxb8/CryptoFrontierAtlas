@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % NIST SP 800-232, Section 5.1, Figure 7 and Algorithm 5.
-\AtlasSponge{Hash256-specific IV\\Ascon-$p[12]$ initialization}
-  {XOR padded 64-bit message blocks\\Ascon-$p[12]$ after each block}
-  {Extract 64-bit words\\Ascon-$p[12]$ between output words}
-  {256-bit digest}
+% layout: sponge
+\RatePath
+  {Hash256-specific IV\\Ascon-$p[12]$ initialization}
+  {p^{12}}
+  {$r$ output bits per read}
+  {Ascon-$p[12]$ $\longrightarrow$ 256-bit digest}
+  {Permute between output blocks}
+  {64-bit padded message blocks}
   {NIST SP 800-232 bit/byte ordering; not pre-standard Ascon-Hash.}
 

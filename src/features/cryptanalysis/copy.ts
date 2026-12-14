@@ -3,8 +3,12 @@ export function countLabel(count: number, singular: string, plural = `${singular
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
-export function resultCounts(groups: number, results: number): string {
-  return `${countLabel(groups, 'result')} · ${countLabel(results, 'reported point')}`;
+export function configurationCount(count: number, locale: 'en' | 'zh') {
+  return locale === 'zh' ? `${count} 个配置点` : countLabel(count, 'configuration');
+}
+
+export function groupCount(count: number, locale: 'en' | 'zh') {
+  return locale === 'zh' ? `${count} 个展示组` : countLabel(count, 'group');
 }
 
 /** Adapt organization suffixes in group headings; retain the stored title. */

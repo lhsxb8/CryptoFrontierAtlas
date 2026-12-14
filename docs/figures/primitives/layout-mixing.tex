@@ -1,0 +1,19 @@
+% Original Atlas drawing. Apache-2.0.
+\newcommand{\MixingRounds}[3]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.44) {$\AtlasCompressionRounds$ rounds on sixteen words};
+  \lanes{-1.5}{-.1}{4}{0,4,8,12}{Column $G$}
+  \lanes{1.5}{-.1}{4}{0,5,10,15}{Diagonal $G$}
+  \draw[wire] (-.7,-.84) -- (.7,-.84);
+  \node[port] (m) at (0,-2.58) {#1};
+  \node (h) at (-3.43,-3.72) {$h_i$};
+  \node[focus] (g) at (-.35,-3.72) {#2};
+  \node[junction] (u) at (-2.57,-3.72) {};
+  \draw (h) -- (u);
+  \node[xor] (x) at (1.87,-3.72) {$+$};
+  \node (out) at (3.33,-3.72) {$h_{i+1}$};
+  \draw[wire] (m.south) -- (g.north -| m);
+  \links{u/g,g/x,x/out}
+  \draw[wire] (u) -- ++(0,-.96) -| (x);
+  \legendline{-4.99}{#3\\Serialize $\AtlasOutputBits$ output bits after the final block.}
+\end{tikzpicture}}

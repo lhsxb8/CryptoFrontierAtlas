@@ -17,6 +17,20 @@ test('conference event years stay separate from proceedings publication years', 
   assert.equal(nextPapers(data, 'test')[0].id, 'journal');
   assert.equal(data.papers[0].year, 2026);
 });
+test('questions and analyses share scheduling while retaining their own accepted IDs', () => {
+  const data = queue([paper('accepted', 2026, 2, {status: 'extracted', source_id: 'synthetic', question_ids: ['q-one']}),
+    paper('pending', 2026, 1)]);
+  assert.throws(() => validateLiteratureQueue(data), /result_ids/);
+  data.tracks[0].collection = 'questions';
+  assert.deepEqual(nextPapers(data, 'test').map(item => item.id), ['pending']);
+  assert.equal(data.papers[0].audit_status, 'not_started');
+  assert.equal(data.papers[0].reproduction_status, 'not_attempted');
+  data.papers[0].result_ids = ['synthetic-result'];
+  for (const invalid of [undefined, [], 'q-one', [' '], ['q-one', 'q-one']]) {
+    data.papers[0].question_ids = invalid;
+    assert.throws(() => validateLiteratureQueue(data), /question_ids/);
+  }
+});
 test('duplicate entries, invented completion and future publication dates fail validation', () => {
   const p = paper('one', 2026, 1);
   for (const data of [queue([p, p]), queue([{...p, status: 'extracted'}]), queue([{...p, status: 'excluded'}]),

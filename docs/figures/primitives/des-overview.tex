@@ -1,7 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % FIPS 46-3, DES algorithm, Figures 1–3 and key schedule.
-\AtlasFeistel{Initial permutation IP; split into two 32-bit halves}
-  {Expansion\\XOR key\\S-boxes\\P-map}
-  {16 Feistel rounds\\Swap halves; apply $\mathrm{IP}^{-1}$}
-  {56 effective key bits; parity bits are not key entropy.}
+% layout: halves
+\HalfRound
+  {$P\xrightarrow{\mathrm{IP}}(L_0,R_0)$}
+  {48-bit $K_i$}
+  {Expand $32\to48$ bits $\to\oplus K_i$\\8 S-boxes $\to P$ permutation}
+  {\draw[wire] (left) -- (x);}
+  {16 rounds}
+  {$C=\mathrm{IP}^{-1}(R_{16}\parallel L_{16})$}
+  {Each half has 32 bits. Eight parity bits accompany the 56 effective key bits.}
 

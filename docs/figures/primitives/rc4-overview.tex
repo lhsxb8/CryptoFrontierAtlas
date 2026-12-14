@@ -1,8 +1,17 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 6229, Sections 1–2 (profile); OpenSSL 3.0.0, crypto/rc4/rc4_skey.c RC4_set_key and crypto/rc4/rc4_enc.c RC4 (KSA/PRGA).
-\AtlasFlow{$K$}
-  {KSA: initialize and key-permute $S[0..255]$}
-  {PRGA: increment $i$; update $j$\\Swap $S[i]$ and $S[j]$}
-  {$z=S[(S[i]+S[j])\bmod256]$}
-  {Byte stream $Z$; $C=M\oplus Z$}
-  {Historical RC4 profile; no nonce or authentication layer.}
+\begin{tikzpicture}
+  \node[secret] (k) at (0,0) {$K\ \to$ KSA $\to S[0\ldots255]$};
+  \foreach \x/\v in {-2.4/i,2.4/j}{
+    \node[focus] (s\v) at (\x,-1.64) {$S[\v]$};
+    \node[tag] at (\x,-.79) {Index $\v$};
+  }
+  \draw[<->,draw=atlasAccent] (si) -- node[above,stage] {Swap} (sj);
+  \node[add] (sum) at (0,-2.75) {$+$};
+  \draw[wire] (si) |- (sum); \draw[wire] (sj) |- (sum);
+  \node[op] (out) at (0,-3.86) {$S[(S[i]+S[j])\bmod256]$};
+  \node[xor] (g) at (0,-4.93) {$+$};
+  \node (m) at (-2.4,-4.93) {$M$}; \node (c) at (2.4,-4.93) {$C$};
+  \links{sum/out,out/g,m/g,g/c}
+  \legendline{-5.24}{PRGA increments $i$ and updates $j$ before each swap. Historical RC4 has neither nonce nor authentication.}
+\end{tikzpicture}

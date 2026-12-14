@@ -1,7 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Aumasson et al., Quark, Sections 3.1–3.3 and Figure 2.
-\AtlasSponge{Variant-specific IV; pad message with $1\,0^*$}
-  {Absorb then permute\\Two NFSRs $X,Y$ + a counter LFSR $L$}
-  {Extract rate bits; repeat the permutation}
-  {$\AtlasOutputBits$-bit digest}
-  {U/D/S-Quark; the permutation clocks four times\\the state width ($\AtlasStateBits$ bits).}
+% layout: sponge
+\RatePath
+  {Variant-specific IV; pad message with $1\,0^*$}
+  {P}
+  {$r$ output bits per read}
+  {NFSRs $X,Y$ and LFSR $L$ $\longrightarrow$ $\AtlasOutputBits$-bit digest}
+  {Permute between output blocks}
+  {Each call clocks the registers four times the state width ($\AtlasStateBits$ bits).}
+  {The IV depends on the U, D or S profile.}

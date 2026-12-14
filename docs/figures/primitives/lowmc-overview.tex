@@ -1,7 +1,21 @@
 % Original Atlas structure overview. Apache-2.0.
 % Picnic v3.0 specification, Sections 3.1, 4 (partial-S-box parameter table) and 6.1 step 2(c) (LowMC circuit).
-\AtlasCipher{Initial key XOR}
-  {$\AtlasRounds$ rounds\\$\AtlasSboxes$ parallel 3-bit S-boxes\\Full-state binary matrix; constant; round key}
-  {Output the $\AtlasBlockBits$-bit state}
-  {Binary key\\matrices}
-  {Only part of the state passes through S-boxes each round.\\This is the catalog's fixed LowMC profile.}
+\begin{tikzpicture}
+  \node[port] (in) at (0,0) {$P\oplus K_0$};
+  \node[junction] (p) at (0,-.52) {};
+  \draw (in) -- (p);
+  \node[phase] at (-2.08,-.13) {Active bits};
+  \node[phase] at (2.08,-.13) {Remaining bits};
+  \node[focus] (s) at (-2.08,-1.64) {$S\quad S\quad\cdots\quad S$\\$\AtlasSboxes$ parallel triples};
+  \node[op] (rest) at (2.08,-1.64) {Identity};
+  \foreach \n in {s,rest}\draw[wire] (p) -| (\n);
+  \node[op,minimum width=5.36cm] (l) at (0,-2.91) {Binary matrix $L_i$ on all $\AtlasBlockBits$ bits};
+  \foreach \n in {s,rest}\draw[wire] (\n) -- (l.north -| \n);
+  \node[xor] (gate) at (0,-3.99) {$+$};
+  \node[secret] (k) at (2.33,-3.99) {$K_i=M_i K$};
+  \node (c) at (-2.33,-3.99) {$C_i$};
+  \node (out) at (0,-4.86) {$C$};
+  \links{l/gate,c/gate,gate/out}
+  \draw[keywire] (k) -- (gate);
+  \legendline{-5.04}{Repeat for $\AtlasRounds$ rounds. $C_i$ denotes the round constant.}
+\end{tikzpicture}

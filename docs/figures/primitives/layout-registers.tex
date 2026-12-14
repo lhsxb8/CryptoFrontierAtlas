@@ -1,0 +1,17 @@
+% Original Atlas drawing. Apache-2.0.
+% Abstract feedback paths. No illustrative cells imply a tap index.
+\newcommand{\RegisterPair}[7]{%
+\begin{tikzpicture}
+  \node[port] at (0,0) {#1};
+  \foreach \x/\name/\words in {-2.09/l/{#2},2.09/r/{#3}}{
+    \node[op,minimum width=2.93cm,minimum height=1.13cm] (\name) at (\x,-2.03) {\words};
+    \draw[wire] (\name.south) -- ++(0,-.32) -- ++({sign(\x)*1.82},0) |- ([yshift=.37cm]\name.north) -- (\name.north);
+    \node[junction] (tap\name) at (\x,-2.92) {};
+  }
+  #4
+  \node[focus,minimum width=5.7cm] (filter) at (0,-4.08) {#5};
+  \foreach \n in {l,r}\draw[wire] (tap\n) -- (filter.north -| \n);
+  \node[port,below=.4cm of filter] (out) {#6};
+  \draw[wire] (filter) -- (out);
+  \AtlasFoot{out}{7.75cm}{#7}
+\end{tikzpicture}}

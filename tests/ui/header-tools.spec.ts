@@ -8,7 +8,14 @@ test('repository navigation stays visible across page types and header breakpoin
   for (const width of [320, 375, 768, 1251, 1350, 1351, 1440]) {
     await page.setViewportSize({width, height: 900});
     await page.goto('/#/asymmetric-cryptanalysis');
+    await expect(page.locator('.atlas-header-tools')).toBeVisible();
     for (const control of await page.locator('.atlas-header-tools > *').all()) await expect(control).toBeInViewport();
+    if (width >= 1351) {
+      const links = page.locator('.atlas-primary-nav a');
+      await expect(links).toHaveCount(5);
+      const rows = await links.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+      expect(new Set(rows).size).toBe(1);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
   }
   if (project.repository) for (const path of ['/questions', '/cryptanalysis/ciphers/aes/aes-128', '/asymmetric-cryptanalysis/algorithms/ml-kem/ml-kem-512']) {

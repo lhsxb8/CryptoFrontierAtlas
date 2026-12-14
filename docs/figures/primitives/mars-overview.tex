@@ -1,8 +1,11 @@
 % Original Atlas structure overview. Apache-2.0.
 % Burwick et al., MARS specification, Section 2 (cipher structure, mixing and cryptographic core).
-\AtlasCipher{Four-word additive input whitening}
-  {8 forward-mixing rounds\\16 keyed core rounds\\8 backward-mixing rounds}
-  {Four-word subtractive output whitening}
-  {40-word\\schedule}
-  {The keyed core uses multiplication and data-dependent rotations.}
+% layout: word-rounds
+\WordRounds
+  {MARS \quad additive input whitening}
+  {A,B,C,D}
+  {$8$ forward-mixing rounds/op,$16$ keyed core rounds/focus,$8$ backward-mixing rounds/op}
+  {Subtractive output whitening $\to C$}
+  {32 rounds}
+  {40 expanded words. The core uses multiplication and data-dependent rotations.}
 

@@ -1,0 +1,21 @@
+% Original Atlas drawing. Apache-2.0.
+% Parallel words at the boundaries. Each band is a whole-state operation.
+\newcommand{\WordRounds}[6]{%
+\begin{tikzpicture}
+  \node[phase] at (0,.91) {#1};
+  \foreach \i [count=\j] in {#2}{
+    \node[op,minimum width=1.18cm] (i\j) at ({1.38*(\j-2.5)},.17) {$\i$};
+    \draw[wire] (i\j.south) -- ++(0,-.65);
+  }
+  \foreach \name/\style [count=\i] in {#3}{
+    \path[draw=atlasMuted,fill=atlasPaper] (-2.67,{.2-\i}) rectangle (2.67,{-.8-\i});
+    \node[\style,minimum height=.76cm,minimum width=5.1cm,draw=none] at (0,{-.30-\i}) {\name};
+    \coordinate (base) at (0,{-.8-\i});
+  }
+  \foreach \j in {1,...,4}\draw[wire] ([xshift={1.38*(\j-2.5)*1cm}]base) -- ++(0,-.44);
+  \node[port,below=.52cm of base] (last) {#4};
+
+  \draw[rule] (-2.91,-.8) -- (-3.07,-.8) |- (base -| -2.91,0);
+  \path (-3.07,-.8) -- (base -| -3.07,0) node[midway,rotate=90,above=1pt,stage] {#5};
+  \AtlasFoot{last}{7.6cm}{#6}
+\end{tikzpicture}}

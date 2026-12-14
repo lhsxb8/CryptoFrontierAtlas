@@ -1,9 +1,18 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 4503, Sections 2.2–2.7.
-\AtlasStream{Key setup; optional IV setup\\Catalog uses the 64-bit IV interface}
-  {Eight 32-bit\\state words $x_j$}
-  {Eight counters\\+ carry bit}
-  {Counter update $\to$ nonlinear $g$ functions\\Mix neighboring words; extract the output}
-  {128-bit keystream block}
-  {513-bit total state, including the carry.}
+\begin{tikzpicture}
+  \node[phase] at (0,.53) {Key setup and 64-bit IV setup};
+  \cells{-1.9}{-.49}{3.2}{8}{State $x_0,\dots,x_7$}
+  \cells{1.9}{-.49}{3.2}{8}{Counters $c_0,\dots,c_7$}
+  \node[op] (carry) at (1.9,-1.47) {Update with carry};
+  \node[focus,minimum width=6.28cm] (g) at (0,-2.59) {Eight nonlinear $g$ functions};
+  \node[op] (m) at (0,-3.72) {Mix neighboring 32-bit words};
+  \draw[wire] (1.9,-.68) -- (carry);
+  \draw[wire] (carry) -- (g.north -| carry);
+  \draw[wire] (-1.9,-.68) -- (-1.9,0 |- g.north);
+  \draw[wire] (m) -| (-3.63,-.49) -- (-3.5,-.49);
+  \node (out) at (0,-4.68) {128-bit keystream block};
+  \links{g/m,m/out}
+  \AtlasFoot{out}{7.4cm}{513 bits including the one-bit carry.}
+\end{tikzpicture}
 

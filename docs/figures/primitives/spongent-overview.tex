@@ -1,8 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Bogdanov et al., SPONGENT, specification of the sponge and permutation π_b.
-\AtlasSponge{Initialize state; pad message with $1\,0^*$}
-  {XOR into rate; apply $\pi_b$\\Counter addition $\to$ S-boxes $\to$ bit permutation}
-  {Read rate bits; apply $\pi_b$ between output blocks}
-  {$\AtlasOutputBits$-bit digest}
+% layout: sponge
+\RatePath
+  {Initialize state; pad message with $1\,0^*$}
+  {\pi_b}
+  {$r$ output bits per read}
+  {SPONGENT $\longrightarrow$ $\AtlasOutputBits$-bit digest}
+  {Permute between output blocks}
+  {Counter addition, parallel S-boxes and bit permutation.}
   {SPONGENT's PRESENT-like permutation; not SHA-3 padding.}
 

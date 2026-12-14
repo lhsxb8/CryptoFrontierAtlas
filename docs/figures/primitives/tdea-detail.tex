@@ -8,6 +8,7 @@
   \node (lo) at (1,-2) {$L_i=R_{i-1}$};
   \node (ro) at (8,-2) {$R_i=L_{i-1}\oplus f(R_{i-1},k_i)$};
   \draw[wire] (x) -- (1,-.8) -- (8,-1.45) -- (ro);
-  \draw[wire] (8,0) -- (8,-.8) -- (1,-1.45) -- (lo);
+  \node[junction] at (8,0) {};
+  \draw[wire,bridge] (8,0) -- (8,-.8) -- (1,-1.45) -- (lo);
   \node[note] at (4.5,-2.8) {One DES round; both halves contain $32$ bits.};
 \end{tikzpicture}

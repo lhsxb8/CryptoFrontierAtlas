@@ -1,21 +1,42 @@
+% A full round and the shorter last round share the same byte operations.
 \begin{tikzpicture}
+  \newcommand{\byteop}[4]{%
+    \begin{scope}[shift={(#1,0)}]
+      \fill[white] (-.64,-.64) rectangle (.64,.64);
+      #4
+      \draw[step=.32cm,draw=atlasMuted,line width=.36pt] (-.64,-.64) grid (.64,.64);
+      \draw (-.64,-.64) rectangle (.64,.64);
+      \node[stage,text=atlasInk] at (0,-1.05) {#3};
+      \coordinate (#2in) at (-.64,0);
+      \coordinate (#2out) at (.64,0);
+    \end{scope}}
+  \newcommand{\substitute}{\fill[atlasAccent] (-.32,0) rectangle (0,.32);}
+  \newcommand{\shiftrow}{%
+    \fill[atlasGold] (-.64,0) rectangle (.64,.32);
+    \fill[atlasAccent] (-.64,0) rectangle (-.32,.32);}
+  \filldraw[fill=atlasPaper,draw=atlasLine,line width=.45pt] (1.95,-1.43) rectangle (9.95,1.04);
+  \filldraw[fill=atlasPaper,draw=atlasLine,line width=.45pt] (10.56,-1.43) rectangle (16.32,1.04);
+  \node[phase] at (5.95,-1.87) {Rounds $i=1,\ldots,\AtlasPriorRounds$};
+  \node[phase] at (13.44,-1.87) {Final round $\AtlasRounds$};
   \node (p) at (0,0) {$P$};
-  \node[xor] (initial) at (1,0) {$+$};
-  \node[accent,minimum width=4.3cm] (rounds) at (4.4,0) {SubBytes $\to$ ShiftRows\\MixColumns $\to$ AddRoundKey};
-  \node[box,minimum width=3.3cm] (final) at (9.3,0) {SubBytes $\to$ ShiftRows\\AddRoundKey};
-  \node (c) at (12,0) {$C$};
-  \draw[wire] (p) -- (initial);
-  \draw[wire] (initial) -- (rounds);
-  \draw[wire] (rounds) -- (final);
-  \draw[wire] (final) -- (c);
-  \node[note] at (4.4,-1) {Rounds $1,\ldots,\AtlasPriorRounds$};
-  \node[note] at (9.3,-1) {Final round $\AtlasRounds$\\No MixColumns};
-  \node (key) at (1,2.1) {$K\in\{0,1\}^{\AtlasKeyBits}$};
-  \node[box,minimum height=.65cm] (schedule) at (6.3,2.1) {Key expansion};
+  \node[xor] (initial) at (1.18,0) {$+$};
+  \byteop{3.2}{sb}{SubBytes}{\substitute}
+  \byteop{5.45}{sr}{ShiftRows}{\shiftrow}
+  \byteop{7.7}{mc}{MixColumns}{\fill[atlasAccent] (-.64,-.64) rectangle (-.32,.64);}
+  \node[xor] (ak) at (9.35,0) {$+$};
+  \byteop{11.81}{fsb}{SubBytes}{\substitute}
+  \byteop{14.06}{fsr}{ShiftRows}{\shiftrow}
+  \node[xor] (fk) at (15.73,0) {$+$};
+  \node (c) at (17.05,0) {$C$};
+  \foreach \a/\b in {p/initial,initial/sbin,sbout/srin,srout/mcin,mcout/ak,ak/fsbin,fsbout/fsrin,fsrout/fk,fk/c}
+    \draw[wire] (\a) -- (\b);
+  \node[keybox,minimum height=.72cm] (schedule) at (8.45,2.88) {Key expansion\quad $\AtlasRoundKeys$ round keys};
+  \node (key) at (2.9,2.88) {$K\in\{0,1\}^{\AtlasKeyBits}$};
   \draw[keywire] (key) -- (schedule);
-  \draw[draw=atlasTeal,dashed] (schedule.south) -- (6.3,1.2);
-  \draw[keywire] (6.3,1.2) -- (1,1.2) -- node[left,note] {$K_0$} (initial.north);
-  \draw[keywire] (4.4,1.2) -- node[left,note] {$K_i$} (rounds.north);
-  \draw[keywire] (6.3,1.2) -- (9.3,1.2) -- node[right,note] {$K_{\AtlasRounds}$} (final.north);
-  \node[note] at (6,-1.65) {$128$-bit state $=4\times4$ bytes\qquad $\AtlasRounds$ rounds\qquad $\oplus$: bitwise XOR};
+  \draw[keypath] (schedule.south) -- (8.45,1.9) node[keytap] {};
+  \draw[keypath] (1.18,1.9) -- (15.73,1.9);
+  \node[keytap] at (9.35,1.9) {};
+  \foreach \x/\gate/\idx in {1.18/initial/0,9.35/ak/i,15.73/fk/{\AtlasRounds}}
+    \draw[keywire] (\x,1.9) -- node[right,text=atlasKey,pos=.28] {$K_{\idx}$} (\gate);
+  \node[note] at (8.5,-2.62) {State: $4\times4$ bytes\qquad $\oplus$ AddRoundKey\qquad MixColumns is omitted in round $\AtlasRounds$.};
 \end{tikzpicture}

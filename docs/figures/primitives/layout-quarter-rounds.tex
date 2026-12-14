@@ -1,0 +1,21 @@
+% Original Atlas drawing. Apache-2.0.
+% Highlight one of four disjoint quarter-round groups in each pass.
+\newcommand{\DoubleRound}[4]{%
+\begin{tikzpicture}
+  \node[port] at (0,.79) {#1};
+  \node[op] (state) at (-2.55,-1.18) {$X$};
+  \lanes{-.94}{-.44}{4}{0,4,8,12}{Column}
+  \lanes{1.49}{-.44}{4}{#2}{#3}
+  \draw[wire] (state) -- (-1.68,-1.18);
+  \draw[wire] (-.2,-1.18) -- (.75,-1.18);
+  \draw[rule] (-1.83,-.29) -- (-1.83,.01) -- (2.38,.01) -- (2.38,-.29);
+  \node[stage,fill=white] at (.27,.01) {$\AtlasDoubleRounds$ double rounds};
+  \node[add] (sum) at (.28,-3.13) {$+$};
+  \draw[wire] (2.23,-1.18) -- (3.03,-1.18) |- (sum);
+  \draw[wire] (state.south) |- (sum);
+  \node[op] (ser) at (.28,-4.14) {Little-endian serialization};
+  \node[xor] (x) at (.28,-5.23) {$+$};
+  \node (p) at (-2.55,-5.23) {$P$}; \node (c) at (3.03,-5.23) {$C$};
+  \links{sum/ser,ser/x,p/x,x/c}
+  \legendline{-5.58}{One group per pass is marked. Add the original $X$ wordwise modulo $2^{32}$. #4}
+\end{tikzpicture}}

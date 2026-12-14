@@ -1,3 +1,4 @@
+import {expectStructureOverview} from '../helpers/analysis-browser';
 import {test, expect} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
 import analysisVariants from '../../data/cryptanalysis-public/variants.json' with {type: 'json'};
@@ -33,27 +34,75 @@ test('home presents a visible masthead and four concise entrances with primary a
       await expect(illustration).toHaveJSProperty('naturalWidth', 1200);
       await expect(illustration).toHaveJSProperty('naturalHeight', 800);
       await expect(illustration).toHaveCSS('pointer-events', 'none');
-      const separation = await card.evaluate(element => {
-        const image = element.querySelector('img')!;
-        const canvas = document.createElement('canvas');
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
-        const context = canvas.getContext('2d')!;
-        context.drawImage(image, 0, 0);
-        const rgba = context.getImageData(0, 0, canvas.width, canvas.height).data;
-        let lastVisiblePixel = rgba.length / 4 - 1;
-        while (lastVisiblePixel >= 0 && rgba[lastVisiblePixel * 4 + 3] <= 8) lastVisiblePixel--;
-        const inkBottom = Math.floor(lastVisiblePixel / canvas.width) + 1;
-        const imageBox = image.getBoundingClientRect();
-        const scale = Math.min(imageBox.width / canvas.width, imageBox.height / canvas.height);
-        const verticalOffset = (imageBox.height - canvas.height * scale) / 2;
-        return element.querySelector('h2')!.getBoundingClientRect().top - (imageBox.top + verticalOffset + inkBottom * scale);
-      });
-      expect(separation).toBeGreaterThan(8);
+      const heading = card.locator('h2');
+      const art = (await illustration.boundingBox())!;
+      const title = (await heading.boundingBox())!;
+      if (await card.locator('.atlas-tbd').count()) {
+        expect(art.x + art.width).toBeLessThan(title.x);
+      } else {
+        await expect(card).toHaveAccessibleName((await heading.textContent())!);
+        expect(title.x).toBeGreaterThan(art.x);
+        expect(title.y).toBeGreaterThan(art.y);
+        expect(title.x + title.width).toBeLessThan(art.x + art.width);
+        expect(title.y + title.height).toBeLessThan(art.y + art.height);
+      }
     }
     const implementation = cards.locator('h2').filter({hasText: /^Implementation$/});
     expect(await implementation.evaluate(element => element.getBoundingClientRect().height <= parseFloat(getComputedStyle(element).lineHeight) + 1)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+  }
+});
+
+test('cover titles stay legible over the artwork in both languages', async ({page}) => {
+  await page.goto('/#/');
+  const titles = page.locator('.atlas-portal-card.is-primary h2');
+  await expect(titles).toHaveCount(3);
+  await page.evaluate(() => Promise.all([document.fonts.ready, ...Array.from(document.images, img => img.decode())]));
+  for (const lang of ['en', 'zh-CN']) {
+    if (lang === 'zh-CN') {
+      await page.getByRole('button', {name: 'Language', exact: true}).click();
+      await page.getByRole('button', {name: '简体中文', exact: true}).click();
+      await page.keyboard.press('Escape');
+      await expect(titles).toHaveText(['开放问题', '对称密码分析', '非对称密码分析']);
+    }
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      // Sample the actual composited artwork under each line, including the gradient.
+      const backdrop = await page.screenshot({
+        fullPage: true, scale: 'css', style: '.atlas-portal-card h2 { visibility: hidden }',
+      });
+      const contrasts = await titles.evaluateAll(async (elements, encoded) => {
+        const img = new Image();
+        img.src = 'data:image/png;base64,' + encoded;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(img, 0, 0);
+        const luminance = (r: number, g: number, b: number) => {
+          const linear = (v: number) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          return 0.2126 * linear(r / 255) + 0.7152 * linear(g / 255) + 0.0722 * linear(b / 255);
+        };
+        return elements.map(heading => {
+          const [r, g, b] = getComputedStyle(heading).color.match(/\d+/g)!.map(Number);
+          const ink = luminance(r, g, b) + 0.05;
+          const range = document.createRange();
+          range.selectNodeContents(heading);
+          let minimum = 21;
+          for (const rect of range.getClientRects()) {
+            const pixels = context.getImageData(rect.x + scrollX, rect.y + scrollY, rect.width, rect.height).data;
+            for (let i = 0; i < pixels.length; i += 4) {
+              const background = luminance(pixels[i], pixels[i + 1], pixels[i + 2]) + 0.05;
+              minimum = Math.min(minimum, Math.max(ink / background, background / ink));
+            }
+          }
+          return minimum;
+        });
+      }, backdrop.toString('base64'));
+      expect(Math.min(...contrasts), `${lang} at ${width}px`).toBeGreaterThanOrEqual(4.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+    }
   }
 });
 
@@ -97,6 +146,8 @@ test('directory and definitions retain standards and parameters without repeated
   await expect(page.locator('.atlas-structure-parameters')).toHaveCount(0);
   await page.goto('/#/cryptanalysis/ciphers/sha3/sha3-256');
   await expect(page.locator('.atlas-page-heading p, .atlas-structure-heading p, .atlas-structure-edition')).toHaveCount(0);
+  await expect(page.locator('.a-page-heading > p')).toContainText('1088-bit rate · 512-bit capacity');
+  await expectStructureOverview(page);
   await expect(page.locator('.atlas-structure-parameters')).toContainText('1088 bits');
   await expect(page.locator('.atlas-structure-parameters')).toContainText('512 bits');
   await expect(page.getByRole('searchbox', {name: 'Search analysis results', exact: true})).toBeVisible();
@@ -121,15 +172,25 @@ test('directory and definitions retain standards and parameters without repeated
 test('diagram scroll guidance follows actual overflow while scientific captions remain available', async ({page}) => {
   await page.setViewportSize({width: 320, height: 700});
   await page.goto('/#/cryptanalysis/ciphers/aes/aes-256');
+  await expectStructureOverview(page);
   const panel = page.locator('.atlas-structure');
   await expect(panel.locator('.atlas-structure-scroll-hint')).toHaveCount(0);
+  const viewport = panel.locator('.atlas-structure-image');
+  await expect.poll(() => viewport.locator('img').evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/aes-256--overview-compact\.svg$/);
+  expect(await viewport.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
   await expect(panel.locator('figcaption')).toContainText('final round omits MixColumns');
   await panel.getByRole('tab', {name: 'Round & Key Schedule', exact: true}).click();
   await expect(panel.locator('.atlas-structure-scroll-hint')).toBeVisible();
-  expect(await panel.locator('.atlas-structure-image').evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+  await expect(viewport).toHaveAttribute('tabindex', '0');
+  expect(await viewport.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+  await viewport.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => viewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
   await expect(panel.locator('figcaption')).toContainText('extra SubWord');
   await page.setViewportSize({width: 1440, height: 1000});
   await expect(panel.locator('.atlas-structure-scroll-hint')).toHaveCount(0);
+  await expect(viewport).not.toHaveAttribute('tabindex', '0');
+  expect(await viewport.locator('img').evaluate(img => img.clientWidth)).toBeGreaterThan(850);
   await panel.getByRole('button', {name: 'Enlarge diagram'}).click();
   const dialog = page.getByRole('dialog');
   const description = await dialog.getAttribute('aria-describedby');

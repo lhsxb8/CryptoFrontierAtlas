@@ -145,7 +145,21 @@ export function instanceGroups(variants: readonly CipherVariant[]) {
   return { primary, others };
 }
 
-export function variantParameters(variant: CipherVariant): string {
+export function variantParameters(variant: CipherVariant, locale: 'en' | 'zh' = 'en'): string {
+  if (variant.state_bits !== undefined && !variant.sponge && !variant.compression && variant.key_bits === undefined) {
+    return locale === 'zh' ? `状态 ${variant.state_bits} 位 · 置换 ${variant.full_rounds} 轮`
+      : `${variant.state_bits}-bit state · ${variant.full_rounds} permutation rounds`;
+  }
+  if (locale === 'zh') {
+    if (variant.compression) return `压缩输出 ${variant.compression.output_bits} 位 · 底层密码 ${variant.full_rounds} 轮`;
+    if (variant.sponge) {
+      const {output_bits, rate_bits, capacity_bits} = variant.sponge;
+      const output = output_bits === null ? '可变长度输出' : `输出 ${output_bits} 位`;
+      return `${output} · 速率 ${rate_bits} 位 · 容量 ${capacity_bits} 位 · 置换 ${variant.full_rounds} 轮`;
+    }
+    return [variant.key_bits !== undefined && `密钥 ${variant.key_bits} 位`, variant.block_bits !== undefined && `分组 ${variant.block_bits} 位`,
+      `完整轮数 ${variant.full_rounds}`].filter(Boolean).join(' · ');
+  }
   if (variant.compression) return `${variant.compression.output_bits}-bit compression output · ${variant.full_rounds} underlying cipher rounds`;
   if (variant.sponge) return `${variant.sponge.output_bits === null ? 'Variable output' : `${variant.sponge.output_bits}-bit output`} · ${variant.sponge.rate_bits}-bit rate · ${variant.sponge.capacity_bits}-bit capacity · ${variant.full_rounds} permutation rounds`;
   const parameters = [];

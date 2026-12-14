@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+## 1.0.4
+
+- Open algorithm structure diagrams by default on desktop and mobile, including instances with analysis results. Preserve the selected view and collapse state when readers return from a result or comparison.
+
+- Redraw the remaining generic structure diagrams with state layouts, feedback paths, authentication branches and two-party exchanges. Show the working words and operation order in compact views. Embed each shared layout in its downloadable TeX source.
+
+- Redraw the four collection illustrations and unify the TikZ diagrams and SVG downloads. Trace AES byte positions, PRESENT bit routing and Keccak lane operations. Scale diagrams to their content and number the captions in both languages.
+
+- Route correction notices to review even when marked out of scope. Keep uncertain and incomplete reports from justifying later exclusions during literature screening. Validate accepted question IDs separately from analysis results in collection tracks.
+
+- Strengthen English and Chinese headings, navigation and table labels. Bundle Source Serif 4 Bold alongside Semibold, prefer CJK sans-serif fallbacks and increase text contrast across reading views.
+
+- Set the three home collection headings into responsive illustrated covers. Use a warm paper background, charcoal type and crimson navigation across the atlas, including the question reader, tables and coverage matrix. Check the contrast of live English and Chinese headings against the rendered artwork.
+
+- Align directory, matrix and analysis counts by configuration ID. Preserve the selected coverage scope in links, show compact instance parameters and removable filters, and restore the active result group when readers return from details or comparison. Load tables and formulas only for visible pages.
+
+- Add the original two-round Keccak-384 slice-merging preimage claim from ePrint 2018/1191, retaining native list costs, its padding-coordinate conflict and unknown whole-attack success. Preserve predecessor records and refresh the bounded collection to 32 papers and 203 configurations.
+
+- Add seven original-source Keccak preimage configurations from ePrint 2019/884, retaining intermediate choices, separate first-block costs, native trial units and explicit discrepancies with later solver-cost accounting. Preserve all earlier scientific payloads and refresh paper/result coverage.
+
+- Add nine PRESENT configurations: six qualified spectral-puncturing estimates, a thirteen-round integral recovery with completion, and two twenty-nine-round linear attacks checked against the later statistical correction. Preserve model assumptions, distinct sampling, native storage units and unknown peak/preprocessing costs; keep independent-round-key resistance claims pending a precise target definition.
+
 - Decouple standard-search membership checks from coverage-driven ordering; add synthetic desktop/mobile regressions for newly populated families, alphabetical ties and standard/withdrawal priority without changing the directory behavior.
 - Add six PRESENT multiple-linear key-recovery configurations from EUROCRYPT 2020 and a distinct CRYPTO 2015 multiple-truncated-differential known-key configuration. Group paired data/time choices, retain statistical-success scope and a source storage discrepancy, and preserve all earlier records.
 - Add 23 source-checked PRESENT configurations from five papers, preserving 80/128-bit applicability, partial integral filtering, differential–linear correlations, known-key success estimates, impossible/zero-correlation clusters and a differential-trail activity bound. Keep mixed native costs, unknown budgets and limited review scope explicit.

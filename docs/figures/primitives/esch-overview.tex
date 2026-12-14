@@ -1,8 +1,18 @@
 % Original Atlas structure overview. Apache-2.0.
 % SPARKLE finalist specification, Section 2.3 (Esch), hash algorithms.
-\AtlasSponge{Zero initial state; pad the final message block}
-  {Linear message injection into the SPARKLE state\\Slim steps; big permutation for the final block}
-  {Extract 128 bits per squeeze\\Slim SPARKLE between output blocks}
-  {$\AtlasOutputBits$-bit digest}
-  {ESCH-256 / ESCH-384; message injection is not a bare rate XOR.}
+\begin{tikzpicture}
+  \node[phase] at (0,.32) {From the all-zero state};
+  \node[port] (m) at (-2.27,-.53) {$m_i$};
+  \node[op] (a) at (-2.27,-1.7) {Linear injection};
+  \node[focus] (f) at (1.06,-1.7) {SPARKLE};
+  \node[port] (s) at (-2.27,-3.08) {State};
+  \links{m/a,a/f,s/a}
+  \draw[wire] (f) |- (s);
+  \node[junction] at (1.06,-3.08) {};
+  \draw[trace] (1.06,-3.08) -- node[right,note] {final block} (1.06,-4.18);
+  \node[op] (r) at (1.06,-4.51) {Read 128 bits};
+  \draw[wire] (r.east) -- (3.54,-4.51) -- (3.54,-5.43) -| (-1.21,-4.51) -- (r.west);
+  \node[tag,fill=white] at (1.06,-5.43) {Slim SPARKLE};
+  \legendline{-5.78}{Pad the final block. Use slim steps for intermediate blocks and the big permutation for the last. Return $\AtlasOutputBits$ digest bits.}
+\end{tikzpicture}
 

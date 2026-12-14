@@ -1,9 +1,10 @@
 % Original Atlas structure overview. Apache-2.0.
 % Elephant v2 specification, Section 2.2, Algorithms 1–2 and Figure 1.
-\AtlasFlow{$K,N,A,M$}
-  {Derive masks from $P(K\parallel0^*)$}
-  {Masked permutation calls on $N$\\XOR their outputs with $M$ to obtain $C$}
-  {Authenticate padded $(N,A)$ and $C$\\Combine contributions; final masked $P$}
-  {$(C,T)$}
-  {State $\AtlasStateBits$ bits; tag $\AtlasTagBits$ bits.\\Dumbo/Jumbo: Spongent; Delirium: Keccak-$f[200]$.}
+% layout: ciphertext-mac
+\CiphertextMac
+  {$P(K\parallel0^*)\to$ masks}
+  {Masked $P$ on $N$\\XOR with $M$}
+  {Padded $(N,A)$\\and ciphertext}
+  {Combine contributions\\Final masked $P$}
+  {$\AtlasStateBits$ state bits and $\AtlasTagBits$ tag bits. Dumbo and Jumbo use Spongent, Delirium uses Keccak-$f[200]$.}
 

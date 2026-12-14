@@ -1,8 +1,13 @@
 % Original Atlas structure overview. Apache-2.0.
 % Wheeler and Needham, TEA, encoding routine and description.
-\AtlasCipher{Two 32-bit words}
-  {32 cycles of two alternating half-rounds\\Shifts, XOR, addition and running sum}
-  {Concatenate the two words}
-  {Four fixed\\key words}
-  {64 half-rounds; constant $\delta=\mathtt{9e3779b9}$.}
+% layout: alternating
+\Alternating
+  {32 cycles of two half-rounds}
+  {$K_0,K_1,\ \mathrm{sum}$}
+  {Shift and add\\XOR three terms}
+  {Shift and add\\XOR three terms}
+  {add}
+  {$K_2,K_3,\ \mathrm{sum}$}
+  {$C=A_{32}\parallel B_{32}$}
+  {32-bit words with modular addition. Each cycle increments the sum by $\delta=\mathtt{9e3779b9}$.}
 

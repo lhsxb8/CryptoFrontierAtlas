@@ -103,19 +103,64 @@ test('Chinese narrow headings, status badges and long primitive names retain rea
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
-test('the title font and its license are served locally without external font requests', async ({page, request}) => {
+test('the masthead and plate numbers use both local weights without external font requests', async ({page, request}) => {
   const remoteFonts: string[] = [];
   page.on('request', request => {
     if (request.resourceType() === 'font' && new URL(request.url()).origin !== new URL(page.url()).origin) remoteFonts.push(request.url());
   });
   await page.goto('/#/');
+  await expect(page.locator('.atlas-portal-heading h1')).toHaveCSS('font-weight', '700');
+  await expect(page.locator('.atlas-plate-number').first()).toHaveCSS('font-weight', '600');
   await page.evaluate(() => document.fonts.ready);
-  const font = await request.get('/fonts/source-serif/SourceSerif4-Semibold.otf.woff2');
-  expect(font.ok()).toBe(true);
-  expect((await font.body()).subarray(0, 4).toString()).toBe('wOF2');
+  const weights = await page.evaluate(() => [...document.fonts]
+    .filter(font => font.family.includes('Atlas Source Serif') && font.status === 'loaded')
+    .map(font => font.weight).sort());
+  expect(weights).toEqual(['600', '700']);
+  for (const name of ['Semibold', 'Bold']) {
+    const font = await request.get(`/fonts/source-serif/SourceSerif4-${name}.otf.woff2`);
+    expect(font.ok()).toBe(true);
+    expect((await font.body()).subarray(0, 4).toString()).toBe('wOF2');
+  }
   const license = await request.get('/fonts/source-serif/LICENSE.md');
   expect(await license.text()).toContain('SIL OPEN FONT LICENSE Version 1.1');
   expect(remoteFonts).toEqual([]);
+});
+
+test('bold cover titles stay within their plates in English and Chinese', async ({page}) => {
+  await page.goto('/#/');
+  const titles = page.locator('.atlas-portal-card.is-primary h2');
+  await expect(titles).toHaveCount(3);
+  for (const lang of ['en', 'zh-CN']) {
+    if (lang === 'zh-CN') {
+      await page.getByRole('button', {name: 'Language', exact: true}).click();
+      await page.getByRole('button', {name: '简体中文', exact: true}).click();
+      await page.keyboard.press('Escape');
+      await expect(titles.first()).toHaveText('开放问题');
+    }
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 768, 1351, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      const styles = await titles.evaluateAll(elements => elements.map(element => {
+        const style = getComputedStyle(element);
+        return {font: style.fontFamily, weight: style.fontWeight, synthesis: style.fontSynthesis,
+          lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+          fits: element.scrollWidth <= element.clientWidth + 1};
+      }));
+      for (const style of styles) {
+        expect(style.weight).toBe('700');
+        expect(style.fits).toBe(true);
+        if (lang === 'en') {
+          expect(style.font).toContain('Atlas Source Serif');
+          expect(style.lines).toBe(2);
+        } else {
+          expect(style.font).toContain('sans-serif');
+          expect(style.synthesis).toContain('weight');
+          expect(style.lines).toBe(1);
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+    }
+  }
 });
 
 test('font fallback and reduced motion retain usable narrow entrances', async ({page}) => {

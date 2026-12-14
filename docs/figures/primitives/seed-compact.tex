@@ -1,8 +1,15 @@
 \begin{tikzpicture}
-  \node[box,minimum width=5cm] (in) at (0,0) {$P=L_0\|R_0$; $\AtlasBlockBits$ bits};
-  \node[accent,minimum width=5cm] (rounds) at (0,-1.9) {Rounds $1,\ldots,\AtlasPriorRounds$\\$(L,R)\gets(R,L\oplus F(R,K_i))$};
-  \node[box,minimum width=5cm] (last) at (0,-4) {Round $\AtlasRounds$: no half swap\\$(L,R)\gets(L\oplus F(R,K_{\AtlasRounds}),R)$};
-  \node (out) at (0,-5.5) {$C=L\|R$};
-  \draw[wire] (in) -- (rounds); \draw[wire] (rounds) -- (last); \draw[wire] (last) -- (out);
-  \node[note,text width=5.6cm] at (0,-6.5) {$\AtlasKeyBits$-bit key; $64$-bit round keys.\\Each state half consists of two $32$-bit words.};
+  \node[phase] at (0,.41) {Rounds $1,\ldots,\AtlasPriorRounds$};
+  \node (l) at (-2.41,-.26) {$L$};\node (r) at (2.41,-.26) {$R$};
+  \node[focus] (f) at (0,-1.35) {$F(R,K_i)$};
+  \node[xor] (x) at (-2.41,-1.35) {$+$};\node[junction] (t) at (2.41,-1.35) {};
+  \draw (r) -- (t); \links{l/x,t/f,f/x}
+  \node[xor] (u) at (-2.41,-3.92) {$+$}; \node[junction] (v) at (2.41,-3.92) {};
+  \draw[wire] (t) -- ++(0,-.58) -- (-2.41,-2.87) -- (u);
+  \draw[bridge] (x) -- ++(0,-.37) -- (2.41,-2.87) -- (v);
+  \node[focus] (last) at (0,-3.92) {$F(R,K_{\AtlasRounds})$};
+  \node[stage] at (0,-3.18) {Final round};
+  \links{v/last,last/u}
+  \draw[wire] (u) -- ++(0,-.68) node[below] {$L'$};\draw[wire] (v) -- ++(0,-.68) node[below] {$R'$};
+  \legendline{-5.26}{No last exchange. $C=L'\parallel R'$. $\AtlasKeyBits$-bit key and 64-bit round keys. Each half has two 32-bit words.}
 \end{tikzpicture}

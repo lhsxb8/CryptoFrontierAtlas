@@ -1,3 +1,4 @@
+import {expectStructureOverview} from '../helpers/analysis-browser';
 import {test, expect} from '@playwright/test';
 import catalog from '../../data/primitives/catalog.json' with {type: 'json'};
 import diagrams from '../../data/primitives/diagrams.json' with {type: 'json'};
@@ -23,17 +24,27 @@ for (const definition of diagrams.diagrams.filter(d => d.review.status === 'sour
       const defaultInstance = analysisVariants.find(v => v.family === target);
       const renderedTarget = defaultInstance?.id ?? target;
       await expect(panel).toHaveAttribute('data-structure-target', renderedTarget);
+      await expectStructureOverview(page);
       for (const view of definition.views) {
         if (definition.views.length > 1) await panel.getByRole('tab', {name: titleCaseLabel(view.label.en), exact: true}).click({timeout: 10_000});
         else await expect(panel.getByRole('tab')).toHaveCount(0);
         const image = panel.locator('.atlas-structure-image img');
-        await expect(image).toHaveAttribute('src', new RegExp(`${renderedTarget}--${view.id}\.svg$`));
+        await expect(image).toHaveAttribute('src', new RegExp(`${renderedTarget}--${view.id}\\.svg$`));
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+        const compact = view.id === 'overview' && 'compact_template' in definition && page.viewportSize()!.width <= 760;
+        const displayedFile = `${renderedTarget}--${compact ? 'overview-compact' : view.id}.svg`;
+        expect(await image.evaluate((img: HTMLImageElement) => new URL(img.currentSrc).pathname.split('/').pop())).toBe(displayedFile);
+        if (view.id === 'overview') {
+          expect(await panel.locator('.atlas-structure-image').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        }
         await expect(panel.locator('figcaption')).toContainText(view.caption.en);
         const tex = await panel.getByRole('link', {name: 'Download LaTeX', includeHidden: true}).getAttribute('href');
         const response = await request.get(tex!);
         expect(response.ok()).toBe(true);
-        expect(await response.text()).toContain(`% Target: ${renderedTarget}; view: ${view.id}`);
+        const source = await response.text();
+        expect(source).toContain(`% Target: ${renderedTarget}; view: ${view.id}`);
+        expect(source).toContain('\\begin{tikzpicture}');
+        expect(source).not.toMatch(/^% layout:/m);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
     }
@@ -57,10 +68,14 @@ test('published structure metadata covers every checked instance and registered 
 test('structure tabs, collapse, modal, keyboard focus and downloads are usable', async ({page, request}) => {
   await page.goto('/#/cryptanalysis/ciphers/aes/aes-256');
   const panel = page.locator('.atlas-structure');
+  await expectStructureOverview(page);
+  await expect(panel.locator('.atlas-structure-heading').getByRole('button', {name: 'Enlarge diagram'})).toBeVisible();
+  await expect(panel.locator('figcaption strong')).toHaveText('Fig. 1');
   await panel.getByRole('tab', {name: 'Encryption', exact: true}).focus();
   await page.keyboard.press('ArrowRight');
   await expect(panel.getByRole('tab', {name: 'Round & Key Schedule'})).toBeFocused();
   await expect(panel.getByRole('tab', {name: 'Round & Key Schedule'})).toHaveAttribute('aria-selected', 'true');
+  await expect(panel.locator('figcaption strong')).toHaveText('Fig. 2');
   await panel.getByRole('button', {name: 'Enlarge diagram'}).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -116,9 +131,13 @@ test('instance selection changes exact bindings and family views use one shared 
   await expect(instances.getByRole('link')).toHaveCount(analysisVariants.filter(v => v.family === 'sha3').length);
   await instances.getByRole('link', {name: 'SHA3-256', exact: true}).click();
   await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target', 'sha3-256');
+  await expectStructureOverview(page);
   await expect(page.locator('.atlas-structure-parameters')).toContainText('1088 bits');
+  await page.getByRole('button', {name: 'Collapse structure'}).click();
+  await expect(page.getByRole('button', {name: 'Show structure'})).toHaveAttribute('aria-expanded', 'false');
   await instances.getByRole('link', {name: 'SHA3-512', exact: true}).click();
   await expect(page.locator('.atlas-structure')).toHaveAttribute('data-structure-target', 'sha3-512');
+  await expectStructureOverview(page);
   await expect(page.locator('.atlas-structure-parameters')).toContainText('576 bits');
   await expect(page.locator('.atlas-structure-image img')).toHaveAttribute('src', /sha3-512--overview/);
 });
@@ -133,6 +152,7 @@ test('narrow Chinese pages preserve layout and expose figure controls', async ({
   await expect.poll(() => page.locator('.atlas-structure-image img').evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/overview-compact\.svg$/);
   await page.getByRole('tab', {name: '置换轮函数', exact: true}).click();
   await expect(page.locator('.atlas-structure figcaption')).toContainText('五个 64 比特状态字');
+  await expect(page.locator('.atlas-structure figcaption strong')).toHaveText('图 2');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
   await page.getByRole('button', {name: '放大结构图'}).click();
   await expect(page.getByRole('dialog')).toBeVisible();

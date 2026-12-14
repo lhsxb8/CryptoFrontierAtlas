@@ -1,9 +1,12 @@
 % Original Atlas structure overview. Apache-2.0.
 % Romulus finalist specification, Section 2.4.4 (Romulus-M) and its two-pass algorithm.
-\AtlasFlow{$K,N,A,M$}
-  {Authentication pass\\Absorb AD and plaintext with $\rho$ and TBC calls}
-  {Bind nonce and final domain\\Compute the synthetic tag $T$}
-  {Encryption pass initialized from $T$\\Generate ciphertext $C$}
+% layout: tag-first
+\TagFirst
+  {$K,N,A,M$}
+  {$\rho$ and TBC on $A,M$\\Bind nonce and domain}
+  {Encryption pass\\on $M$}
+  {Initialize from tag}
+  {T}
   {$(C,T)$}
-  {SKINNY-128-384+; distinct authentication/encryption domains.}
+  {SKINNY-128-384+ uses distinct authentication and encryption domains.}
 

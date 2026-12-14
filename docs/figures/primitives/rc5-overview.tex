@@ -1,8 +1,22 @@
 % Original Atlas structure overview. Apache-2.0.
 % RFC 2040, Sections 4–5 (key expansion and RC5 block encryption).
-\AtlasCipher{Two 32-bit words\\$A\leftarrow A+S_0,\quad B\leftarrow B+S_1$}
-  {$\AtlasRounds$ rounds\\XOR $\to$ data-dependent rotate $\to$ add subkey}
-  {Serialize $(A,B)$}
-  {Expanded\\$S$ array}
-  {RC5-32-$\AtlasRounds$-16; rotations depend on the other word.}
+\begin{tikzpicture}
+  \node[phase] at (0,0) {RC5-32-$\AtlasRounds$-16};
+  \node (l) at (-2.88,-.68) {$A+S_0$}; \node (r) at (2.88,-.68) {$B+S_1$};
+  \foreach \x/\y/\i/\j in {-2.88/-1.62/1/{2i},2.88/-4.28/2/{2i+1}}{
+    \node[xor] (x\i) at (\x,\y) {$+$};
+    \node[junction] (t\i) at (-\x,\y) {};
+    \node[focus] (d\i) at (\x,\y-.9) {$\rotl$};
+    \node[add] (a\i) at (\x,\y-1.8) {$+$};
+    \node[secret] (k\i) at (0,\y-1.8) {$S_{\j}$};
+    \links{t\i/x\i,x\i/d\i,d\i/a\i}
+    \node[junction] (count\i) at (-\x,\y-.9) {};
+    \draw[wire] (count\i) -- node[above,note] {rotation count} (d\i);
+    \draw[keywire] (k\i) -- (a\i);
+  }
+  \draw (r) -- (t1); \draw (a1) -- (t2);
+  \node (al) at (-2.88,-6.84) {$A'$}; \node (br) at (2.88,-6.84) {$B'$};
+  \links{l/x1,t1/x2,t2/al,a2/br}
+  \legendline{-7.04}{Pre-add $S_0,S_1$ once. Perform $\AtlasRounds$ rounds, then serialize the two 32-bit words.}
+\end{tikzpicture}
 

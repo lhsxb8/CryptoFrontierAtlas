@@ -1,10 +1,14 @@
 \begin{tikzpicture}
-  \node (zero) at (0,1) {$C_0=0^{128}$};
-  \node[accent,minimum width=4.5cm] (chain) at (0,-.2) {$C_i=\mathrm{AES}_K(C_{i-1}\oplus M_i)$\\$i=1,\ldots,n-1$};
-  \draw[wire] (zero) -- (chain);
-  \node[box,minimum width=4.5cm] (last) at (0,-2.2) {Complete, nonempty last block:\\$M_n^*=M_n\oplus K_1$\\Otherwise:\\$M_n^*=\operatorname{pad}_{10^*}(M_n)\oplus K_2$};
-  \draw[wire] (chain) -- (last);
-  \node[accent,minimum width=4.5cm] (tag) at (0,-4.5) {$T=\mathrm{AES}_K(C_{n-1}\oplus M_n^*)$};
-  \draw[wire] (last) -- (tag);
-  \node[note,text width=5.7cm] at (0,-5.9) {Key: $\AtlasKeyBits$ bits\quad Full tag: $128$ bits\\Empty message: one padded final block, no preceding chaining blocks.};
+  \node[port] (h) at (0,0) {$C_0=0^{128}$};
+  \node[focus] (f) at (0,-1.11) {$C_i=\mathrm{AES}_K(C_{i-1}\oplus M_i)$};
+  \draw[wire] (h) -- (f);
+  \node[tag] at (0,-1.83) {$i=1,\dots,n-1$};
+  \node[op] (a) at (-1.75,-2.89) {Full and nonempty\\$M_n\oplus K_1$};
+  \node[op] (b) at (1.75,-2.89) {Otherwise\\$\mathrm{pad}_{10^*}(M_n)\oplus K_2$};
+  \node[xor] (x) at (0,-4.23) {$+$};
+  \draw[wire] (f.west) -- (-3.75,-1.11) |- (x);
+  \draw (a.south) -- ++(0,-.26) -| (x); \draw[wire] (b.south) -- ++(0,-.26) -| (x);
+  \node[focus] (g) at (0,-5.18) {$\mathrm{AES}_K$};
+  \node (t) at (0,-6.07) {$T$}; \links{x/g,g/t}
+  \AtlasFoot{t}{7.2cm}{Select one final block. An empty message takes the padded branch with no preceding blocks. $\AtlasKeyBits$-bit key, 128-bit tag.}
 \end{tikzpicture}

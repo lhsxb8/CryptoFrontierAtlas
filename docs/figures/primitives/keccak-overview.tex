@@ -1,13 +1,27 @@
 \begin{tikzpicture}
-  \foreach \x in {0,...,4} \foreach \y in {0,...,4} {
-    \draw[draw=atlasLine,fill=atlasFill] (.36*\x,1-.36*\y) rectangle ++(.36,-.36);
+  \foreach \layer in {4,3,2,1,0}{
+    \begin{scope}[shift={(-.14*\layer,-.13*\layer)}]
+      \filldraw[fill=atlasPaper] (-1,-1) rectangle (1,1);
+      \ifnum\layer=0
+        \fill[atlasGold] (-1,-1) rectangle (-.6,1);
+        \fill[atlasAccent] (-1,-1) rectangle (-.6,-.6);
+      \fi
+      \foreach \i in {-3,-1,1,3}{
+        \draw[rule] (.2*\i,-1) -- ++(0,2);
+        \draw[rule] (-1,.2*\i) -- ++(2,0);
+      }
+    \end{scope}
   }
-  \node[note] at (.9,-1.3) {$A[x,y]$: $64$-bit lanes\\$5\times5\times64=1600$ bits};
-  \node[accent,minimum width=5cm] (round) at (6.3,0) {$\theta\ \to\ \rho\ \to\ \pi\ \to\ \chi\ \to\ \iota$};
-  \node (out) at (11,0) {$A'$};
-  \draw[wire] (1.8,0) -- (round); \draw[wire] (round) -- (out);
-  \node[note] at (6.3,1.2) {$i_r=\AtlasRoundStart,\ldots,23$};
-  \draw[decorate,decoration={brace,mirror,amplitude=4pt},draw=atlasTeal] (3.8,-.8) -- (8.8,-.8);
-  \node[note] at (6.3,-1.35) {Repeat $\AtlasRounds$ rounds};
-  \node[note] at (6,-2.25) {Keccak-$p[1600,n]$: round indices $24-n$ through $23$; no key or message padding.};
+  \node[phase] at (-.28,1.54) {State $A$};
+  \node[note] at (-.28,-2.08) {$5\times5$ lanes\\$64$ bits per lane};
+  \foreach \x/\op/\label in {2.65/\theta/Parity,4.95/\rho/Rotate,7.25/\pi/Permute,9.55/\chi/Nonlinear,11.85/\iota/Constant}{
+    \node[accent,minimum width=1.38cm,minimum height=1.28cm] at (\x,0) {\large$\op$};
+    \node[note] at (\x,-1.06) {\label};
+  }
+  \draw[wire] (1,0) -- (1.96,0);
+  \foreach \x in {2.65,4.95,7.25,9.55,11.85} \draw[wire] (\x+.69,0) -- ++(.92,0);
+  \node[anchor=west] at (13.46,0) {$A'$};
+  \draw[decorate,decoration={brace,amplitude=4pt},draw=atlasAccent] (1.96,.91) -- (12.54,.91);
+  \node[phase] at (7.25,1.54) {$\AtlasRounds$ rounds\quad $i_r=\AtlasRoundStart,\ldots,23$};
+  \node[note] at (7.25,-2.08) {Keccak-$p[1600,n]$ uses the last $n$ rounds of Keccak-$f[1600]$.\\The permutation has no key or message padding.};
 \end{tikzpicture}

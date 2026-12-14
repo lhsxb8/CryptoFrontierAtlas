@@ -10,7 +10,7 @@ import {surfaceResult} from '../helpers/attack-surface-fixtures.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const bundled = await build({stdin: {contents: "export * from './src/features/cryptanalysis/model'; export * from './src/features/cryptanalysis/ResultSections'; export * from './src/features/cryptanalysis/presentation'; export * from './src/features/cryptanalysis/AttackTable';", resolveDir: root, loader: 'ts'},
+const bundled = await build({stdin: {contents: "export * from './src/features/cryptanalysis/model'; export * from './src/features/cryptanalysis/ResultSections'; export * from './src/features/cryptanalysis/result-list'; export * from './src/features/cryptanalysis/attack-rows'; export * from './src/features/cryptanalysis/presentation'; export * from './src/features/cryptanalysis/AttackTable';", resolveDir: root, loader: 'ts'},
   bundle: true, write: false, platform: 'node', format: 'cjs', packages: 'external', jsx: 'automatic'});
 const compiled = {exports: {}};
 new Function('require', 'module', 'exports', bundled.outputFiles[0].text)(require, compiled, compiled.exports);
@@ -19,7 +19,7 @@ const {compareReportedCosts, comparability} = require('../../lib/cryptanalysis/c
 const {groupingScope} = require('../../lib/cryptanalysis/result-families.cjs');
 const params = value => new URLSearchParams(value);
 const records = ui.attackSurfaces.flatMap(surface => [surfaceResult({surface}), surfaceResult({surface, structural: true})]);
-const props = {sources: [], variant: {id: 'aes-128', family: 'aes', key_bits: 128, block_bits: 128, full_rounds: 10},
+const props = {locale: 'en', state: {opened: [], pages: {}, details: [], choices: {}}, update() {}, sources: [], variant: {id: 'aes-128', family: 'aes', key_bits: 128, block_bits: 128, full_rounds: 10},
   params: params(), selected: [], onToggle() {}, renderStructural: () => 'Synthetic property'};
 const render = (component, values) => renderToStaticMarkup(createElement(component, values));
 
@@ -49,6 +49,32 @@ test('the unified page covers the taxonomy and discards retired surface URL stat
   }
   assert.equal(ui.filterResults(records, 'aes-128', params('attack_surface=side_channel')).length, 2, 'Research tools retain explicit surface filtering');
   assert.deepEqual(ui.filterResults(records, 'aes-128', params('attack_surface=unknown')), []);
+});
+
+test('configuration totals cover active IDs once across grouped pages and shared instances', () => {
+  const points = Array.from({length: 57}, (_, i) => surfaceResult({id: 'synthetic-point-' + i}));
+  points[0].target.variant_ids.push('aes-192');
+  const catalogs = [{excluded_results: [{result_id: points[56].id}], families: [
+    {id: 'synthetic-cases', points: points.slice(0, 4).map((point, i) => ({result_id: point.id, values: {n: i}}))},
+  ]}];
+  const active = ui.activeResultPoints([...points, ...points], catalogs);
+  const list = ui.resultList(ui.resultFamilyViews(active, catalogs), '', []);
+  assert.equal(list.configurations, 56);
+  assert.equal(list.families, 1);
+  assert.equal(list.standalone, 52);
+  assert.equal(list.groups, 54, 'one family splits into two groups by instance scope');
+  assert.deepEqual(ui.resultsForVariant(active, 'aes-192'), [points[0]]);
+  const visited = [];
+  for (const section of list.sections) {
+    for (let offset = 0; offset < section.blocks.length; offset += ui.RESULT_PAGE_SIZE) {
+      const page = section.blocks.slice(offset, offset + ui.RESULT_PAGE_SIZE);
+      visited.push(...page.flatMap(block => block.view.records.map(record => record.id)));
+    }
+  }
+  assert.deepEqual(visited.sort(), active.map(record => record.id).sort());
+  const query = points[2].id;
+  const exact = ui.filterResults(active, 'aes-128', params({q: query}), [], catalogs);
+  assert.equal(ui.resultList(ui.resultFamilyViews(exact, catalogs), query, []).sections[0].blocks[0].id, query);
 });
 
 test('same-method attacks and supporting properties are partitioned by surface exactly once', () => {
@@ -124,7 +150,7 @@ test('surface-qualified names are display-only and recovery width requires an ex
   const before = JSON.stringify(side);
   assert.equal(ui.attackName(ui.resultFamilyViews([side])[0]), 'See-in-the-Middle (SITM)');
   assert.equal(ui.recoveryScopeLabel(side), '16 master-key bits');
-  const html = render(ui.AttackTable, {...props, views: ui.resultFamilyViews([side])});
+  const html = render(ui.AttackTable, {...props, blocks: ui.attackBlocks(ui.attackRows(ui.resultFamilyViews([side])))});
   assert.match(html, /Partial key recovery/); assert.match(html, /16 master-key bits/); assert.match(html, /Power leakage/);
   assert.equal(JSON.stringify(side), before);
   side.success.metric = 'unknown-partial-event'; assert.equal(ui.recoveryScopeLabel(side), undefined);
@@ -134,7 +160,8 @@ test('surface-qualified names are display-only and recovery width requires an ex
 
 test('all-surface markup has independent controls and structural sections with unique IDs', () => {
   const sections = ui.resultSections(ui.resultFamilyViews(records));
-  const html = render(ui.ResultSections, {...props, views: ui.resultFamilyViews(records)});
+  const html = render(ui.ResultSections, {...props, list: ui.resultList(ui.resultFamilyViews(records), '', [])});
+  assert.doesNotMatch(html, /<table|data-record-id=|class="katex/);
   for (const surface of ui.attackSurfaces) assert.ok(html.includes(`data-attack-surface="${surface}"`));
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -148,7 +175,7 @@ test('all-surface markup has independent controls and structural sections with u
 
 test('a filtered single-surface page keeps its ordinary heading and nested method heading', () => {
   const side = records.filter(r => r.setting.attack_surface === 'side_channel');
-  const html = render(ui.ResultSections, {...props, views: ui.resultFamilyViews(side)});
+  const html = render(ui.ResultSections, {...props, list: ui.resultList(ui.resultFamilyViews(side), '', [])});
   assert.match(html, /<h3 class="a-surface-heading">Side-Channel Analysis<\/h3>/);
   assert.match(html, /<h4 class="a-result-section-heading"/);
   assert.doesNotMatch(html, /role="tab|aria-label="Attack surface"|a-surface-nav/);

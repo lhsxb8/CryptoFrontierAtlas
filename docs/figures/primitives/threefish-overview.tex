@@ -1,7 +1,20 @@
 % Original Atlas structure overview. Apache-2.0.
 % Skein v1.3 specification, Section 3.3 (Threefish, MIX, permutation and subkeys).
-\AtlasCipher{Split into 64-bit words\\Initial additive subkey injection}
-  {MIX pairs: add, rotate, XOR; permute words\\Intermediate subkeys at four-round boundaries}
-  {Final additive subkey injection}
-  {Key + tweak\\+ parity}
-  {$\AtlasRounds$ rounds; $\AtlasBlockBits$-bit block; 128-bit tweak.}
+\begin{tikzpicture}
+  \node[phase] at (0,.42) {One parallel MIX pair};
+  \node (a) at (-2.56,-.22) {$X_{2j}$};
+  \node (b) at (2.56,-.22) {$X_{2j+1}$};
+  \node[add] (s) at (-2.56,-1.14) {$+$};
+  \node[junction] (t) at (2.56,-1.14) {};
+  \node[focus] (r) at (2.56,-2.05) {$\rotl R_{i,j}$};
+  \node[xor] (x) at (2.56,-2.99) {$+$};
+  \node[junction] (u) at (-2.56,-2.99) {};
+  \draw (b) -- (t); \draw (s) -- (u);
+  \links{a/s,t/s,t/r,r/x,u/x}
+  \node[op,minimum width=6.4cm] (perm) at (0,-3.98) {Permute all 64-bit words};
+  \foreach \v in {u,x}\draw[wire] (\v) -- (perm.north -| \v);
+  \node[add] (k) at (0,-4.98) {$+$}; \node[secret] (key) at (2.47,-4.98) {Subkey};
+  \node (out) at (0,-5.76) {$C$};
+  \draw[keywire] (key) -- (k); \links{perm/k,k/out}
+  \AtlasFoot{out}{7.65cm}{$\AtlasRounds$ rounds, $\AtlasBlockBits$-bit block. Inject a subkey initially and every four rounds including the last. Schedule uses parity and a 128-bit tweak.}
+\end{tikzpicture}

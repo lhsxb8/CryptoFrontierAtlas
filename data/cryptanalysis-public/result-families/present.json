@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cipher_family_id": "present",
-  "reviewed_on": "2026-12-10",
+  "reviewed_on": "2026-12-11",
   "families": [
     {
       "id": "present80-26r-linear-fn2020-family",
@@ -68,6 +68,72 @@
           "locator": "PDF pp. 20–22 / printed pp. 240–242, Section 4.3, Table 3 and the partial-codebook paragraph."
         }
       ]
+    },
+    {
+      "id": "present128-31r-linear-nhw2026-family",
+      "title": "PRESENT-128 31-Round Spectral Puncturing: Coupled Data Choices",
+      "construction": "One fixed observation construction with two source-tabulated sample sizes; score weights and thresholds are recalibrated for each point to retain modeled correct-class acceptance 0.52. Variant, round boundary and complete-list verification accounting remain fixed.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "log2_N",
+          "meaning": "Base-two logarithm of the sample count, with 63.9 denoting floor(2^63.9) distinct pairs.",
+          "domain": "Only the two reported choices 64 and 63.9; not a continuous proven tradeoff domain."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "present128-31r-linear-nhw2026-d64",
+          "values": {
+            "log2_N": 64
+          }
+        },
+        {
+          "result_id": "present128-31r-linear-nhw2026-d63p9",
+          "values": {
+            "log2_N": 63.9
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "nhw2026-present-spectral-preprint",
+          "locator": "PDF p. 3, Table 1; Section 10 and Appendix B, pp. 79–85."
+        }
+      ]
+    },
+    {
+      "id": "present128-30r-linear-nhw2026-family",
+      "title": "PRESENT-128 30-Round Spectral Puncturing: Coupled Data Choices",
+      "construction": "One fixed observation construction with two source-tabulated sample sizes; score weights and thresholds are recalibrated for each point to retain modeled correct-class acceptance 0.52. Variant, round boundary and complete-list verification accounting remain fixed.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "log2_N",
+          "meaning": "Base-two logarithm of the sample count, with 63.9 denoting floor(2^63.9) distinct pairs.",
+          "domain": "Only the two reported choices 64 and 63.9; not a continuous proven tradeoff domain."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "present128-30r-linear-nhw2026-d64",
+          "values": {
+            "log2_N": 64
+          }
+        },
+        {
+          "result_id": "present128-30r-linear-nhw2026-d63p9",
+          "values": {
+            "log2_N": 63.9
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "nhw2026-present-spectral-preprint",
+          "locator": "PDF p. 3, Table 1; Appendix C, pp. 86–94."
+        }
+      ]
     }
   ],
   "standalone_result_ids": [
@@ -93,10 +159,15 @@
     "present-7r-differential-linear-hde2024",
     "present-8r-differential-linear-hde2024",
     "present-9r-differential-linear-hde2024",
+    "present128-29r-linear-wlw2024-d62p88",
     "present80-12r-integral-filter-blp2026-d60",
     "present80-12r-integral-filter-blp2026-d63",
+    "present80-13r-integral-blnpv2026",
     "present80-27r-linear-fn2020-d63p4",
-    "present80-28r-linear-fn2020-d64"
+    "present80-28r-linear-fn2020-d64",
+    "present80-29r-linear-wlw2024-d63p93",
+    "present80-30r-linear-nhw2026-d64",
+    "present80-31r-linear-nhw2026-d64"
   ],
   "excluded_results": []
 }

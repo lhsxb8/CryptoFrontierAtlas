@@ -6,8 +6,8 @@ import { problemResultTitle } from '../../../lib/cryptanalysis/problem-results.c
 import type { AnalysisResult, AnalysisSource, CipherVariant, KeyModel } from '../../features/cryptanalysis/types';
 import { ResearchTags, ResearchEvidence } from '../../features/cryptanalysis/ResearchTags';
 import { AnalysisUnavailable, CitationLabel } from '../../features/cryptanalysis';
-import { activeResultPoints, citationLabel, goalLabels, instanceHref, isCostResult, keyModelLabels, publicationLabel, resultFamilyViews, resultHref } from '../../features/cryptanalysis/model';
-import { countLabel } from '../../features/cryptanalysis/copy';
+import { activeResultPoints, citationLabel, goalLabels, instanceHref, coverageParams, matchesResultScope, keyModelLabels, publicationLabel, resultHref } from '../../features/cryptanalysis/model';
+import { configurationCount, countLabel } from '../../features/cryptanalysis/copy';
 import { analysisScope, buildCitationIndex, enumLabel, externalLinks, matchesSearch, pageNumber, routeHref, sourcesInScope, variantLabel } from './model';
 import { InstanceOptions } from './InstanceNavigation';
 import { useLocale } from '../locale';
@@ -42,15 +42,22 @@ export function NotFound({ label = 'Page', detail }: { label?: string; detail?: 
 
 export function PortalPage() {
   const { text } = useLocale();
+  const collections = [
+    { kind: 'questions', href: '#/questions' },
+    { kind: 'analysis', href: '#/cryptanalysis' },
+    { kind: 'asymmetric', href: '#/asymmetric-cryptanalysis' },
+  ] as const;
   return <section className="atlas-page atlas-portal">
     <header className="atlas-portal-heading"><h1 tabIndex={-1}>CryptoFrontier<wbr /><span>Atlas</span></h1></header>
     <div className="atlas-portal-grid">
-      <a className="atlas-portal-card is-primary is-questions" href="#/questions">
-        <CollectionArtwork kind="questions" /><h2>{text.questions}</h2><ArrowRight className="atlas-portal-arrow" size={21} aria-hidden="true" /></a>
-      <a className="atlas-portal-card is-primary is-analysis" href="#/cryptanalysis">
-        <CollectionArtwork kind="analysis" /><h2>{text.analysis}</h2><ArrowRight className="atlas-portal-arrow" size={21} aria-hidden="true" /></a>
-      <a className="atlas-portal-card is-primary is-asymmetric" href="#/asymmetric-cryptanalysis"><CollectionArtwork kind="asymmetric" />
-        <h2>{text.asymmetric}</h2><ArrowRight className="atlas-portal-arrow" size={21} aria-hidden="true" /></a>
+      {collections.map(({ kind, href }, index) => (
+        <a key={kind} className={`atlas-portal-card is-primary is-${kind}`} href={href}>
+          <CollectionArtwork kind={kind} />
+          <span className="atlas-plate-number" aria-hidden="true">0{index + 1}</span>
+          <ArrowUpRight className="atlas-portal-arrow" size={26} strokeWidth={1.6} aria-hidden="true" />
+          <h2>{text[kind]}</h2>
+        </a>
+      ))}
       <a className="atlas-portal-card is-planned is-implementation" href="#/implementation"><CollectionArtwork kind="implementation" />
         <h2>{text.implementation}</h2><span className="atlas-tbd">TBD</span></a>
     </div>
@@ -130,29 +137,47 @@ export function SourcesPage({ collection, id, searchParams, onParamsChange }: Qu
   </section>;
 }
 
+function CoverageCell({count, href, model, round}: {count: number; href: string; model: KeyModel; round: number | 'variable'}) {
+  const {locale} = useLocale();
+  const zh = locale === 'zh';
+  const label = round === 'variable' ? (zh ? '可变轮数' : 'variable rounds') : (zh ? round + ' 轮' : round + ' rounds');
+  return <td className={count ? 'is-recorded' : ''} lang={locale}>{count
+    ? <a href={href} aria-label={`${configurationCount(count, locale)}, ${keyModelLabels[model]}, ${label}`}>{count}</a>
+    : <span aria-label={zh ? '尚未收录' : 'Not yet catalogued'}>—</span>}</td>;
+}
+
 function CoverageMatrix({ records, variant, goal }: { records: AnalysisResult[]; variant: CipherVariant; goal: string }) {
   const models = Object.keys(keyModelLabels) as KeyModel[];
-  const visible = records.filter(result => Boolean(goal) || isCostResult(result));
-  const variable = visible.filter(result => result.target.round_domain);
-  const rounds = [...new Set([...Array.from({ length: variant.full_rounds }, (_, index) => index + 1), ...visible.flatMap(result => result.target.rounds === null ? [] : [result.target.rounds])])].sort((a, b) => a - b);
+  const { locale } = useLocale();
+  const zh = locale === 'zh';
+  const cellHref = (model: string, round: number | 'variable') => {
+    const params = coverageParams(goal);
+    params.set('key_model', model);
+    if (round === 'variable') params.set('scope', 'variable');
+    else params.set('rounds', String(round));
+    return instanceHref(variant.family, variant.id, params);
+  };
+  const variable = records.filter(result => result.target.round_domain);
+  const rounds = [...new Set([...Array.from({ length: variant.full_rounds }, (_, index) => index + 1), ...records.flatMap(result => result.target.rounds === null ? [] : [result.target.rounds])])].sort((a, b) => a - b);
   return <div className="atlas-matrix-section"><div className="atlas-section-heading"><h2>{variantLabel(variant)} Recorded Coverage</h2><span>Key model × rounds</span></div>
-    <p className="atlas-subtle">Catalogued results · —: not catalogued · source-defined rounds</p>
-    <div className="atlas-table-scroll" role="region" aria-label={`${variantLabel(variant)} coverage by key model and rounds`} tabIndex={0}><table className="atlas-coverage-matrix"><caption className="sr-only">{variantLabel(variant)} result counts for the selected goal</caption><thead><tr><th scope="col">Key model / rounds</th>{rounds.map(round => <th scope="col" key={round}>{round}</th>)}{variable.length > 0 && <th scope="col">Variable-round theorems</th>}</tr></thead><tbody>{models.map(model => <tr key={model}><th scope="row">{keyModelLabels[model]}</th>{rounds.map(round => {
-      const matching = visible.filter(result => result.setting.key_model === model && result.target.rounds === round);
-      const params = new URLSearchParams({ key_model: model, rounds: String(round) });
-      if (goal) params.set('goal', goal);
-      return <td key={round} className={matching.length ? 'is-recorded' : ''}>{matching.length ? <a href={instanceHref(variant.family, variant.id, params)} aria-label={`${countLabel(matching.length, 'result')}, ${keyModelLabels[model]}, ${round} rounds`}>{matching.length}</a> : <span aria-label="Not yet catalogued">—</span>}</td>;
-    })}{variable.length > 0 && <td>{variable.some(result => result.setting.key_model === model) ? <a href={instanceHref(variant.family, variant.id, new URLSearchParams({ scope: 'variable', key_model: model, ...(goal ? { goal } : {}) }))}>{variable.filter(result => result.setting.key_model === model).length}</a> : '—'}</td>}</tr>)}</tbody></table></div></div>;
+    <p className="atlas-subtle" lang={locale}>{zh ? '按配置点计数 · — 表示尚未收录 · 轮数以原文为准' : 'Configurations · — means no records catalogued · source-defined rounds'}</p>
+    <div className="atlas-table-scroll" role="region" aria-label={`${variantLabel(variant)} coverage by key model and rounds`} tabIndex={0}><table className="atlas-coverage-matrix"><caption className="sr-only">{variantLabel(variant)} configuration counts for the selected goal</caption><thead><tr><th scope="col">Key model / rounds</th>{rounds.map(round => <th scope="col" key={round}>{round}</th>)}{variable.length > 0 && <th scope="col">Variable-round theorems</th>}</tr></thead><tbody>{models.map(model => <tr key={model}><th scope="row">{keyModelLabels[model]}</th>{rounds.map(round => {
+      const matching = records.filter(result => result.setting.key_model === model && result.target.rounds === round);
+      return <CoverageCell key={round} count={matching.length} href={cellHref(model, round)} model={model} round={round} />;
+    })}{variable.length > 0 && <CoverageCell count={variable.filter(result => result.setting.key_model === model).length}
+      href={cellHref(model, 'variable')} model={model} round="variable" />}</tr>)}</tbody></table></div></div>;
 }
 
 export function CoveragePage({ searchParams, onParamsChange }: QueryPageProps) {
+  const { locale } = useLocale();
   if (!analysisEnabled) return <AnalysisUnavailable />;
   const scope = analysisScope(searchParams, ciphers, variants, browseResults);
   if (scope.invalid) return <NotFound label="Analysis scope" />;
   const query = searchParams.get('q') ?? '';
   const goal = searchParams.get('goal') ?? '';
   const goals = [...new Set(scope.records.map(result => result.goal))].sort();
-  const selected = scope.records.filter(result => !goal || result.goal === goal);
+  const criteria = coverageParams(goal);
+  const selected = scope.variant ? scope.records.filter(record => matchesResultScope(record, criteria)) : scope.records;
   // The audit ledger covers detailed records, including retained historical points.
   const selectedIds = new Set(analysisScope(searchParams, ciphers, variants, results).records.map(result => result.id));
   const ledgerApplies = Boolean(coverage && (!scope.family || coverage.family_ids.includes(scope.family.id)));
@@ -163,7 +188,10 @@ export function CoveragePage({ searchParams, onParamsChange }: QueryPageProps) {
   return <section className="atlas-page"><div className="atlas-page-heading"><div><h1 tabIndex={-1}>Coverage &amp; Audit</h1></div></div>
     <div className="atlas-source-toolbar"><ScopeControls searchParams={searchParams} onParamsChange={onParamsChange} />{scope.variant && <div className="atlas-inline-filters"><label>Result goal<select value={goal} onChange={event => onParamsChange(update(searchParams, { goal: event.target.value }))}><option value="">All cost-result goals</option>{goal && !goals.some(value => value === goal) && <option value={goal}>{goalLabels[goal as keyof typeof goalLabels] ?? enumLabel(goal)} · No records in this instance</option>}{goals.map(value => <option key={value} value={value}>{goalLabels[value]}</option>)}</select></label></div>}</div>
     {scope.variant ? <CoverageMatrix records={selected} variant={scope.variant} goal={goal} /> : <div className="atlas-notice"><Layers3 size={20} /><p>Select an instance for coverage.</p></div>}
-    <div className="atlas-scope-summary"><span><strong>{scope.records.length}</strong> {scope.records.length === 1 ? 'reported point' : 'reported points'} in {scope.variant ? variantLabel(scope.variant) : scope.family?.name ?? 'the directory'}</span><span><strong>{resultFamilyViews(scope.records, familyCatalogs).length}</strong> {resultFamilyViews(scope.records, familyCatalogs).length === 1 ? 'result' : 'results'}</span><span><strong>{scope.records.filter(result => result.result_kind === 'structural_bound').length}</strong> structural bounds</span><span><strong>{scope.records.filter(result => result.result_kind === 'structural_property').length}</strong> structural properties</span></div>
+    <div className="atlas-scope-summary" role="status" lang={locale}>
+      <span><strong>{configurationCount(selected.length, locale)}</strong> · {scope.variant ? variantLabel(scope.variant) : scope.family?.name ?? (locale === 'zh' ? '所有实例' : 'All instances')}</span>
+      {scope.variant && <span>{goal ? goalLabels[goal as keyof typeof goalLabels] ?? enumLabel(goal) : locale === 'zh' ? '仅成本类结果' : 'Cost results only'}</span>}
+    </div>
     {!ledgerApplies ? <div className="atlas-empty"><h2>No Audit Ledger for This Scope</h2></div> : <>
       <div className="atlas-section-heading"><h2>Audit Scope · {ledgerNames}</h2><span>Reviewed {coverage!.reviewed_on}</span></div>
       <div className="atlas-coverage-grid"><section className="atlas-side-card"><h2>Ledger Totals · {ledgerNames}</h2><p>Includes historical records</p><dl className="atlas-count-list">{Object.entries(coverage!.included_counts).map(([category, count]) => <div key={category}><dt>{enumLabel(category)}</dt><dd>{count}</dd></div>)}</dl></section><section className="atlas-side-card"><h2>Coverage Gaps · {ledgerNames}</h2><ul className="atlas-spaced-list">{coverage!.not_yet_covered.map(item => <li key={item}>{item}</li>)}</ul></section></div>

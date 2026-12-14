@@ -5,6 +5,7 @@ const path = require('node:path');
 // Paths are relative to the application root; build profiles select their inputs.
 const paths = Object.freeze({
   questions: 'data/questions',
+  questionRegistry: 'src/features/questions/data.ts',
   cryptanalysis: 'data/cryptanalysis',
   publishedCryptanalysis: 'data/cryptanalysis-public',
   questionSchemas: 'schemas/questions',

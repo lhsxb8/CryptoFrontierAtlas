@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cipher_family_id": "keccak-hash",
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-12",
   "families": [
     {
       "id": "slg2017-keccak224-5r-search-modes",
@@ -491,6 +491,61 @@
         "success": "Whole-attack fixed-budget success is unquantified. The 2^-7 MQ-solvability component is already charged once.",
         "accounting": "Preserve normalized D=2 work and hardware extrapolations as different cost views, not duplicate configurations. D=3/FES memory is unknown."
       }
+    },
+    {
+      "id": "raj2019-keccak512-3r-linearization-choices",
+      "title": "Keccak-512, 3 Rounds: Nonlinear-Structure Linearization Choices (Raj19)",
+      "construction": "One two-block, 256-variable construction with two explicit linearization strategies in Section 3.5. The improved strategy gains six additional digest equations; retain both complete configurations and unknown first-block generation cost.",
+      "representation": "table",
+      "parameters": [
+        {
+          "name": "linearized_digest_equations",
+          "meaning": "Digest equations before the final padding-bit charge",
+          "domain": "32 (basic) or 38 (improved), the two reported choices only."
+        },
+        {
+          "name": "effective_digest_constraints",
+          "meaning": "Digest constraints after the one-bit padding charge",
+          "domain": "31 when h=32; 37 when h=38. Coupled to the same linearization choice, not independently tunable."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "keccak-hash-512-3r-preimage-raj2019-basic",
+          "values": {
+            "linearized_digest_equations": 32,
+            "effective_digest_constraints": 31
+          }
+        },
+        {
+          "result_id": "keccak-hash-512-3r-preimage-raj2019-improved",
+          "values": {
+            "linearized_digest_equations": 38,
+            "effective_digest_constraints": 37
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "rajasree2019-nonlinear-preimages",
+          "locator": "PDF pp. 13–14, Section 3.5 and Figure 7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "2^(512 - h + 1) linear-system trials, h in {32,38}",
+            "unit": "linear-system-trials"
+          }
+        },
+        "constraints": [
+          "Only the two stated choices h=32 and h=38; no continuous tradeoff claim.",
+          "Unknown first-block cost and unspecified round-constant interval remain explicit.",
+          "h denotes linearized_digest_equations; effective_digest_constraints=h-1."
+        ],
+        "success": "Whole-attack fixed-budget probability is unquantified.",
+        "accounting": "The +1 charges the padding constraint; source trial counts do not include a calibrated matrix-solve price."
+      }
     }
   ],
   "standalone_result_ids": [
@@ -528,19 +583,25 @@
     "keccak-hash-256-5r-preimage-lhl2025-period16",
     "keccak-hash-384-2r-preimage-gls2016-linear",
     "keccak-hash-384-2r-preimage-hly2026-extra-linear",
+    "keccak-hash-384-2r-preimage-kms2018-slice-merging",
     "keccak-hash-384-2r-preimage-limy2020-algebraic",
+    "keccak-hash-384-2r-preimage-raj2019-nonlinear",
     "keccak-hash-384-3r-collision-dds2013-internal",
     "keccak-hash-384-3r-preimage-gls2016-basic",
     "keccak-hash-384-3r-preimage-gls2016-improved",
     "keccak-hash-384-3r-preimage-hly2026-extra-linear",
     "keccak-hash-384-3r-preimage-limy2020-algebraic",
+    "keccak-hash-384-3r-preimage-raj2019-nonlinear",
     "keccak-hash-384-4r-collision-dds2013-internal",
     "keccak-hash-384-4r-preimage-dinur2021-polynomial",
     "keccak-hash-384-4r-preimage-limy2020-algebraic",
+    "keccak-hash-384-4r-preimage-raj2019-nonlinear",
     "keccak-hash-384-4r-preimage-wwj2025-weak12",
     "keccak-hash-512-2r-preimage-gls2016-linear",
     "keccak-hash-512-2r-preimage-hly2026-extra-linear",
     "keccak-hash-512-2r-preimage-limy2020-algebraic",
+    "keccak-hash-512-2r-preimage-raj2019-columns124",
+    "keccak-hash-512-2r-preimage-raj2019-columns134",
     "keccak-hash-512-3r-collision-dds2013-internal",
     "keccak-hash-512-3r-preimage-gls2016-basic",
     "keccak-hash-512-3r-preimage-gls2016-improved",

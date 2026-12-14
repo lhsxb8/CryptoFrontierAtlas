@@ -1,0 +1,127 @@
+{
+  "schema_version": "0.12.0",
+  "id": "present128-31r-linear-nhw2026-d63p9",
+  "title": "31-Round PRESENT-128 Spectral-Puncturing Key Recovery, N=floor(2^{63.9})",
+  "display": {
+    "name": "Spectral Puncturing · Expected List Cost",
+    "method": "linear"
+  },
+  "result_kind": "key_recovery_attack",
+  "goal": "key_recovery",
+  "target": {
+    "variant_ids": [
+      "present-128"
+    ],
+    "rounds": 31,
+    "full_round": true,
+    "round_convention": "nhw2026-standard-rounds-with-final-key-addition",
+    "description": "31 standard rounds plus final whitening: 2 input-recovery rounds, 26 core rounds and 3 output-recovery rounds. Final whitening and the observation-layer S-box are not extra rounds."
+  },
+  "setting": {
+    "key_model": "single_secret_key",
+    "oracle_access": [
+      "known_plaintext"
+    ],
+    "related_key_count": null,
+    "key_relation": "One fixed unknown standard PRESENT master key; no related-key access.",
+    "key_population": "Standard master keys under the source statistical model; no weak-key restriction.",
+    "plaintext_model": "N=floor(2^63.9) distinct plaintext-ciphertext pairs, sampled uniformly without replacement and independently of the key.",
+    "computation": "classical",
+    "attack_surface": "algorithmic",
+    "assumptions": [
+      "Actual PRESENT key-schedule identities classify recovery material, while the score distribution uses an independent-round-key approximation. Exact key-schedule folding does not prove that statistical approximation.",
+      "Restricted-trail energies, uniform residual direction, joint Gaussianity, inter-block independence and homogeneous wrong-class acceptance are source modeling assumptions, not full signed-hull evaluation.",
+      "The fixed observation configuration uses 216 blocks and 3132 coordinates. Thresholds and weights are calibrated for this data amount and modeled acceptance 0.52.",
+      "The comparison price c_ver=1 per completed key is not an implementation bound for candidate generation, inverse key expansion or multiple verification pairs."
+    ],
+    "reference_model": "Author-model expected complete-list recovery; not fixed-budget success, output-list uniqueness or a demonstrated practical break."
+  },
+  "techniques": [
+    "multidimensional-linear",
+    "spectral-puncturing",
+    "fast-walsh-hadamard-transform",
+    "key-schedule-folding",
+    "recovery-material-equivalence-classes"
+  ],
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "2^{126.93888}",
+      "log2": 126.93888,
+      "unit": "encryptions",
+      "qualifier": "estimate",
+      "note": "Table 1 rounded exponent; corresponding body exponent 126.9388756417. Expected analysis plus complete verification of all accepted classes, normalized to 31-round PRESENT at 4032 bit operations per encryption, using c_ver=1. Public preparation C_pub is separate; one target costs C_pub + E[T]."
+    },
+    "data": {
+      "status": "reported",
+      "reported": "floor(2^{63.9})",
+      "log2": 63.9,
+      "unit": "distinct-known-plaintext-ciphertext-pairs",
+      "qualifier": "estimate",
+      "note": "The 63.9 exponent is a display approximation to the source integer floor; paired time uses recalibrated scores."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "<2^{114}",
+      "log2": 114,
+      "unit": "64-bit-blocks",
+      "qualifier": "upper_bound",
+      "note": "Appendix B retains the phase-specific schedule and bound of Section 10.7. Lower data do not reduce transform address spaces. Explicit pair storage adds 2N blocks."
+    },
+    "preprocessing": {
+      "status": "not_reported",
+      "reported": null,
+      "log2": null,
+      "unit": null,
+      "qualifier": "unspecified",
+      "note": "The total reusable public preparation C_pub is separate and not quantified as a complete budget. One target costs C_pub+E[T]; q_target targets cost C_pub/q_target+E[T] per target. Only the public 26-round energy-generation component has a coarse <2^65 E31 bound; that is not a bound on all C_pub. Kernel transforms and spectral schedule substitutions are included in the analysis ledger and must not be silently moved to free preprocessing."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "true-master-key-in-complete-verified-list",
+    "value": 0.52,
+    "expression": "Pr(true recovery-material class passes its calibrated threshold) ≈ 0.52",
+    "basis": "author_model",
+    "description": "Modeled acceptance of the true recovery-material class. Exhaustive completion includes the true master key in the final verified list if that class is retained; this is neither uniqueness nor success within a fixed work budget, and not an observed full-size recovery rate.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-11",
+      "scope": "Checked Table 1, the source success-event definition and matching appendix accounting; source claim verified, statistical model and attack not independently validated."
+    }
+  },
+  "bound": null,
+  "evidence": [
+    {
+      "source_id": "nhw2026-present-spectral-preprint",
+      "locator": "PDF p. 3, Table 1 second row; PDF pp. 79-85, Appendix B, especially Eqs. (B.1), (B.14)-(B.18) and p. 85 memory paragraph; PDF pp. 60–71, success, preprocessing and experimental-model limitations.",
+      "fields": [
+        "/display",
+        "/target",
+        "/setting",
+        "/techniques",
+        "/resources",
+        "/success",
+        "/success/review",
+        "/bound",
+        "/assessment",
+        "/limitations"
+      ],
+      "interpretation": "The target, coupled budgets, success event and author-model qualifications are retained together from this inspected edition."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "primary_text": "checked",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-11",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Targeted primary-text extraction, not a completed whole-paper/forward-literature audit or an independent attack reproduction.",
+    "The 13-round, 16-bit Small-PRESENT experiment accepts 16349/30000 correct keys (54.496667%) against a frozen 52% prediction. It exposes a model discrepancy and is not full-size PRESENT attack reproduction.",
+    "No new frontier or practical-break certification. Public preprocessing is unknown in aggregate, and the source verification price remains a comparison convention.",
+    "The source same-success exhaustive-search comparison gives only about 0.126605 bits of gain under c_ver=1; positive gain depends on c_ver<1.0918143079."
+  ],
+  "related_problem_ids": []
+}
