@@ -15,6 +15,7 @@ import { directoryRoutes, primitiveDomain } from '../features/primitives/model';
 import { appVersion } from './version';
 import { parseHash, routeHref, routeScopeParams, variantLabel, canonicalResultParams } from './atlas/model';
 import HeaderTools from './HeaderTools';
+import { AIProgressPage } from '../features/ai-progress/AIProgress';
 import PrimaryNavigation from './PrimaryNavigation';
 import { useLocale } from './locale';
 import { REPOSITORY_URL } from './reporting';
@@ -23,6 +24,7 @@ import './header-tools.css';
 
 const navigation = [
   { path: '/', label: 'home', section: 'home' },
+  { path: '/ai-progress', label: 'aiProgress', section: 'ai-progress' },
   { path: '/questions', label: 'questions', section: 'questions' },
   { path: '/cryptanalysis', label: 'analysis', section: 'analysis' },
   { path: '/asymmetric-cryptanalysis', label: 'asymmetric', section: 'asymmetric' },
@@ -87,7 +89,7 @@ export default function App() {
         : route.page === 'cipher' ? family?.name ?? (scientific ? ciphers.find(cipher => cipher.id === route.cipherId)?.name : undefined)
           : route.page === 'instance' ? (family && primitiveCatalog.instances.find(i => i.id === route.variantId && i.family_id === family.id)?.name) ?? (scientific ? variants.filter(variant => variant.id === route.variantId && variant.family === route.cipherId).map(variantLabel)[0] : undefined)
           : route.page === 'not-found' ? text.pageNotFound
-            : ({ home: text.researchCollections, questions: text.questions, 'question-sources': text.questionCitations, ciphers: text.cipherDirectory, compare: text.compareResults, 'analysis-sources': text.analysisSources, coverage: text.coverage, asymmetric: text.asymmetric, implementation: text.implementation } as Record<string, string>)[route.page];
+            : ({ home: text.researchCollections, 'ai-progress': text.aiProgress, questions: text.questions, 'question-sources': text.questionCitations, ciphers: text.cipherDirectory, compare: text.compareResults, 'analysis-sources': text.analysisSources, coverage: text.coverage, asymmetric: text.asymmetric, implementation: text.implementation } as Record<string, string>)[route.page];
     document.title = `${title ?? text.recordNotFound} · CryptoFrontierAtlas`;
   }, [route.page, route.id, route.cipherId, route.variantId, route.problemId, route.domain, text]);
 
@@ -96,6 +98,7 @@ export default function App() {
     && (!route.variantId || variants.some(v => v.id === route.variantId && v.family === route.cipherId));
   const content = route.page === 'questions' ? <ProblemExplorer problemId={route.id} {...pageProps} />
     : route.page === 'home' ? <PortalPage />
+      : route.page === 'ai-progress' ? <AIProgressPage {...pageProps} />
       : route.page === 'asymmetric' ? <PrimitiveDirectory domain="asymmetric" {...pageProps} />
         : route.page === 'hard-problem' ? <HardProblemPage id={route.id!} />
         : route.page === 'problem-result' ? <ProblemResultDetail problemId={route.problemId!} id={route.id!} />

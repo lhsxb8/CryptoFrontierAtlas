@@ -4,6 +4,8 @@
 
 A source-backed cryptography research atlas with searchable open questions,
 symmetric and asymmetric algorithm directories, and cryptanalytic result views.
+The AI Progress timeline highlights AI-assisted research and links each paper
+to its Atlas records when available.
 
 ## Why this project
 
@@ -34,7 +36,7 @@ problems, and source-backed cryptanalytic results.
 | --- | ---: | ---: |
 | Open Questions | 188 | 214 |
 | Symmetric Cryptanalysis | 173 | 1823 |
-| Asymmetric Cryptanalysis | 25 | 39 |
+| Asymmetric Cryptanalysis | 29 | 46 |
 | Implementation | 0 | 0 |
 <!-- paper-coverage:end -->
 
@@ -44,7 +46,7 @@ for cryptanalysis, deduplicating detailed records and index entries. Hard-proble
 analyses contribute to Asymmetric Cryptanalysis.
 See [coverage and collection](docs/literature-coverage.md).
 
-Application version: **v1.0.4** · [Version policy](docs/versioning.md)
+Application version: **v1.0.5** · [Version policy](docs/versioning.md)
 
 ## Quick start
 
@@ -82,6 +84,7 @@ schemas/         data contracts and the result taxonomy
 data/questions/  question records, manifest and taxonomy
 data/primitives/ public primitive definitions, instances and specification links
 data/cryptanalysis-public/ published analysis snapshot and content manifest
+data/ai-progress.json      curated timeline of AI-assisted research
 scripts/         checks and maintenance commands
 tests/           unit, integration and browser tests
 docs/            architecture, data contracts, contribution and release guides

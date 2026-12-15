@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "problem_id": "sis",
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-14",
   "records": [
     "svp-sis-anthropic2026-theorem-a",
-    "sis-del2025-theorem-4-1"
+    "sis-del2025-theorem-4-1",
+    "sis-ls2026-theorem-3"
   ],
   "families": [
     {
@@ -161,22 +162,92 @@
         "success": "$1-\\frac{1}{\\Omega(n)}$",
         "accounting": "Expected time from Theorem 4.1; the polynomial factor and the O(1) term in the denominator remain source-symbolic. Not a concrete measured runtime. Source's list-memory accounting (p. 28), using the same list size N as the time analysis. Storage is retained in source units rather than converted to physical bytes."
       }
+    },
+    {
+      "id": "sis-ls2026-theorem-3-family",
+      "title": "Worst-Case SIS by Recursive Halving",
+      "construction": "For every input matrix over a prime field, Theorem 3 finds a nonzero homogeneous relation with coefficient bound $\\beta=\\lceil q/2^{k+1}\\rceil$ using $m=1+n(n\\lceil\\log q\\rceil)^k$ columns. The construction combines matroid partition with recursive halving on disjoint bases.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Column dimension",
+          "domain": "Positive integer $n$."
+        },
+        {
+          "name": "q",
+          "meaning": "Field modulus",
+          "domain": "Prime $q$."
+        },
+        {
+          "name": "k",
+          "meaning": "Number of halving steps",
+          "domain": "$k\\in\\mathbb N$ as in Theorem 3."
+        },
+        {
+          "name": "m",
+          "meaning": "Column count",
+          "domain": "$m=1+n(n\\lceil\\log q\\rceil)^k$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Coefficient bound",
+          "domain": "$\\beta=\\lceil q/2^{k+1}\\rceil$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "sis-ls2026-theorem-3",
+          "values": {
+            "n": "n",
+            "q": "q",
+            "k": "k",
+            "m": "1+n*(n*ceil(log q))^k",
+            "beta": "ceil(q/2^(k+1))"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "liu-sun2026-fewer-columns-eprint",
+          "locator": "PDF pp. 1–2, scope and time regime. Page 4, Definitions 1–5 and Theorem 1. Pages 7–8, halving and Theorems 2–3, including the proof of Theorem 3."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\text{Efficient in the input size}$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "Positive integer $n$.",
+          "Prime $q$.",
+          "$k\\in\\mathbb N$ as in Theorem 3.",
+          "$m=1+n(n\\lceil\\log q\\rceil)^k$.",
+          "$\\beta=\\lceil q/2^{k+1}\\rceil$."
+        ],
+        "success": "The deterministic guarantee in Theorem 3 applies to every input. A zero column already gives a witness. Otherwise the distinguished column has coefficient one and the disjoint bases represent its negative.",
+        "accounting": "Page 2 gives this regime for quasi-polynomial $q$ in $n$, even at $\\beta=1$ with the corresponding halving depth. For arbitrary $k$, Theorem 3 states efficiency without a specific operation count. No memory bound in the selected theorem."
+      }
     }
   ],
   "standalone_result_ids": [],
   "coverage": {
-    "search_cutoff": "2026-12-01",
-    "comparison_as_of": "2026-12-01",
-    "selection": "Selected direct algorithms and explicitly directed hardness reductions for this problem, including the November 2026 lattice release and source-checked related literature. Each configuration retains its own input distribution, parameters, resources and guarantees.",
+    "search_cutoff": "2026-12-14",
+    "comparison_as_of": "2026-12-14",
+    "selection": "Selected SIS algorithms and directed reductions through 2026-12-01, extended with a December 2026 worst-case algorithm over prime fields. Each guarantee retains its own input assumptions and coefficient norm.",
     "source_ids": [
       "anthropic2026-search-svp-reductions",
-      "ducas-engelberts-loyer2025-wagner-sis"
+      "ducas-engelberts-loyer2025-wagner-sis",
+      "liu-sun2026-fewer-columns-eprint"
     ],
     "exhaustive": false,
     "latest_or_best_known_claim": false,
     "not_yet_covered": [
       "Only the displayed theorem configurations are extracted; other statements, independent proof replay and a complete forward-literature audit are not covered.",
-      "Continue directly cited Wagner/BKW and discrete-Gaussian-sampling predecessors; do not transfer unstructured-matrix results to module distributions."
+      "Continue directly cited Wagner/BKW and discrete-Gaussian-sampling predecessors; do not transfer unstructured-matrix results to module distributions.",
+      "The new homogeneous SIS result does not cover the inhomogeneous and binary-output problems of the same paper."
     ],
     "exclusions": []
   }

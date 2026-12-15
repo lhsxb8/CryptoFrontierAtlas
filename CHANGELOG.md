@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.0.5
+
+- Add AI Progress above the three research collections. The timeline groups papers by date and supports shareable filters by area, AI tool, topic, publication status and Atlas coverage. Each summary links to the paper and any corresponding Atlas records.
+
+- Include 14 papers in the initial timeline, including ePrint 2026/1687 on the pointwise Tu–Deng conjecture and ePrint 2026/2152 on seven NGCC hash functions.
+
+- Add seven results from four December 2026 preprints on worst-case SIS and integer factorization. Keep the conjectural time bounds, fixed-base promise and two quantum sampling regimes explicit.
+
 ## 1.0.4
 
 - Open algorithm structure diagrams by default on desktop and mobile, including instances with analysis results. Preserve the selected view and collapse state when readers return from a result or comparison.

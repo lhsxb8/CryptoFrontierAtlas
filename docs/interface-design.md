@@ -30,8 +30,10 @@ Tables use neutral rules and pale headers. Amber flags qualifications and brick
 marks conflicts. Labels and icons carry the meaning independently of color.
 The question reader uses the same paper and text colors as the index.
 
-The home masthead contains only the project title and a double rule. Three
-illustrated covers follow it, with a smaller implementation row marked TBD.
+The home masthead contains only the project title and a double rule. An AI
+Progress strip below it links to the timeline and the two latest summaries.
+When more papers share the last visible date, a count links to the next one.
+Three illustrated covers follow, with a smaller implementation row marked TBD.
 Collection artwork and plate numbers are decorative and hidden from assistive
 technology.
 The three illustrated links share a fine drafting grid and circular scale. Open
@@ -87,6 +89,19 @@ It retains the same links and supports keyboard activation, Escape, outside
 pointer dismissal, route changes and breakpoint changes. Secondary navigation
 can scroll horizontally, without widening the page. Scientific routes, query
 state and comparison semantics are unchanged.
+
+## AI Progress
+
+The timeline at `#/ai-progress` uses one date marker for all papers on a day.
+Each row contains one result sentence, tags, the original paper and an Atlas
+link when available. Expanding a row reveals the title and authors. A single
+linked result opens directly. For multiple results the link opens the source
+page listing all of them. Month-only and year-only dates retain their precision.
+
+Area and tool filters allow multiple selections within each group. A paper
+must match at least one selection per active group. The query, other filters
+and expanded paper are part of the URL. Interface labels follow the selected
+language, while summaries and bibliographic details retain the source text.
 
 ## Open Question Reading Blocks
 

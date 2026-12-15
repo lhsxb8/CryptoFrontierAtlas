@@ -54,6 +54,7 @@ test('a public checkout builds the complete snapshot without the local corpus, s
   assert.equal(receipt.problem_analysis_family_count, publication.counts.problem_families);
   const publicData = JSON.parse(readFileSync(join(output, receipt.analysis_asset), 'utf8'));
   assert.equal(publicData.enabled, true);
+  assert.deepEqual(publicData.aiProgress, JSON.parse(readFileSync(join(directory, 'data/ai-progress.json'), 'utf8')));
   assert.equal(publicData.compactResults.length, publication.counts.compact_only);
   assert(publicData.results.length > 0);
   assert.equal(publicData.problemAnalyses.length, publication.counts.hard_problems);

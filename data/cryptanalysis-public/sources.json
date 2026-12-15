@@ -1,5 +1,132 @@
 [
   {
+    "id": "liu-sun2026-fewer-columns-eprint",
+    "title": "Efficient SIS∞ Algorithms with Fewer Columns",
+    "authors": [
+      "Tianren Liu",
+      "Jiawei Sun"
+    ],
+    "year": 2026,
+    "citation_label": "LS26",
+    "publication": {
+      "venue": "Cryptology ePrint Archive",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://eprint.iacr.org/2026/3348"
+    },
+    "inspected_version": "ePrint 2026/3348, mirror version captured December 13, 2026 at 16:56:35 UTC.",
+    "url": "https://opencryptology.org/2026/3348/versions/20261213T165635Z.pdf",
+    "eprint": "2026/3348",
+    "accessed_on": "2026-12-14",
+    "content_sha256": "f0b8d32b258ddcc9d566bc49ecb2aef5af9790bdf6257b996706a3d5ec51e014",
+    "hash_note": "SHA-256 of the inspected 12-page PDF from Open Cryptology. The fingerprint identifies the mirror copy only.",
+    "locators": [
+      "PDF pp. 1–2, scope and time regime. Page 4, Definitions 1–5 and Theorem 1. Pages 7–8, halving argument and Theorems 2–3.",
+      "PDF p. 10, Acknowledgments and AI Disclosure."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "GPT"
+      ],
+      "scope": "The authors credit GPT with helping them understand earlier work and develop and formalize ideas. They report discovering the SIS algorithm in conversation with GPT, which identified the role of Edmonds’s algorithm and drafted an introduction that the authors rewrote (p. 10).",
+      "evidence_url": "https://opencryptology.org/2026/3348/versions/20261213T165635Z.pdf"
+    }
+  },
+  {
+    "id": "mulder-hittmeir2026-balanced-v1",
+    "title": "An exponent one-sixth factoring algorithm for balanced semiprimes",
+    "authors": [
+      "Erik Mulder",
+      "Markus Hittmeir"
+    ],
+    "year": 2026,
+    "citation_label": "MH26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2612.18542v1"
+    },
+    "inspected_version": "arXiv:2612.18542v1, December 11, 2026.",
+    "url": "https://arxiv.org/pdf/2612.18542v1",
+    "accessed_on": "2026-12-14",
+    "content_sha256": "fed14294b34b4a3809adbfcefd87270a2095f889d2742e3886447306ad51cca5",
+    "hash_note": "SHA-256 of the inspected 25-page arXiv v1 PDF.",
+    "locators": [
+      "PDF pp. 3–5, notation, Conjecture 2.1, Theorem 2.2 and Corollaries 2.3–2.4.",
+      "PDF pp. 14–15, proof of Theorem 2.2 and Algorithm 3. Pages 15–18, Section 7, numerical evidence.",
+      "PDF pp. 19–20, Section 8, separate small-gap variant. Page 22, AI Disclosure."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "Microsoft 365 Copilot",
+        "OpenAI ChatGPT",
+        "Anthropic Claude"
+      ],
+      "scope": "The authors report using these tools to search the literature and implement the main algorithm and experiments (p. 22).",
+      "evidence_url": "https://arxiv.org/pdf/2612.18542v1"
+    }
+  },
+  {
+    "id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+    "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
+    "authors": [
+      "Priyanka Mukhopadhyay",
+      "Patrick Rall",
+      "Elisa B. Marty",
+      "Hari Krovi"
+    ],
+    "year": 2026,
+    "citation_label": "MRM+26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2612.06046v1"
+    },
+    "inspected_version": "arXiv:2612.06046v1, December 3, 2026.",
+    "url": "https://arxiv.org/pdf/2612.06046v1",
+    "accessed_on": "2026-12-14",
+    "content_sha256": "e923200e4eee9cca264f9c0553f344cb7e5ff42de98ce5454875b79511fa4cd8",
+    "hash_note": "SHA-256 of the inspected 76-page arXiv v1 PDF.",
+    "locators": [
+      "PDF pp. 18–20, Algorithms 3–4, repetition counts, post-processing and Eq. (36).",
+      "PDF pp. 22–25, Theorem 9, Eqs. (39)–(46), single-sample reference and multi-sample success bound.",
+      "PDF p. 37, Use of generative AI."
+    ],
+    "ai_assistance": {
+      "systems": [
+        "OpenAI ChatGPT"
+      ],
+      "scope": "The authors report help with the proofs of Lemmas 6–9, sampling strategies, runtime calculations, editing and Figure 3. They report reviewing the assisted material (p. 37).",
+      "evidence_url": "https://arxiv.org/pdf/2612.06046v1"
+    }
+  },
+  {
+    "id": "blake2026-rational-base-v1",
+    "title": "Lattice-Augmented Rational Base Descent",
+    "authors": [
+      "Sam Blake"
+    ],
+    "year": 2026,
+    "citation_label": "Bla26",
+    "publication": {
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2612.06588v1"
+    },
+    "inspected_version": "arXiv:2612.06588v1, submitted December 3, 2026. The manuscript title page separately prints December 7, 2026.",
+    "url": "https://arxiv.org/pdf/2612.06588v1",
+    "accessed_on": "2026-12-14",
+    "content_sha256": "f63e1a932ed3685fb9583f6497836e9da0e21ea35634691647266b565cab2426",
+    "hash_note": "SHA-256 of the inspected 13-page arXiv v1 PDF.",
+    "locators": [
+      "PDF pp. 1–3, notation, Theorems 1–2 and Eq. (1).",
+      "PDF pp. 7–8, procedure L1–L4, Theorem 3, Heuristic 1 and Remarks 1–3. Page 9, Section 7, experiment 3."
+    ]
+  },
+  {
     "id": "deboer-bombar-page-vanwoerden2026-special-genera",
     "title": "Average-Case Hardness of Lattice Problems in Special Genera of Fixed Rank",
     "authors": [

@@ -24,7 +24,7 @@ export default function HeaderTools() {
     <div className="atlas-header-tools">
       {REPOSITORY_URL && <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" aria-label={text.githubRepository} title={text.githubRepository}><Github size={17} aria-hidden="true" /><span className="atlas-tool-label">GitHub</span></a>}
       <button type="button" aria-label={text.language} aria-haspopup="dialog" aria-expanded={dialog === 'language'} onClick={() => setDialog('language')}><Languages size={17} aria-hidden="true" /><span>{locale === 'zh' ? '中文' : 'EN'}</span></button>
-      <button type="button" aria-label={text.help} aria-haspopup="dialog" aria-expanded={dialog === 'help'} onClick={() => setDialog('help')}><CircleHelp size={17} aria-hidden="true" /><span className="atlas-tool-label">{text.help}</span></button>
+      <button type="button" aria-label={text.help} title={text.help} aria-haspopup="dialog" aria-expanded={dialog === 'help'} onClick={() => setDialog('help')}><CircleHelp size={17} aria-hidden="true" /><span className="atlas-tool-label">{text.help}</span></button>
       <button type="button" aria-label={text.report} aria-haspopup="dialog" aria-expanded={dialog === 'report'} onClick={() => setDialog('report')}><FilePlus2 size={17} aria-hidden="true" /><span className="atlas-tool-label">{text.report}</span></button>
     </div>
     {dialog && <Modal key={dialog} title={dialog === 'language' ? text.language : dialog === 'help' ? text.helpTitle : text.reportTitle}

@@ -131,8 +131,18 @@ for hot reload. A small startup view remains visible while the application loads
 failed asset requests show a reload action instead of a blank or empty-data site.
 The public catalog is present in both profiles. `atlas-release.json` records the
 application version and a content-derived revision of questions, primitive
-definitions, diagrams and the published analysis snapshot. Directory
+definitions, diagrams, AI Progress and the published analysis snapshot. Directory
 registration, standardization status and analysis coverage remain separate.
+
+`data/ai-progress.json` is the public editorial list of AI-assisted research.
+Each entry has a stable ID, public release date at the known precision
+(`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), a one-sentence summary, areas, topics and
+tool tags. A linked entry refers to a source with an AI disclosure by
+`source_id`. An independent entry provides a `paper` object with title, authors,
+HTTPS URL and status. Replace that object with the source ID when the analysis
+is available, retaining the timeline ID and date. The build validates both
+forms against the schema and publication policy before including the list in
+the analysis asset. Timeline entries do not add to scientific coverage counts.
 
 `check:source` validates candidate repository files and the snapshot. When the
 raw corpus is available it also requires a fresh export. `check:release` compares

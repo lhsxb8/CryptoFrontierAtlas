@@ -10,6 +10,7 @@ const {loadPrimitiveCatalog} = createRequire(import.meta.url)('../lib/node/primi
 const {validateDiagramAssets} = createRequire(import.meta.url)('../lib/node/primitive-diagrams.cjs');
 const {validatePublishedDataset, checkExport} = createRequire(import.meta.url)('../lib/node/cryptanalysis/published.cjs');
 const {validatePublicAssets} = createRequire(import.meta.url)('../lib/node/public-assets.cjs');
+const {loadAIProgress} = createRequire(import.meta.url)('../lib/node/cryptanalysis/ai-progress.cjs');
 const localOutput = /^(?:node_modules|dist(?:-local)?|test-results|playwright-report|blob-report|coverage|\.git)(?:\/|$)|(?:\.log|\.tsbuildinfo)$/;
 const exportedDirectories = new Set(['.github', 'src', 'lib', 'build', 'scripts', 'schemas', 'tests', 'data', 'docs', 'public', 'licenses']);
 const exportedRootFiles = new Set(['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-DATA.md', 'LICENSE-CC-BY-4.0.txt', 'THIRD_PARTY_NOTICES.txt', 'CITATION.cff', 'package.json', 'package-lock.json', 'project.config.json', 'atlas.config.cjs', 'vite.config.ts', 'playwright.config.ts', 'index.html', 'tsconfig.json', 'tsconfig.app.json', 'tsconfig.node.json', '.gitignore', '.gitattributes', '.node-version', '.npmrc', '.env.example']);
@@ -63,7 +64,8 @@ export function checkPublicSource({projectRoot = root, markerRoot = process.env.
     }
   }
   if (files.includes('data/cryptanalysis-public/publication.json')) {
-    validatePublishedDataset(projectRoot);
+    const {data} = validatePublishedDataset(projectRoot);
+    loadAIProgress(projectRoot, data.sources);
     if (existsSync(join(projectRoot, 'data/cryptanalysis/manifest.json'))) checkExport(projectRoot);
   }
   return {fileCount:files.length, markerCount:markers.length};

@@ -260,6 +260,8 @@
 @media (min-width: 1351px) {
   /* Reserve room for the full English navigation beside the header tools. */
   .atlas-header-inner { padding-inline: clamp(20px, (100% - 1300px) / 2, 60px); }
+  .atlas-primary-nav { gap: 2px; }
+  .atlas-primary-nav a { padding-inline: 5px; }
 }
 @media (max-width: 1350px) {
   .atlas-header-inner { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }

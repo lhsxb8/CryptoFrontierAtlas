@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "id": "sis-ls2026-theorem-3",
+  "title": "Worst-Case SIS by Recursive Halving",
+  "method": "matroid-partition-and-halving",
+  "result_kind": "algorithm",
+  "goal": "short_integer_solution",
+  "statement": "For every input matrix over a prime field, Theorem 3 finds a nonzero homogeneous relation with coefficient bound $\\beta=\\lceil q/2^{k+1}\\rceil$ using $m=1+n(n\\lceil\\log q\\rceil)^k$ columns. The construction combines matroid partition with recursive halving on disjoint bases.",
+  "presentation": {
+    "title": "Worst-Case SIS by Recursive Halving",
+    "conditions": [
+      "Worst case over all $n\\times m$ matrices. Prime $q$ and $k\\in\\mathbb N$.",
+      "$m=1+n(n\\lceil\\log q\\rceil)^k$ and $\\beta=\\lceil q/2^{k+1}\\rceil$."
+    ],
+    "guarantee": "For each matrix $V$, find $0\\ne x\\in\\mathbb Z^m$ with $Vx=0\\bmod q$ and $\\|x\\|_\\infty\\le\\beta$.",
+    "evidence": [
+      {
+        "source_id": "liu-sun2026-fewer-columns-eprint",
+        "locator": "PDF pp. 1–2, scope and time regime. Page 4, Definitions 1–5 and Theorem 1. Pages 7–8, halving and Theorems 2–3, including the proof of Theorem 3."
+      }
+    ],
+    "time_summary": {
+      "label": "Quasi-polynomial in n for the stated regime",
+      "condition": "Page 2 treats quasi-polynomial q in n, even for coefficient bound one with the corresponding halving depth. Theorem 3 gives no general operation count."
+    }
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "sis",
+    "input_class": "sis_distribution",
+    "description": "Any distribution on $V\\in\\mathbb Z_q^{n\\times m}$, including a point mass at any prescribed matrix. The guarantee holds for each matrix individually, with no uniformity or full-rank requirement.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Column dimension",
+        "domain": "Positive integer $n$.",
+        "value": "n"
+      },
+      {
+        "name": "q",
+        "meaning": "Field modulus",
+        "domain": "Prime $q$.",
+        "value": "q"
+      },
+      {
+        "name": "k",
+        "meaning": "Number of halving steps",
+        "domain": "$k\\in\\mathbb N$ as in Theorem 3.",
+        "value": "k"
+      },
+      {
+        "name": "m",
+        "meaning": "Column count",
+        "domain": "$m=1+n(n\\lceil\\log q\\rceil)^k$.",
+        "value": "1+n*(n*ceil(log q))^k"
+      },
+      {
+        "name": "beta",
+        "meaning": "Coefficient bound",
+        "domain": "$\\beta=\\lceil q/2^{k+1}\\rceil$.",
+        "value": "ceil(q/2^(k+1))"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "deterministic",
+    "basis": "proved",
+    "input_access": "public_matrix",
+    "assumptions": [],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$\\text{Efficient in the input size}$",
+      "unit": "paper-defined-time",
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "Page 2 gives this regime for quasi-polynomial $q$ in $n$, even at $\\beta=1$ with the corresponding halving depth. For arbitrary $k$, Theorem 3 states efficiency without a specific operation count."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "No memory bound in the selected theorem."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "find-nonzero-short-integer-relation",
+    "value": 1,
+    "relation": "=",
+    "basis": "source_proof",
+    "description": "The deterministic guarantee in Theorem 3 applies to every input. A zero column already gives a witness. Otherwise the distinguished column has coefficient one and the disjoint bases represent its negative.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-14",
+      "scope": "Checked Definition 2, the nonzero condition in Theorem 1 and the proof of Theorem 3. The average-case events in Theorems 5–6 are separate."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "liu-sun2026-fewer-columns-eprint",
+      "locator": "PDF pp. 1–2, scope and time regime. Page 4, Definitions 1–5 and Theorem 1. Pages 7–8, halving and Theorems 2–3, including the proof of Theorem 3.",
+      "fields": [
+        "/statement",
+        "/presentation",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "The exact column count and rounding follow Theorem 3. Theorem 2 supplies a subroutine. The primary event is the nonzero homogeneous relation."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-14",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "The general theorem gives a column requirement. A column count alone does not determine running time.",
+    "The total inhomogeneous subproblem, average-case ISIS and binary subset problems have separate promises and outputs.",
+    "No concrete Module-SIS parameters or performance measurements are inferred."
+  ],
+  "related_result_ids": [
+    "sis-del2025-theorem-4-1"
+  ]
+}

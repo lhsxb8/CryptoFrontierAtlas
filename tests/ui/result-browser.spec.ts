@@ -16,6 +16,7 @@ async function synthetic(page: Page, results: ReturnType<typeof surfaceResult>[]
     data.compactResults = [];
     data.familyCatalogs = [{families, excluded_results: []}];
     data.coverage = null;
+    data.aiProgress = [];
     data.sources = [{...data.sources[0], id: 'synthetic-model-source', title: 'Synthetic test fixture', citation_label: 'Syn26'}];
     await route.fulfill({json: data});
   });

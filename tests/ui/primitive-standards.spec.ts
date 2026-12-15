@@ -23,6 +23,7 @@ async function syntheticDirectoryCoverage(page: Page, instanceIds: readonly stri
   await page.route(/\/analysis-[a-f0-9]{64}\.json$/, async route => {
     const data = await (await route.fetch()).json();
     data.results = records; data.compactResults = []; data.familyCatalogs = []; data.coverage = null;
+    data.aiProgress = [];
     data.sources = [{id: 'synthetic-directory-source', title: 'Synthetic directory-order fixture',
       authors: ['Synthetic test fixture'], year: 2026, citation_label: 'Syn26'}];
     data.manifest = {...data.manifest, records: records.map(record => record.id), record_count: records.length, source_count: 1};

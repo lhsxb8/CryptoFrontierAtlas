@@ -13,6 +13,7 @@ import { InstanceOptions } from './InstanceNavigation';
 import { useLocale } from '../locale';
 import { titleCaseLabel } from '../interface-labels';
 import CollectionArtwork from '../../components/CollectionArtwork';
+import { LatestProgress } from '../../features/ai-progress/AIProgress';
 
 export { PrimitiveDirectory as CipherDirectory } from '../../features/primitives/pages';
 
@@ -49,6 +50,7 @@ export function PortalPage() {
   ] as const;
   return <section className="atlas-page atlas-portal">
     <header className="atlas-portal-heading"><h1 tabIndex={-1}>CryptoFrontier<wbr /><span>Atlas</span></h1></header>
+    <LatestProgress />
     <div className="atlas-portal-grid">
       {collections.map(({ kind, href }, index) => (
         <a key={kind} className={`atlas-portal-card is-primary is-${kind}`} href={href}>

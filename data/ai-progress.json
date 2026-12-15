@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ls-sis",
+    "date": "2026-12-13",
+    "source_id": "liu-sun2026-fewer-columns-eprint",
+    "summary": "A deterministic algorithm solves worst-case $\\mathrm{SIS}_\\infty$ with fewer columns over prime moduli.",
+    "domains": ["asymmetric"],
+    "topics": ["SIS"],
+    "tools": ["GPT"]
+  },
+  {
+    "id": "applebaum-quadratic-encodings",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "Quadratic Statistical Randomized Encoding for All Functions",
+      "authors": ["Benny Applebaum"],
+      "url": "https://eprint.iacr.org/2026/3345",
+      "status": "preprint"
+    },
+    "summary": "3-local quadratic encodings achieve correctness and privacy errors $\\leq 2^{-\\lambda}$ for all functions.",
+    "domains": ["foundations"],
+    "topics": ["Randomized encodings"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "mh-balanced-factoring",
+    "date": "2026-12-11",
+    "source_id": "mulder-hittmeir2026-balanced-v1",
+    "summary": "Under the prime-divisor conjecture, balanced semiprimes $n$ can be factored in $\\widetilde O(n^{1/6})$ time.",
+    "domains": ["asymmetric"],
+    "topics": ["Factoring"],
+    "tools": ["OpenAI", "Anthropic", "Microsoft"]
+  },
+  {
+    "id": "mrmk-jacobi",
+    "date": "2026-12-03",
+    "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+    "summary": "For $N=A^2B$ with bounded square-free $B$, quantum Jacobi sampling finds $B$ or a prime factor with constant probability.",
+    "domains": ["asymmetric"],
+    "topics": ["Factoring", "Quantum"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "galactic-lattices",
+    "date": "2026-11",
+    "source_id": "anthropic2026-galactic-lattices",
+    "summary": "Quantum algorithms achieve quasi-polynomial running times for problems on integral and module lattices.",
+    "domains": ["asymmetric"],
+    "topics": ["Lattices", "Quantum"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "search-svp",
+    "date": "2026-11",
+    "source_id": "anthropic2026-search-svp-reductions",
+    "summary": "A classical reduction solves approximate search SVP using an SIS solver on uniform matrices.",
+    "domains": ["asymmetric"],
+    "topics": ["SVP", "SIS"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "sivp-lwe",
+    "date": "2026-11",
+    "source_id": "anthropic2026-converse-dual-attack",
+    "summary": "A quantum reduction establishes an equivalence between SIVP and LWE at small noise rates.",
+    "domains": ["asymmetric"],
+    "topics": ["LWE", "SIVP", "Quantum"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "classical-gapsvp",
+    "date": "2026-11",
+    "source_id": "anthropic2026-classical-gapsvp-lwe",
+    "summary": "A classical reduction builds public-key encryption from GapSVP with approximation factor $\\widetilde O(n)$.",
+    "domains": ["asymmetric"],
+    "topics": ["GapSVP", "LWE"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "youmans-module-lattices",
+    "date": "2026-10-08",
+    "source_id": "youmans2026-module-sis-lwe",
+    "summary": "Youmans gives provably subexponential algorithms for Module-SIS and Module-LWE over power-of-two cyclotomic rings.",
+    "domains": ["asymmetric"],
+    "topics": ["Module-SIS", "Module-LWE"],
+    "tools": ["OpenAI", "Anthropic"]
+  },
+  {
+    "id": "ghh-module-lwe",
+    "date": "2026-10-08",
+    "source_id": "gao-han-hu2026-lattice-families-v1",
+    "summary": "Gao, Han and Hu recover short Module-LWE secrets with matrix-dependent noise in subexponential time for fixed rank and small coefficients.",
+    "domains": ["asymmetric"],
+    "topics": ["Module-LWE"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "yuan-ngcc-hashes",
+    "date": "2026-09-22",
+    "paper": {
+      "title": "Structural Analysis of Seven Hash Functions Submitted to the NGCC",
+      "authors": ["Yufei Yuan", "Ruichen Wu", "Shanpeng Wei", "Junxu Shen", "Jinpeng Liu", "Yixin Zhang"],
+      "url": "https://eprint.iacr.org/2026/2152",
+      "status": "preprint"
+    },
+    "summary": "An analysis of seven NGCC hash functions gives explicit collisions for all six MoFang variants.",
+    "domains": ["symmetric"],
+    "topics": ["NGCC", "Hash functions", "Collisions"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "blnpv-present",
+    "date": "2026-09-05",
+    "source_id": "blnpv2026-what-to-guess-preprint",
+    "summary": "An integral attack recovers the key of 13-round PRESENT-80 using exhaustive completion.",
+    "domains": ["symmetric"],
+    "topics": ["PRESENT"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "yuan-pilot-sailor",
+    "date": "2026-08-14",
+    "paper": {
+      "title": "Theoretical Open Problems in Symmetric Cryptography: Verifiable LLM-Guided Analysis",
+      "authors": ["Yufei Yuan", "Yaoda Hu", "Yixin Zhang", "Lei Zhang", "Wenling Wu"],
+      "url": "https://eprint.iacr.org/2026/1687",
+      "status": "preprint"
+    },
+    "summary": "Yuan et al. prove the pointwise Tu–Deng conjecture for every word length and characterize all equality cases.",
+    "domains": ["symmetric"],
+    "topics": ["Boolean functions", "Tu–Deng", "Pilot–Sailor"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "nc-aes",
+    "date": "2026",
+    "source_id": "nasr-carlini2026-aes-mobius",
+    "summary": "Two attacks on 7-round AES-128 exploit the algebraic structure of the S-box.",
+    "domains": ["symmetric"],
+    "topics": ["AES"],
+    "tools": ["LLM"]
+  }
+]

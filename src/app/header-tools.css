@@ -39,6 +39,7 @@
 .atlas-dialog-footer > p { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 @media (min-width: 1351px) {
   .atlas-header-tools > :is(button, a) { padding-inline: 5px; }
+  .atlas-header-tools > :not(:last-child) .atlas-tool-label:lang(en) { display: none; }
 }
 @media (max-width: 1350px) {
   .atlas-header-tools { margin-left: auto; }

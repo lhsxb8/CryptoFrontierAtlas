@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Progress paper",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "date", "summary", "domains", "topics", "tools"],
+  "properties": {
+    "id": {"$ref": "#/$defs/id"},
+    "date": {"type": "string", "pattern": "^[1-9][0-9]{3}(-(0[1-9]|1[0-2])(-[0-9]{2})?)?$"},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 220, "pattern": "^\\S[^\\r\\n]*$"},
+    "domains": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["symmetric", "asymmetric", "applications", "foundations"]}
+    },
+    "topics": {"$ref": "#/$defs/tags"},
+    "tools": {"$ref": "#/$defs/tags"},
+    "source_id": {"$ref": "#/$defs/id"},
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "authors", "url", "status"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "authors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "status": {"enum": ["preprint", "published", "technical-report"]}
+      }
+    }
+  },
+  "oneOf": [{"required": ["source_id"]}, {"required": ["paper"]}],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "tags": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 42, "pattern": "^\\S[^\\r\\n]*$"}
+    }
+  }
+}

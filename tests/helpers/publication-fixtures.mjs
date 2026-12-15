@@ -14,6 +14,7 @@ export function writePublicationFixture(root) {
   cpSync(fileURLToPath(new URL('../../schemas/cryptanalysis', import.meta.url)), join(root, 'schemas/cryptanalysis'), {recursive:true});
   cpSync(fileURLToPath(new URL('../../schemas/questions', import.meta.url)), join(root, 'schemas/questions'), {recursive:true});
   mkdirSync(join(root, 'data/questions/problems'), {recursive:true});
+  writeFileSync(join(root, 'data/ai-progress.json'), '[]');
   writeFileSync(join(root, 'data/questions/manifest.json'), JSON.stringify({records:[]}));
   const source = {id:'synthetic-model-source', title:'Synthetic publication fixture', authors:['Test Author'], year:2026,
     citation_label:'Aut26', publication:{venue:'Synthetic tests', year:2026, kind:'preprint', url:'https://example.invalid/papers/synthetic'},

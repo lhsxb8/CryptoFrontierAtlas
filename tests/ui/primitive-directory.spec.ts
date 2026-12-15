@@ -109,7 +109,7 @@ test('Chinese directory and narrow navigation remain usable with all four collec
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
   const nav = page.getByRole('navigation', {name: '主导航'});
   await page.getByRole('button', {name: '主导航', exact: true}).click();
-  await expect(nav.getByRole('link')).toHaveCount(5);
+  await expect(nav.getByRole('link')).toHaveCount(6);
   await nav.getByRole('link', {name: /非对称密码分析/}).click();
   await expect(page.getByRole('heading', {level: 1})).toHaveText('非对称密码分析');
   await expect(page.locator('main')).not.toContainText('TBD');
