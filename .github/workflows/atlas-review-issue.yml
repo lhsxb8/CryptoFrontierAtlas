@@ -1,0 +1,72 @@
+name: Publish Atlas review issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Public issue title
+        required: true
+        type: string
+        default: "[Review] ePrint 2026/3345 — AI-assisted quadratic randomized encodings"
+      body:
+        description: Public issue body (Markdown)
+        required: true
+        type: string
+        default: >-
+          Please review Benny Applebaum's [Quadratic Statistical Randomized Encoding for All Functions](https://eprint.iacr.org/2026/3345)
+          for the Open Questions collection. In the [December 13, 2026 preprint](https://opencryptology.org/2026/3345/versions/20261213T170046Z.pdf#page=3),
+          Theorem 1.2 states that every finite function admits a degree-2, 3-local randomized encoding
+          with correctness and privacy errors each at most $2^{-\lambda}$. The efficiency guarantee
+          covers specific function classes, including $\mathrm{NC}^1$. The author credits the human
+          researchers with the construction and reduction, and reports that discussions with ChatGPT Pro
+          (Astra) led to the solution of a finite coding problem (p. 1). Please check the scope of the
+          statistical guarantee against the original question of Ishai and Kushilevitz (pp. 2–3).
+
+permissions: {}
+
+concurrency:
+  group: atlas-review-issue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'lhsxb8/CryptoFrontierAtlas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get an installation token for this repository
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: atlas-token
+        with:
+          client-id: ${{ vars.ATLAS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ATLAS_APP_PRIVATE_KEY }}
+          permission-issues: write
+
+      - name: Publish and verify the review issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.atlas-token.outputs.token }}
+          APP_SLUG: ${{ steps.atlas-token.outputs.app-slug }}
+          ISSUE_TITLE: ${{ inputs.title }}
+          ISSUE_BODY: ${{ inputs.body }}
+        run: |
+          set -euo pipefail
+          author="${APP_SLUG:?Missing GitHub App slug}[bot]"
+          endpoint="repos/$GITHUB_REPOSITORY/issues"
+
+          # A retry after a successful POST should link to the same issue.
+          issue=$(gh api --paginate "$endpoint?state=all&per_page=100" |
+            jq -sc --arg title "$ISSUE_TITLE" --arg author "$author" '
+              first(.[][] | select(.pull_request == null and .title == $title and .user.login == $author)) // empty')
+          if [[ -z "$issue" ]]; then
+            issue=$(gh api --method POST "$endpoint" -f title="$ISSUE_TITLE" -f body="$ISSUE_BODY")
+          fi
+
+          url=$(jq -er '.html_url' <<< "$issue")
+          login=$(jq -er '.user.login' <<< "$issue")
+          printf 'Issue %s by %s\n' "$url" "$login"
+          if [[ "$login" != "$author" || "$(jq -r '.user.type' <<< "$issue")" != Bot ]]; then
+            echo "::error::The issue author does not match the configured GitHub App."
+            exit 1
+          fi
+          printf '[Review issue](%s) by `%s`\n' "$url" "$login" >> "$GITHUB_STEP_SUMMARY"
