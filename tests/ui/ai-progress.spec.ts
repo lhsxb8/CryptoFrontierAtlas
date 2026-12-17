@@ -50,6 +50,8 @@ test('filters preserve multi-selection and restore results after a search withou
   const tools = page.getByRole('combobox', {name: 'AI tools'});
   await area.getByText('Symmetric', {exact: true}).click();
   await area.getByText('Asymmetric', {exact: true}).click();
+  const toggle = page.getByRole('button', {name: 'Filters', exact: true});
+  if (await toggle.isVisible()) await toggle.click();
   await tools.selectOption('Anthropic');
   await tools.selectOption('OpenAI');
   await page.getByLabel('With Atlas records').check();
@@ -66,6 +68,43 @@ test('filters preserve multi-selection and restore results after a search withou
   await page.locator('.atlas-empty button').click();
   await expect(page.locator('.progress-item')).toHaveCount(progress.length);
   await expect(page).toHaveURL(/#\/ai-progress$/);
+});
+
+test('the summary shows one topic and a secondary topic can become the active filter', async ({page}) => {
+  const paper = sorted.find(paper => paper.topics.length > 1)!;
+  await page.goto('/#/ai-progress');
+  const row = page.locator('#progress-' + paper.id);
+  await expect(row.locator('.progress-topic:visible')).toHaveText([paper.topics[0]]);
+  await expect(row.getByRole('link', {name: 'Paper', exact: true})).toBeVisible();
+  await row.locator('.progress-claim').click();
+  await expect(row.locator('.progress-topic:visible')).toHaveText(paper.topics);
+  const topic = paper.topics[1];
+  await row.locator('.progress-bibliography').getByRole('button', {name: topic, exact: true}).click();
+  await expect(row.locator('.progress-claim')).toHaveAttribute('aria-expanded', 'false');
+  await expect(row.locator('.progress-topic:visible')).toHaveText([topic]);
+  await expect(row.locator('.progress-topic[aria-pressed=true]')).toHaveText(topic);
+  await expect(page.locator('.progress-item')).toHaveCount(progress.filter(p => p.topics.includes(topic)).length);
+});
+
+test('narrow screens keep search visible and report active filters while options are closed', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 800});
+  await page.goto('/#/ai-progress');
+  const toggle = page.locator('.progress-toggle');
+  const options = page.locator('#progress-options');
+  await expect(page.getByRole('searchbox')).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(options).toBeHidden();
+  await toggle.click();
+  await page.getByLabel('With Atlas records').check();
+  await toggle.click();
+  await expect(options).toBeHidden();
+  await expect(toggle).toHaveText('Filters (1)');
+  await expect(page.getByRole('article')).toHaveCount(progress.filter(p => p.source_id).length);
+  await page.getByRole('button', {name: 'Reset filters'}).click();
+  await expect(page.getByRole('article')).toHaveCount(progress.length);
+  await page.setViewportSize({width: 1440, height: 900});
+  await expect(page.getByLabel('With Atlas records')).toBeVisible();
+  await expect(toggle).toBeHidden();
 });
 
 test('English and Chinese layouts keep dates and links readable at narrow widths', async ({page}) => {

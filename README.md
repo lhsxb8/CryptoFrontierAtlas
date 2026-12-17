@@ -46,7 +46,7 @@ for cryptanalysis, deduplicating detailed records and index entries. Hard-proble
 analyses contribute to Asymmetric Cryptanalysis.
 See [coverage and collection](docs/literature-coverage.md).
 
-Application version: **v1.0.5** · [Version policy](docs/versioning.md)
+Application version: **v1.0.6** · [Version policy](docs/versioning.md)
 
 ## Quick start
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 1.0.6
+
+- Redraw the four homepage illustrations and simplify AI Progress. Readers can expand a paper for additional topics and open secondary filters on narrow screens.
 - Include two technical reports in AI Progress on leanVM’s quantum soundness model and the Rocq verification of WOTS+C in libshrincs.
 - Add nine AI Progress papers on zero knowledge, key agreement, masking, private norm verification, delay functions, Boolean circuits, hybrid KEMs and quantum key distribution.
 - Add three AI Progress papers on quadratic encoding lower bounds, the first week of the NGCC competition and Euclidean SVP hardness.

@@ -1,5 +1,5 @@
-import {useEffect, useRef} from 'react';
-import {ArrowRight, ArrowUpRight, ChevronDown, Search, X} from 'lucide-react';
+import {useEffect, useRef, useState} from 'react';
+import {ArrowRight, ArrowUpRight, ChevronDown, Search, SlidersHorizontal, X} from 'lucide-react';
 import {useLocale, type Locale} from '../../app/locale';
 import type {QueryPageProps} from '../../app/atlas/pages';
 import {MathText} from '../../components/MathText';
@@ -39,33 +39,10 @@ function paperCount(n: number, locale: Locale) {
   return locale === 'zh' ? n + ' 篇' : n + (n === 1 ? ' paper' : ' papers');
 }
 
-// Aligned nodes and nested arcs echo the drafting marks on the three covers.
-const arcs = [
-  [20, 204, -62, '#9c2639', 10], [84, 316, 58, '#6d3e59', 10], [148, 348, -41, '#b77221', 7],
-  [20, 148, 28, '#ae7743', 5], [204, 316, -32, '#56314e', 4],
-] as const;
-function TimelineArt() {
-  return <svg className="progress-art" viewBox="0 0 360 110" aria-hidden="true" fill="none">
-    <path d="M4 55H356" stroke="#8d5f59" />
-    {Array.from({length: 45}, (_, i) => <path key={i} d={`M${4 + i * 8} 55v${i % 4 ? 4 : 10}`} stroke="#ac917a" />)}
-    {arcs.map(([a, b, peak, ink, count]) => <g key={a + '-' + b} stroke={ink}>
-      {Array.from({length: count}, (_, i) => {
-        const h = 55 + peak * (1 - .085 * i);
-        return <path key={i} strokeWidth={i ? .72 : 1.4} opacity={i ? .62 : 1}
-          d={`M${a} 55 C${a + (b - a) * .23} ${h} ${b - (b - a) * .22} ${h} ${b} 55`} />;
-      })}
-    </g>)}
-    {[20, 84, 148, 204, 316, 348].map(x => <g key={x} transform={`translate(${x},55)`}>
-      <circle r="7" fill="var(--paper)" stroke="var(--plum)" /><circle r="4" fill="var(--accent)" />
-    </g>)}
-  </svg>;
-}
-
 export function LatestProgress() {
   const {locale, text} = useLocale();
   return <section className="progress-lead" aria-label={text.latestProgress}>
     <a className="progress-cover" href="#/ai-progress">
-      <TimelineArt />
       <h2>{text.aiProgress}</h2>
       <span>{text.timeline} <ArrowRight size={15} aria-hidden="true" /></span>
     </a>
@@ -93,6 +70,10 @@ export function AIProgressPage({searchParams, onParamsChange}: QueryPageProps) {
   const selectedTools = searchParams.getAll('tool');
   const topic = searchParams.get('topic');
   const status = searchParams.get('status');
+  const linked = searchParams.get('linked') === '1';
+  const [showOptions, setShowOptions] = useState(false);
+  const optionCount = selectedTools.length + Number(Boolean(status)) + Number(linked);
+  const hasFilters = Boolean(optionCount || selected.length || topic || searchParams.get('q'));
   const entry = searchParams.get('entry');
   const visible = filterProgress(papers, searchParams);
   const filters = useRef<HTMLDivElement>(null);
@@ -122,6 +103,9 @@ export function AIProgressPage({searchParams, onParamsChange}: QueryPageProps) {
 
   function row(item: ProgressItem) {
     const expanded = item.id === entry;
+    const primaryTopic = topic && item.topics.includes(topic) ? topic : item.topics[0];
+    const topicButton = (tag: string) => <button key={tag} className="progress-topic" aria-pressed={topic === tag}
+      onClick={() => selectTag('topic', topic === tag ? '' : tag)}>{tag}</button>;
     return <article id={'progress-' + item.id} key={item.id} className="progress-item">
       <button className="progress-claim" type="button" aria-expanded={expanded} aria-controls={'paper-' + item.id}
         onClick={() => change('entry', expanded ? '' : item.id, true)}>
@@ -129,10 +113,7 @@ export function AIProgressPage({searchParams, onParamsChange}: QueryPageProps) {
       </button>
       <div className="progress-meta">
         <div className="progress-tags">
-          {item.domains.map(key => <button key={key} aria-pressed={selected.includes(key)}
-            onClick={() => selectTag('area', key)}>{areaLabels[key]}</button>)}
-          {item.topics.map(tag => <button key={tag} className="progress-topic" aria-pressed={topic === tag}
-            onClick={() => selectTag('topic', topic === tag ? '' : tag)}>{tag}</button>)}
+          {primaryTopic && topicButton(primaryTopic)}
           {item.tools.map(tool => <button key={tool} className="progress-tool" aria-pressed={selectedTools.includes(tool)}
             onClick={() => selectTag('tool', tool)}>{tool}</button>)}
           <button className="progress-status" aria-pressed={status === item.paper.status}
@@ -143,43 +124,54 @@ export function AIProgressPage({searchParams, onParamsChange}: QueryPageProps) {
           {item.source_id && <a href={atlasLinks.get(item.source_id)}>{text.atlasRecord}<ArrowRight size={15} aria-hidden="true" /></a>}
         </div>
       </div>
-      <div id={'paper-' + item.id} className="progress-bibliography" hidden={!expanded} lang="en">
-        <cite>{item.paper.title}</cite><span>{item.paper.authors.join(' · ')}</span>
+      <div id={'paper-' + item.id} className="progress-bibliography" hidden={!expanded}>
+        <cite lang="en">{item.paper.title}</cite>
+        <span lang="en">{item.paper.authors.join(' · ')}</span>
+        <div className="progress-tags">
+          {item.domains.map(key => <button key={key} aria-pressed={selected.includes(key)}
+            onClick={() => selectTag('area', key)}>{areaLabels[key]}</button>)}
+          {item.topics.filter(tag => tag !== primaryTopic).map(topicButton)}
+        </div>
       </div>
     </article>;
   }
   return <section className="atlas-page progress-page">
     <header className="progress-heading">
-      <h1 tabIndex={-1}>{locale === 'zh' ? text.progressScope : <><span>{text.aiProgress}</span> {text.progressScope}</>}</h1>
-      <TimelineArt />
+      <h1 tabIndex={-1}>{locale === 'zh' ? text.progressScope : text.aiProgress + ' ' + text.progressScope}</h1>
+      <span role="status">{paperCount(visible.length, locale)} · {text.newest}</span>
     </header>
     <div className="progress-browse" ref={filters} tabIndex={-1}>
       <div className="progress-areas" role="group" aria-label={text.progressArea}>
         <button aria-pressed={!selected.length} onClick={() => change('area', '')}>{text.allAreas}</button>
         {areas.map(key => <button key={key} aria-pressed={selected.includes(key)} onClick={() => change('area', key)}>{areaLabels[key]}</button>)}
       </div>
-      <span role="status">{paperCount(visible.length, locale)} · {text.newest}</span>
     </div>
     <div className="progress-controls">
       <label className="search-box"><Search size={16} aria-hidden="true" />
-        <input type="search" aria-label={text.progressSearch} placeholder={text.progressSearch} value={searchParams.get('q') ?? ''}
+        <input type="search" aria-label={text.progressSearch} placeholder={text.searchPapers} value={searchParams.get('q') ?? ''}
           onChange={event => change('q', event.target.value, true)} />
       </label>
-      <select aria-label={text.aiTools} value="" onChange={event => change('tool', event.target.value)}>
-        <option value="" disabled>{selectedTools.length ? text.aiTools + ' (' + selectedTools.length + ')' : text.allTools}</option>
-        {tools.map(tool => <option key={tool} value={tool}>{selectedTools.includes(tool) ? '✓ ' : ''}{tool}</option>)}
-      </select>
-      {(statuses.length > 1 || status) && <select aria-label={text.allStatuses} value={status ?? ''} onChange={event => change('status', event.target.value)}>
-        <option value="">{text.allStatuses}</option>
-        {statuses.map(key => <option key={key} value={key}>{labels[key]}</option>)}
-      </select>}
-      <label className="progress-linked"><input type="checkbox" checked={searchParams.get('linked') === '1'}
-        onChange={event => change('linked', event.target.checked ? '1' : '')} />{text.withAtlas}</label>
-      <button className="progress-reset" onClick={reset}>{text.resetFilters}</button>
+      <button className="progress-toggle" aria-controls="progress-options" aria-expanded={showOptions}
+        onClick={() => setShowOptions(open => !open)}>
+        <SlidersHorizontal size={16} aria-hidden="true" />{text.progressFilters}{optionCount > 0 && ' (' + optionCount + ')'}
+      </button>
+      <div className="progress-options" id="progress-options">
+        <select aria-label={text.aiTools} value="" onChange={event => change('tool', event.target.value)}>
+          <option value="" disabled>{selectedTools.length ? text.aiTools + ' (' + selectedTools.length + ')' : text.allTools}</option>
+          {tools.map(tool => <option key={tool} value={tool}>{selectedTools.includes(tool) ? '✓ ' : ''}{tool}</option>)}
+        </select>
+        {(statuses.length > 1 || status) && <select aria-label={text.allStatuses} value={status ?? ''} onChange={event => change('status', event.target.value)}>
+          <option value="">{text.progressStatus}</option>
+          {statuses.map(key => <option key={key} value={key}>{labels[key]}</option>)}
+        </select>}
+        <label className="progress-linked"><input type="checkbox" checked={linked}
+          onChange={event => change('linked', event.target.checked ? '1' : '')} />{text.withAtlas}</label>
+      </div>
     </div>
-    {(topic || selectedTools.length > 0) && <div className="progress-tags progress-active">
+    {hasFilters && <div className="progress-tags progress-active">
       {topic && <button className="progress-topic" onClick={() => change('topic', '')}>{topic}<X size={14} /></button>}
       {selectedTools.map(tool => <button className="progress-tool" key={tool} onClick={() => change('tool', tool)}>{tool}<X size={14} /></button>)}
+      <button className="progress-reset" onClick={reset}>{text.resetFilters}</button>
     </div>}
     {groupByDate(visible, 7).map(([month, items]) => <section className="progress-month" key={month}>
       <h2><time dateTime={month}>{dateLabel(month, locale)}</time></h2>

@@ -30,24 +30,22 @@ Tables use neutral rules and pale headers. Amber flags qualifications and brick
 marks conflicts. Labels and icons carry the meaning independently of color.
 The question reader uses the same paper and text colors as the index.
 
-The home masthead contains only the project title and a double rule. An AI
-Progress strip below it links to the timeline and the two latest summaries.
-When more papers share the last visible date, a count links to the next one.
-Three illustrated covers follow, with a smaller implementation row marked TBD.
-Collection artwork and plate numbers are decorative and hidden from assistive
-technology.
-The three illustrated links share a fine drafting grid and circular scale. Open
-Questions shows a trefoil mesh. Symmetric Cryptanalysis traces the four bytes
-of one column through a row shift. Asymmetric Cryptanalysis highlights one
-lattice cell and an off-lattice target. The smaller Implementation row uses a
-layered chip. These illustrations serve as navigation motifs.
+Home and AI Progress use a near-white background (`#FEFEFD`), dark ink
+(`#20232C`) and light gray rules. Below the masthead, AI Progress links to
+the timeline and the two latest summaries. If more papers share the last
+visible date, a count links to the next one. At 590 CSS pixels and below,
+plain-text previews show up to three lines. Summaries containing formulas
+stay intact. Every preview leads to the full entry.
 
-Each link layers its live HTML heading over the artwork on garnet
-(`#932837`), wheat (`#F4CE8B`) and plum (`#50324E`) grounds. Below 761 CSS
-pixels the covers stack and the artwork moves to the right of the title.
-Keyboard focus and hover enlarge the primary illustrations slightly. Reduced
-motion disables the movement. Each image has empty alt text and ignores pointer
-input. The heading provides the link's accessible name in either language.
+Three illustrated covers pair a single motif with a live HTML heading.
+Open Questions uses a question mark on a manuscript against pale blue
+(`#EDF4FF`). Symmetric Cryptanalysis frames one lock with two arrows on
+lemon (`#FFF7DC`). Asymmetric Cryptanalysis pairs two different keys on
+lavender (`#F1EFFF`). A smaller chip marks the planned Implementation row.
+At 760 CSS pixels and below, covers stack with the artwork to the right of
+the title. Keyboard focus and hover lift the illustrations slightly unless
+the reader prefers reduced motion. The images ignore pointer input and
+have empty alt text. Each primary heading names its link in either language.
 
 Run `node scripts/build-covers.mjs` with Playwright Chromium installed to
 regenerate the four transparent 1200 by 800 WebP images in `src/assets/home/`.
@@ -93,13 +91,17 @@ state and comparison semantics are unchanged.
 ## AI Progress
 
 The timeline at `#/ai-progress` uses one date marker for all papers on a day.
-Each row contains one result sentence, tags, the original paper and an Atlas
-link when available. Expanding a row reveals the title and authors. A single
-linked result opens directly. For multiple results the link opens the source
-page listing all of them. Month-only and year-only dates retain their precision.
+Each row shows the summary, one topic, AI tools, publication status and links.
+Expanding the row reveals the title, authors, research areas and other topics.
+An active topic takes the place of the first topic in the summary. The paper
+link remains visible alongside any Atlas link. A single linked result opens
+directly. For multiple results the link opens the source page listing all of
+them. Month-only and year-only dates retain their precision.
 
 Area and tool filters allow multiple selections within each group. A paper
-must match at least one selection per active group. The query, other filters
+must match at least one selection per active group. On narrow screens, the
+Filters button shows how many tool, status and Atlas filters are active.
+Search and research areas stay visible. The query, other filters
 and expanded paper are part of the URL. Interface labels follow the selected
 language, while summaries and bibliographic details retain the source text.
 

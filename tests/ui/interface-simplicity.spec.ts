@@ -67,7 +67,7 @@ test('cover titles stay legible over the artwork in both languages', async ({pag
     }
     for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewportSize({width, height: 900});
-      // Sample the actual composited artwork under each line, including the gradient.
+      // Sample the rendered background and artwork under each line.
       const backdrop = await page.screenshot({
         fullPage: true, scale: 'css', style: '.atlas-portal-card h2 { visibility: hidden }',
       });
