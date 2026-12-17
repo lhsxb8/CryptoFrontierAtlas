@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "if-mh2026-close-primes-section-8",
+  "title": "Factoring Semiprimes with a Small Prime Gap",
+  "method": "prime-gap-divisor-matching",
+  "result_kind": "algorithm",
+  "goal": "complete_factorization",
+  "statement": "Section 8 sketches a factorization algorithm for $n=pq$ when $q-p$ has a divisor near the cube root of $\\Lambda=(q-p)^2/(4\\sqrt n)$. With a sufficiently large multiplicative order for the matching base, the stated time is $O(\\Lambda^{1/3+\\varepsilon+o(1)}\\operatorname{poly}(\\log n))$.",
+  "presentation": {
+    "title": "Factoring Semiprimes with a Small Prime Gap",
+    "conditions": [
+      "$n=pq$, $p<q$ prime, $\\Lambda=(q-p)^2/(4\\sqrt n)$ and fixed $\\varepsilon>0$.",
+      "A divisor of $q-p$ lies in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. The matching base has sufficiently large order modulo $n$."
+    ],
+    "guarantee": "The sketch recovers both factors under the interval and order assumptions.",
+    "time_summary": {
+      "label": "Near cube root of the gap scale",
+      "condition": "The exponent includes the fixed interval slack and an asymptotically vanishing term. The bound also includes a polynomial in the input bit length."
+    },
+    "evidence": [
+      {
+        "source_id": "mulder-hittmeir2026-balanced-v1",
+        "locator": "PDF pp. 18–21, Section 8, equation (6), footnote 2 and Table 3. PDF p. 7, Proposition 3.7."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "integer-factorization",
+    "input_class": "special_integer",
+    "description": "A semiprime with close prime factors and a divisor of their difference in the specified interval. The promise allows composite divisors.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Semiprime input",
+        "domain": "$n=pq$ with distinct primes $p<q$.",
+        "value": "n"
+      },
+      {
+        "name": "p",
+        "meaning": "Smaller prime",
+        "domain": "Prime $p<q$ dividing $n$.",
+        "value": "p"
+      },
+      {
+        "name": "q",
+        "meaning": "Larger prime",
+        "domain": "Prime $q=n/p$.",
+        "value": "q"
+      },
+      {
+        "name": "Lambda",
+        "meaning": "Prime-gap scale",
+        "domain": "$\\Lambda=(q-p)^2/(4\\sqrt n)$.",
+        "value": "(q-p)^2/(4*sqrt(n))"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Interval slack",
+        "domain": "Fixed $\\varepsilon>0$.",
+        "value": "epsilon"
+      },
+      {
+        "name": "m",
+        "meaning": "Promised divisor",
+        "domain": "Some integer $m\\mid(q-p)$ in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. Composite divisors are allowed.",
+        "value": "m"
+      },
+      {
+        "name": "alpha",
+        "meaning": "Matching base",
+        "domain": "A unit $\\alpha\\bmod n$ of sufficiently large order for the matching step on p. 20.",
+        "value": "alpha"
+      }
+    ],
+    "modulus_bits": null,
+    "instance_name": null
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "deterministic",
+    "basis": "conditional",
+    "input_access": "public_integer",
+    "assumptions": [
+      "The interval for the chosen $\\varepsilon$ contains a divisor of $q-p$.",
+      "The order of the chosen base $\\alpha$ modulo $n$ is large enough for distinct matching powers as required on p. 20."
+    ],
+    "auxiliary_information": [
+      "The argument uses the scale $\\Lambda$ to set the search interval. Section 8 leaves the choice of an effective scale from $n$ implicit."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$O(\\Lambda^{1/3+\\varepsilon+o(1)}\\operatorname{poly}(\\log n))$",
+      "unit": "paper-defined-time",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Section 8 gives a conditional estimate for its interval search, root enumeration and matching step with the stated order assumption."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "Section 8 gives no overall space bound."
+    }
+  },
+  "success": {
+    "status": "not_reported",
+    "metric": "complete-factorization",
+    "value": null,
+    "description": "The authors describe factor recovery under the two promises. They give no end-to-end success probability. Table 3 measures how often the interval contains a divisor of the gap.",
+    "review": {
+      "status": "not_quantified",
+      "reviewed_on": "2026-12-16",
+      "scope": "Checked the conditional conclusion on p. 20 and the sampling procedure for Table 3 on pp. 20–21. Each size combination uses 100 semiprimes."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "mulder-hittmeir2026-balanced-v1",
+      "locator": "PDF pp. 18–21, Section 8, equation (6), footnote 2 and Table 3. PDF p. 7, Proposition 3.7.",
+      "fields": [
+        "/statement",
+        "/presentation",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "The interval uses the prime difference itself and allows composite divisors. The base-order assumption enters the matching argument separately."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-16",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Section 8 is a sketch. It assumes sufficient order and does not specify a general threshold or guarantee a particular base.",
+    "The condition on $q-p$ differs from Conjecture 2.1, which allows small coefficients in $ap-bq$."
+  ],
+  "related_result_ids": [
+    "if-mh2026-theorem-2-2",
+    "if-mh2026-corollary-2-3"
+  ]
+}

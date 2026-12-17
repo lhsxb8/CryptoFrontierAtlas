@@ -11,10 +11,10 @@
     "ciphers": 9,
     "instances": 42,
     "hard_problems": 8,
-    "problem_records": 46,
-    "problem_families": 39
+    "problem_records": 48,
+    "problem_families": 41
   },
-  "scientific_sha256": "ef24191d555595295b03decde0863cded4423f203f60394a1f1f8d529f850e6b",
+  "scientific_sha256": "85a093d72a030b49480225b5c324ffd38edbb64ed463f7e553359a41be5cfc44",
   "files": {
     "ciphers.json": "285baa5e14d54dcc3246406e9d29b25afeabc1d37668770788894f2ef9a98990",
     "coverage.json": "5ae4c1ff03939571d5549e482b46a185e15ce0996fb52114e87fd1c99f70288f",
@@ -29,8 +29,8 @@
     "presentation/sha3.json": "05f080dd6ac4ed1b54b03a6a1bdd88ce4ed13363feda8e40d322e2f0d3369c8a",
     "presentation/shake.json": "9ca46bdc36235b3e689e7998ae4b45b4fc6fb032b1410299d73854964185978c",
     "problem-analyses/bdd.json": "5040ab0a8d44ef978d41073116b8a499252d5a1c9ab9c4a09b2aa9fa59bce304",
-    "problem-analyses/integer-factorization.json": "3610a1be92d39f1319139baf6086bd5413e56019ec2806c625438993fc2ec4e3",
-    "problem-analyses/lwe.json": "78d0159d3b47d73cf703e12cddd0715a7eeb8c178be123002b8dd16feef960b2",
+    "problem-analyses/integer-factorization.json": "afbcb3661c7c6efdda0ee6f93bdd9edd14f4cb18de12ea3774d080d44c813a40",
+    "problem-analyses/lwe.json": "2ad99ea597feca23cca59b7b2e1968a0b82e649a5428da8980d50f7fd4d17318",
     "problem-analyses/module-lwe.json": "7db18014b00890aa9e5b40ea58f4268f7f3b60ac97097b6f895428a6bb47997d",
     "problem-analyses/module-sis.json": "661c9478266196242e7d3594910e8f925526334a9eaf192a7e8a5edc9678076f",
     "problem-analyses/sis.json": "02372d93fec1fdd14db8b5145657e6037e881260efbfee903462ff48405594b4",
@@ -46,6 +46,7 @@
     "problem-results/if-gao-balanced-semiprime-v1.json": "5f6fb5b96fcdbcd70e047ba37c278d1a349944eafcbdf12d878b20afd230c284",
     "problem-results/if-harvey-hittmeir-large-order-v2.json": "6865daa561c73f1e905baaeab63719c4b3676a858b06c29139ff9056c2581dfb",
     "problem-results/if-jacobi-special-integers-v4.json": "052900cf8277d9dcb6869b6c4bfbcf44cb7f1c2b37c3fb35b4344aa5effc5ed5",
+    "problem-results/if-mh2026-close-primes-section-8.json": "178527dc30379c1ce25f96918a28ffcf509ff9470ad185c1b605da41889e4231",
     "problem-results/if-mh2026-corollary-2-3.json": "19ac7f7e26baa943b230cac93bd3c69c7a73af84bff95517534777b281a84da2",
     "problem-results/if-mh2026-corollary-2-4.json": "a984dccfdc921f82d64309904de019ac0ea999fb759a9cf01fbd524502f141c3",
     "problem-results/if-mh2026-theorem-2-2.json": "80452186fa625b5c17770ce9743ff0452fe6be8960d69b9c07ecd55538a2dac3",
@@ -55,6 +56,7 @@
     "problem-results/if-regev-short-vector-v3.json": "b924ef82d0a35bf767ddb893718b2534028f500ac3721bcdc7f9d3d22ddb2e4c",
     "problem-results/if-rv-noise-robust-v5.json": "86570f7f3899c3211ff73c693a31102500e3f33106a0bfdb794ed01a925f5b85",
     "problem-results/if-stanica-quadratic-image-v1.json": "10e4ec68e1e0f2004b9c8ea39b0a9f125bbf030d2f50d615833cd40f5e132a97",
+    "problem-results/lwe-youmans2026-theorem-9.json": "af4c473ccfe2e3d1de0c7d7e7b240f2566eaf0e57a3833081dd58a19e8cba113",
     "problem-results/mlwe-anthropic2026-theorem-9-1.json": "60f8fabb57b54a5430ce33e9e487ed466409f2835eac597e02b846a49f4afebc",
     "problem-results/mlwe-bjrw2023-theorem-3-1.json": "508c35d82872da17a070316094829e6ad09089380ec23cdf7736c9e7307ddd70",
     "problem-results/mlwe-bjtw2026-theorem-4-1-computational.json": "2b0a3a97a26834674e16eaf691de2795c3e4d91770a0094d5a90fdc0aee2eb1f",
@@ -900,5 +902,5 @@
     "variants.json": "ae5acea3a2030ad549aab93861c34513ffed716bd0be918d87dc22516f98fcc2",
     "witnesses.json": "1390c9efa7916352592b887ef83a36987c9c06b068fd6b0e2b237baed2870980"
   },
-  "data_sha256": "72a99506a646f3aeae972701eb1dd86ef6770811cd07ae603e5d9001bf9c6f1c"
+  "data_sha256": "26f4d1f11b23b4db529b7064f416b989c7f792b018793e537411e1d8237e7485"
 }

@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "lwe-youmans2026-theorem-9",
+  "title": "Search-LWE with a Sublinear Sample Surplus",
+  "method": "wagner-gaussian-sampling",
+  "result_kind": "algorithm",
+  "goal": "recover_lwe_secret",
+  "statement": "Youmans recovers any fixed $s\\in\\mathbb Z_q^n$ from $(A,A^\\top s+e)$ with probability $1-o(1)$. The sample count can be as low as $\\lceil n+n/\\ln\\ln n\\rceil$ when the noise and modulus satisfy the stated growth conditions.",
+  "presentation": {
+    "title": "Search-LWE with a Sublinear Sample Surplus",
+    "conditions": [
+      "Uniform $A\\in\\mathbb Z_q^{n\\times m}$, prime $q$, and $n+n/\\ln\\ln n\\le m\\le2n$.",
+      "$\\ln(2+s_e)=(\\ln n)^{a+o(1)}$ and $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$ for fixed $0\\le a<b$.",
+      "The error is independent of $A$ and satisfies $\\Pr[\\|e\\|_2^2>s_e^2m/\\pi]=o(1)$."
+    ],
+    "guarantee": "Recovers all $n$ coordinates of an arbitrary secret with probability $1-o(1)$.",
+    "time_summary": {
+      "label": "Subexponential in n",
+      "condition": "The same worst-case exponent bounds time and space for every fixed positive slack and fixed growth gap b−a."
+    },
+    "evidence": [
+      {
+        "source_id": "youmans2026-module-sis-lwe",
+        "locator": "PDF pp. 3–6, bit costs and notation. Pages 24–25, Section 7, Lemmas 24–25, Theorem 9 and Remark 3. Page 26, sampling model."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "lwe",
+    "input_class": "lwe_distribution",
+    "description": "$A$ is uniform over $\\mathbb Z_q^{n\\times m}$ and the response is $A^\\top s+e\\bmod q$. The secret is arbitrary. The matrix-independent error obeys $\\Pr[\\|e\\|_2^2>s_e^2m/\\pi]=o(1)$ for the retained samples.",
+    "parameters": [
+      {
+        "name": "n",
+        "meaning": "Secret dimension",
+        "domain": "Positive integer $n$ tending to infinity.",
+        "value": "n"
+      },
+      {
+        "name": "a",
+        "meaning": "Noise growth exponent",
+        "domain": "Fixed $0\\le a<b$.",
+        "value": "a"
+      },
+      {
+        "name": "b",
+        "meaning": "Modulus growth exponent",
+        "domain": "Fixed $b>a$.",
+        "value": "b"
+      },
+      {
+        "name": "xi",
+        "meaning": "Complexity slack",
+        "domain": "Arbitrary fixed $\\xi>0$.",
+        "value": "xi"
+      },
+      {
+        "name": "q",
+        "meaning": "Modulus",
+        "domain": "Prime $q$ with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$.",
+        "value": "q"
+      },
+      {
+        "name": "se",
+        "meaning": "Error scale",
+        "domain": "$s_e\\ge1$ with $\\ln(2+s_e)=(\\ln n)^{a+o(1)}$.",
+        "value": "se"
+      },
+      {
+        "name": "m",
+        "meaning": "Retained scalar samples",
+        "domain": "$n+n/\\ln\\ln n\\le m\\le2n$.",
+        "value": "m"
+      }
+    ]
+  },
+  "setting": {
+    "computation": "classical",
+    "model": "randomized",
+    "basis": "proved",
+    "input_access": "public_samples",
+    "assumptions": [
+      "The norm condition must hold for the retained $m$ entries even when more samples are available."
+    ],
+    "auxiliary_information": []
+  },
+  "resources": {
+    "time": {
+      "status": "reported",
+      "reported": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+      "unit": "bit-operations",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Worst-case bit cost including one normalization, $n$ sampler calls and $nq$ score evaluations."
+    },
+    "memory": {
+      "status": "reported",
+      "reported": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+      "unit": "bits",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Worst-case space of the same finite-precision algorithm."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "recover-entire-scalar-lwe-secret",
+    "value": null,
+    "expression": "$1-o(1)$",
+    "basis": "source_proof",
+    "description": "For a fixed secret, probability is over the uniform matrix, independent error and algorithmic randomness. The proof counts the singular normalization block with probability at most $1/(q-1)$ and the error event once, then takes a union bound over all $n$ coordinates.",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-16",
+      "scope": "Checked the normalization and independence conditions on p. 24 and the per-coordinate and joint success arguments in Theorem 9 on p. 25."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "youmans2026-module-sis-lwe",
+      "locator": "PDF pp. 3–6, bit costs and notation. Pages 24–25, Section 7, Lemmas 24–25, Theorem 9 and Remark 3. Page 26, sampling model.",
+      "fields": [
+        "/statement",
+        "/presentation",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "The uniform scalar matrix permits the row perturbation in Lemma 24. The resulting sample requirement and joint recovery bound belong to Theorem 9."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-16",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "A norm bound scaled to a larger initial sample count alone does not establish the retained error promise.",
+    "The module variants use structured matrices and separate parameter regimes."
+  ],
+  "related_result_ids": [
+    "mlwe-youmans2026-theorem-7",
+    "mlwe-youmans2026-theorem-8"
+  ]
+}

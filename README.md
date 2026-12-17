@@ -36,7 +36,7 @@ problems, and source-backed cryptanalytic results.
 | --- | ---: | ---: |
 | Open Questions | 188 | 214 |
 | Symmetric Cryptanalysis | 173 | 1823 |
-| Asymmetric Cryptanalysis | 29 | 46 |
+| Asymmetric Cryptanalysis | 29 | 48 |
 | Implementation | 0 | 0 |
 <!-- paper-coverage:end -->
 

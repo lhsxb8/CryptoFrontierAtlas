@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "problem_id": "lwe",
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-16",
   "records": [
     "sivp-lwe-anthropic2026-theorem-b",
     "gapsvp-lwe-anthropic2026-theorem-1-2",
     "sivp-lwe-regev2009-main",
-    "gapsvp-lwe-peikert2009-classical"
+    "gapsvp-lwe-peikert2009-classical",
+    "lwe-youmans2026-theorem-9"
   ],
   "families": [
     {
@@ -322,18 +323,107 @@
         "success": "$P\\ge1-\\operatorname{negl}(n)$",
         "accounting": "Reduction overhead only; the required solver is not supplied as an unconditional algorithm."
       }
+    },
+    {
+      "id": "lwe-youmans2026-theorem-9-family",
+      "title": "Search-LWE with a Sublinear Sample Surplus",
+      "construction": "One normalization followed by scalar row perturbations and Gaussian sampling recovers the secret coordinate by coordinate.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Secret dimension",
+          "domain": "Positive integer $n$ tending to infinity."
+        },
+        {
+          "name": "a",
+          "meaning": "Noise growth exponent",
+          "domain": "Fixed $0\\le a<b$."
+        },
+        {
+          "name": "b",
+          "meaning": "Modulus growth exponent",
+          "domain": "Fixed $b>a$."
+        },
+        {
+          "name": "xi",
+          "meaning": "Complexity slack",
+          "domain": "Arbitrary fixed $\\xi>0$."
+        },
+        {
+          "name": "q",
+          "meaning": "Modulus",
+          "domain": "Prime $q$ with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$."
+        },
+        {
+          "name": "se",
+          "meaning": "Error scale",
+          "domain": "$s_e\\ge1$ with $\\ln(2+s_e)=(\\ln n)^{a+o(1)}$."
+        },
+        {
+          "name": "m",
+          "meaning": "Retained scalar samples",
+          "domain": "$n+n/\\ln\\ln n\\le m\\le2n$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "lwe-youmans2026-theorem-9",
+          "values": {
+            "n": "n",
+            "a": "a",
+            "b": "b",
+            "xi": "xi",
+            "q": "q",
+            "se": "se",
+            "m": "m"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "youmans2026-module-sis-lwe",
+          "locator": "PDF pp. 3–6, bit costs and notation. Pages 24–25, Section 7, Lemmas 24–25, Theorem 9 and Remark 3. Page 26, sampling model."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bit-operations"
+          },
+          "memory": {
+            "expression": "$2^{(\\frac{1}{2(b-a)}+\\xi)n/\\ln\\ln n}$",
+            "unit": "bits"
+          }
+        },
+        "constraints": [
+          "Positive integer $n$ tending to infinity.",
+          "Fixed $0\\le a<b$.",
+          "Fixed $b>a$.",
+          "Arbitrary fixed $\\xi>0$.",
+          "Prime $q$ with $\\ln(q/\\sqrt n)=(\\ln n)^{b+o(1)}$.",
+          "$s_e\\ge1$ with $\\ln(2+s_e)=(\\ln n)^{a+o(1)}$.",
+          "$n+n/\\ln\\ln n\\le m\\le2n$.",
+          "The norm condition must hold for the retained $m$ entries even when more samples are available.",
+          "The error is independent of $A$ and satisfies $\\Pr[\\|e\\|_2^2>s_e^2m/\\pi]=o(1)$."
+        ],
+        "success": "$1-o(1)$",
+        "accounting": "Time and space include the full coordinate loop for the same sample set. The exponent uses natural logarithms in its denominator."
+      }
     }
   ],
   "standalone_result_ids": [],
   "coverage": {
     "search_cutoff": "2026-12-01",
-    "comparison_as_of": "2026-12-01",
-    "selection": "Selected statements from the November 2026 Anthropic lattice release and directly cited predecessors. Primary-text extraction, not an exhaustive survey or security endorsement.",
+    "comparison_as_of": "2026-12-16",
+    "selection": "Selected reductions from the November 2026 Anthropic lattice release and directly cited predecessors, plus the uniform-matrix search algorithm of Youmans. The later search-result extraction reuses the inspected edition.",
     "source_ids": [
       "anthropic2026-converse-dual-attack",
       "anthropic2026-classical-gapsvp-lwe",
       "regev2009-lwe-manuscript",
-      "peikert2009-classical-lwe-manuscript"
+      "peikert2009-classical-lwe-manuscript",
+      "youmans2026-module-sis-lwe"
     ],
     "exhaustive": false,
     "latest_or_best_known_claim": false,

@@ -1,5 +1,145 @@
 [
   {
+    "id": "aryaethn-leanvm-soundness",
+    "date": "2026-12-16",
+    "paper": {
+      "title": "Post-quantum soundness of leanVM's Fiat-Shamir compilation: Theorem A, v0.10",
+      "authors": ["aryaethn"],
+      "url": "https://github.com/aryaethn/leanvm-pq-soundness/blob/72b290aca46d6aa43807016229371ac7f9a39ea5/leanvm_pq_soundness_theoremA_v0.10.md",
+      "status": "technical-report"
+    },
+    "summary": "Under a proof-shape assumption, the leanVM draft bounds quantum knowledge soundness error for one proof by modeling the transcript as a random function independent of the Keccak-256 oracle.",
+    "domains": ["applications", "foundations"],
+    "topics": ["Fiat–Shamir", "Quantum", "leanVM"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "shen-zk-hmc",
+    "date": "2026-12-15",
+    "paper": {
+      "title": "ZK-HMC: Certifying Sequential Circuit Safety in Zero Knowledge",
+      "authors": ["Sirui Shen", "Emily Yu", "Chenglu Jin"],
+      "url": "https://arxiv.org/abs/2612.24596v1",
+      "status": "preprint"
+    },
+    "summary": "ZK-HMC uses a public invariant to certify a safety property of a committed sequential circuit for all time steps while keeping its transition logic private.",
+    "domains": ["applications"],
+    "topics": ["Zero knowledge", "Hardware verification"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "orsini-patra-quadratic-encodings",
+    "date": "2026-12-15",
+    "paper": {
+      "title": "From Degree Three to Degree Two: Statistical Randomized Encodings for All Functions",
+      "authors": ["Emmanuela Orsini", "Arpita Patra"],
+      "url": "https://eprint.iacr.org/2026/2817",
+      "status": "preprint"
+    },
+    "summary": "Perfectly correct quadratic encodings of Boolean functions of degree above two need at least $2\\lambda-4$ random bits and $2\\lambda-3$ output bits for statistical privacy error $\\le 2^{-\\lambda}$.",
+    "domains": ["foundations"],
+    "topics": ["Randomized encodings", "Lower bounds"],
+    "tools": ["Anthropic", "OpenAI"]
+  },
+  {
+    "id": "braulov-and-gate-bounds",
+    "date": "2026-12-14",
+    "paper": {
+      "title": "Explicit Lower Bounds on Multiplicative Complexity",
+      "authors": ["Grigorii Braulov", "Nikolai Chukhin", "Alexander S. Kulikov", "Maksim Levitskii", "Georgie Levtsov", "Ivan Mihajlin", "Alexander V. Smal"],
+      "url": "https://arxiv.org/abs/2612.22834v1",
+      "status": "preprint"
+    },
+    "summary": "Braulov et al. exhibit $n$-input Boolean families requiring at least $1.5n-O(\\log n)$ AND gates for one output and $2.5n-O(\\log n)$ for $n$ outputs when XOR and negation are free.",
+    "domains": ["foundations"],
+    "topics": ["Boolean functions", "Multiplicative complexity", "Lower bounds"],
+    "tools": ["OpenAI", "Anthropic", "Google"]
+  },
+  {
+    "id": "das-gordias",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "Gordias: A Verifiable Delay Function from Richelot Isogeny Chains",
+      "authors": ["Aritra Das", "Debayan Gupta", "Arup Mondal", "Mihir More"],
+      "url": "https://eprint.iacr.org/2026/3346",
+      "status": "preprint"
+    },
+    "summary": "Gordias uses genus-two Richelot isogeny chains for verifiable delay, with a reported verification time of 1.396 seconds at $T=16$ after precomputation.",
+    "domains": ["asymmetric", "applications"],
+    "topics": ["Verifiable delay functions", "Isogenies"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "kim-sensors-in-the-loop",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED",
+      "authors": ["Uijae Kim", "Siwoo Eum", "Hwajeong Seo"],
+      "url": "https://eprint.iacr.org/2026/3281",
+      "status": "preprint"
+    },
+    "summary": "Four of the 45 masked AES, ARIA and SEED implementations that Claude Code wrote with only known-answer tests had masking defects, although all 45 passed the tests.",
+    "domains": ["symmetric"],
+    "topics": ["AES", "ARIA", "SEED", "Masking"],
+    "tools": ["Anthropic"]
+  },
+  {
+    "id": "yang-private-norm",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "Exact Private Norm Verification via Low-Rank Directed Scores",
+      "authors": ["Shu Yang"],
+      "url": "https://eprint.iacr.org/2026/3335",
+      "status": "preprint"
+    },
+    "summary": "Two non-colluding servers can check an exact Euclidean norm bound on a secret-shared integer vector using directed scores that prevent modular wraparound from hiding violations.",
+    "domains": ["applications"],
+    "topics": ["Secure aggregation", "Private norm verification"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "ball-pairlink",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "A Simple Fallback for Public-Key Cryptography",
+      "authors": ["Marshall Ball", "Noam Mazor", "Jad Silbak"],
+      "url": "https://eprint.iacr.org/2026/3336",
+      "status": "preprint"
+    },
+    "summary": "Ball, Mazor and Silbak propose a key agreement protocol that distributes shares over symmetric channels and requires at least one provider to stay honest.",
+    "domains": ["symmetric", "applications"],
+    "topics": ["Key agreement", "Secret sharing", "Pairlink"],
+    "tools": ["OpenAI"]
+  },
+  {
+    "id": "gligoroski-onevec",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
+      "authors": ["Danilo Gligoroski"],
+      "url": "https://eprint.iacr.org/2026/3220",
+      "status": "preprint"
+    },
+    "summary": "For 16-byte preimages, OneVec’s $\\mathrm{GF}(2^{216})$ implementation produces zero-knowledge proofs of 14,873 bytes for SHA3-256 and 12,641 bytes for Ascon-Hash256.",
+    "domains": ["symmetric", "applications"],
+    "topics": ["Zero knowledge", "Hash functions", "SHA3-256", "Ascon-Hash256"],
+    "tools": ["OpenAI", "xAI"]
+  },
+  {
+    "id": "saarinen-ngcc-first-week",
+    "date": "2026-12-13",
+    "paper": {
+      "title": "Chinese NGCC Algorithms: The First Week of AI Cryptanalysis",
+      "authors": ["Markku-Juhani O. Saarinen"],
+      "url": "https://arxiv.org/abs/2612.20473v1",
+      "status": "preprint"
+    },
+    "summary": "Saarinen’s AI-assisted review identified 110 of the 191 findings recorded in the first week of the NGCC competition, including 47 rated critical.",
+    "domains": ["symmetric", "asymmetric"],
+    "topics": ["NGCC", "Hash functions", "Signatures", "Key encapsulation"],
+    "tools": ["OpenAI", "Anthropic"]
+  },
+  {
     "id": "ls-sis",
     "date": "2026-12-13",
     "source_id": "liu-sun2026-fewer-columns-eprint",
@@ -23,6 +163,34 @@
     "tools": ["OpenAI"]
   },
   {
+    "id": "leverrier-finite-key-cvqkd",
+    "date": "2026-12-11",
+    "paper": {
+      "title": "Finite-key security of Gaussian-modulated CVQKD without active symmetrisation",
+      "authors": ["Anthony Leverrier"],
+      "url": "https://arxiv.org/abs/2612.19372v1",
+      "status": "preprint"
+    },
+    "summary": "Leverrier proves composable finite-key security against general attacks for Gaussian-modulated CVQKD with heterodyne detection and no active global symmetrisation.",
+    "domains": ["applications"],
+    "topics": ["Quantum", "Quantum key distribution"],
+    "tools": ["OpenAI", "Google"]
+  },
+  {
+    "id": "mainetti-xor-then-mac",
+    "date": "2026-12-11",
+    "paper": {
+      "title": "Verified but Vacuous: Lessons from Formalizing the XOR-then-MAC Combiner with an LLM",
+      "authors": ["Ada Mainetti", "Christian Schaffner", "Sebastian R. Verschoor"],
+      "url": "https://eprint.iacr.org/2026/3244",
+      "status": "preprint"
+    },
+    "summary": "The corrected classical proof for the XOR-then-MAC hybrid KEM accounts for both components’ decapsulation failure rates under a revised one-time MAC assumption.",
+    "domains": ["asymmetric"],
+    "topics": ["Key encapsulation", "Hybrid KEMs", "EasyCrypt"],
+    "tools": ["Anthropic"]
+  },
+  {
     "id": "mh-balanced-factoring",
     "date": "2026-12-11",
     "source_id": "mulder-hittmeir2026-balanced-v1",
@@ -30,6 +198,20 @@
     "domains": ["asymmetric"],
     "topics": ["Factoring"],
     "tools": ["OpenAI", "Anthropic", "Microsoft"]
+  },
+  {
+    "id": "hair-sahai-euclidean-svp",
+    "date": "2026-12-08",
+    "paper": {
+      "title": "Resolving the Hardness of Approximation Factor for the Euclidean Shortest Vector Problem and More",
+      "authors": ["Isaac M Hair", "Amit Sahai"],
+      "url": "https://arxiv.org/abs/2612.12869v1",
+      "status": "preprint"
+    },
+    "summary": "Approximating Euclidean SVP within $n^{1/2-\\varepsilon}$ is NP-hard under deterministic polynomial-time many-one reductions for every fixed $0<\\varepsilon<1/2$.",
+    "domains": ["asymmetric", "foundations"],
+    "topics": ["SVP", "GapSVP", "Hardness of approximation"],
+    "tools": ["OpenAI"]
   },
   {
     "id": "mrmk-jacobi",
@@ -82,7 +264,7 @@
     "source_id": "youmans2026-module-sis-lwe",
     "summary": "Youmans gives provably subexponential algorithms for Module-SIS and Module-LWE over power-of-two cyclotomic rings.",
     "domains": ["asymmetric"],
-    "topics": ["Module-SIS", "Module-LWE"],
+    "topics": ["Module-SIS", "Module-LWE", "LWE"],
     "tools": ["OpenAI", "Anthropic"]
   },
   {
@@ -130,6 +312,20 @@
     "domains": ["symmetric"],
     "topics": ["Boolean functions", "Tu–Deng", "Pilot–Sailor"],
     "tools": ["OpenAI"]
+  },
+  {
+    "id": "nick-libshrincs",
+    "date": "2026-08-11",
+    "paper": {
+      "title": "Libshrincs: A C implementation with a machine-checked security proof",
+      "authors": ["Jonas Nick"],
+      "url": "https://delvingbitcoin.org/t/libshrincs-a-c-implementation-with-a-machine-checked-security-proof/2795",
+      "status": "technical-report"
+    },
+    "summary": "Rocq proofs link three WOTS+C routines in libshrincs to a shared specification and bound known-message forgery under assumptions on truncated SHA-256.",
+    "domains": ["asymmetric", "applications"],
+    "topics": ["Signatures", "WOTS+C", "Rocq"],
+    "tools": ["OpenAI", "Anthropic"]
   },
   {
     "id": "nc-aes",

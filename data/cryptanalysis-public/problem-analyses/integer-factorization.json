@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "problem_id": "integer-factorization",
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-16",
   "records": [
     "if-regev-short-vector-v3",
     "if-rv-noise-robust-v5",
@@ -18,7 +18,8 @@
     "if-mh2026-corollary-2-4",
     "if-mrmk2026-jacobi-single",
     "if-mrmk2026-jacobi-multiple",
-    "if-blake2026-rbd-theorem-3"
+    "if-blake2026-rbd-theorem-3",
+    "if-mh2026-close-primes-section-8"
   ],
   "families": [
     {
@@ -800,12 +801,96 @@
         "success": "Theorem 3 states deterministic recovery of a nontrivial divisor under the fixed-base promise. The guarantee concerns that promise alone.",
         "accounting": "Theorem 3 counts one lattice reduction and one polynomial factorization per step. This accounting excludes the search for a suitable base. The lattice dimension alone does not quantify total space."
       }
+    },
+    {
+      "id": "if-mh2026-close-primes-section-8-family",
+      "title": "Factoring Semiprimes with a Small Prime Gap",
+      "construction": "The relation $p+q=c_m+km^2$ with $c_m^2\\equiv4n\\bmod m^2$ restricts the possible prime sums. A common shifted search interval permits matching across the candidate divisors.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Semiprime input",
+          "domain": "$n=pq$ with distinct primes $p<q$."
+        },
+        {
+          "name": "p",
+          "meaning": "Smaller prime",
+          "domain": "Prime $p<q$ dividing $n$."
+        },
+        {
+          "name": "q",
+          "meaning": "Larger prime",
+          "domain": "Prime $q=n/p$."
+        },
+        {
+          "name": "Lambda",
+          "meaning": "Prime-gap scale",
+          "domain": "$\\Lambda=(q-p)^2/(4\\sqrt n)$."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Interval slack",
+          "domain": "Fixed $\\varepsilon>0$."
+        },
+        {
+          "name": "m",
+          "meaning": "Promised divisor",
+          "domain": "Some integer $m\\mid(q-p)$ in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. Composite divisors are allowed."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Matching base",
+          "domain": "A unit $\\alpha\\bmod n$ of sufficiently large order for the matching step on p. 20."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mh2026-close-primes-section-8",
+          "values": {
+            "n": "n",
+            "p": "p",
+            "q": "q",
+            "Lambda": "(q-p)^2/(4*sqrt(n))",
+            "epsilon": "epsilon",
+            "m": "m",
+            "alpha": "alpha"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mulder-hittmeir2026-balanced-v1",
+          "locator": "PDF pp. 18–21, Section 8, equation (6), footnote 2 and Table 3. PDF p. 7, Proposition 3.7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$O(\\Lambda^{1/3+\\varepsilon+o(1)}\\operatorname{poly}(\\log n))$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "$n=pq$ with distinct primes $p<q$.",
+          "Prime $p<q$ dividing $n$.",
+          "Prime $q=n/p$.",
+          "$\\Lambda=(q-p)^2/(4\\sqrt n)$.",
+          "Fixed $\\varepsilon>0$.",
+          "Some integer $m\\mid(q-p)$ in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. Composite divisors are allowed.",
+          "A unit $\\alpha\\bmod n$ of sufficiently large order for the matching step on p. 20.",
+          "The interval for the chosen $\\varepsilon$ contains a divisor of $q-p$.",
+          "The order of the chosen base $\\alpha$ modulo $n$ is large enough for distinct matching powers as required on p. 20."
+        ],
+        "success": "The authors describe factor recovery under the two promises. They give no end-to-end success probability. Table 3 measures how often the interval contains a divisor of the gap.",
+        "accounting": "The Section 8 estimate covers the proposed matching algorithm for a fixed interval and an admissible base. The reported divisor frequencies have a separate sampling scope."
+      }
     }
   ],
   "standalone_result_ids": [],
   "coverage": {
     "search_cutoff": "2026-12-14",
-    "comparison_as_of": "2026-12-14",
+    "comparison_as_of": "2026-12-16",
     "selection": "Ten papers selected through 2026-11-26, extended with three December 2026 preprints covering conditional factorization, a supplied rational base and quantum sampling on restricted composites. The 2024 Ekerå publication uses the dated 2022 preprint. Coverage is selective.",
     "source_ids": [
       "regev2024-quantum-factoring-v3",
@@ -830,7 +915,7 @@
       "No full-paper result inventories, formal proof audits, factor-witness replay or end-to-end reproductions.",
       "Unselected parameter tradeoffs and secondary results in these papers require separate targeted extraction.",
       "Regev v3 has an unresolved success-probability statement mismatch.",
-      "The close-prime sketch, the unknown-base search heuristic and implementation-only projections require separate assessment."
+      "The order threshold for the close-prime sketch, the unknown-base search heuristic and implementation-only projections require further assessment."
     ],
     "exclusions": [
       {
