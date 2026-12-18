@@ -65,6 +65,11 @@ test('real HMR fails closed on policy, schema and validator edits, hides diagnos
     for (const secret of [root, 'curator_message', 'SYNTHETIC_PRIVATE_ERROR_DETAIL']) assert(!result.body.includes(secret));
   }
 
+  await change('data/ai-progress.json', json([{id: 'SYNTHETIC_PRIVATE_ERROR_DETAIL'}]), 'error');
+  await unavailable('cryptanalysis-data');
+  await change('data/ai-progress.json', json([]), 'full-reload');
+  assert.equal((await get('cryptanalysis-data')).status, 200);
+
   const schemaFile = 'schemas/cryptanalysis/source.schema.json';
   const schema = JSON.parse(readFileSync(join(root, schemaFile), 'utf8'));
   schema.properties.curator_message = {type: 'string'};

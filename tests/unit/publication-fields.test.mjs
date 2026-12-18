@@ -76,6 +76,18 @@ test('question-context schema additions also block export and independent public
   assert.equal(fingerprint(f.output), previous, 'Question reading aids must not change the analysis snapshot');
 });
 
+test('timeline fields require approval before export and independent public validation', t => {
+  const f = fixture(t);
+  exportPublishedDataset(f.root);
+  const previous = fingerprint(f.output);
+  edit(join(f.root, 'schemas/cryptanalysis/ai-progress.schema.json'), schema => {
+    schema.properties.paper.properties.curator_message = {type: 'string'};
+  });
+  assert.throws(() => exportPublishedDataset(f.root), /ai-progress\/paper\/curator_message: unclassified/);
+  assert.throws(() => validatePublishedDataset(f.root), /ai-progress\/paper\/curator_message: unclassified/);
+  assert.equal(fingerprint(f.output), previous);
+});
+
 test('an independently classified internal source field is omitted and a public one is retained', t => {
   const f = fixture(t);
   edit(f.sourceSchema, s => {s.properties.curator_message = {type: 'string'};});

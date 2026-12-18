@@ -14,6 +14,7 @@ const pointsById = new Map(results.map(result => [result.id, result]));
 for (const result of compactResults) if (!pointsById.has(result.id)) pointsById.set(result.id, result);
 export const resultPoints = [...pointsById.values()];
 export const sources = dataset.sources;
+export const aiProgress = dataset.aiProgress;
 export const variants = dataset.variants;
 export const coverage = dataset.coverage;
 

@@ -2,7 +2,7 @@ import type { Problem, Citation } from '../../features/questions/data';
 import type { AnalysisResult, AnalysisSource, CipherFamily, CipherVariant } from '../../features/cryptanalysis/types';
 import type { PrimitiveDomain } from '../../features/primitives/types';
 
-export type Page = 'home' | 'questions' | 'question-sources' | 'ciphers' | 'cipher' | 'instance' | 'hard-problem' | 'problem-result' | 'result' | 'compare' | 'analysis-sources' | 'coverage' | 'asymmetric' | 'implementation' | 'not-found';
+export type Page = 'home' | 'ai-progress' | 'questions' | 'question-sources' | 'ciphers' | 'cipher' | 'instance' | 'hard-problem' | 'problem-result' | 'result' | 'compare' | 'analysis-sources' | 'coverage' | 'asymmetric' | 'implementation' | 'not-found';
 export interface AtlasRoute {
   page: Page;
   path: string;
@@ -50,6 +50,7 @@ export function parseHash(hash: string, variants: readonly Pick<CipherVariant, '
 
   const base = { path, params };
   if (path === '/') return { ...base, page: 'home' };
+  if (path === '/ai-progress') return { ...base, page: 'ai-progress' };
   if (path === '/asymmetric-cryptanalysis') return { ...base, page: 'asymmetric', domain: 'asymmetric' };
   if (path === '/implementation') return { ...base, page: 'implementation' };
   if (path === '/questions/sources') return { ...base, page: 'question-sources' };

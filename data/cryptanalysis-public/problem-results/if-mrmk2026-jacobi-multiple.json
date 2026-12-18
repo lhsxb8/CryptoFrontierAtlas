@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "if-mrmk2026-jacobi-multiple",
+  "title": "Jacobi Sampling with Simultaneous Approximation",
+  "method": "jacobi-symbol-sampling",
+  "result_kind": "algorithm",
+  "goal": "nontrivial_factor",
+  "statement": "Theorem 9 recovers the square-free part or a prime factor with constant probability under the phase-operation assumption in Eq. (39). For fixed $0<\\epsilon<1$, use $\\lceil1/\\epsilon\\rceil+1$ independent samples for simultaneous Diophantine approximation with LLL and gcd normalization.",
+  "presentation": {
+    "title": "Jacobi Sampling with Simultaneous Approximation",
+    "conditions": [
+      "$N=A^2 B$ with distinct integers $A,B>1$, square-free $B$ and known $B\\le B_{\\max}\\le N$.",
+      "For fixed $0<\\epsilon<1$, use $\\lceil1/\\epsilon\\rceil+1$ independent samples for simultaneous Diophantine approximation with LLL and gcd normalization.",
+      "Assumes the Jacobi phase operation in Eq. (39)."
+    ],
+    "guarantee": "Output $B$ or a prime divisor of $N$ with probability $\\Omega(1)$.",
+    "evidence": [
+      {
+        "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+        "locator": "PDF pp. 18–20, Algorithms 3–4 and Eq. (36). Page 22, Theorem 9 and Eqs. (39)–(41). Pages 23–25, Eqs. (43) and (46) and final success bound."
+      }
+    ]
+  },
+  "target": {
+    "kind": "hard_problem",
+    "problem_id": "integer-factorization",
+    "input_class": "composite_integer",
+    "description": "$N=A^2 B$ with distinct integers $A,B>1$, square-free $B$ and known $B\\le B_{\\max}\\le N$. This factorization promise permits repeated prime exponents and does not require distinct exponents across primes.",
+    "parameters": [
+      {
+        "name": "N",
+        "meaning": "Composite input",
+        "domain": "$N=A^2 B$ with distinct integers $A,B>1$, square-free $B$ and known $B\\le B_{\\max}\\le N$.",
+        "value": "N"
+      },
+      {
+        "name": "n",
+        "meaning": "Bit length of the input",
+        "domain": "$n$ is the bit length of $N$.",
+        "value": "n"
+      },
+      {
+        "name": "Bmax",
+        "meaning": "Supplied upper bound",
+        "domain": "$B\\le B_{\\max}\\le N$.",
+        "value": "Bmax"
+      },
+      {
+        "name": "epsilon",
+        "meaning": "Precision parameter",
+        "domain": "Fixed $0<\\epsilon\\le1$.",
+        "value": "0 < epsilon < 1"
+      },
+      {
+        "name": "m",
+        "meaning": "Sampling width",
+        "domain": "$m=\\lceil(1+\\epsilon)\\log_2 B_{\\max}\\rceil+1$.",
+        "value": "ceil((1+epsilon) log2 Bmax)+1"
+      },
+      {
+        "name": "Ns",
+        "meaning": "Independent samples if preprocessing does not return a factor",
+        "domain": "$N_s=1$ for $\\epsilon=1$, otherwise $N_s=\\lceil1/\\epsilon\\rceil+1$.",
+        "value": "ceil(1/epsilon)+1"
+      }
+    ],
+    "modulus_bits": null,
+    "instance_name": null
+  },
+  "setting": {
+    "computation": "quantum",
+    "model": "quantum",
+    "basis": "conditional",
+    "input_access": "public_integer",
+    "assumptions": [
+      "The operation of Eq. (39) applies the phase $j_N(2x+1)$ and restores the workspace for $0\\le x<2^{m-1}$. The proof fixes $\\epsilon$ independently of input size."
+    ],
+    "auxiliary_information": [
+      "The caller supplies $B_{\\max}$ and $\\epsilon$."
+    ]
+  },
+  "resources": {
+    "time": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "Theorem 9 separates quantum repetitions from classical work. No combined runtime is extracted."
+    },
+    "memory": {
+      "status": "not_reported",
+      "reported": null,
+      "unit": null,
+      "log2": null,
+      "qualifier": "unspecified",
+      "note": "Classical processing uses polynomial space. No combined memory estimate is extracted."
+    },
+    "classical_time": {
+      "status": "reported",
+      "reported": "$\\operatorname{poly}(n)$",
+      "unit": "classical-time",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Classical preprocessing and LLL-based reconstruction for fixed precision parameter."
+    },
+    "quantum_calls": {
+      "status": "reported",
+      "reported": "$\\lceil1/\\epsilon\\rceil+1$",
+      "unit": "sampling-runs",
+      "log2": null,
+      "qualifier": "upper_bound",
+      "note": "Algorithm 3 may terminate in preprocessing. Otherwise it uses the displayed number of sampling runs."
+    }
+  },
+  "success": {
+    "status": "reported",
+    "metric": "squarefree-part-or-prime-divisor",
+    "value": null,
+    "expression": "$\\Omega(1)$",
+    "basis": "source_proof",
+    "description": "Output $B$ or a prime dividing $N$. On the sampling branch p. 25 bounds success below by $(4/\\pi^2-o(1))^{N_s}-B_{\\max}^{1-\\epsilon N_s+o(1)}-N_s\\eta$, where $\\eta=o(1)$ is the trace-distance loss in Eq. (40).",
+    "review": {
+      "status": "verified",
+      "reviewed_on": "2026-12-14",
+      "scope": "Checked the combined lower bound on p. 25. Equation (43) covers only good peaks. Equation (46) and trace distance also enter the final bound."
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+      "locator": "PDF pp. 18–20, Algorithms 3–4 and Eq. (36). Page 22, Theorem 9 and Eqs. (39)–(41). Pages 23–25, Eqs. (43) and (46) and final success bound.",
+      "fields": [
+        "/statement",
+        "/presentation",
+        "/target",
+        "/setting",
+        "/resources",
+        "/success",
+        "/success/review"
+      ],
+      "interpretation": "The theorem only needs to return one nontrivial divisor. The repetition count depends on the same precision parameter as the sampling width."
+    }
+  ],
+  "assessment": {
+    "claim_status": "author_reported",
+    "review_scope": "targeted_primary_text",
+    "reproduction": "not_attempted",
+    "reviewed_on": "2026-12-14",
+    "frontier_status": "not_assessed"
+  },
+  "limitations": [
+    "Complete factorization requires additional arguments. Ordinary products of two distinct primes do not satisfy the input promise.",
+    "Hardware projections and circuit-only resource optimizations are outside this algorithm record."
+  ],
+  "related_result_ids": [
+    "if-mrmk2026-jacobi-single",
+    "if-jacobi-special-integers-v4"
+  ]
+}

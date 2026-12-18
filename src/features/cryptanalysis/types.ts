@@ -296,6 +296,7 @@ export interface AnalysisCoverage {
 
 export interface AnalysisDataset {
   enabled: boolean;
+  aiProgress: import('../ai-progress/model').ProgressEntry[];
   manifest: AnalysisManifest | null;
   ciphers: CipherFamily[];
   results: AnalysisResult[];

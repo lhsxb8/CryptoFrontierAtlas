@@ -54,7 +54,7 @@ test('mobile navigation is a labelled disclosure with keyboard, route and breakp
   await expect(nav).toBeHidden();
   expect((await page.locator('.atlas-header').boundingBox())!.height).toBeLessThan(140);
   await toggle.focus(); await page.keyboard.press('Enter');
-  await expect(nav.getByRole('link')).toHaveCount(5);
+  await expect(nav.getByRole('link')).toHaveCount(6);
   await page.keyboard.press('Tab');
   await expect(nav.getByRole('link', {name: 'Home', exact: true})).toBeFocused();
   await page.keyboard.press('Escape');

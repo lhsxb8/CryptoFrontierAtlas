@@ -1,0 +1,172 @@
+.progress-lead, .progress-page { --progress-serif: 'Atlas Source Serif', Georgia, serif; }
+.progress-lead {
+  display: grid;
+  grid-template-columns: minmax(192px, 19%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding-block: 12px;
+  margin-bottom: clamp(24px, 2.4vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.progress-cover { display: flex; flex-direction: column; align-items: start; gap: 10px; padding-block: 12px; text-decoration: none; }
+.progress-cover h2 { margin: 0; font: 700 clamp(26px, 2.25vw, 32px)/1.1 var(--font-heading); letter-spacing: -.035em; }
+.progress-cover h2:lang(zh-CN) { font-size: clamp(23px, 2vw, 28px); letter-spacing: .01em; }
+.progress-cover span { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 14px; font-weight: 600; }
+.progress-headlines { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: baseline; }
+.progress-headlines time { color: var(--muted); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.progress-more { display: block; width: fit-content; padding-block: 5px; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+.progress-headlines a[lang] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 16px;
+  font: 600 clamp(16px, 1.22vw, 18px)/1.5 var(--progress-serif);
+  text-decoration: none;
+}
+.progress-headlines a + a, .progress-headlines + .progress-headlines { border-top: 1px solid var(--line); }
+.progress-headlines svg, .progress-claim svg { flex-shrink: 0; color: var(--muted); align-self: center; }
+.progress-headlines a > span, .progress-claim > span { min-width: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.progress-headlines a:is(:hover,:focus-visible), .progress-cover:is(:hover,:focus-visible) h2 { color: var(--accent-deep); }
+.progress-cover:hover span, .progress-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.atlas-page.progress-page { max-width: 1240px; padding-top: clamp(30px, 4vw, 56px); }
+.progress-page button { padding: 0; background: none; border: 0; color: inherit; font-weight: 600; }
+.progress-heading, .progress-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.progress-page .progress-heading h1 { font-size: clamp(32px, 3.65vw, 50px); line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
+.progress-page .progress-heading h1:lang(zh-CN) { letter-spacing: .01em; font-size: clamp(28px, 3vw, 42px); }
+.progress-heading > span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.progress-browse { margin-top: 22px; border-bottom: 1px solid var(--line); }
+.progress-areas { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2vw, 32px); }
+.progress-areas button { color: var(--muted); border-bottom: 2px solid transparent; min-height: 50px; font-size: 15px; }
+.progress-areas button[aria-pressed=true] { border-color: var(--accent); color: var(--ink); }
+.progress-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; font-size: 14px; padding: 18px 0 0; }
+.progress-controls .search-box { flex: 1; min-width: 220px; border-radius: 7px; }
+.progress-options { display: contents; }
+.progress-toggle { display: none; }
+.progress-controls select { min-width: 0; padding: 8px 10px; min-height: 44px; border: 1px solid var(--line); background: var(--surface); border-radius: 7px; color: var(--body); }
+.progress-linked { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; min-height: 42px; }
+.progress-linked input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.progress-month h2 {
+  margin: clamp(32px, 3vw, 44px) 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font: 700 var(--chapter-size)/1.25 var(--font-heading);
+  letter-spacing: -.025em;
+}
+.progress-month h2::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.progress-day {
+  --stamp-width: 108px;
+  --dot-top: 39px;
+  display: grid;
+  grid-template-columns: var(--stamp-width) minmax(0, 1fr);
+  gap: 34px;
+  position: relative;
+}
+.progress-day::before, .progress-day::after { content: ''; position: absolute; left: var(--stamp-width); top: 0; bottom: 0; width: 1px; background: var(--line); }
+.progress-day:first-of-type::before { top: var(--dot-top); }
+.progress-day::after {
+  top: var(--dot-top);
+  bottom: auto;
+  transform: translate(-4px, -50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #aab2bf;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.progress-month:first-of-type .progress-day:first-of-type::after { background: var(--accent); }
+.progress-stamp { padding-top: 28px; line-height: 22px; font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.progress-stamp span { display: block; color: var(--muted); font-size: 13px; font-weight: 500; }
+.progress-day + .progress-day > div:last-child, .progress-item + .progress-item { border-top: 1px solid var(--line); }
+.progress-item { padding: 24px 0; overflow-wrap: anywhere; scroll-margin: 20px; }
+.progress-item .progress-claim {
+  display: flex;
+  gap: 22px;
+  justify-content: space-between;
+  width: 100%;
+  font: 600 clamp(18px, 1.38vw, 20px)/1.55 var(--progress-serif);
+  text-align: left;
+  letter-spacing: -.005em;
+}
+.progress-claim[aria-expanded=true] svg { transform: rotate(180deg); }
+.progress-claim .katex, .progress-headlines .katex { font-size: 1em; }
+.progress-meta { align-items: center; gap: 6px 16px; margin-top: 12px; }
+.progress-tags, .progress-links, .progress-links a, .progress-tags button { display: flex; align-items: center; }
+.progress-tags { gap: 4px 16px; flex-wrap: wrap; min-width: 0; }
+.progress-tags button { min-height: 30px; max-width: 100%; font-size: 13px; font-weight: 500; color: var(--muted); gap: 6px; overflow-wrap: anywhere; }
+.progress-meta .progress-topic, .progress-active button { padding: 4px 10px; border-radius: 5px; background: var(--surface-soft); color: var(--body); font-weight: 600; }
+.progress-tags .progress-tool { color: var(--body); font-weight: 600; }
+.progress-tags .progress-status { font-weight: 400; }
+.progress-tags [aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.progress-links { flex-wrap: wrap; gap: 18px; }
+.progress-links a { gap: 4px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; min-height: 32px; }
+.progress-links a:first-child { color: var(--muted); }
+.progress-page :is(button, a):hover { color: var(--accent-deep); }
+.progress-page :is(.progress-tags button, .progress-links a, .progress-reset):hover { text-decoration: underline; text-underline-offset: 3px; }
+.progress-bibliography { padding: 3px 18px; margin-top: 18px; border-left: 2px solid var(--rule); }
+.progress-bibliography cite { font: 600 18px/1.4 var(--progress-serif); }
+.progress-bibliography span { display: block; color: var(--muted); font-size: 14px; line-height: 1.6; margin: 5px 0; }
+.progress-active { gap: 8px; margin-top: 12px; }
+.progress-active .progress-reset { background: none; color: var(--accent); }
+
+@media (max-width: 940px) {
+  .progress-lead { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .progress-cover { flex-direction: row; justify-content: space-between; align-items: center; }
+  .progress-headlines { grid-template-columns: 76px minmax(0, 1fr); }
+  .progress-day { --stamp-width: 88px; gap: 24px; }
+  .progress-controls { gap: 8px; }
+  .progress-controls .search-box { flex-basis: 100%; }
+  .progress-controls select { flex: 1; }
+}
+@media (max-width: 760px) {
+  .progress-lead { padding: 6px 0; margin-bottom: 18px; }
+  .progress-cover h2 { font-size: 23px; }
+  .progress-cover h2:lang(zh-CN) { font-size: 20px; }
+  .progress-cover span { font-size: 13px; }
+  .progress-headlines time { font-size: 13px; }
+  .progress-headlines a[lang] { gap: 10px; padding-block: 12px; font-size: 15px; }
+  .progress-headlines svg { display: none; }
+  .progress-heading { gap: 8px; }
+  .progress-heading > span { font-size: 13px; }
+  .progress-browse { margin-top: 14px; }
+  .progress-areas { gap: 0 14px; }
+  .progress-areas button { min-height: 44px; font-size: 14px; }
+  .progress-controls { font-size: 13px; padding-top: 14px; }
+  .progress-controls .search-box { flex: 1; min-width: 0; }
+  .progress-page .progress-toggle { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; min-height: 44px; }
+  .progress-toggle[aria-expanded=false] + .progress-options { display: none; }
+  .progress-toggle[aria-expanded=true] { background: var(--surface-soft); border-color: var(--rule); }
+  .progress-options { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 8px; }
+  .progress-controls select { flex-basis: 45%; padding: 6px; }
+  .progress-controls .progress-linked { flex: 1 0 55%; }
+  .progress-month h2 { margin-top: 22px; }
+  .progress-meta { gap: 4px 14px; }
+  .progress-tags { gap: 2px 12px; }
+  .progress-item .progress-claim { gap: 10px; }
+}
+@media (max-width: 590px) {
+  .progress-headlines a > span:not(:has(.katex)) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .atlas-page.progress-page { padding: 24px 16px 34px; }
+  .progress-areas { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0 6px; }
+  .progress-areas button { grid-column: span 2; font-size: 13px; }
+  .progress-areas button:nth-child(n+4) { grid-column: span 3; }
+  .progress-day { display: block; --stamp-width: 4px; --dot-top: 30px; padding-left: 22px; }
+  .progress-stamp { padding-top: 19px; display: flex; align-items: baseline; gap: 12px; font-size: 14px; }
+  .progress-day + .progress-day > div:last-child { border-top: none; }
+  .progress-day + .progress-day .progress-stamp { border-top: 1px solid var(--line); }
+  .progress-item { padding: 18px 0; }
+  .progress-item:first-child { padding-top: 9px; }
+  .progress-item .progress-claim { font-size: 17px; }
+  .progress-claim svg { align-self: start; margin-top: 5px; }
+  .progress-meta { margin-top: 9px; }
+  .progress-links { gap: 22px; }
+  .progress-links a { min-height: 36px; }
+  .progress-bibliography { margin-top: 12px; padding-inline: 12px 0; }
+}

@@ -16,6 +16,7 @@ function fixture(t) {
   write('CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n## 1.0.0\n\n- Synthetic release.\n');
   for (const dir of ['data/questions', 'data/primitives', 'data/cryptanalysis-public']) mkdirSync(join(root, dir), {recursive: true});
   write('data/questions/fixture.json', {schema_version: '0.2.0', title: 'Synthetic question'});
+  write('data/ai-progress.json', []);
   write('data/primitives/catalog.json', catalogFixture());
   return {root, write};
 }
@@ -58,6 +59,9 @@ test('data edits change a deterministic revision without changing application or
   const {root, write} = fixture(t);
   const original = publicDataRevision(root), packageBytes = readFileSync(join(root, 'package.json'), 'utf8');
   assert.equal(publicDataRevision(root), original);
+  write('data/ai-progress.json', [{id: 'synthetic-paper'}]);
+  assert.notEqual(publicDataRevision(root), original);
+  write('data/ai-progress.json', []);
   write('data/questions/fixture.json', {schema_version: '0.2.0', title: 'Corrected synthetic question'});
   assert.notEqual(publicDataRevision(root), original);
   assert.equal(readFileSync(join(root, 'package.json'), 'utf8'), packageBytes);

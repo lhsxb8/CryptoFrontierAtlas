@@ -14,6 +14,7 @@ async function syntheticData(page: Page, records = points) {
   await page.route(/\/analysis-[a-f0-9]{64}\.json$/, async route => {
     const data = await (await route.fetch()).json();
     data.results = records; data.compactResults = []; data.familyCatalogs = []; data.coverage = null;
+    data.aiProgress = [];
     data.sources = [{...data.sources[0], id: 'synthetic-model-source', title: 'Synthetic quantum-model fixture', citation_label: 'Syn26'}];
     data.manifest = {...data.manifest, records: records.map(record => record.id), record_count: records.length, source_count: 1};
     await route.fulfill({json: data});

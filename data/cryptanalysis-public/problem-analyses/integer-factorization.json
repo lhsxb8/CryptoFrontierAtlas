@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "problem_id": "integer-factorization",
-  "reviewed_on": "2026-11-26",
+  "reviewed_on": "2026-12-16",
   "records": [
     "if-regev-short-vector-v3",
     "if-rv-noise-robust-v5",
@@ -12,7 +12,14 @@
     "if-gao-balanced-semiprime-v1",
     "if-stanica-quadratic-image-v1",
     "if-dps-oracle-almost-all-v4",
-    "if-cuda-mpqs-rsa155-2026"
+    "if-cuda-mpqs-rsa155-2026",
+    "if-mh2026-theorem-2-2",
+    "if-mh2026-corollary-2-3",
+    "if-mh2026-corollary-2-4",
+    "if-mrmk2026-jacobi-single",
+    "if-mrmk2026-jacobi-multiple",
+    "if-blake2026-rbd-theorem-3",
+    "if-mh2026-close-primes-section-8"
   ],
   "families": [
     {
@@ -428,13 +435,463 @@
           "locator": "PDF pp. 8–9, Section V-G (RSA-155); PDF p. 3, Section IV-B host residuals; PDF p. 7, Table III."
         }
       ]
+    },
+    {
+      "id": "if-mh2026-theorem-2-2-family",
+      "title": "Conditional Factoring for Distinct Primes",
+      "construction": "$n=pq$ for primes $p<q$ without a balance requirement. Under Conjecture 2.1, Theorem 2.2 gives deterministic complete factorization in time $\\widetilde O(q^{1/3})$. The complexity depends on the larger factor. Algorithm 3 searches over bounds for $q$ and small coefficient pairs.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Input integer",
+          "domain": "$n=pq$ for primes $p<q$ without a balance requirement."
+        },
+        {
+          "name": "p",
+          "meaning": "Smaller prime factor",
+          "domain": "Prime $p<q$ with $pq=n$."
+        },
+        {
+          "name": "q",
+          "meaning": "Largest prime factor",
+          "domain": "Prime $q>p$ with $pq=n$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mh2026-theorem-2-2",
+          "values": {
+            "n": "n",
+            "p": "p",
+            "q": "q"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mulder-hittmeir2026-balanced-v1",
+          "locator": "PDF p. 3, notation. Pages 4–5, Conjecture 2.1, Theorem 2.2 and the separate balanced case. Pages 14–15, proof of Theorem 2.2 and Algorithm 3. Pages 15–18, Section 7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\widetilde O(q^{1/3})$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "$n=pq$ for primes $p<q$ without a balance requirement.",
+          "Prime $p<q$ with $pq=n$.",
+          "Prime $q>p$ with $pq=n$.",
+          "Conjecture 2.1. For some absolute $c>0$ and every pair of primes $p<q$, there exist integers $1\\le a,b\\le\\log^c(pq)$ such that $ap-bq$ has a prime divisor in $[(2q)^{1/3},2q^{1/3}]$."
+        ],
+        "success": "Theorem 2.2 guarantees deterministic factorization on its domain under Conjecture 2.1. The value one is conditional. It assigns no probability to the conjecture.",
+        "accounting": "The complexity depends on the larger factor. Algorithm 3 searches over bounds for $q$ and small coefficient pairs. No total memory bound stated in the selected result."
+      }
+    },
+    {
+      "id": "if-mh2026-corollary-2-3-family",
+      "title": "Conditional One-Sixth Bound for Balanced Semiprimes",
+      "construction": "$n=pq$ for primes $p<q$ with $q=O(\\sqrt n)$. Under Conjecture 2.1, Corollary 2.3 gives deterministic complete factorization in time $\\widetilde O(n^{1/6})$. Substitute $q=O(\\sqrt n)$ in Theorem 2.2. Logarithmic factors remain suppressed.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Input integer",
+          "domain": "$n=pq$ for primes $p<q$ with $q=O(\\sqrt n)$."
+        },
+        {
+          "name": "p",
+          "meaning": "Smaller prime factor",
+          "domain": "Prime $p<q$ with $pq=n$."
+        },
+        {
+          "name": "q",
+          "meaning": "Largest prime factor",
+          "domain": "Prime $q>p$ and $q=O(\\sqrt n)$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mh2026-corollary-2-3",
+          "values": {
+            "n": "n",
+            "p": "p",
+            "q": "q"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mulder-hittmeir2026-balanced-v1",
+          "locator": "PDF p. 3, notation. Pages 4–5, Conjecture 2.1, Theorem 2.2 and Corollary 2.3. Pages 14–15, proof of Theorem 2.2 and Algorithm 3. Pages 15–18, Section 7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\widetilde O(n^{1/6})$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "$n=pq$ for primes $p<q$ with $q=O(\\sqrt n)$.",
+          "Prime $p<q$ with $pq=n$.",
+          "Prime $q>p$ and $q=O(\\sqrt n)$.",
+          "Conjecture 2.1. For some absolute $c>0$ and every pair of primes $p<q$, there exist integers $1\\le a,b\\le\\log^c(pq)$ such that $ap-bq$ has a prime divisor in $[(2q)^{1/3},2q^{1/3}]$."
+        ],
+        "success": "Corollary 2.3 guarantees deterministic factorization on its domain under Conjecture 2.1. The value one is conditional. It assigns no probability to the conjecture.",
+        "accounting": "Substitute $q=O(\\sqrt n)$ in Theorem 2.2. Logarithmic factors remain suppressed. No total memory bound stated in the selected result."
+      }
+    },
+    {
+      "id": "if-mh2026-corollary-2-4-family",
+      "title": "Conditional Complete Factorization of Composites",
+      "construction": "Composite $n$ with largest prime factor $q$. Under Conjecture 2.1, Corollary 2.4 gives deterministic complete factorization in time $\\widetilde O(q^{1/3}+\\min\\{q^{1/2},n^{1/6}\\})$. The minimum accounts for the initial search for small factors. A residual product of two distinct primes costs at most $\\widetilde O(q^{1/3})$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Input integer",
+          "domain": "Composite $n$ with largest prime factor $q$."
+        },
+        {
+          "name": "q",
+          "meaning": "Largest prime factor",
+          "domain": "Largest prime divisor of $n$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mh2026-corollary-2-4",
+          "values": {
+            "n": "n",
+            "q": "q"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mulder-hittmeir2026-balanced-v1",
+          "locator": "PDF p. 3, notation. Pages 4–5, Conjecture 2.1, Theorem 2.2 and the proof of Corollary 2.4. Pages 14–15, proof of Theorem 2.2 and Algorithm 3. Pages 15–18, Section 7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\widetilde O(q^{1/3}+\\min\\{q^{1/2},n^{1/6}\\})$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "Composite $n$ with largest prime factor $q$.",
+          "Largest prime divisor of $n$.",
+          "Conjecture 2.1. For some absolute $c>0$ and every pair of primes $p<q$, there exist integers $1\\le a,b\\le\\log^c(pq)$ such that $ap-bq$ has a prime divisor in $[(2q)^{1/3},2q^{1/3}]$."
+        ],
+        "success": "Corollary 2.4 guarantees deterministic factorization on its domain under Conjecture 2.1. The value one is conditional. It assigns no probability to the conjecture.",
+        "accounting": "The minimum accounts for the initial search for small factors. A residual product of two distinct primes costs at most $\\widetilde O(q^{1/3})$. No total memory bound stated in the selected result."
+      }
+    },
+    {
+      "id": "if-mrmk2026-jacobi-family",
+      "title": "Jacobi Sampling for a Square-Free Part or Prime Factor",
+      "construction": "The precision parameter selects continued fractions for a single sample or simultaneous approximation from several samples. Each branch returns a nontrivial divisor.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "N",
+          "meaning": "Composite input",
+          "domain": "$N=A^2 B$ with distinct integers $A,B>1$, square-free $B$ and known $B\\le B_{\\max}\\le N$."
+        },
+        {
+          "name": "n",
+          "meaning": "Bit length of the input",
+          "domain": "$n$ is the bit length of $N$."
+        },
+        {
+          "name": "Bmax",
+          "meaning": "Supplied upper bound",
+          "domain": "$B\\le B_{\\max}\\le N$."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Precision parameter",
+          "domain": "Fixed $0<\\epsilon\\le1$."
+        },
+        {
+          "name": "m",
+          "meaning": "Sampling width",
+          "domain": "$m=\\lceil(1+\\epsilon)\\log_2 B_{\\max}\\rceil+1$."
+        },
+        {
+          "name": "Ns",
+          "meaning": "Independent samples if preprocessing does not return a factor",
+          "domain": "$N_s=1$ for $\\epsilon=1$, otherwise $N_s=\\lceil1/\\epsilon\\rceil+1$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mrmk2026-jacobi-single",
+          "values": {
+            "N": "N",
+            "n": "n",
+            "Bmax": "Bmax",
+            "epsilon": 1,
+            "m": "ceil(2 log2 Bmax)+1",
+            "Ns": 1
+          }
+        },
+        {
+          "result_id": "if-mrmk2026-jacobi-multiple",
+          "values": {
+            "N": "N",
+            "n": "n",
+            "Bmax": "Bmax",
+            "epsilon": "0 < epsilon < 1",
+            "m": "ceil((1+epsilon) log2 Bmax)+1",
+            "Ns": "ceil(1/epsilon)+1"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+          "locator": "PDF pp. 18–20, Algorithms 3–4 and Eq. (36). Page 22, Theorem 9 and Eqs. (39)–(41). Page 23, discussion following Eq. (43)."
+        },
+        {
+          "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+          "locator": "PDF pp. 18–20, Algorithms 3–4 and Eq. (36). Page 22, Theorem 9 and Eqs. (39)–(41). Pages 23–25, Eqs. (43) and (46) and final success bound."
+        }
+      ],
+      "model": {
+        "resources": {
+          "classical_time": {
+            "expression": "$\\operatorname{poly}(n)$",
+            "unit": "classical-time"
+          },
+          "quantum_calls": {
+            "expression": "$N_s=\\begin{cases}1&\\epsilon=1\\\\\\lceil1/\\epsilon\\rceil+1&0<\\epsilon<1\\end{cases}$",
+            "unit": "sampling-runs"
+          }
+        },
+        "constraints": [
+          "$N=A^2 B$ with distinct integers $A,B>1$, square-free $B$ and known $B\\le B_{\\max}\\le N$.",
+          "$n$ is the bit length of $N$.",
+          "$B\\le B_{\\max}\\le N$.",
+          "Fixed $0<\\epsilon\\le1$.",
+          "$m=\\lceil(1+\\epsilon)\\log_2 B_{\\max}\\rceil+1$.",
+          "$N_s=1$ for $\\epsilon=1$, otherwise $N_s=\\lceil1/\\epsilon\\rceil+1$.",
+          "The operation of Eq. (39) applies the phase $j_N(2x+1)$ and restores the workspace for $0\\le x<2^{m-1}$. The proof fixes $\\epsilon$ independently of input size.",
+          "The caller supplies $B_{\\max}$ and $\\epsilon$."
+        ],
+        "success": "$\\Omega(1)$",
+        "accounting": "The bound counts sampling runs if preprocessing has not already returned a factor. Classical work is polynomial for fixed precision. Each branch uses its own reconstruction rule."
+      }
+    },
+    {
+      "id": "if-blake2026-rbd-theorem-3-family",
+      "title": "Rational Base Descent with a Supplied Base",
+      "construction": "Theorem 3 gives a sufficient approximation condition for a supplied base. If the fixed-base promise holds, the algorithm returns a nontrivial divisor within $n$ iterations. Each iteration takes polynomial time in $\\log N$ and $1/\\epsilon$.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "N",
+          "meaning": "Composite input",
+          "domain": "$N=PM$ with $P,M\\ge2$."
+        },
+        {
+          "name": "P",
+          "meaning": "Approximated factor",
+          "domain": "$P\\mid N$ and $|P-\\lfloor c(a/b)^n\\rfloor|\\le(a/b)^n(X-J)/M$."
+        },
+        {
+          "name": "M",
+          "meaning": "Divisor sought through a nearby multiple",
+          "domain": "$M=N/P\\ge N^\\beta$."
+        },
+        {
+          "name": "a",
+          "meaning": "Base numerator",
+          "domain": "Integer $a>b$ with $\\gcd(a,b)=1$."
+        },
+        {
+          "name": "b",
+          "meaning": "Base denominator",
+          "domain": "Integer $b\\ge1$."
+        },
+        {
+          "name": "c",
+          "meaning": "Representation coefficient",
+          "domain": "Positive integer $c$ as in the rational-power representation."
+        },
+        {
+          "name": "n",
+          "meaning": "Alignment depth",
+          "domain": "Integer $n\\ge1$ with $(a/b)^n>M$."
+        },
+        {
+          "name": "beta",
+          "meaning": "Divisor size exponent",
+          "domain": "$0<\\beta\\le1$ with $M\\ge N^\\beta$."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Detector exponent slack",
+          "domain": "$\\epsilon>0$ with $N^{\\beta^2-\\epsilon}\\ge J+1$."
+        },
+        {
+          "name": "J",
+          "meaning": "Original window radius",
+          "domain": "$J=\\lceil 2+a/(a-b)\\rceil$."
+        },
+        {
+          "name": "X",
+          "meaning": "Tolerance of the lattice detector",
+          "domain": "$J+1\\le X\\le N^{\\beta^2-\\epsilon}$."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-blake2026-rbd-theorem-3",
+          "values": {
+            "N": "N",
+            "P": "P",
+            "M": "M",
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "n": "n",
+            "beta": "beta",
+            "epsilon": "epsilon",
+            "J": "ceil(2+a/(a-b))",
+            "X": "X"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "blake2026-rational-base-v1",
+          "locator": "PDF pp. 1–3, notation, Theorems 1–2 and Eq. (1). Page 7, L1–L4 and Theorem 3. Pages 7–9, Heuristic 1, Remarks 1–3 and Section 7, experiment 3."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$\\le n\\ \\text{iterations},\\quad\\operatorname{poly}(\\log N,1/\\epsilon)\\ \\text{per iteration}$",
+            "unit": "descent-iterations"
+          }
+        },
+        "constraints": [
+          "$N=PM$ with $P,M\\ge2$.",
+          "$P\\mid N$ and $|P-\\lfloor c(a/b)^n\\rfloor|\\le(a/b)^n(X-J)/M$.",
+          "$M=N/P\\ge N^\\beta$.",
+          "Integer $a>b$ with $\\gcd(a,b)=1$.",
+          "Integer $b\\ge1$.",
+          "Positive integer $c$ as in the rational-power representation.",
+          "Integer $n\\ge1$ with $(a/b)^n>M$.",
+          "$0<\\beta\\le1$ with $M\\ge N^\\beta$.",
+          "$\\epsilon>0$ with $N^{\\beta^2-\\epsilon}\\ge J+1$.",
+          "$J=\\lceil 2+a/(a-b)\\rceil$.",
+          "$J+1\\le X\\le N^{\\beta^2-\\epsilon}$.",
+          "The error bound, alignment depth, factor sizes and detector tolerance must hold for the same representation.",
+          "The inputs include a specific coprime pair $(a,b)$, the size parameter $\\beta$ and detector tolerance $X$."
+        ],
+        "success": "Theorem 3 states deterministic recovery of a nontrivial divisor under the fixed-base promise. The guarantee concerns that promise alone.",
+        "accounting": "Theorem 3 counts one lattice reduction and one polynomial factorization per step. This accounting excludes the search for a suitable base. The lattice dimension alone does not quantify total space."
+      }
+    },
+    {
+      "id": "if-mh2026-close-primes-section-8-family",
+      "title": "Factoring Semiprimes with a Small Prime Gap",
+      "construction": "The relation $p+q=c_m+km^2$ with $c_m^2\\equiv4n\\bmod m^2$ restricts the possible prime sums. A common shifted search interval permits matching across the candidate divisors.",
+      "representation": "formula",
+      "parameters": [
+        {
+          "name": "n",
+          "meaning": "Semiprime input",
+          "domain": "$n=pq$ with distinct primes $p<q$."
+        },
+        {
+          "name": "p",
+          "meaning": "Smaller prime",
+          "domain": "Prime $p<q$ dividing $n$."
+        },
+        {
+          "name": "q",
+          "meaning": "Larger prime",
+          "domain": "Prime $q=n/p$."
+        },
+        {
+          "name": "Lambda",
+          "meaning": "Prime-gap scale",
+          "domain": "$\\Lambda=(q-p)^2/(4\\sqrt n)$."
+        },
+        {
+          "name": "epsilon",
+          "meaning": "Interval slack",
+          "domain": "Fixed $\\varepsilon>0$."
+        },
+        {
+          "name": "m",
+          "meaning": "Promised divisor",
+          "domain": "Some integer $m\\mid(q-p)$ in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. Composite divisors are allowed."
+        },
+        {
+          "name": "alpha",
+          "meaning": "Matching base",
+          "domain": "A unit $\\alpha\\bmod n$ of sufficiently large order for the matching step on p. 20."
+        }
+      ],
+      "points": [
+        {
+          "result_id": "if-mh2026-close-primes-section-8",
+          "values": {
+            "n": "n",
+            "p": "p",
+            "q": "q",
+            "Lambda": "(q-p)^2/(4*sqrt(n))",
+            "epsilon": "epsilon",
+            "m": "m",
+            "alpha": "alpha"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "mulder-hittmeir2026-balanced-v1",
+          "locator": "PDF pp. 18–21, Section 8, equation (6), footnote 2 and Table 3. PDF p. 7, Proposition 3.7."
+        }
+      ],
+      "model": {
+        "resources": {
+          "time": {
+            "expression": "$O(\\Lambda^{1/3+\\varepsilon+o(1)}\\operatorname{poly}(\\log n))$",
+            "unit": "paper-defined-time"
+          }
+        },
+        "constraints": [
+          "$n=pq$ with distinct primes $p<q$.",
+          "Prime $p<q$ dividing $n$.",
+          "Prime $q=n/p$.",
+          "$\\Lambda=(q-p)^2/(4\\sqrt n)$.",
+          "Fixed $\\varepsilon>0$.",
+          "Some integer $m\\mid(q-p)$ in $[\\Lambda^{1/3},\\Lambda^{1/3+\\varepsilon}]$. Composite divisors are allowed.",
+          "A unit $\\alpha\\bmod n$ of sufficiently large order for the matching step on p. 20.",
+          "The interval for the chosen $\\varepsilon$ contains a divisor of $q-p$.",
+          "The order of the chosen base $\\alpha$ modulo $n$ is large enough for distinct matching powers as required on p. 20."
+        ],
+        "success": "The authors describe factor recovery under the two promises. They give no end-to-end success probability. Table 3 measures how often the interval contains a divisor of the gap.",
+        "accounting": "The Section 8 estimate covers the proposed matching algorithm for a fixed interval and an admissible base. The reported divisor frequencies have a separate sampling scope."
+      }
     }
   ],
   "standalone_result_ids": [],
   "coverage": {
-    "search_cutoff": "2026-11-26",
-    "comparison_as_of": "2026-11-26",
-    "selection": "Ten selected papers with publication or inspected revisions in 2023–2026. Targeted theorem/algorithm/run extraction, not the ten globally newest papers or an exhaustive factorization survey. The 2024 Ekerå publication is represented by its explicitly dated 2022 preprint.",
+    "search_cutoff": "2026-12-14",
+    "comparison_as_of": "2026-12-16",
+    "selection": "Ten papers selected through 2026-11-26, extended with three December 2026 preprints covering conditional factorization, a supplied rational base and quantum sampling on restricted composites. The 2024 Ekerå publication uses the dated 2022 preprint. Coverage is selective.",
     "source_ids": [
       "regev2024-quantum-factoring-v3",
       "ragavan-vaikuntanathan2025-noise-robust-v5",
@@ -445,7 +902,10 @@
       "gao2025-rank-three-factoring-v1",
       "stanica2026-quadratic-image-v1",
       "dabrowski2023-oracle-factoring-v4",
-      "januszewski-heinrichs2026-cuda-mpqs-v1"
+      "januszewski-heinrichs2026-cuda-mpqs-v1",
+      "mulder-hittmeir2026-balanced-v1",
+      "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+      "blake2026-rational-base-v1"
     ],
     "exhaustive": false,
     "latest_or_best_known_claim": false,
@@ -454,7 +914,8 @@
       "No automatic frontier certification across symbolic bounds, auxiliary oracles, special inputs or hardware units.",
       "No full-paper result inventories, formal proof audits, factor-witness replay or end-to-end reproductions.",
       "Unselected parameter tradeoffs and secondary results in these papers require separate targeted extraction.",
-      "Regev v3 has an unresolved success-probability statement mismatch."
+      "Regev v3 has an unresolved success-probability statement mismatch.",
+      "The order threshold for the close-prime sketch, the unknown-base search heuristic and implementation-only projections require further assessment."
     ],
     "exclusions": [
       {
@@ -466,6 +927,11 @@
         "source_id": "kahanamoku-meyer2026-jacobi-v4",
         "locator": "Section 4, Jacobi-symbol circuit optimizations.",
         "reason": "Standalone gate/depth/qubit optimization is excluded; the special-integer complete-factorization reduction in Section 5 is included."
+      },
+      {
+        "source_id": "mukhopadhyay-rall-marty-krovi2026-jacobi-v1",
+        "locator": "PDF p. 1, hardware projections. Page 25 onward, Section 4.2 and subsequent circuit analysis.",
+        "reason": "The selected algorithm records retain the sampling counts and reconstruction guarantees. Circuit implementations, hardware timings and resource optimizations are outside this collection."
       }
     ]
   }

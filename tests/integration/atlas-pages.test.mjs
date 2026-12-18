@@ -101,7 +101,7 @@ async function bundleFixture(fixture) {
         builder.onLoad({ filter: /.*/, namespace: 'fixture' }, ({ path }) => ({
           loader: 'js',
           contents: path === 'analysis'
-            ? `const fixture = ${JSON.stringify(fixture)}; export const { analysisEnabled, ciphers, variants, results, resultPoints, familyCatalogs, problemAnalyses, sources, coverage, analysisManifest } = fixture;
+            ? `const fixture = ${JSON.stringify(fixture)}; export const { analysisEnabled, ciphers, variants, results, resultPoints, familyCatalogs, problemAnalyses, sources, coverage, analysisManifest, aiProgress = [] } = fixture;
                export function comparability() { throw new Error('Unexpected comparison in a page-rendering fixture'); }
                export function compareReportedCosts() { throw new Error('Unexpected comparison in a page-rendering fixture'); }`
             : path === 'primitives' ? `export const primitiveCatalog = ${JSON.stringify(catalog)}; export const releaseMetadata = {application_version: '1.0.0', data_revision: '${'a'.repeat(64)}'}; export const primitiveStructures = ${JSON.stringify(fixture.structures ?? {registry: {diagrams: []}, manifest: {assets: []}})};`

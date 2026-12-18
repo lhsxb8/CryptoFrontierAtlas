@@ -2,6 +2,14 @@
   "schema_version": 1,
   "description": "Reviewed publication classifications, independent of scientific validity. Do not regenerate permissions from schemas. Every new field requires an explicit decision; * denotes declared array items or dictionary values, never arbitrary descendants.",
   "documents": {
+    "ai-progress": {
+      "public": [
+        "/id", "/date", "/summary", "/domains", "/domains/*", "/topics", "/topics/*",
+        "/tools", "/tools/*", "/source_id", "/paper", "/paper/title", "/paper/authors",
+        "/paper/authors/*", "/paper/url", "/paper/status"
+      ],
+      "internal": []
+    },
     "question-context": {
       "public": [
         "/setup", "/setup/*", "/setup/*/id", "/setup/*/kind", "/setup/*/title", "/setup/*/body",

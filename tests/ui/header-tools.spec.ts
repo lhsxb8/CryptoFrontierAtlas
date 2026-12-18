@@ -12,7 +12,7 @@ test('repository navigation stays visible across page types and header breakpoin
     for (const control of await page.locator('.atlas-header-tools > *').all()) await expect(control).toBeInViewport();
     if (width >= 1351) {
       const links = page.locator('.atlas-primary-nav a');
-      await expect(links).toHaveCount(5);
+      await expect(links).toHaveCount(6);
       const rows = await links.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
       expect(new Set(rows).size).toBe(1);
     }
@@ -68,7 +68,7 @@ test('language changes preserve the route and persist through reload', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('CryptoFrontierAtlas');
   const navigationToggle = page.getByRole('button', {name: '主导航', exact: true});
   if (await navigationToggle.isVisible()) await navigationToggle.click();
-  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link')).toHaveText(['主页', '开放问题', '对称密码分析', '非对称密码分析', '实现TBD']);
+  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link')).toHaveText(['主页', 'AI 研究进展', '开放问题', '对称密码分析', '非对称密码分析', '实现TBD']);
   expect(page.url()).toBe(originalUrl);
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('CryptoFrontierAtlas');
